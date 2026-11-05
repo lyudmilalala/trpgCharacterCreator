@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Delta Green 调查员角色卡 — {{ draft.meta.agent_name or draft.profile.personal.name }}</title>
+<style>
+  :root { --ink:#1a1a1a; --muted:#666; --line:#c9c2b0; --paper:#f3efdd; --accent:#7a1f1f; }
+  * { box-sizing:border-box; }
+  body { font-family:"Iowan Old Style","Palatino Linotype",Georgia,serif; background:#2c2722; color:var(--ink); margin:0; padding:24px; }
+  .sheet { max-width:980px; margin:0 auto; background:var(--paper); border:1px solid var(--line); box-shadow:0 8px 30px rgba(0,0,0,.4); padding:34px 38px; }
+  h1 { font-size:1.9rem; margin:.0 0 4px; letter-spacing:1px; }
+  .titlebar { display:flex; justify-content:space-between; align-items:baseline; border-bottom:3px double var(--ink); padding-bottom:10px; }
+  .tag { color:var(--accent); font-weight:bold; letter-spacing:2px; }
+  .grid { display:grid; grid-template-columns:1fr 1fr; gap:22px 34px; margin-top:22px; }
+  .block { border:1px solid var(--line); background:rgba(255,255,255,.35); padding:12px 14px; }
+  .block h2 { font-size:.95rem; margin:0 0 8px; text-transform:uppercase; letter-spacing:2px; color:var(--accent); border-bottom:1px solid var(--line); padding-bottom:4px; }
+  .kv { display:flex; justify-content:space-between; border-bottom:1px dotted var(--line); padding:3px 0; }
+  .kv .k { color:var(--muted); }
+  .kv .v { font-weight:bold; }
+  .stats { display:grid; grid-template-columns:repeat(6,1fr); gap:8px; text-align:center; }
+  .stat { border:1px solid var(--line); padding:8px 4px; background:#fff; }
+  .stat b { font-size:1.5rem; display:block; }
+  .skill { display:flex; justify-content:space-between; padding:2px 0; border-bottom:1px dotted var(--line); font-size:.9rem; }
+  .two-col { columns:2; column-gap:24px; }
+  .li { padding:3px 0; border-bottom:1px dotted var(--line); }
+  .foot { margin-top:22px; font-size:.8rem; color:var(--muted); text-align:center; }
+  button { font-family:inherit; }
+  .toolbar { text-align:right; margin-bottom:14px; }
+  .toolbar button { background:var(--accent); color:#fff; border:none; padding:8px 16px; cursor:pointer; letter-spacing:1px; }
+  .toolbar button:hover { opacity:.9; }
+  @media print { body{background:#fff;padding:0} .sheet{box-shadow:none;border:none} .toolbar{display:none} .grid{grid-template-columns:1fr 1fr} }
+</style>
+</head>
+<body>
+  <div class="toolbar"><button onclick="window.print()">🖨 打印 / 存为 PDF</button></div>
+  <div class="sheet">
+    <div class="titlebar">
+      <div>
+        <h1>{{ draft.meta.agent_name or draft.profile.personal.name }}</h1>
+        <div class="tag">DELTA GREEN — 调查员角色卡</div>
+      </div>
+      <div class="kv"><span class="k">规则</span><span class="v">{{ draft.meta.ruleset }}</span></div>
+    </div>
+
+    <div class="grid">
+      <div class="block">
+        <h2>身份信息</h2>
+        {% set p = draft.profile.personal %}
+        <div class="kv"><span class="k">角色名</span><span class="v">{{ p.name }}</span></div>
+        <div class="kv"><span class="k">职业</span><span class="v">{{ draft.profile.occupation }}</span></div>
+        <div class="kv"><span class="k">机构/雇主</span><span class="v">{{ draft.profile.agency or "—" }}</span></div>
+        <div class="kv"><span class="k">任务/代号</span><span class="v">{{ draft.profile.assignment or "—" }}</span></div>
+        <div class="kv"><span class="k">年龄</span><span class="v">{{ p.age }}</span></div>
+        <div class="kv"><span class="k">性别</span><span class="v">{{ p.sex or "—" }}</span></div>
+        <div class="kv"><span class="k">住所</span><span class="v">{{ p.residence or "—" }}</span></div>
+        <div class="kv"><span class="k">出生地</span><span class="v">{{ p.birthplace or "—" }}</span></div>
+      </div>
+
+      <div class="block">
+        <h2>属性 Attributes</h2>
+        <div class="stats">
+          {% for a in ["STR","CON","DEX","INT","POW","CHA"] %}
+          <div class="stat"><small>{{ a }}</small><b>{{ draft.attributes.get(a, "—") }}</b></div>
+          {% endfor %}
+        </div>
+        <h2 style="margin-top:14px">派生值</h2>
+        <div class="kv"><span class="k">生命值 HP</span><span class="v">{{ draft.derived.HP }}</span></div>
+        <div class="kv"><span class="k">意志点 WP</span><span class="v">{{ draft.derived.WP }}</span></div>
+        <div class="kv"><span class="k">理智 SAN</span><span class="v">{{ draft.derived.SAN }}</span></div>
+        <div class="kv"><span class="k">崩溃阈值 BP</span><span class="v">{{ draft.derived.BreakingPoint }}</span></div>
+        <div class="kv"><span class="k">运气 Luck</span><span class="v">{{ draft.derived.Luck }}</span></div>
+      </div>
+    </div>
+
+    <div class="grid">
+      <div class="block">
+        <h2>技能 Skills</h2>
+        <div class="two-col">
+          {% for sid, val in draft.skills.items()|sort %}
+          <div class="skill"><span>{{ sid }}</span><b>{{ val }}</b></div>
+          {% endfor %}
+        </div>
+      </div>
+
+      <div class="block">
+        <h2>战斗 武器</h2>
+        {% if draft.weapons %}
+          {% for w in draft.weapons %}
+            {% set nm = w.name if w is mapping else w %}
+            <div class="li">{{ nm }}</div>
+          {% endfor %}
+        {% else %}
+          <div class="li" style="color:var(--muted)">未装备</div>
+        {% endif %}
+        <h2 style="margin-top:12px">护甲</h2>
+        {% if draft.armor %}
+          {% for a in draft.armor %}
+            {% set nm = a.name if a is mapping else a %}
+            <div class="li">{{ nm }}</div>
+          {% endfor %}
+        {% else %}
+          <div class="li" style="color:var(--muted)">未穿戴</div>
+        {% endif %}
+      </div>
+    </div>
+
+    <div class="grid">
+      <div class="block">
+        <h2>重要关系 Bonds</h2>
+        {% for b in draft.bonds %}
+        <div class="kv"><span class="k">{{ b.name }}（{{ b.relation }}）</span><span class="v">{{ b.score }}</span></div>
+        {% else %}
+        <div class="li" style="color:var(--muted)">无</div>
+        {% endfor %}
+      </div>
+      <div class="block">
+        <h2>创伤 &amp; 动机</h2>
+        {% if draft.traumas %}<div class="li">创伤：{% for t in draft.traumas %}{{ t.id if t is mapping else t }}{{ "，" if not loop.last }}{% endfor %}</div>{% endif %}
+        {% if draft.motivations %}<div class="li">动机：{% for m in draft.motivations %}{{ m.id if m is mapping else m }}{{ "，" if not loop.last }}{% endfor %}</div>{% endif %}
+        {% if not draft.traumas and not draft.motivations %}<div class="li" style="color:var(--muted)">未设定</div>{% endif %}
+        <h2 style="margin-top:12px">装备</h2>
+        {% if draft.equipment %}
+          {% for e in draft.equipment %}<div class="li">{{ e }}</div>{% endfor %}
+        {% else %}
+          <div class="li" style="color:var(--muted)">无</div>
+        {% endif %}
+      </div>
+    </div>
+
+    <div class="foot">本角色卡由 Delta Green 角色卡生成助手生成 · 依据 Delta Green 2.0.1 规则 · 数据来源：可选项清单</div>
+  </div>
+</body>
+</html>

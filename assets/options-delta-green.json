@@ -1,0 +1,130 @@
+{
+  "ruleset": "delta-green",
+  "version": "2.0.1",
+  "note": "【请复核】本文件为按 Delta Green 2.0.1 官方角色卡结构整理的『可选项清单（单一事实来源）』脚手架。字段/取值/细节请以你的权威规则文档最终校对后替换。校验工具与 Agent 均以此为唯一合法来源：清单外的取值一律视为自创并拒绝通过。",
+  "attributes": {
+    "order": ["STR", "CON", "DEX", "INT", "POW", "CHA"],
+    "full_names": {
+      "STR": "力量 Strength",
+      "CON": "体质 Constitution",
+      "DEX": "敏捷 Dexterity",
+      "INT": "智力 Intelligence",
+      "POW": "意志 Power",
+      "CHA": "魅力 Charisma"
+    },
+    "min": 3,
+    "max": 18,
+    "roll_method": "4d6 去最低 (4D6 取其中3个最大值求和)"
+  },
+  "derived": {
+    "HP": "round((STR+CON)/2)",
+    "WP": "POW",
+    "SAN": "POW*5",
+    "BreakingPoint": "SAN - POW",
+    "Luck": "roll 1d100"
+  },
+  "occupations": [
+    { "id": "federal_agent", "name_zh": "联邦探员 / 情报分析员", "linked_attributes": ["INT", "CHA"], "professional_skill_pool": ["Alertness", "Bureaucracy", "Computer Science", "Criminology", "HUMINT", "Search", "SIGINT", "Persuade", "Firearms"] },
+    { "id": "soldier", "name_zh": "军人 / 特种兵", "linked_attributes": ["STR", "CON"], "professional_skill_pool": ["Athletics", "Firearms", "Heavy Weapons", "Military Science", "Navigate", "Survival", "Unarmed Combat", "Demolitions", "First Aid"] },
+    { "id": "doctor", "name_zh": "医生 / 法医", "linked_attributes": ["INT", "POW"], "professional_skill_pool": ["Medicine", "First Aid", "Pharmacy", "Forensics", "Psychoanalysis", "Science", "Bureaucracy"] },
+    { "id": "scientist", "name_zh": "科学家 / 研究员", "linked_attributes": ["INT", "POW"], "professional_skill_pool": ["Science", "Computer Science", "Search", "Occult", "Forensics", "Archaeology", "Navigate"] },
+    { "id": "academic", "name_zh": "教授 / 学者", "linked_attributes": ["INT", "CHA"], "professional_skill_pool": ["History", "Anthropology", "Archaeology", "Occult", "Persuade", "Science", "Library_Research"] },
+    { "id": "engineer", "name_zh": "工程师 / 技师", "linked_attributes": ["INT", "DEX"], "professional_skill_pool": ["Demolitions", "Heavy Machinery", "Craft", "Computer Science", "Science", "Navigate", "Artillery"] },
+    { "id": "programmer", "name_zh": "程序员 / 数据分析师", "linked_attributes": ["INT"], "professional_skill_pool": ["Computer Science", "Search", "Bureaucracy", "SIGINT", "Occult", "Science"] },
+    { "id": "law_enforcement", "name_zh": "执法人员 / 警探", "linked_attributes": ["CHA", "INT"], "professional_skill_pool": ["Criminology", "Forensics", "Law", "Search", "Persuade", "Firearms", "HUMINT", "Drive"] },
+    { "id": "criminal", "name_zh": "犯罪分子 / 线人", "linked_attributes": ["DEX", "CHA"], "professional_skill_pool": ["Criminology", "Disguise", "Stealth", "Persuade", "Firearms", "Drive", "Bureaucracy"] },
+    { "id": "occultist", "name_zh": "神秘学者 / 灵媒", "linked_attributes": ["POW", "INT"], "professional_skill_pool": ["Occult", "History", "Psychology", "Psychoanalysis", "Anthropology", "Persuade", "Search"] },
+    { "id": "journalist", "name_zh": "记者 / 调查编辑", "linked_attributes": ["CHA", "INT"], "professional_skill_pool": ["Persuade", "Search", "Criminology", "HUMINT", "Disguise", "Computer Science", "Bureaucracy"] },
+    { "id": "paramedic", "name_zh": "急救员 / 护士", "linked_attributes": ["CON", "DEX"], "professional_skill_pool": ["First Aid", "Medicine", "Drive", "Psychoanalysis", "Athletics", "Navigate"] }
+  ],
+  "skills": {
+    "Accounting":      {"name_zh": "会计学", "base": 10},
+    "Alertness":       {"name_zh": "警觉", "base": 20},
+    "Anthropology":    {"name_zh": "人类学", "base": 10},
+    "Archaeology":     {"name_zh": "考古学", "base": 10},
+    "Art":             {"name_zh": "艺术", "base": 0},
+    "Artillery":       {"name_zh": "炮兵 / 重火力支援", "base": 10},
+    "Athletics":       {"name_zh": "运动", "base": 30},
+    "Bureaucracy":     {"name_zh": "官僚学", "base": 10},
+    "Computer Science":{"name_zh": "计算机科学", "base": 10},
+    "Craft":           {"name_zh": "手工艺", "base": 0},
+    "Criminology":     {"name_zh": "犯罪学", "base": 10},
+    "Demolitions":     {"name_zh": "爆破", "base": 10},
+    "Disguise":        {"name_zh": "伪装", "base": 10},
+    "Dodge":           {"name_zh": "闪避", "base": 30},
+    "Drive":           {"name_zh": "驾驶", "base": 21},
+    "Firearms":        {"name_zh": "枪械", "base": 20},
+    "First Aid":       {"name_zh": "急救", "base": 20},
+    "Forensics":       {"name_zh": "法证学", "base": 10},
+    "Heavy Machinery": {"name_zh": "重型机械", "base": 10},
+    "Heavy Weapons":   {"name_zh": "重武器", "base": 10},
+    "History":         {"name_zh": "历史", "base": 10},
+    "HUMINT":          {"name_zh": "人力情报", "base": 20},
+    "Law":             {"name_zh": "法律", "base": 10},
+    "Medicine":        {"name_zh": "医学", "base": 10},
+    "Melee Weapons":   {"name_zh": "近战武器", "base": 20},
+    "Military Science":{"name_zh": "军事学", "base": 10},
+    "Navigate":        {"name_zh": "导航", "base": 10},
+    "Occult":          {"name_zh": "秘术", "base": 10},
+    "Persuade":        {"name_zh": "说服", "base": 20},
+    "Pharmacy":        {"name_zh": "药学", "base": 10},
+    "Pilot":           {"name_zh": "飞行 / 驾驶", "base": 10},
+    "Psychoanalysis":  {"name_zh": "精神分析", "base": 10},
+    "Psychology":      {"name_zh": "心理学", "base": 20},
+    "Ride":            {"name_zh": "骑术", "base": 10},
+    "Science":         {"name_zh": "科学", "base": 10},
+    "Search":          {"name_zh": "搜索", "base": 20},
+    "SIGINT":          {"name_zh": "信号情报", "base": 10},
+    "Stealth":         {"name_zh": "潜行", "base": 20},
+    "Survival":        {"name_zh": "生存", "base": 10},
+    "Swim":            {"name_zh": "游泳", "base": 20},
+    "Unarmed Combat":  {"name_zh": "徒手格斗", "base": 20},
+    "Library_Research":{"name_zh": "图书馆检索", "base": 10}
+  },
+  "weapons": [
+    { "id": "9mm_pistol", "name_zh": "9mm 手枪", "damage": "1D10", "range": "近程(pistol)", "ammo": 15, "skill": "Firearms" },
+    { "id": "45_revolver", "name_zh": ".45 左轮手枪", "damage": "1D10+2", "range": "近程(pistol)", "ammo": 6, "skill": "Firearms" },
+    { "id": "shotgun", "name_zh": "霰弹枪", "damage": "2D6", "range": "中程(shotgun)", "ammo": 4, "skill": "Firearms" },
+    { "id": "hunting_rifle", "name_zh": "猎枪 (.30-06)", "damage": "1D10+2", "range": "远程(rifle)", "ammo": 4, "skill": "Firearms" },
+    { "id": "combat_knife", "name_zh": "战斗刀", "damage": "1D6", "range": "肉搏", "ammo": null, "skill": "Melee Weapons" },
+    { "id": "police_baton", "name_zh": "警棍", "damage": "1D6", "range": "肉搏", "ammo": null, "skill": "Melee Weapons" },
+    { "id": "9mm_smg", "name_zh": "9mm 冲锋枪", "damage": "1D10", "range": "中程", "ammo": 30, "skill": "Firearms" },
+    { "id": "assault_rifle", "name_zh": "突击步枪", "damage": "2D6", "range": "远程", "ammo": 30, "skill": "Firearms" }
+  ],
+  "armor": [
+    { "id": "concealable_vest", "name_zh": "隐蔽防弹背心", "armor_rating": 2, "hp": 4, "concealable": true },
+    { "id": "tactical_vest", "name_zh": "战术防弹背心", "armor_rating": 3, "hp": 6, "concealable": false },
+    { "id": "ballistic_helmet", "name_zh": "防弹头盔", "armor_rating": 2, "hp": 4, "concealable": false }
+  ],
+  "traumas": [
+    { "id": "anxiety", "name_zh": "慢性焦虑" },
+    { "id": "depression", "name_zh": "重度抑郁" },
+    { "id": "dissociation", "name_zh": "解离 / 现实感丧失" },
+    { "id": "hallucination", "name_zh": "幻觉" },
+    { "id": "paranoia", "name_zh": "偏执妄想" },
+    { "id": "substance_abuse", "name_zh": "物质滥用" },
+    { "id": "phobia", "name_zh": "特定恐惧症" },
+    { "id": "combat_stress", "name_zh": "战斗应激反应" },
+    { "id": "panic", "name_zh": "惊恐发作" }
+  ],
+  "motivations": [
+    { "id": "duty", "name_zh": "责任感 / 守护常人" },
+    { "id": "curiosity", "name_zh": "求知欲 / 追寻真相" },
+    { "id": "revenge", "name_zh": "复仇 / 清算" },
+    { "id": "survival", "name_zh": "纯粹求生" },
+    { "id": "power", "name_zh": "对力量的觊觎" },
+    { "id": "faith", "name_zh": "信仰 / 使命" },
+    { "id": "loyalty", "name_zh": "对某人的忠诚" }
+  ],
+  "bond_rules": {
+    "required": true,
+    "min_initial_points": 10,
+    "max_score": 18,
+    "description": "重要关系(Bond)：每名调查员至少拥有若干段重要关系，以 {name, relation, score(1-18)} 记录。首次分配各关系的初始分数合计至少为 10 点，单段分数不超过 18。"
+  },
+  "skill_budget": {
+    "note": "技能目标值 = 基础值(base) + 分配点数。职业/个人分配规则的细则见 delta-green-rules-v2.0.1.md。校验仅强制：技能 id 合法、取值为整数、base<=值<=99。",
+    "min": 0,
+    "max": 99
+  }
+}
