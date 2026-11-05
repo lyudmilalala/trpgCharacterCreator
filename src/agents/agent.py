@@ -25,6 +25,18 @@ def _windowed_messages(old, new):
     return add_messages(old, new)[-MAX_MESSAGES:]  # type: ignore
 
 
+def _load_persona(workspace_path: str) -> str:
+    """读取权威人设全文 assets/系统提示词.md 作为 system_prompt；缺失时回退到配置文件 sp。"""
+    persona_path = os.path.join(workspace_path, "assets", "系统提示词.md")
+    if os.path.exists(persona_path):
+        with open(persona_path, "r", encoding="utf-8") as f:
+            text = f.read().strip()
+        if text:
+            return text
+    with open(os.path.join(workspace_path, LLM_CONFIG), "r", encoding="utf-8") as f:
+        return (json.load(f) or {}).get("sp", "")
+
+
 class AgentState(MessagesState):
     messages: Annotated[list[AnyMessage], _windowed_messages]
 
@@ -37,6 +49,9 @@ def build_agent(ctx=None):
 
     api_key = os.getenv("COZE_WORKLOAD_IDENTITY_API_KEY")
     base_url = os.getenv("COZE_INTEGRATION_MODEL_BASE_URL")
+
+    # 人设全文取自权威资产 assets/系统提示词.md（推荐实现 Agent 采用其全文作为 system_prompt）
+    persona = _load_persona(workspace_path)
 
     llm = ChatOpenAI(
         model=cfg["config"].get("model"),
@@ -51,7 +66,7 @@ def build_agent(ctx=None):
 
     return create_agent(
         model=llm,
-        system_prompt=cfg.get("sp"),
+        system_prompt=persona,
         tools=[roll, validate_sheet, export_sheet],
         checkpointer=get_memory_saver(),
         state_schema=AgentState,

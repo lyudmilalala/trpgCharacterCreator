@@ -1,134 +1,628 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="zh-CN">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Delta Green 调查员角色卡 — {{ draft.meta.agent_name or draft.profile.personal.name }}</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>绿色三角洲 · 特工角色卡</title>
 <style>
-  :root { --ink:#1a1a1a; --muted:#666; --line:#c9c2b0; --paper:#f3efdd; --accent:#7a1f1f; }
-  * { box-sizing:border-box; }
-  body { font-family:"Iowan Old Style","Palatino Linotype",Georgia,serif; background:#2c2722; color:var(--ink); margin:0; padding:24px; }
-  .sheet { max-width:980px; margin:0 auto; background:var(--paper); border:1px solid var(--line); box-shadow:0 8px 30px rgba(0,0,0,.4); padding:34px 38px; }
-  h1 { font-size:1.9rem; margin:.0 0 4px; letter-spacing:1px; }
-  .titlebar { display:flex; justify-content:space-between; align-items:baseline; border-bottom:3px double var(--ink); padding-bottom:10px; }
-  .tag { color:var(--accent); font-weight:bold; letter-spacing:2px; }
-  .grid { display:grid; grid-template-columns:1fr 1fr; gap:22px 34px; margin-top:22px; }
-  .block { border:1px solid var(--line); background:rgba(255,255,255,.35); padding:12px 14px; }
-  .block h2 { font-size:.95rem; margin:0 0 8px; text-transform:uppercase; letter-spacing:2px; color:var(--accent); border-bottom:1px solid var(--line); padding-bottom:4px; }
-  .kv { display:flex; justify-content:space-between; border-bottom:1px dotted var(--line); padding:3px 0; }
-  .kv .k { color:var(--muted); }
-  .kv .v { font-weight:bold; }
-  .stats { display:grid; grid-template-columns:repeat(6,1fr); gap:8px; text-align:center; }
-  .stat { border:1px solid var(--line); padding:8px 4px; background:#fff; }
-  .stat b { font-size:1.5rem; display:block; }
-  .skill { display:flex; justify-content:space-between; padding:2px 0; border-bottom:1px dotted var(--line); font-size:.9rem; }
-  .two-col { columns:2; column-gap:24px; }
-  .li { padding:3px 0; border-bottom:1px dotted var(--line); }
-  .foot { margin-top:22px; font-size:.8rem; color:var(--muted); text-align:center; }
-  button { font-family:inherit; }
-  .toolbar { text-align:right; margin-bottom:14px; }
-  .toolbar button { background:var(--accent); color:#fff; border:none; padding:8px 16px; cursor:pointer; letter-spacing:1px; }
-  .toolbar button:hover { opacity:.9; }
-  @media print { body{background:#fff;padding:0} .sheet{box-shadow:none;border:none} .toolbar{display:none} .grid{grid-template-columns:1fr 1fr} }
+  :root{
+    --bg:#0f1419; --panel:#171d24; --panel2:#1e2630; --line:#2a333e;
+    --ink:#e8eef5; --muted:#94a3b4; --faint:#64748b;
+    --accent:#d4a24a; --accent2:#8fb7d4; --danger:#c96a5a; --ok:#6fae7f;
+    --serif:"Songti SC","Noto Serif SC",Georgia,"Times New Roman",serif;
+    --sans:"PingFang SC","Microsoft YaHei",system-ui,-apple-system,sans-serif;
+  }
+  *,*::before,*::after{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:var(--sans); line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  header{
+    padding:28px 20px 18px; border-bottom:1px solid var(--line);
+    background:linear-gradient(180deg,#16202b,var(--bg));
+  }
+  .wrap{max-width:1060px; margin:0 auto; padding:0 16px}
+  h1{
+    font-family:var(--serif); font-size:26px; margin:0 0 6px; letter-spacing:2px;
+  }
+  .subtitle{color:var(--muted); font-size:14px; margin:0}
+  .tagline{color:var(--accent); font-size:12px; letter-spacing:4px; margin:0 0 8px; text-transform:uppercase}
+  main{padding:20px 0 64px}
+  section{
+    background:var(--panel); border:1px solid var(--line); border-radius:12px;
+    padding:18px 18px 20px; margin:0 0 18px;
+  }
+  section>h2{
+    font-family:var(--serif); font-size:18px; margin:0 0 4px; letter-spacing:1px;
+    display:flex; align-items:center; gap:10px;
+  }
+  section>h2 .en{color:var(--faint); font-size:11px; letter-spacing:2px; font-family:var(--sans)}
+  .hint{color:var(--muted); font-size:13px; margin:0 0 14px}
+  .grid{display:grid; gap:12px}
+  .grid.cols-2{grid-template-columns:repeat(2,1fr)}
+  .grid.cols-3{grid-template-columns:repeat(3,1fr)}
+  @media(min-width:760px){
+    .grid.cols-4{grid-template-columns:repeat(4,1fr)}
+    .grid.cols-6{grid-template-columns:repeat(6,1fr)}
+  }
+  .field{display:flex; flex-direction:column; gap:6px}
+  .field label{font-size:12px; color:var(--muted)}
+  .field .en{color:var(--faint); font-size:10px; letter-spacing:1px}
+  input,select,textarea{
+    background:var(--panel2); border:1px solid var(--line); color:var(--ink);
+    border-radius:8px; padding:9px 10px; font-size:14px; font-family:inherit;
+  }
+  input:focus,select:focus,textarea:focus{outline:2px solid var(--accent2); outline-offset:1px}
+  input[type=number]{width:100%}
+  .readout{font-size:13px; color:var(--accent2); font-weight:600}
+  .row{display:flex; align-items:center; gap:10px; flex-wrap:wrap}
+  button{
+    background:var(--panel2); color:var(--ink); border:1px solid var(--line);
+    border-radius:8px; padding:10px 16px; font-size:14px; cursor:pointer; font-family:inherit;
+    transition:transform .12s ease, border-color .12s ease, background .12s ease;
+  }
+  button:hover{border-color:var(--accent)}
+  button:active{transform:translateY(1px)}
+  button.primary{background:var(--accent); border-color:var(--accent); color:#1a1206; font-weight:700}
+  button.primary:hover{border-color:var(--accent2)}
+  button:focus-visible{outline:2px solid var(--accent2); outline-offset:2px}
+  .seg{display:inline-flex; border:1px solid var(--line); border-radius:8px; overflow:hidden}
+  .seg button{border:0; border-radius:0; background:var(--panel2)}
+  .seg button.active{background:var(--accent2); color:#0b1118; font-weight:700}
+  .stat{display:grid; grid-template-columns:1fr auto; gap:4px 10px; padding:12px;
+    background:var(--panel2); border:1px solid var(--line); border-radius:10px}
+  .stat h3{font-size:14px; margin:0 0 2px; font-family:var(--serif)}
+  .stat .val{font-size:24px; font-weight:700; color:var(--accent); font-family:var(--serif); line-height:1.1}
+  .stat .formula{font-size:11px; color:var(--faint); grid-column:1/-1}
+  table{width:100%; border-collapse:collapse; font-size:13px}
+  th,td{padding:7px 8px; border-bottom:1px solid var(--line); text-align:left}
+  th{color:var(--muted); font-weight:600; font-size:12px; position:sticky; top:0; background:var(--panel)}
+  th[scope=col]{letter-spacing:1px}
+  td.num{text-align:right; font-variant-numeric:tabular-nums}
+  td.base{color:var(--faint); text-align:right}
+  input.cell{width:64px; text-align:right; padding:5px 6px}
+  .table-scroll{overflow-x:auto; border:1px solid var(--line); border-radius:10px}
+  .note{background:var(--panel2); border:1px solid var(--line); border-left:3px solid var(--accent);
+    border-radius:8px; padding:10px 12px; font-size:13px; color:var(--muted)}
+  .pill{display:inline-block; background:var(--panel2); border:1px solid var(--line);
+    border-radius:999px; padding:2px 10px; font-size:12px; color:var(--muted); margin:0 4px 4px 0}
+  #bond-count{color:var(--accent); font-weight:700}
+  #points-left{color:var(--accent2); font-weight:700}
+  .dice-detail{font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:12px; color:var(--muted)}
+  .tn{font-size:11px; color:var(--faint); line-height:1.3}
+  .wd-row td{vertical-align:top}
+  footer{text-align:center; color:var(--faint); font-size:12px; padding:0 20px 40px}
+  a{color:var(--accent2); text-decoration:none}
+  a:hover{text-decoration:underline}
+  details{margin-top:10px}
+  summary{cursor:pointer; color:var(--accent2); font-size:13px}
+  @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+  @media print{
+    body{background:#fff; color:#111}
+    header,footer,.no-print{display:none!important}
+    section{border:1px solid #999; border-radius:0; margin:0 0 8px; padding:10px; page-break-inside:avoid; background:#fff; color:#111}
+    h1,h2,h3{color:#111}
+    th,td{color:#111; border-bottom:1px solid #999}
+    .stat .val{color:#111}
+    input,select,textarea{border:1px solid #999; color:#111; background:#fff}
+    button{display:none}
+  }
 </style>
 </head>
 <body>
-  <div class="toolbar"><button onclick="window.print()">🖨 打印 / 存为 PDF</button></div>
-  <div class="sheet">
-    <div class="titlebar">
-      <div>
-        <h1>{{ draft.meta.agent_name or draft.profile.personal.name }}</h1>
-        <div class="tag">DELTA GREEN — 调查员角色卡</div>
-      </div>
-      <div class="kv"><span class="k">规则</span><span class="v">{{ draft.meta.ruleset }}</span></div>
-    </div>
-
-    <div class="grid">
-      <div class="block">
-        <h2>身份信息</h2>
-        {% set p = draft.profile.personal %}
-        <div class="kv"><span class="k">角色名</span><span class="v">{{ p.name }}</span></div>
-        <div class="kv"><span class="k">职业</span><span class="v">{{ draft.profile.occupation }}</span></div>
-        <div class="kv"><span class="k">机构/雇主</span><span class="v">{{ draft.profile.agency or "—" }}</span></div>
-        <div class="kv"><span class="k">任务/代号</span><span class="v">{{ draft.profile.assignment or "—" }}</span></div>
-        <div class="kv"><span class="k">年龄</span><span class="v">{{ p.age }}</span></div>
-        <div class="kv"><span class="k">性别</span><span class="v">{{ p.sex or "—" }}</span></div>
-        <div class="kv"><span class="k">住所</span><span class="v">{{ p.residence or "—" }}</span></div>
-        <div class="kv"><span class="k">出生地</span><span class="v">{{ p.birthplace or "—" }}</span></div>
-      </div>
-
-      <div class="block">
-        <h2>属性 Attributes</h2>
-        <div class="stats">
-          {% for a in ["STR","CON","DEX","INT","POW","CHA"] %}
-          <div class="stat"><small>{{ a }}</small><b>{{ draft.attributes.get(a, "—") }}</b></div>
-          {% endfor %}
-        </div>
-        <h2 style="margin-top:14px">派生值</h2>
-        <div class="kv"><span class="k">生命值 HP</span><span class="v">{{ draft.derived.HP }}</span></div>
-        <div class="kv"><span class="k">意志点 WP</span><span class="v">{{ draft.derived.WP }}</span></div>
-        <div class="kv"><span class="k">理智 SAN</span><span class="v">{{ draft.derived.SAN }}</span></div>
-        <div class="kv"><span class="k">崩溃阈值 BP</span><span class="v">{{ draft.derived.BreakingPoint }}</span></div>
-        <div class="kv"><span class="k">运气 Luck</span><span class="v">{{ draft.derived.Luck }}</span></div>
-      </div>
-    </div>
-
-    <div class="grid">
-      <div class="block">
-        <h2>技能 Skills</h2>
-        <div class="two-col">
-          {% for sid, val in draft.skills.items()|sort %}
-          <div class="skill"><span>{{ sid }}</span><b>{{ val }}</b></div>
-          {% endfor %}
-        </div>
-      </div>
-
-      <div class="block">
-        <h2>战斗 武器</h2>
-        {% if draft.weapons %}
-          {% for w in draft.weapons %}
-            {% set nm = w.name if w is mapping else w %}
-            <div class="li">{{ nm }}</div>
-          {% endfor %}
-        {% else %}
-          <div class="li" style="color:var(--muted)">未装备</div>
-        {% endif %}
-        <h2 style="margin-top:12px">护甲</h2>
-        {% if draft.armor %}
-          {% for a in draft.armor %}
-            {% set nm = a.name if a is mapping else a %}
-            <div class="li">{{ nm }}</div>
-          {% endfor %}
-        {% else %}
-          <div class="li" style="color:var(--muted)">未穿戴</div>
-        {% endif %}
-      </div>
-    </div>
-
-    <div class="grid">
-      <div class="block">
-        <h2>重要关系 Bonds</h2>
-        {% for b in draft.bonds %}
-        <div class="kv"><span class="k">{{ b.name }}（{{ b.relation }}）</span><span class="v">{{ b.score }}</span></div>
-        {% else %}
-        <div class="li" style="color:var(--muted)">无</div>
-        {% endfor %}
-      </div>
-      <div class="block">
-        <h2>创伤 &amp; 动机</h2>
-        {% if draft.traumas %}<div class="li">创伤：{% for t in draft.traumas %}{{ t.id if t is mapping else t }}{{ "，" if not loop.last }}{% endfor %}</div>{% endif %}
-        {% if draft.motivations %}<div class="li">动机：{% for m in draft.motivations %}{{ m.id if m is mapping else m }}{{ "，" if not loop.last }}{% endfor %}</div>{% endif %}
-        {% if not draft.traumas and not draft.motivations %}<div class="li" style="color:var(--muted)">未设定</div>{% endif %}
-        <h2 style="margin-top:12px">装备</h2>
-        {% if draft.equipment %}
-          {% for e in draft.equipment %}<div class="li">{{ e }}</div>{% endfor %}
-        {% else %}
-          <div class="li" style="color:var(--muted)">无</div>
-        {% endif %}
-      </div>
-    </div>
-
-    <div class="foot">本角色卡由 Delta Green 角色卡生成助手生成 · 依据 Delta Green 2.0.1 规则 · 数据来源：可选项清单</div>
+<header>
+  <div class="wrap">
+    <p class="tagline">DELTA GREEN · 绿色三角洲</p>
+    <h1>特工角色卡</h1>
+    <p class="subtitle">依据《特工手册 v2.0.1》规则生成。掷骰为真实随机，职业/技能严格取自规则数据。</p>
   </div>
+</header>
+
+<main class="wrap">
+  <!-- 1. 属性 -->
+  <section id="attributes">
+    <h2>基础属性 <span class="en">ATTRIBUTES</span></h2>
+    <p class="hint">六项属性，范围 3–18。掷骰：4D6 去掉最低、掷六次再分配；购点：72 点任意分配。</p>
+    <div class="row no-print" style="margin-bottom:14px">
+      <div class="seg" role="tablist" aria-label="属性生成方式">
+        <button id="mode-roll" class="active" type="button" aria-pressed="true">掷骰</button>
+        <button id="mode-buy" type="button" aria-pressed="false">购点</button>
+      </div>
+      <span id="points-left" style="visibility:hidden">剩余点数：72</span>
+      <button id="roll-btn" class="primary" type="button">掷六次属性（4D6 去最低）</button>
+    </div>
+    <div class="grid cols-6" id="attr-grid">
+      <!-- 由 JS 生成六个属性输入 -->
+    </div>
+    <div class="dice-detail" id="dice-detail" aria-live="polite"></div>
+  </section>
+
+  <!-- 2. 衍生属性 -->
+  <section id="derived">
+    <h2>衍生属性 <span class="en">DERIVED</span></h2>
+    <p class="hint">随基础属性自动计算。</p>
+    <div class="grid cols-4" id="derived-grid">
+      <div class="stat"><div><h3>生命 HP</h3><div class="formula">(力量+体质)/2 向上取整</div></div><div class="val" id="d-hp">—</div></div>
+      <div class="stat"><div><h3>毅力 WP</h3><div class="formula">= 意志</div></div><div class="val" id="d-wp">—</div></div>
+      <div class="stat"><div><h3>理智 SAN</h3><div class="formula">= 意志 × 5</div></div><div class="val" id="d-san">—</div></div>
+      <div class="stat"><div><h3>崩溃点 BP</h3><div class="formula">= 理智 − 意志</div></div><div class="val" id="d-bp">—</div></div>
+    </div>
+    <div class="note" style="margin-top:12px" id="san-cap">理智上限（99 − 非自然知识）：—</div>
+  </section>
+
+  <!-- 3. 职业 -->
+  <section id="profession">
+    <h2>职业 <span class="en">PROFESSION</span></h2>
+    <p class="hint">选择职业将自动填入其本职技能与重要关系数量。可选技能请在提示中自行补选。</p>
+    <div class="grid cols-2" style="grid-template-columns:1fr 1fr">
+      <div class="field"><label>职业</label><select id="prof-sel"><option value="">— 选择职业 —</option></select></div>
+      <div class="field"><label>推荐属性（应 ≥10）</label><div class="readout" id="prof-rec">—</div></div>
+    </div>
+    <div class="note" style="margin-top:12px">重要关系数量：<span id="bond-count">—</span> 个（初始数值＝魅力）</div>
+    <div class="note" style="margin-top:8px" id="prof-note">选择职业后在此显示可选技能与专攻说明。</div>
+  </section>
+
+  <!-- 4. 技能 -->
+  <section id="skills">
+    <h2>技能 <span class="en">SKILLS</span></h2>
+    <p class="hint">基础值来自规则书；创建时可不选额外技能、或任选 8 项各 +20（可重复，单项 ≤80%）。</p>
+    <div class="row no-print" style="margin-bottom:10px">
+      <button id="reset-skills" type="button">重置为基础值</button>
+    </div>
+    <div class="table-scroll">
+      <table>
+        <caption class="hint" style="text-align:left">技能清单（43 项）与当前值</caption>
+        <thead><tr><th scope="col">技能</th><th scope="col" class="num">基础值</th><th scope="col" class="num">当前值 %</th></tr></thead>
+        <tbody id="skill-body"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 5. 重要关系 -->
+  <section id="bonds">
+    <h2>重要关系 <span class="en">BONDS</span></h2>
+    <p class="hint">数量由职业决定，每个初始值＝魅力；写出与你关系最深的活人（配偶、同事、挚友等）。</p>
+    <div class="grid cols-2" id="bonds-list">
+      <div class="field"><label>重要关系 1（对象 / 关系描述）</label><input type="text" placeholder="例如：我的妻子"></div>
+      <div class="field"><label>关系值</label><input type="number" min="0" value="10"></div>
+      <div class="field"><label>重要关系 2</label><input type="text" placeholder="例如：警局老搭档"></div>
+      <div class="field"><label>关系值</label><input type="number" min="0" value="10"></div>
+    </div>
+  </section>
+
+  <!-- 6. 装备与武器 -->
+  <section id="gear">
+    <h2>装备与武器 <span class="en">GEAR &amp; WEAPONS</span></h2>
+    <p class="hint">护甲与武器严格来自规则书规定范围（禁止自创）；随身装备按职业与任务填写。</p>
+
+    <div class="grid cols-2">
+      <div class="field"><label>身体护甲（从规定列表）</label>
+        <select id="armor-sel"><option value="">— 无护甲 —</option></select></div>
+      <div class="field"><label>护甲等级</label><div class="readout" id="armor-val">0</div></div>
+    </div>
+
+    <div class="row no-print" style="margin:14px 0 8px">
+      <div class="field" style="flex:1; max-width:460px">
+        <label>添加武器（从规定范围选择）</label>
+        <select id="weapon-sel"><option value="">— 选择武器 —</option></select>
+      </div>
+      <button id="weapon-add" class="primary" type="button" style="align-self:flex-end">添加</button>
+    </div>
+    <div class="table-scroll">
+      <table>
+        <caption class="hint" style="text-align:left">武器表　"—"＝不适用；"受限"＝需官方申请或黑市</caption>
+        <thead><tr>
+          <th scope="col">武器</th><th scope="col">技能</th><th scope="col">射程</th><th scope="col">伤害</th>
+          <th scope="col">护甲穿透</th><th scope="col">致死等级</th><th scope="col">击杀半径</th>
+          <th scope="col">装弹量</th><th scope="col">开销</th><th scope="col"></th>
+        </tr></thead>
+        <tbody id="weapon-body"></tbody>
+      </table>
+    </div>
+
+    <div class="field" style="margin-top:14px">
+      <label>随身装备 / 配给（交通工具、通讯、急救、开锁、身份伪造等，从「其他装备及服务」选取）</label>
+      <textarea rows="3" id="gear-other"></textarea>
+    </div>
+  </section>
+
+  <!-- 7. 个人信息与收尾 -->
+  <section id="details">
+    <h2>个人与收尾 <span class="en">DETAILS</span></h2>
+    <div class="grid cols-2">
+      <div class="field"><label>姓名</label><input type="text"></div>
+      <div class="field"><label>代号 / 别名</label><input type="text"></div>
+      <div class="field"><label>年龄 / 生日</label><input type="text"></div>
+      <div class="field"><label>国籍 / 性别</label><input type="text"></div>
+    </div>
+    <div class="field" style="margin-top:12px"><label>教育及职业经历</label><textarea rows="2"></textarea></div>
+    <div class="field" style="margin-top:12px"><label>人生动力（至多 5 条）</label><textarea rows="2"></textarea></div>
+    <div class="field" style="margin-top:12px"><label>创伤经历（四选一：极端暴力 / 关押入狱 / 艰苦经历 / 人类不应知道之事）</label><textarea rows="2"></textarea></div>
+    <div class="field" style="margin-top:12px"><label>外貌与特征（呼应不平凡的属性）</label><textarea rows="1"></textarea></div>
+  </section>
+
+  <!-- 8. 人物故事背景 -->
+  <section id="background">
+    <h2>人物故事背景 <span class="en">BACKGROUND</span></h2>
+    <p class="hint">通过对话补全个人经历、家庭影响与特殊训练，以及征召此名特工的缘由。</p>
+    <div class="grid cols-2">
+      <div class="field"><label>个人细项与注释</label><textarea rows="2"></textarea></div>
+      <div class="field"><label>对家庭和亲友造成的影响及现状</label><textarea rows="2"></textarea></div>
+    </div>
+    <div class="field" style="margin-top:12px"><label>曾接受过的特殊训练（对应技能或属性）</label><textarea rows="2"></textarea></div>
+    <div class="field" style="margin-top:12px"><label>征召此名特工的缘由 / 该员为何接受招募</label><textarea rows="2"></textarea></div>
+  </section>
+
+  <div class="row no-print" style="justify-content:center">
+    <button id="print-btn" class="primary" type="button">导出 / 打印为 PDF</button>
+    <button id="reset-all" type="button">清空重置</button>
+  </div>
+
+  <details class="no-print" style="margin-top:16px">
+    <summary>规则与骰子说明</summary>
+    <div class="note" style="margin-top:10px">
+      掷骰方式为 4D6 去掉最低、掷六次；购点方式为 72 点分配。衍生：生命=(力量+体质)/2 向上取整，
+      毅力=意志，理智=意志×5，崩溃点=理智−意志。重要关系数量由职业决定、初始值=魅力。
+      技能基础值与职业本职技能值均取自《特工手册 v2.0.1》；非自然知识为 0% 起。
+    </div>
+  </details>
+</main>
+
+<footer>
+  <p>绿色三角洲 · 角色卡生成工具 · 骰子为真实随机（系统熵源）</p>
+</footer>
+
+<script>
+(function () {
+  "use strict";
+  try {
+    var ATTRS = ["力量", "敏捷", "体质", "智力", "意志", "魅力"];
+    var ATTR_EN = { "力量": "STR", "敏捷": "DEX", "体质": "CON", "智力": "INT", "意志": "POW", "魅力": "CHA" };
+
+    var BASE_SKILLS = {
+      "会计学": 10, "警觉": 20, "人类学": 0, "考古学": 0, "艺术": 0, "炮术": 0,
+      "运动": 30, "行政": 10, "计算机科学": 0, "工艺": 0, "犯罪学": 10, "爆破": 0,
+      "乔装": 10, "闪避": 30, "机动车驾驶": 20, "射击": 20, "急救": 10, "外语": 10,
+      "法证学": 0, "重型机械": 10, "重型武器": 0, "历史": 10, "人源情报": 0, "法律": 0,
+      "医学": 0, "近战武器": 30, "军事科学": 0, "导航": 10, "神秘学": 10, "说服": 20,
+      "药学": 0, "特种载具": 0, "精神治疗": 10, "骑术": 10, "科学": 0, "搜寻": 20,
+      "信号情报": 0, "潜藏": 10, "手术": 0, "生存": 10, "游泳": 20, "徒手搏斗": 40,
+      "非自然知识": 0
+    };
+
+    var PROFESSIONS = {
+      "人类学家或历史学家": { rec: "智力", bonds: 4, skills: { "人类学": 50, "行政": 40, "外语": 50, "历史": 60, "神秘学": 40, "说服": 40 }, note: "人类学50 或 考古学50 二选一；再选两项：考古学40 / 人源情报50 / 导航50 / 骑术50 / 搜寻60 / 生存50" },
+      "联邦探员": { rec: "体质·意志·魅力", bonds: 3, skills: { "警觉": 50, "行政": 40, "犯罪学": 50, "机动车驾驶": 50, "射击": 50, "法证学": 30, "人源情报": 60, "法律": 30, "说服": 50, "搜寻": 50, "徒手搏斗": 60 }, note: "再选一项：会计学60 / 计算机科学50 / 外语50 / 重型武器50 / 药学50" },
+      "计算机科学家或工程师": { rec: "智力", bonds: 3, skills: { "计算机科学": 60, "工艺": 30, "科学": 40, "信号情报": 40 }, note: "工艺专攻：电工30 / 机械30 / 微电子40；科学专攻数学40；再选四项：会计学50 / 行政50 / 工艺40 / 外语40 / 重型机械50 / 法律40 / 科学40" },
+      "医生": { rec: "智力·意志·敏捷", bonds: 3, skills: { "行政": 50, "急救": 60, "医学": 60, "说服": 40, "药学": 50, "科学": 60, "搜寻": 40 }, note: "科学专攻生物学60；再选两项：法证学50 / 精神治疗60 / 科学50 / 手术50" },
+      "科学家": { rec: "智力", bonds: 4, skills: { "行政": 40, "计算机科学": 40, "科学": 60 }, note: "科学任选60 + 再选50 + 再选50；再选三项：会计学50 / 工艺40 / 外语40 / 法证学40 / 法律40 / 药学40" },
+      "特种作战员": { rec: "力量·体质·意志", bonds: 2, skills: { "警觉": 60, "运动": 60, "爆破": 40, "射击": 60, "重型武器": 50, "近战武器": 50, "军事科学": 60, "导航": 50, "潜藏": 50, "生存": 50, "游泳": 50, "徒手搏斗": 60 }, note: "军事科学专攻陆军60" },
+      "罪犯": { rec: "力量·敏捷", bonds: 4, skills: { "警觉": 50, "运动": 50, "犯罪学": 60, "闪避": 40, "机动车驾驶": 50, "射击": 40, "法律": 20, "近战武器": 40, "说服": 50, "潜藏": 50, "徒手搏斗": 50 }, note: "再选两项：工艺(锁匠)40 / 爆破40 / 乔装50 / 外语40 / 法证学40 / 人源情报50 / 导航50 / 神秘学50 / 药学40" },
+      "消防队员": { rec: "力量·敏捷·体质", bonds: 3, skills: { "警觉": 50, "运动": 60, "工艺": 40, "爆破": 50, "机动车驾驶": 50, "急救": 50, "法证学": 40, "重型机械": 50, "导航": 50, "搜寻": 40 }, note: "工艺专攻：电工40 / 机械40" },
+      "外事官员": { rec: "智力·魅力", bonds: 3, skills: { "会计学": 40, "人类学": 40, "行政": 60, "外语": 50, "历史": 40, "人源情报": 50, "法律": 40, "说服": 50 }, note: "外语三门：50 / 50 / 40" },
+      "情报分析员": { rec: "智力", bonds: 3, skills: { "人类学": 40, "行政": 50, "计算机科学": 40, "犯罪学": 40, "外语": 50, "历史": 40, "人源情报": 50, "信号情报": 40 }, note: "外语三门：50 / 50 / 40" },
+      "情报官员": { rec: "智力·意志·魅力", bonds: 2, skills: { "警觉": 50, "行政": 40, "犯罪学": 50, "乔装": 50, "机动车驾驶": 40, "射击": 40, "外语": 50, "人源情报": 60, "说服": 60, "信号情报": 40, "潜藏": 50, "徒手搏斗": 50 }, note: "外语50 + 再选40" },
+      "律师或商务主管": { rec: "智力·魅力", bonds: 4, skills: { "会计学": 50, "行政": 50, "人源情报": 40, "说服": 60 }, note: "再选四项：计算机科学50 / 犯罪学60 / 外语50 / 法律50 / 药学50" },
+      "媒体专家": { rec: "智力·魅力", bonds: 4, skills: { "艺术": 60, "历史": 40, "人源情报": 40, "说服": 50 }, note: "艺术专攻60（创意写作/新闻/诗歌/剧本）；再选五项：人类学40 / 考古学40 / 艺术40 / 行政50 / 计算机科学40 / 犯罪学50 / 外语40 / 法律40 / 军事科学40 / 神秘学50 / 科学40" },
+      "护士或护理人员": { rec: "智力·意志·魅力", bonds: 4, skills: { "警觉": 40, "行政": 40, "急救": 60, "人源情报": 40, "医学": 40, "说服": 40, "药学": 40, "科学": 40 }, note: "科学专攻生物学40；再选两项：机动车驾驶60 / 法证学40 / 导航50 / 精神治疗50 / 搜寻60" },
+      "飞行员或水手": { rec: "敏捷·智力", bonds: 3, skills: { "警觉": 60, "行政": 30, "工艺": 40, "导航": 50, "特种载具": 60, "科学": 40, "游泳": 40 }, note: "工艺专攻电工40/机械40；特种载具任选60；科学专攻气象学40；再选两项：外语50 / 特种载具50 / 重型武器50 / 军事科学50" },
+      "警察": { rec: "力量·体质·意志", bonds: 3, skills: { "警觉": 60, "行政": 40, "犯罪学": 40, "机动车驾驶": 50, "射击": 40, "急救": 30, "人源情报": 50, "法律": 30, "近战武器": 50, "导航": 40, "说服": 40, "搜寻": 40, "徒手搏斗": 60 }, note: "再选一项：法证学50 / 重型机械60 / 重型武器50 / 骑术60" },
+      "项目群经理": { rec: "智力·魅力", bonds: 4, skills: { "会计学": 60, "行政": 60, "计算机科学": 50, "犯罪学": 30, "外语": 50, "历史": 40, "法律": 40, "说服": 50 }, note: "再选一项：人类学30 / 艺术30 / 工艺30 / 科学30" },
+      "士兵或海军陆战队员": { rec: "力量·体质", bonds: 4, skills: { "警觉": 50, "运动": 50, "行政": 30, "机动车驾驶": 40, "射击": 40, "急救": 40, "军事科学": 40, "导航": 40, "说服": 30, "徒手搏斗": 50 }, note: "军事科学专攻陆军40；再选三项：炮术40 / 计算机科学40 / 工艺40 / 爆破40 / 外语40 / 重型机械50 / 重型武器40 / 搜寻60 / 信号情报40 / 游泳60" }
+    };
+
+    var ARMOR = {
+      "防暴头盔": { ap: "+1", note: "可叠加；仅对近战/投掷/徒手有效；无法隐藏" },
+      "凯夫拉尔头盔": { ap: "+1", note: "可叠加；无法隐藏" },
+      "凯夫拉尔防弹背心": { ap: "3", note: "穿在外衣下需警觉检定察觉" },
+      "增强凯夫拉尔防弹背心": { ap: "4", note: "需警觉 +20% 察觉" },
+      "战术防弹衣": { ap: "5", note: "无法隐藏" },
+      "防爆服": { ap: "10", note: "含头盔；无法隐藏" }
+    };
+
+    var WEAPONS = [
+      { cat: "徒手 / 近战武器", name: "赤手空拳", skill: "徒手搏斗", range: "近战", dmg: "1D4-1", ap: "—", leth: "—", rad: "—", ammo: "—", cost: "无" },
+      { cat: "徒手 / 近战武器", name: "黄铜指虎 / 钢趾靴", skill: "徒手搏斗", range: "近战", dmg: "1D4", ap: "—", leth: "—", rad: "—", ammo: "—", cost: "细微" },
+      { cat: "徒手 / 近战武器", name: "绞具", skill: "徒手搏斗", range: "近战", dmg: "特殊（1D6/轮）", ap: "—", leth: "—", rad: "—", ammo: "—", cost: "细微" },
+      { cat: "徒手 / 近战武器", name: "匕首", skill: "近战武器", range: "近战", dmg: "1D4", ap: "3", leth: "—", rad: "—", ammo: "—", cost: "细微" },
+      { cat: "徒手 / 近战武器", name: "短柄斧", skill: "近战武器", range: "近战", dmg: "1D4", ap: "—", leth: "—", rad: "—", ammo: "—", cost: "细微" },
+      { cat: "徒手 / 近战武器", name: "大型匕首 / 格斗短剑", skill: "近战武器", range: "近战", dmg: "1D6", ap: "3", leth: "—", rad: "—", ammo: "—", cost: "细微" },
+      { cat: "徒手 / 近战武器", name: "高尔夫球棒 / 警棍", skill: "近战武器", range: "近战", dmg: "1D6", ap: "—", leth: "—", rad: "—", ammo: "—", cost: "细微" },
+      { cat: "徒手 / 近战武器", name: "大砍刀 / 印第安战斧 / 剑", skill: "近战武器", range: "近战", dmg: "1D8", ap: "—", leth: "—", rad: "—", ammo: "—", cost: "细微" },
+      { cat: "徒手 / 近战武器", name: "棒球棍 / 步枪枪托", skill: "近战武器", range: "近战", dmg: "1D8", ap: "—", leth: "—", rad: "—", ammo: "—", cost: "细微" },
+      { cat: "徒手 / 近战武器", name: "长矛 / 刺刀", skill: "近战武器", range: "近战", dmg: "1D8", ap: "3", leth: "—", rad: "—", ammo: "—", cost: "细微" },
+      { cat: "徒手 / 近战武器", name: "伐木斧", skill: "近战武器", range: "近战", dmg: "1D10", ap: "—", leth: "—", rad: "—", ammo: "—", cost: "细微" },
+      { cat: "徒手 / 近战武器", name: "长剑", skill: "近战武器", range: "近战", dmg: "1D10", ap: "—", leth: "—", rad: "—", ammo: "—", cost: "常规" },
+      { cat: "徒手 / 近战武器", name: "双手剑", skill: "近战武器", range: "近战", dmg: "1D12", ap: "—", leth: "—", rad: "—", ammo: "—", cost: "常规", note: "需特训" },
+      { cat: "枪械", name: "轻型手枪", skill: "射击", range: "10m", dmg: "1D8", ap: "—", leth: "—", rad: "—", ammo: "7", cost: "常规" },
+      { cat: "枪械", name: "中型手枪", skill: "射击", range: "15m", dmg: "1D10", ap: "—", leth: "—", rad: "—", ammo: "15", cost: "常规" },
+      { cat: "枪械", name: "重型手枪", skill: "射击", range: "20m", dmg: "1D12", ap: "—", leth: "—", rad: "—", ammo: "10", cost: "常规" },
+      { cat: "枪械", name: "霰弹枪（霰弹弹丸）", skill: "射击", range: "75m", dmg: "2D8", ap: "—", leth: "—", rad: "—", ammo: "5", cost: "常规", note: "基础距离外伤害减半" },
+      { cat: "枪械", name: "霰弹枪（独头弹）", skill: "射击", range: "75m", dmg: "2D8", ap: "—", leth: "—", rad: "—", ammo: "5", cost: "常规" },
+      { cat: "枪械", name: "霰弹枪（非致命弹药）", skill: "射击", range: "10m", dmg: "1D6（击昏）", ap: "—", leth: "—", rad: "—", ammo: "5", cost: "常规" },
+      { cat: "枪械", name: "轻型步枪 / 卡宾枪", skill: "射击", range: "100m", dmg: "1D12", ap: "3", leth: "10%", rad: "—", ammo: "10 或 30", cost: "常规", note: "全自动版受限" },
+      { cat: "枪械", name: "冲锋枪（SMG）", skill: "射击", range: "50m", dmg: "1D10", ap: "—", leth: "10%", rad: "—", ammo: "30", cost: "显著", note: "全自动版受限" },
+      { cat: "枪械", name: "重型步枪", skill: "射击", range: "150m", dmg: "1D12+2", ap: "5", leth: "10%", rad: "—", ammo: "10 或 20", cost: "显著", note: "全自动版受限" },
+      { cat: "枪械", name: "超重型步枪", skill: "射击", range: "250m", dmg: "—", ap: "5", leth: "20%", rad: "—", ammo: "10", cost: "重大" },
+      { cat: "重型武器", name: "手榴弹", skill: "运动", range: "20m", dmg: "—", ap: "—", leth: "15%", rad: "10m", ammo: "—", cost: "细微", note: "受限" },
+      { cat: "重型武器", name: "火箭推进榴弹发射器（RPG）", skill: "重型武器", range: "200m", dmg: "—", ap: "20", leth: "30%", rad: "10m", ammo: "1", cost: "常规", note: "受限" },
+      { cat: "重型武器", name: "手持式喷火器", skill: "重型武器", range: "5m", dmg: "—", ap: "—", leth: "10%", rad: "1m", ammo: "20", cost: "显著" },
+      { cat: "重型武器", name: "军用喷火器", skill: "重型武器", range: "10m", dmg: "—", ap: "—", leth: "10%", rad: "2m", ammo: "5", cost: "显著", note: "受限" },
+      { cat: "重型武器", name: "通用机关枪（GPMG）", skill: "重型武器", range: "300m", dmg: "—", ap: "3", leth: "15%", rad: "视射击模式", ammo: "100", cost: "重大", note: "受限" },
+      { cat: "重型武器", name: "榴弹发射器（GL）", skill: "重型武器", range: "150m", dmg: "—", ap: "—", leth: "15%", rad: "10m", ammo: "1", cost: "重大", note: "受限；转轮 6" },
+      { cat: "重型武器", name: "榴弹炮机关枪", skill: "重型武器", range: "300m", dmg: "—", ap: "—", leth: "15%", rad: "10m", ammo: "30", cost: "重大", note: "受限" },
+      { cat: "重型武器", name: "重型机关枪（HMG）", skill: "重型武器", range: "400m", dmg: "—", ap: "5", leth: "20%", rad: "视射击模式", ammo: "100", cost: "重大", note: "受限" },
+      { cat: "重型武器", name: "轻型机关枪（LMG）", skill: "重型武器", range: "200m", dmg: "—", ap: "3", leth: "10%", rad: "视射击模式", ammo: "100 或 200", cost: "重大", note: "受限" },
+      { cat: "重型武器", name: "自动火炮", skill: "重型武器", range: "400m", dmg: "—", ap: "5", leth: "30%", rad: "3m", ammo: "100", cost: "极端", note: "受限" },
+      { cat: "重型武器", name: "转轮机枪 / 机炮", skill: "重型武器", range: "300m", dmg: "—", ap: "5", leth: "20%", rad: "3m", ammo: "4000", cost: "极端", note: "受限" },
+      { cat: "爆炸物 / 火炮", name: "铵油炸药", skill: "爆破", range: "—", dmg: "—", ap: "—", leth: "30%", rad: "20m", ammo: "—", cost: "细微" },
+      { cat: "爆炸物 / 火炮", name: "C4 塑胶炸药包（570 克）", skill: "爆破", range: "—", dmg: "—", ap: "—", leth: "30%", rad: "2m", ammo: "—", cost: "细微", note: "受限" },
+      { cat: "爆炸物 / 火炮", name: "简易爆炸装置（IED）", skill: "爆破", range: "—", dmg: "—", ap: "—", leth: "15%", rad: "10m", ammo: "—", cost: "细微" },
+      { cat: "爆炸物 / 火炮", name: "大型简易爆炸装置", skill: "爆破", range: "—", dmg: "—", ap: "—", leth: "60%", rad: "75m", ammo: "—", cost: "常规" },
+      { cat: "爆炸物 / 火炮", name: "重型反坦克地雷", skill: "爆破", range: "—", dmg: "—", ap: "20", leth: "25%", rad: "10m", ammo: "—", cost: "常规", note: "受限" },
+      { cat: "爆炸物 / 火炮", name: "通用炸弹", skill: "炮术", range: "空投", dmg: "—", ap: "10", leth: "70%", rad: "100m", ammo: "—", cost: "显著", note: "受限" },
+      { cat: "爆炸物 / 火炮", name: "重型迫击炮", skill: "炮术", range: "4km", dmg: "—", ap: "5", leth: "35%", rad: "50m", ammo: "1", cost: "重大", note: "受限" },
+      { cat: "爆炸物 / 火炮", name: "轻型迫击炮", skill: "炮术", range: "2km", dmg: "—", ap: "—", leth: "20%", rad: "25m", ammo: "1", cost: "重大", note: "受限" },
+      { cat: "爆炸物 / 火炮", name: "反坦克制导导弹（ATGM）", skill: "炮术", range: "4km", dmg: "—", ap: "25", leth: "45%", rad: "50m", ammo: "—", cost: "极端", note: "受限" },
+      { cat: "爆炸物 / 火炮", name: "火炮", skill: "炮术", range: "5km", dmg: "—", ap: "10", leth: "50%", rad: "100m", ammo: "1", cost: "极端", note: "受限" },
+      { cat: "爆炸物 / 火炮", name: "巡航导弹", skill: "炮术", range: "100km", dmg: "—", ap: "15", leth: "80%", rad: "150m", ammo: "—", cost: "极端", note: "受限，需特训" },
+      { cat: "特殊 / 非致命", name: "胡椒喷雾钥匙扣", skill: "敏捷×5", range: "1m", dmg: "目标 -20% 持续 1 小时", ap: "—", leth: "—", rad: "—", ammo: "1", cost: "细微" },
+      { cat: "特殊 / 非致命", name: "胡椒喷雾罐", skill: "敏捷×5", range: "3m", dmg: "目标 -20% 持续 1 小时", ap: "—", leth: "—", rad: "—", ammo: "12", cost: "细微" },
+      { cat: "特殊 / 非致命", name: "投掷用催泪瓦斯手雷", skill: "运动", range: "20m", dmg: "半径 10m -40% 持续 1 小时", ap: "—", leth: "—", rad: "10m", ammo: "1", cost: "细微", note: "受限" },
+      { cat: "特殊 / 非致命", name: "发射用催泪瓦斯爆弹", skill: "重型武器", range: "50m", dmg: "半径 10m -40% 持续 1 小时", ap: "—", leth: "—", rad: "10m", ammo: "1", cost: "细微", note: "受限" },
+      { cat: "特殊 / 非致命", name: "投掷用闪光弹", skill: "运动", range: "20m", dmg: "半径 10m -40%", ap: "—", leth: "—", rad: "10m", ammo: "1", cost: "细微", note: "受限，需特训" },
+      { cat: "特殊 / 非致命", name: "发射用闪光弹", skill: "重型武器", range: "50m", dmg: "半径 10m -40%", ap: "—", leth: "—", rad: "10m", ammo: "1", cost: "细微", note: "受限" },
+      { cat: "特殊 / 非致命", name: "电击枪", skill: "敏捷×5", range: "1m", dmg: "-20% 持续 1D20 轮", ap: "—", leth: "—", rad: "—", ammo: "10", cost: "细微" },
+      { cat: "特殊 / 非致命", name: "电棍", skill: "敏捷×5", range: "1m", dmg: "-20% 持续 1D20 轮", ap: "—", leth: "—", rad: "—", ammo: "200", cost: "细微" },
+      { cat: "特殊 / 非致命", name: "投射式电击枪", skill: "射击", range: "4m", dmg: "-20% 持续 1D20 轮", ap: "—", leth: "—", rad: "—", ammo: "4", cost: "常规", note: "需特训" }
+    ];
+
+    var mode = "roll";
+    var pointsLeft = 72;
+    var attrInputs = {};   // name -> input element
+    var skillInputs = {};  // name -> input element
+
+    function $(id) { return document.getElementById(id); }
+
+    // ---- 属性网格 ----
+    function buildAttributes() {
+      var grid = $("attr-grid");
+      grid.innerHTML = "";
+      ATTRS.forEach(function (name) {
+        var en = ATTR_EN[name];
+        var f = document.createElement("div");
+        f.className = "field";
+        f.innerHTML =
+          '<label>' + name + ' <span class="en">' + en + '</span></label>' +
+          '<input type="number" min="3" max="18" value="10" data-attr="' + name + '">' +
+          '<span class="readout" data-x5="' + name + '">' + name + '×5：50</span>';
+        grid.appendChild(f);
+        var inp = f.querySelector("input");
+        attrInputs[name] = inp;
+        inp.addEventListener("input", function () { recalc(); });
+      });
+    }
+
+    function attrVal(name) {
+      var v = parseInt(attrInputs[name].value, 10);
+      return isNaN(v) ? 0 : v;
+    }
+
+    function recalc() {
+      ATTRS.forEach(function (name) {
+        var v = attrVal(name);
+        var el = document.querySelector('[data-x5="' + name + '"]');
+        if (el) { el.textContent = name + "×5：" + (v * 5); }
+      });
+      var str = attrVal("力量"), con = attrVal("体质"), pow = attrVal("意志");
+      $("d-hp").textContent = Math.ceil((str + con) / 2);
+      $("d-wp").textContent = pow;
+      $("d-san").textContent = pow * 5;
+      $("d-bp").textContent = (pow * 5) - pow;
+      $("san-cap").textContent = "理智上限（99 − 非自然知识）：" + (99 - (skillVal("非自然知识") || 0));
+    }
+
+    // ---- 骰子 ----
+    function rollDice(count, sides) {
+      var dice = [];
+      for (var i = 0; i < count; i++) { dice.push(1 + Math.floor(Math.random() * sides)); }
+      return dice;
+    }
+    function rollAttributes() {
+      var detail = [];
+      var vals = [];
+      for (var i = 0; i < 6; i++) {
+        var d = rollDice(4, 6);
+        var sorted = d.slice().sort(function (a, b) { return a - b; });
+        var kept = sorted.slice(1);
+        var sum = kept.reduce(function (a, b) { return a + b; }, 0);
+        vals.push(sum);
+        detail.push("第" + (i + 1) + "次 [" + d.join(", ") + "] 去最低 → 保留[" + kept.join(", ") + "] = " + sum);
+      }
+      ATTRS.forEach(function (name, idx) {
+        attrInputs[name].value = vals[idx];
+      });
+      $("dice-detail").textContent = detail.join("　");
+      recalc();
+    }
+
+    // ---- 购点 ----
+    function updatePoints() {
+      var used = 0;
+      ATTRS.forEach(function (name) { var v = attrVal(name); used += (v >= 3 && v <= 18) ? v : 0; });
+      pointsLeft = 72 - used;
+      $("points-left").textContent = "剩余点数：" + pointsLeft;
+    }
+
+    function setMode(m) {
+      mode = m;
+      $("mode-roll").classList.toggle("active", m === "roll");
+      $("mode-buy").classList.toggle("active", m === "buy");
+      $("mode-roll").setAttribute("aria-pressed", m === "roll");
+      $("mode-buy").setAttribute("aria-pressed", m === "buy");
+      $("points-left").style.visibility = (m === "buy") ? "visible" : "hidden";
+      $("roll-btn").style.display = (m === "roll") ? "" : "none";
+      if (m === "buy") { updatePoints(); }
+    }
+
+    // ---- 技能表 ----
+    function buildSkills() {
+      var tbody = $("skill-body");
+      tbody.innerHTML = "";
+      Object.keys(BASE_SKILLS).forEach(function (name) {
+        var tr = document.createElement("tr");
+        var td1 = document.createElement("td"); td1.textContent = name;
+        var td2 = document.createElement("td"); td2.className = "base"; td2.textContent = BASE_SKILLS[name] + "%";
+        var td3 = document.createElement("td"); td3.className = "num";
+        var inp = document.createElement("input");
+        inp.type = "number"; inp.min = "0"; inp.max = "99"; inp.value = BASE_SKILLS[name];
+        inp.className = "cell"; inp.dataset.skill = name;
+        inp.addEventListener("input", function () { recalc(); });
+        td3.appendChild(inp);
+        tr.appendChild(td1); tr.appendChild(td2); tr.appendChild(td3);
+        tbody.appendChild(tr);
+        skillInputs[name] = inp;
+      });
+    }
+
+    function skillVal(name) {
+      var v = parseInt(skillInputs[name].value, 10);
+      return isNaN(v) ? 0 : v;
+    }
+    function resetSkillsToBase() {
+      Object.keys(BASE_SKILLS).forEach(function (name) {
+        skillInputs[name].value = BASE_SKILLS[name];
+      });
+      recalc();
+    }
+    function applyProfession(profName) {
+      var p = PROFESSIONS[profName];
+      if (!p) { return; }
+      resetSkillsToBase();
+      Object.keys(p.skills).forEach(function (name) {
+        if (skillInputs[name]) { skillInputs[name].value = p.skills[name]; }
+      });
+      $("bond-count").textContent = p.bonds;
+      $("prof-rec").textContent = p.rec;
+      $("prof-note").textContent = "可选技能 / 专攻：" + p.note;
+      recalc();
+    }
+
+    // ---- 装备与武器 ----
+    function buildArmor() {
+      var sel = $("armor-sel");
+      Object.keys(ARMOR).forEach(function (name) {
+        var o = document.createElement("option");
+        o.value = name; o.textContent = name + "（护甲 " + ARMOR[name].ap + "）";
+        sel.appendChild(o);
+      });
+      sel.addEventListener("change", function () {
+        if (sel.value && ARMOR[sel.value]) {
+          $("armor-val").textContent = ARMOR[sel.value].ap + "　" + ARMOR[sel.value].note;
+        } else {
+          $("armor-val").textContent = "0";
+        }
+      });
+    }
+
+    function populateWeaponSelect() {
+      var sel = $("weapon-sel");
+      var groups = {};
+      WEAPONS.forEach(function (w) {
+        if (!groups[w.cat]) { groups[w.cat] = []; }
+        groups[w.cat].push(w);
+      });
+      Object.keys(groups).forEach(function (cat) {
+        var og = document.createElement("optgroup");
+        og.label = cat;
+        groups[cat].forEach(function (w) {
+          var o = document.createElement("option");
+          o.value = w.name; o.textContent = w.name;
+          og.appendChild(o);
+        });
+        sel.appendChild(og);
+      });
+    }
+
+    function addWeapon() {
+      var sel = $("weapon-sel");
+      if (!sel.value) { return; }
+      var w = null, i;
+      for (i = 0; i < WEAPONS.length; i++) { if (WEAPONS[i].name === sel.value) { w = WEAPONS[i]; break; } }
+      if (!w) { return; }
+      var tbody = $("weapon-body");
+      var tr = document.createElement("tr");
+      tr.className = "wd-row";
+      var cols = [w.name, w.skill, w.range, w.dmg, w.ap, w.leth, w.rad, w.ammo, w.cost];
+      cols.forEach(function (v, idx) {
+        var td = document.createElement("td");
+        if (idx === 0) {
+          td.innerHTML = v + (w.note ? '<div class="tn">' + w.note + "</div>" : "");
+        } else {
+          td.textContent = v;
+        }
+        tr.appendChild(td);
+      });
+      var tdBtn = document.createElement("td");
+      var btn = document.createElement("button");
+      btn.type = "button"; btn.textContent = "移除";
+      btn.addEventListener("click", function () { tr.parentNode.removeChild(tr); });
+      tdBtn.appendChild(btn);
+      tr.appendChild(tdBtn);
+      tbody.appendChild(tr);
+      sel.value = "";
+    }
+
+    // ---- 绑定 ----
+    function init() {
+      buildAttributes();
+      buildSkills();
+      buildArmor();
+      populateWeaponSelect();
+
+      var sel = $("prof-sel");
+      Object.keys(PROFESSIONS).forEach(function (name) {
+        var o = document.createElement("option");
+        o.value = name; o.textContent = name;
+        sel.appendChild(o);
+      });
+      sel.addEventListener("change", function () {
+        if (sel.value) { applyProfession(sel.value); }
+        else { resetSkillsToBase(); $("bond-count").textContent = "—"; $("prof-rec").textContent = "—"; $("prof-note").textContent = "选择职业后在此显示可选技能与专攻说明。"; }
+      });
+
+      $("mode-roll").addEventListener("click", function () { setMode("roll"); });
+      $("mode-buy").addEventListener("click", function () { setMode("buy"); });
+      $("roll-btn").addEventListener("click", rollAttributes);
+      $("reset-skills").addEventListener("click", resetSkillsToBase);
+      $("weapon-add").addEventListener("click", addWeapon);
+      $("print-btn").addEventListener("click", function () { window.print(); });
+      $("reset-all").addEventListener("click", function () {
+        ATTRS.forEach(function (name) { attrInputs[name].value = 10; });
+        resetSkillsToBase();
+        sel.value = ""; $("bond-count").textContent = "—"; $("prof-rec").textContent = "—";
+        $("prof-note").textContent = "选择职业后在此显示可选技能与专攻说明。"; $("dice-detail").textContent = "";
+        $("weapon-body").innerHTML = "";
+        $("armor-sel").value = ""; $("armor-val").textContent = "0";
+        $("gear-other").value = "";
+        document.querySelectorAll("#background textarea, #details textarea").forEach(function (t) { t.value = ""; });
+        recalc();
+      });
+
+      setMode("roll");
+      recalc();
+    }
+
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", init);
+    } else { init(); }
+  } catch (e) {
+    // 脚本失败时保持静态内容完整
+    console.error(e);
+  }
+})();
+</script>
 </body>
 </html>

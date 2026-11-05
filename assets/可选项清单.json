@@ -1,0 +1,3442 @@
+{
+  "meta": {
+    "name": "Delta Green 角色卡可选项清单",
+    "version": "1.0.0",
+    "source": "《绿色三角洲：特工手册》译文 v2.0.1；角色卡模板《DG特工角色紙》（交叉印证，差异处以规则书为准）",
+    "usage": "角色生成流程的参数依赖：可选项白名单、下拉选项、校验数据源、推导依据。职业/技能/护甲/武器/创伤等的权威取值以此文件为准，禁止自创。null 表示规则书中标注「—」（不适用）。",
+    "ruleset": "delta-green",
+    "ruleset_name": "绿色三角洲 Delta Green",
+    "ruleset_version": "特工手册 v2.0.1"
+  },
+  "attributes": {
+    "list": [
+      {
+        "key": "STR",
+        "name": "力量",
+        "desc": "身体强度、体型、肌肉量"
+      },
+      {
+        "key": "CON",
+        "name": "体质",
+        "desc": "健康程度、物理耐受度"
+      },
+      {
+        "key": "DEX",
+        "name": "敏捷",
+        "desc": "迅捷、协调与灵活"
+      },
+      {
+        "key": "INT",
+        "name": "智力",
+        "desc": "注意、牢记、关联事物，代表教育及聪慧程度"
+      },
+      {
+        "key": "POW",
+        "name": "意志",
+        "desc": "自我强度、动力、精神耐受度"
+      },
+      {
+        "key": "CHA",
+        "name": "魅力",
+        "desc": "吸引力、领导力、个人气质"
+      }
+    ],
+    "min": 3,
+    "max": 18,
+    "generation_methods": [
+      {
+        "key": "roll",
+        "name": "掷骰",
+        "desc": "掷 4D6 去掉最低、剩下三值相加，重复六次，任意分配给六属性"
+      },
+      {
+        "key": "point_buy",
+        "name": "购点",
+        "desc": "将 72 点任意分配给六属性，每项仍受 3–18 限制",
+        "total": 72
+      }
+    ],
+    "reference_sets": {
+      "均衡": [
+        13,
+        12,
+        12,
+        11,
+        11,
+        10
+      ],
+      "集中": [
+        13,
+        14,
+        12,
+        11,
+        10,
+        10
+      ],
+      "高度集中": [
+        15,
+        17,
+        14,
+        12,
+        10,
+        9
+      ]
+    }
+  },
+  "derived": {
+    "hp": {
+      "name": "生命值",
+      "formula": "ceil((STR+CON)/2)"
+    },
+    "wp": {
+      "name": "毅力",
+      "formula": "POW"
+    },
+    "san": {
+      "name": "理智",
+      "formula": "POW*5"
+    },
+    "bp": {
+      "name": "崩溃点",
+      "formula": "SAN-POW"
+    },
+    "san_max": {
+      "name": "理智上限",
+      "formula": "99-非自然知识技能等级"
+    },
+    "bond_value": {
+      "name": "重要关系初始数值",
+      "formula": "CHA"
+    }
+  },
+  "skills": [
+    {
+      "name": "会计学",
+      "base": 10,
+      "specialized": false
+    },
+    {
+      "name": "警觉",
+      "base": 20,
+      "specialized": false
+    },
+    {
+      "name": "人类学",
+      "base": 0,
+      "specialized": false
+    },
+    {
+      "name": "考古学",
+      "base": 0,
+      "specialized": false
+    },
+    {
+      "name": "艺术",
+      "base": 0,
+      "specialized": true,
+      "specializations": [
+        "演艺",
+        "创意写作",
+        "舞蹈",
+        "笛子",
+        "造假",
+        "吉他",
+        "绘画",
+        "诗歌",
+        "剧本创作",
+        "雕塑",
+        "唱歌",
+        "小提琴"
+      ]
+    },
+    {
+      "name": "炮术",
+      "base": 0,
+      "specialized": false
+    },
+    {
+      "name": "运动",
+      "base": 30,
+      "specialized": false
+    },
+    {
+      "name": "行政",
+      "base": 10,
+      "specialized": false
+    },
+    {
+      "name": "计算机科学",
+      "base": 0,
+      "specialized": false
+    },
+    {
+      "name": "工艺",
+      "base": 0,
+      "specialized": true,
+      "specializations": [
+        "建筑学",
+        "木工",
+        "电工",
+        "枪匠",
+        "锁匠",
+        "机械",
+        "微电子",
+        "管道工"
+      ]
+    },
+    {
+      "name": "犯罪学",
+      "base": 10,
+      "specialized": false
+    },
+    {
+      "name": "爆破",
+      "base": 0,
+      "specialized": false
+    },
+    {
+      "name": "乔装",
+      "base": 10,
+      "specialized": false
+    },
+    {
+      "name": "闪避",
+      "base": 30,
+      "specialized": false
+    },
+    {
+      "name": "机动车驾驶",
+      "base": 20,
+      "specialized": false
+    },
+    {
+      "name": "射击",
+      "base": 20,
+      "specialized": false
+    },
+    {
+      "name": "急救",
+      "base": 10,
+      "specialized": false
+    },
+    {
+      "name": "外语",
+      "base": 10,
+      "specialized": true,
+      "specializations": [],
+      "specialization_open": true,
+      "specialization_note": "具体语言，每门语言是分别的技能"
+    },
+    {
+      "name": "法证学",
+      "base": 0,
+      "specialized": false
+    },
+    {
+      "name": "重型机械",
+      "base": 10,
+      "specialized": false
+    },
+    {
+      "name": "重型武器",
+      "base": 0,
+      "specialized": false
+    },
+    {
+      "name": "历史",
+      "base": 10,
+      "specialized": false
+    },
+    {
+      "name": "法律",
+      "base": 0,
+      "specialized": false
+    },
+    {
+      "name": "医学",
+      "base": 0,
+      "specialized": false
+    },
+    {
+      "name": "近战武器",
+      "base": 30,
+      "specialized": false
+    },
+    {
+      "name": "军事科学",
+      "base": 0,
+      "specialized": true,
+      "specializations": [
+        "陆军",
+        "空军",
+        "海军"
+      ]
+    },
+    {
+      "name": "导航",
+      "base": 10,
+      "specialized": false
+    },
+    {
+      "name": "神秘学",
+      "base": 10,
+      "specialized": false
+    },
+    {
+      "name": "说服",
+      "base": 20,
+      "specialized": false
+    },
+    {
+      "name": "药学",
+      "base": 0,
+      "specialized": false
+    },
+    {
+      "name": "特种载具",
+      "base": 0,
+      "specialized": true,
+      "specializations": [
+        "飞机",
+        "无人机",
+        "直升机",
+        "小船",
+        "大船",
+        "航天飞机"
+      ]
+    },
+    {
+      "name": "精神治疗",
+      "base": 10,
+      "specialized": false
+    },
+    {
+      "name": "骑术",
+      "base": 10,
+      "specialized": false
+    },
+    {
+      "name": "科学",
+      "base": 0,
+      "specialized": true,
+      "specializations": [
+        "天文学",
+        "生物学",
+        "植物学",
+        "化学",
+        "工程学",
+        "基因科学",
+        "地质学",
+        "数学",
+        "气象学",
+        "物理学",
+        "行星科学",
+        "动物学"
+      ]
+    },
+    {
+      "name": "搜寻",
+      "base": 20,
+      "specialized": false
+    },
+    {
+      "name": "信号情报",
+      "base": 0,
+      "specialized": false
+    },
+    {
+      "name": "潜藏",
+      "base": 10,
+      "specialized": false
+    },
+    {
+      "name": "手术",
+      "base": 0,
+      "specialized": false
+    },
+    {
+      "name": "生存",
+      "base": 10,
+      "specialized": false
+    },
+    {
+      "name": "游泳",
+      "base": 20,
+      "specialized": false
+    },
+    {
+      "name": "徒手搏斗",
+      "base": 40,
+      "specialized": false
+    },
+    {
+      "name": "非自然知识",
+      "base": 0,
+      "specialized": false
+    },
+    {
+      "name": "人源情报",
+      "base": 0,
+      "specialized": false
+    }
+  ],
+  "professions": [
+    {
+      "name": "人类学家或历史学家",
+      "recommended_attrs": [
+        "智力"
+      ],
+      "bonds": 4,
+      "occupational_fixed": [
+        {
+          "skill": "行政",
+          "specialization": null,
+          "value": 40
+        },
+        {
+          "skill": "外语",
+          "specialization": null,
+          "value": 50,
+          "note": "任选语言"
+        },
+        {
+          "skill": "外语",
+          "specialization": null,
+          "value": 40,
+          "note": "再选语言"
+        },
+        {
+          "skill": "历史",
+          "specialization": null,
+          "value": 60
+        },
+        {
+          "skill": "神秘学",
+          "specialization": null,
+          "value": 40
+        },
+        {
+          "skill": "说服",
+          "specialization": null,
+          "value": 40
+        }
+      ],
+      "occupational_choices": [
+        {
+          "pick": 1,
+          "options": [
+            {
+              "skill": "人类学",
+              "specialization": null,
+              "value": 50
+            },
+            {
+              "skill": "考古学",
+              "specialization": null,
+              "value": 50
+            }
+          ]
+        }
+      ],
+      "optional_pick": 2,
+      "optional_skills": [
+        {
+          "skill": "人类学",
+          "specialization": null,
+          "value": 40
+        },
+        {
+          "skill": "考古学",
+          "specialization": null,
+          "value": 40
+        },
+        {
+          "skill": "人源情报",
+          "specialization": null,
+          "value": 50
+        },
+        {
+          "skill": "导航",
+          "specialization": null,
+          "value": 50
+        },
+        {
+          "skill": "骑术",
+          "specialization": null,
+          "value": 50
+        },
+        {
+          "skill": "搜寻",
+          "specialization": null,
+          "value": 60
+        },
+        {
+          "skill": "生存",
+          "specialization": null,
+          "value": 50
+        }
+      ]
+    },
+    {
+      "name": "联邦探员",
+      "recommended_attrs": [
+        "体质",
+        "意志",
+        "魅力"
+      ],
+      "bonds": 3,
+      "occupational_fixed": [
+        {
+          "skill": "警觉",
+          "specialization": null,
+          "value": 50
+        },
+        {
+          "skill": "行政",
+          "specialization": null,
+          "value": 40
+        },
+        {
+          "skill": "犯罪学",
+          "specialization": null,
+          "value": 50
+        },
+        {
+          "skill": "机动车驾驶",
+          "specialization": null,
+          "value": 50
+        },
+        {
+          "skill": "射击",
+          "specialization": null,
+          "value": 50
+        },
+        {
+          "skill": "法证学",
+          "specialization": null,
+          "value": 30
+        },
+        {
+          "skill": "人源情报",
+          "specialization": null,
+          "value": 60
+        },
+        {
+          "skill": "法律",
+          "specialization": null,
+          "value": 30
+        },
+        {
+          "skill": "说服",
+          "specialization": null,
+          "value": 50
+        },
+        {
+          "skill": "搜寻",
+          "specialization": null,
+          "value": 50
+        },
+        {
+          "skill": "徒手搏斗",
+          "specialization": null,
+          "value": 60
+        }
+      ],
+      "occupational_choices": [],
+      "optional_pick": 1,
+      "optional_skills": [
+        {
+          "skill": "会计学",
+          "specialization": null,
+          "value": 60
+        },
+        {
+          "skill": "计算机科学",
+          "specialization": null,
+          "value": 50
+        },
+        {
+          "skill": "外语",
+          "specialization": null,
+          "value": 50,
+          "note": "任选语言"
+        },
+        {
+          "skill": "重型武器",
+          "specialization": null,
+          "value": 50
+        },
+        {
+          "skill": "药学",
+          "specialization": null,
+          "value": 50
+        }
+      ]
+    },
+    {
+      "name": "计算机科学家或工程师",
+      "recommended_attrs": [
+        "智力"
+      ],
+      "bonds": 3,
+      "occupational_fixed": [
+        {
+          "skill": "计算机科学",
+          "specialization": null,
+          "value": 60
+        },
+        {
+          "skill": "工艺",
+          "specialization": "电工",
+          "value": 30
+        },
+        {
+          "skill": "工艺",
+          "specialization": "机械",
+          "value": 30
+        },
+        {
+          "skill": "工艺",
+          "specialization": "微电子",
+          "value": 40
+        },
+        {
+          "skill": "科学",
+          "specialization": "数学",
+          "value": 40
+        },
+        {
+          "skill": "信号情报",
+          "specialization": null,
+          "value": 40
+        }
+      ],
+      "occupational_choices": [],
+      "optional_pick": 4,
+      "optional_skills": [
+        {
+          "skill": "会计学",
+          "specialization": null,
+          "value": 50
+        },
+        {
+          "skill": "行政",
+          "specialization": null,
+          "value": 50
+        },
+        {
+          "skill": "工艺",
+          "specialization": null,
+          "value": 40,
+          "note": "任选专攻"
+        },
+        {
+          "skill": "外语",
+          "specialization": null,
+          "value": 40,
+          "note": "任选语言"
+        },
+        {
+          "skill": "重型机械",
+          "specialization": null,
+          "value": 50
+        },
+        {
+          "skill": "法律",
+          "specialization": null,
+          "value": 40
+        },
+        {
+          "skill": "科学",
+          "specialization": null,
+          "value": 40,
+          "note": "任选专攻"
+        }
+      ]
+    },
+    {
+      "name": "医生",
+      "recommended_attrs": [
+        "智力",
+        "意志",
+        "敏捷"
+      ],
+      "bonds": 3,
+      "occupational_fixed": [
+        {
+          "skill": "行政",
+          "specialization": null,
+          "value": 50
+        },
+        {
+          "skill": "急救",
+          "specialization": null,
+          "value": 60
+        },
+        {
+          "skill": "医学",
+          "specialization": null,
+          "value": 60
+        },
+        {
+          "skill": "说服",
+          "specialization": null,
+          "value": 40
+        },
+        {
+          "skill": "药学",
+          "specialization": null,
+          "value": 50
+        },
+        {
+          "skill": "科学",
+          "specialization": "生物学",
+          "value": 60
+        },
+        {
+          "skill": "搜寻",
+          "specialization": null,
+          "value": 40
+        }
+      ],
+      "occupational_choices": [],
+      "optional_pick": 2,
+      "optional_skills": [
+        {
+          "skill": "法证学",
+          "specialization": null,
+          "value": 50
+        },
+        {
+          "skill": "精神治疗",
+          "specialization": null,
+          "value": 60
+        },
+        {
+          "skill": "科学",
+          "specialization": null,
+          "value": 50,
+          "note": "任选专攻"
+        },
+        {
+          "skill": "手术",
+          "specialization": null,
+          "value": 50
+        }
+      ]
+    },
+    {
+      "name": "科学家",
+      "recommended_attrs": [
+        "智力"
+      ],
+      "bonds": 4,
+      "occupational_fixed": [
+        {
+          "skill": "行政",
+          "specialization": null,
+          "value": 40
+        },
+        {
+          "skill": "计算机科学",
+          "specialization": null,
+          "value": 40
+        },
+        {
+          "skill": "科学",
+          "specialization": null,
+          "value": 60,
+          "note": "任选专攻"
+        },
+        {
+          "skill": "科学",
+          "specialization": null,
+          "value": 50,
+          "note": "再选专攻"
+        },
+        {
+          "skill": "科学",
+          "specialization": null,
+          "value": 50,
+          "note": "再选专攻"
+        }
+      ],
+      "occupational_choices": [],
+      "optional_pick": 3,
+      "optional_skills": [
+        {
+          "skill": "会计学",
+          "specialization": null,
+          "value": 50
+        },
+        {
+          "skill": "工艺",
+          "specialization": null,
+          "value": 40,
+          "note": "任选专攻"
+        },
+        {
+          "skill": "外语",
+          "specialization": null,
+          "value": 40,
+          "note": "任选语言"
+        },
+        {
+          "skill": "法证学",
+          "specialization": null,
+          "value": 40
+        },
+        {
+          "skill": "法律",
+          "specialization": null,
+          "value": 40
+        },
+        {
+          "skill": "药学",
+          "specialization": null,
+          "value": 40
+        }
+      ]
+    },
+    {
+      "name": "特种作战员",
+      "recommended_attrs": [
+        "力量",
+        "体质",
+        "意志"
+      ],
+      "bonds": 2,
+      "occupational_fixed": [
+        {
+          "skill": "警觉",
+          "specialization": null,
+          "value": 60
+        },
+        {
+          "skill": "运动",
+          "specialization": null,
+          "value": 60
+        },
+        {
+          "skill": "爆破",
+          "specialization": null,
+          "value": 40
+        },
+        {
+          "skill": "射击",
+          "specialization": null,
+          "value": 60
+        },
+        {
+          "skill": "重型武器",
+          "specialization": null,
+          "value": 50
+        },
+        {
+          "skill": "近战武器",
+          "specialization": null,
+          "value": 50
+        },
+        {
+          "skill": "军事科学",
+          "specialization": "陆军",
+          "value": 60
+        },
+        {
+          "skill": "导航",
+          "specialization": null,
+          "value": 50
+        },
+        {
+          "skill": "潜藏",
+          "specialization": null,
+          "value": 50
+        },
+        {
+          "skill": "生存",
+          "specialization": null,
+          "value": 50
+        },
+        {
+          "skill": "游泳",
+          "specialization": null,
+          "value": 50
+        },
+        {
+          "skill": "徒手搏斗",
+          "specialization": null,
+          "value": 60
+        }
+      ],
+      "occupational_choices": [],
+      "optional_pick": 0,
+      "optional_skills": []
+    },
+    {
+      "name": "罪犯",
+      "recommended_attrs": [
+        "力量",
+        "敏捷"
+      ],
+      "bonds": 4,
+      "occupational_fixed": [
+        {
+          "skill": "警觉",
+          "specialization": null,
+          "value": 50
+        },
+        {
+          "skill": "运动",
+          "specialization": null,
+          "value": 50
+        },
+        {
+          "skill": "犯罪学",
+          "specialization": null,
+          "value": 60
+        },
+        {
+          "skill": "闪避",
+          "specialization": null,
+          "value": 40
+        },
+        {
+          "skill": "机动车驾驶",
+          "specialization": null,
+          "value": 50
+        },
+        {
+          "skill": "射击",
+          "specialization": null,
+          "value": 40
+        },
+        {
+          "skill": "法律",
+          "specialization": null,
+          "value": 20
+        },
+        {
+          "skill": "近战武器",
+          "specialization": null,
+          "value": 40
+        },
+        {
+          "skill": "说服",
+          "specialization": null,
+          "value": 50
+        },
+        {
+          "skill": "潜藏",
+          "specialization": null,
+          "value": 50
+        },
+        {
+          "skill": "徒手搏斗",
+          "specialization": null,
+          "value": 50
+        }
+      ],
+      "occupational_choices": [],
+      "optional_pick": 2,
+      "optional_skills": [
+        {
+          "skill": "工艺",
+          "specialization": "锁匠",
+          "value": 40
+        },
+        {
+          "skill": "爆破",
+          "specialization": null,
+          "value": 40
+        },
+        {
+          "skill": "乔装",
+          "specialization": null,
+          "value": 50
+        },
+        {
+          "skill": "外语",
+          "specialization": null,
+          "value": 40,
+          "note": "任选语言"
+        },
+        {
+          "skill": "法证学",
+          "specialization": null,
+          "value": 40
+        },
+        {
+          "skill": "人源情报",
+          "specialization": null,
+          "value": 50
+        },
+        {
+          "skill": "导航",
+          "specialization": null,
+          "value": 50
+        },
+        {
+          "skill": "神秘学",
+          "specialization": null,
+          "value": 50
+        },
+        {
+          "skill": "药学",
+          "specialization": null,
+          "value": 40
+        }
+      ]
+    },
+    {
+      "name": "消防队员",
+      "recommended_attrs": [
+        "力量",
+        "敏捷",
+        "体质"
+      ],
+      "bonds": 3,
+      "occupational_fixed": [
+        {
+          "skill": "警觉",
+          "specialization": null,
+          "value": 50
+        },
+        {
+          "skill": "运动",
+          "specialization": null,
+          "value": 60
+        },
+        {
+          "skill": "工艺",
+          "specialization": "电工",
+          "value": 40
+        },
+        {
+          "skill": "工艺",
+          "specialization": "机械",
+          "value": 40
+        },
+        {
+          "skill": "爆破",
+          "specialization": null,
+          "value": 50
+        },
+        {
+          "skill": "机动车驾驶",
+          "specialization": null,
+          "value": 50
+        },
+        {
+          "skill": "急救",
+          "specialization": null,
+          "value": 50
+        },
+        {
+          "skill": "法证学",
+          "specialization": null,
+          "value": 40
+        },
+        {
+          "skill": "重型机械",
+          "specialization": null,
+          "value": 50
+        },
+        {
+          "skill": "导航",
+          "specialization": null,
+          "value": 50
+        },
+        {
+          "skill": "搜寻",
+          "specialization": null,
+          "value": 40
+        }
+      ],
+      "occupational_choices": [],
+      "optional_pick": 0,
+      "optional_skills": []
+    },
+    {
+      "name": "外事官员",
+      "recommended_attrs": [
+        "智力",
+        "魅力"
+      ],
+      "bonds": 3,
+      "occupational_fixed": [
+        {
+          "skill": "会计学",
+          "specialization": null,
+          "value": 40
+        },
+        {
+          "skill": "人类学",
+          "specialization": null,
+          "value": 40
+        },
+        {
+          "skill": "行政",
+          "specialization": null,
+          "value": 60
+        },
+        {
+          "skill": "外语",
+          "specialization": null,
+          "value": 50,
+          "note": "任选语言"
+        },
+        {
+          "skill": "外语",
+          "specialization": null,
+          "value": 50,
+          "note": "任选语言"
+        },
+        {
+          "skill": "外语",
+          "specialization": null,
+          "value": 40,
+          "note": "任选语言"
+        },
+        {
+          "skill": "历史",
+          "specialization": null,
+          "value": 40
+        },
+        {
+          "skill": "人源情报",
+          "specialization": null,
+          "value": 50
+        },
+        {
+          "skill": "法律",
+          "specialization": null,
+          "value": 40
+        },
+        {
+          "skill": "说服",
+          "specialization": null,
+          "value": 50
+        }
+      ],
+      "occupational_choices": [],
+      "optional_pick": 0,
+      "optional_skills": []
+    },
+    {
+      "name": "情报分析员",
+      "recommended_attrs": [
+        "智力"
+      ],
+      "bonds": 3,
+      "occupational_fixed": [
+        {
+          "skill": "人类学",
+          "specialization": null,
+          "value": 40
+        },
+        {
+          "skill": "行政",
+          "specialization": null,
+          "value": 50
+        },
+        {
+          "skill": "计算机科学",
+          "specialization": null,
+          "value": 40
+        },
+        {
+          "skill": "犯罪学",
+          "specialization": null,
+          "value": 40
+        },
+        {
+          "skill": "外语",
+          "specialization": null,
+          "value": 50,
+          "note": "任选语言"
+        },
+        {
+          "skill": "外语",
+          "specialization": null,
+          "value": 50,
+          "note": "任选语言"
+        },
+        {
+          "skill": "外语",
+          "specialization": null,
+          "value": 40,
+          "note": "任选语言"
+        },
+        {
+          "skill": "历史",
+          "specialization": null,
+          "value": 40
+        },
+        {
+          "skill": "人源情报",
+          "specialization": null,
+          "value": 50
+        },
+        {
+          "skill": "信号情报",
+          "specialization": null,
+          "value": 40
+        }
+      ],
+      "occupational_choices": [],
+      "optional_pick": 0,
+      "optional_skills": []
+    },
+    {
+      "name": "情报官员",
+      "recommended_attrs": [
+        "智力",
+        "意志",
+        "魅力"
+      ],
+      "bonds": 2,
+      "occupational_fixed": [
+        {
+          "skill": "警觉",
+          "specialization": null,
+          "value": 50
+        },
+        {
+          "skill": "行政",
+          "specialization": null,
+          "value": 40
+        },
+        {
+          "skill": "犯罪学",
+          "specialization": null,
+          "value": 50
+        },
+        {
+          "skill": "乔装",
+          "specialization": null,
+          "value": 50
+        },
+        {
+          "skill": "机动车驾驶",
+          "specialization": null,
+          "value": 40
+        },
+        {
+          "skill": "射击",
+          "specialization": null,
+          "value": 40
+        },
+        {
+          "skill": "外语",
+          "specialization": null,
+          "value": 50,
+          "note": "任选语言"
+        },
+        {
+          "skill": "外语",
+          "specialization": null,
+          "value": 40,
+          "note": "再选语言"
+        },
+        {
+          "skill": "人源情报",
+          "specialization": null,
+          "value": 60
+        },
+        {
+          "skill": "说服",
+          "specialization": null,
+          "value": 60
+        },
+        {
+          "skill": "信号情报",
+          "specialization": null,
+          "value": 40
+        },
+        {
+          "skill": "潜藏",
+          "specialization": null,
+          "value": 50
+        },
+        {
+          "skill": "徒手搏斗",
+          "specialization": null,
+          "value": 50
+        }
+      ],
+      "occupational_choices": [],
+      "optional_pick": 0,
+      "optional_skills": []
+    },
+    {
+      "name": "律师或商务主管",
+      "recommended_attrs": [
+        "智力",
+        "魅力"
+      ],
+      "bonds": 4,
+      "occupational_fixed": [
+        {
+          "skill": "会计学",
+          "specialization": null,
+          "value": 50
+        },
+        {
+          "skill": "行政",
+          "specialization": null,
+          "value": 50
+        },
+        {
+          "skill": "人源情报",
+          "specialization": null,
+          "value": 40
+        },
+        {
+          "skill": "说服",
+          "specialization": null,
+          "value": 60
+        }
+      ],
+      "occupational_choices": [],
+      "optional_pick": 4,
+      "optional_skills": [
+        {
+          "skill": "计算机科学",
+          "specialization": null,
+          "value": 50
+        },
+        {
+          "skill": "犯罪学",
+          "specialization": null,
+          "value": 60
+        },
+        {
+          "skill": "外语",
+          "specialization": null,
+          "value": 50,
+          "note": "任选语言"
+        },
+        {
+          "skill": "法律",
+          "specialization": null,
+          "value": 50
+        },
+        {
+          "skill": "药学",
+          "specialization": null,
+          "value": 50
+        }
+      ]
+    },
+    {
+      "name": "媒体专家",
+      "recommended_attrs": [
+        "智力",
+        "魅力"
+      ],
+      "bonds": 4,
+      "occupational_fixed": [
+        {
+          "skill": "艺术",
+          "specialization": null,
+          "value": 60,
+          "note": "选一项：创意写作/新闻报道/诗歌/剧本创作等"
+        },
+        {
+          "skill": "历史",
+          "specialization": null,
+          "value": 40
+        },
+        {
+          "skill": "人源情报",
+          "specialization": null,
+          "value": 40
+        },
+        {
+          "skill": "说服",
+          "specialization": null,
+          "value": 50
+        }
+      ],
+      "occupational_choices": [],
+      "optional_pick": 5,
+      "optional_skills": [
+        {
+          "skill": "人类学",
+          "specialization": null,
+          "value": 40
+        },
+        {
+          "skill": "考古学",
+          "specialization": null,
+          "value": 40
+        },
+        {
+          "skill": "艺术",
+          "specialization": null,
+          "value": 40,
+          "note": "任选专攻"
+        },
+        {
+          "skill": "行政",
+          "specialization": null,
+          "value": 50
+        },
+        {
+          "skill": "计算机科学",
+          "specialization": null,
+          "value": 40
+        },
+        {
+          "skill": "犯罪学",
+          "specialization": null,
+          "value": 50
+        },
+        {
+          "skill": "外语",
+          "specialization": null,
+          "value": 40,
+          "note": "任选语言"
+        },
+        {
+          "skill": "法律",
+          "specialization": null,
+          "value": 40
+        },
+        {
+          "skill": "军事科学",
+          "specialization": null,
+          "value": 40,
+          "note": "任选专攻"
+        },
+        {
+          "skill": "神秘学",
+          "specialization": null,
+          "value": 50
+        },
+        {
+          "skill": "科学",
+          "specialization": null,
+          "value": 40,
+          "note": "任选专攻"
+        }
+      ]
+    },
+    {
+      "name": "护士或护理人员",
+      "recommended_attrs": [
+        "智力",
+        "意志",
+        "魅力"
+      ],
+      "bonds": 4,
+      "occupational_fixed": [
+        {
+          "skill": "警觉",
+          "specialization": null,
+          "value": 40
+        },
+        {
+          "skill": "行政",
+          "specialization": null,
+          "value": 40
+        },
+        {
+          "skill": "急救",
+          "specialization": null,
+          "value": 60
+        },
+        {
+          "skill": "人源情报",
+          "specialization": null,
+          "value": 40
+        },
+        {
+          "skill": "医学",
+          "specialization": null,
+          "value": 40
+        },
+        {
+          "skill": "说服",
+          "specialization": null,
+          "value": 40
+        },
+        {
+          "skill": "药学",
+          "specialization": null,
+          "value": 40
+        },
+        {
+          "skill": "科学",
+          "specialization": "生物学",
+          "value": 40
+        }
+      ],
+      "occupational_choices": [],
+      "optional_pick": 2,
+      "optional_skills": [
+        {
+          "skill": "机动车驾驶",
+          "specialization": null,
+          "value": 60
+        },
+        {
+          "skill": "法证学",
+          "specialization": null,
+          "value": 40
+        },
+        {
+          "skill": "导航",
+          "specialization": null,
+          "value": 50
+        },
+        {
+          "skill": "精神治疗",
+          "specialization": null,
+          "value": 50
+        },
+        {
+          "skill": "搜寻",
+          "specialization": null,
+          "value": 60
+        }
+      ]
+    },
+    {
+      "name": "飞行员或水手",
+      "recommended_attrs": [
+        "敏捷",
+        "智力"
+      ],
+      "bonds": 3,
+      "occupational_fixed": [
+        {
+          "skill": "警觉",
+          "specialization": null,
+          "value": 60
+        },
+        {
+          "skill": "行政",
+          "specialization": null,
+          "value": 30
+        },
+        {
+          "skill": "工艺",
+          "specialization": "电工",
+          "value": 40
+        },
+        {
+          "skill": "工艺",
+          "specialization": "机械",
+          "value": 40
+        },
+        {
+          "skill": "导航",
+          "specialization": null,
+          "value": 50
+        },
+        {
+          "skill": "特种载具",
+          "specialization": null,
+          "value": 60,
+          "note": "任选专攻"
+        },
+        {
+          "skill": "科学",
+          "specialization": "气象学",
+          "value": 40
+        },
+        {
+          "skill": "游泳",
+          "specialization": null,
+          "value": 40
+        }
+      ],
+      "occupational_choices": [],
+      "optional_pick": 2,
+      "optional_skills": [
+        {
+          "skill": "外语",
+          "specialization": null,
+          "value": 50,
+          "note": "任选语言"
+        },
+        {
+          "skill": "特种载具",
+          "specialization": null,
+          "value": 50,
+          "note": "任选专攻"
+        },
+        {
+          "skill": "重型武器",
+          "specialization": null,
+          "value": 50
+        },
+        {
+          "skill": "军事科学",
+          "specialization": null,
+          "value": 50,
+          "note": "任选专攻"
+        }
+      ]
+    },
+    {
+      "name": "警察",
+      "recommended_attrs": [
+        "力量",
+        "体质",
+        "意志"
+      ],
+      "bonds": 3,
+      "occupational_fixed": [
+        {
+          "skill": "警觉",
+          "specialization": null,
+          "value": 60
+        },
+        {
+          "skill": "行政",
+          "specialization": null,
+          "value": 40
+        },
+        {
+          "skill": "犯罪学",
+          "specialization": null,
+          "value": 40
+        },
+        {
+          "skill": "机动车驾驶",
+          "specialization": null,
+          "value": 50
+        },
+        {
+          "skill": "射击",
+          "specialization": null,
+          "value": 40
+        },
+        {
+          "skill": "急救",
+          "specialization": null,
+          "value": 30
+        },
+        {
+          "skill": "人源情报",
+          "specialization": null,
+          "value": 50
+        },
+        {
+          "skill": "法律",
+          "specialization": null,
+          "value": 30
+        },
+        {
+          "skill": "近战武器",
+          "specialization": null,
+          "value": 50
+        },
+        {
+          "skill": "导航",
+          "specialization": null,
+          "value": 40
+        },
+        {
+          "skill": "说服",
+          "specialization": null,
+          "value": 40
+        },
+        {
+          "skill": "搜寻",
+          "specialization": null,
+          "value": 40
+        },
+        {
+          "skill": "徒手搏斗",
+          "specialization": null,
+          "value": 60
+        }
+      ],
+      "occupational_choices": [],
+      "optional_pick": 1,
+      "optional_skills": [
+        {
+          "skill": "法证学",
+          "specialization": null,
+          "value": 50
+        },
+        {
+          "skill": "重型机械",
+          "specialization": null,
+          "value": 60
+        },
+        {
+          "skill": "重型武器",
+          "specialization": null,
+          "value": 50
+        },
+        {
+          "skill": "骑术",
+          "specialization": null,
+          "value": 60
+        }
+      ]
+    },
+    {
+      "name": "项目群经理",
+      "recommended_attrs": [
+        "智力",
+        "魅力"
+      ],
+      "bonds": 4,
+      "occupational_fixed": [
+        {
+          "skill": "会计学",
+          "specialization": null,
+          "value": 60
+        },
+        {
+          "skill": "行政",
+          "specialization": null,
+          "value": 60
+        },
+        {
+          "skill": "计算机科学",
+          "specialization": null,
+          "value": 50
+        },
+        {
+          "skill": "犯罪学",
+          "specialization": null,
+          "value": 30
+        },
+        {
+          "skill": "外语",
+          "specialization": null,
+          "value": 50,
+          "note": "任选语言"
+        },
+        {
+          "skill": "历史",
+          "specialization": null,
+          "value": 40
+        },
+        {
+          "skill": "法律",
+          "specialization": null,
+          "value": 40
+        },
+        {
+          "skill": "说服",
+          "specialization": null,
+          "value": 50
+        }
+      ],
+      "occupational_choices": [],
+      "optional_pick": 1,
+      "optional_skills": [
+        {
+          "skill": "人类学",
+          "specialization": null,
+          "value": 30
+        },
+        {
+          "skill": "艺术",
+          "specialization": null,
+          "value": 30,
+          "note": "任选专攻"
+        },
+        {
+          "skill": "工艺",
+          "specialization": null,
+          "value": 30,
+          "note": "任选专攻"
+        },
+        {
+          "skill": "科学",
+          "specialization": null,
+          "value": 30,
+          "note": "任选专攻"
+        }
+      ]
+    },
+    {
+      "name": "士兵或海军陆战队员",
+      "recommended_attrs": [
+        "力量",
+        "体质"
+      ],
+      "bonds": 4,
+      "occupational_fixed": [
+        {
+          "skill": "警觉",
+          "specialization": null,
+          "value": 50
+        },
+        {
+          "skill": "运动",
+          "specialization": null,
+          "value": 50
+        },
+        {
+          "skill": "行政",
+          "specialization": null,
+          "value": 30
+        },
+        {
+          "skill": "机动车驾驶",
+          "specialization": null,
+          "value": 40
+        },
+        {
+          "skill": "射击",
+          "specialization": null,
+          "value": 40
+        },
+        {
+          "skill": "急救",
+          "specialization": null,
+          "value": 40
+        },
+        {
+          "skill": "军事科学",
+          "specialization": "陆军",
+          "value": 40
+        },
+        {
+          "skill": "导航",
+          "specialization": null,
+          "value": 40
+        },
+        {
+          "skill": "说服",
+          "specialization": null,
+          "value": 30
+        },
+        {
+          "skill": "徒手搏斗",
+          "specialization": null,
+          "value": 50
+        }
+      ],
+      "occupational_choices": [],
+      "optional_pick": 3,
+      "optional_skills": [
+        {
+          "skill": "炮术",
+          "specialization": null,
+          "value": 40
+        },
+        {
+          "skill": "计算机科学",
+          "specialization": null,
+          "value": 40
+        },
+        {
+          "skill": "工艺",
+          "specialization": null,
+          "value": 40,
+          "note": "任选专攻"
+        },
+        {
+          "skill": "爆破",
+          "specialization": null,
+          "value": 40
+        },
+        {
+          "skill": "外语",
+          "specialization": null,
+          "value": 40,
+          "note": "任选语言"
+        },
+        {
+          "skill": "重型机械",
+          "specialization": null,
+          "value": 50
+        },
+        {
+          "skill": "重型武器",
+          "specialization": null,
+          "value": 40
+        },
+        {
+          "skill": "搜寻",
+          "specialization": null,
+          "value": 60
+        },
+        {
+          "skill": "信号情报",
+          "specialization": null,
+          "value": 40
+        },
+        {
+          "skill": "游泳",
+          "specialization": null,
+          "value": 60
+        }
+      ]
+    }
+  ],
+  "extra_skill_points": {
+    "count": 8,
+    "value_per": 20,
+    "single_skill_cap": 80,
+    "note": "任选 8 个技能各 +20，可重复同一技能；创建时单项不高于 80%（除非掌局者允许）"
+  },
+  "extra_skill_packages": [
+    {
+      "name": "艺术家/演员/音乐家",
+      "skills": [
+        "警觉",
+        "工艺（任选）",
+        "乔装",
+        "说服",
+        "艺术（任选）",
+        "艺术（任选）",
+        "艺术（任选）",
+        "人源情报"
+      ],
+      "open_slots": 0,
+      "open_from": []
+    },
+    {
+      "name": "运动员",
+      "skills": [
+        "警觉",
+        "运动",
+        "闪避",
+        "急救",
+        "人源情报",
+        "说服",
+        "游泳",
+        "徒手搏斗"
+      ],
+      "open_slots": 0,
+      "open_from": []
+    },
+    {
+      "name": "作家/编辑/新闻撰稿人",
+      "skills": [
+        "人类学",
+        "艺术（创作类）",
+        "行政",
+        "历史",
+        "法律",
+        "神秘学",
+        "说服",
+        "人源情报"
+      ],
+      "open_slots": 0,
+      "open_from": []
+    },
+    {
+      "name": "潜入训练",
+      "skills": [
+        "警觉",
+        "运动",
+        "工艺（电工）",
+        "工艺（锁匠）",
+        "犯罪学",
+        "乔装",
+        "搜寻",
+        "潜藏"
+      ],
+      "open_slots": 0,
+      "open_from": []
+    },
+    {
+      "name": "蓝领工人",
+      "skills": [
+        "警觉",
+        "工艺（任选）",
+        "工艺（任选）",
+        "机动车驾驶",
+        "急救",
+        "重型机械",
+        "导航",
+        "搜寻"
+      ],
+      "open_slots": 0,
+      "open_from": []
+    },
+    {
+      "name": "政府官员",
+      "skills": [
+        "会计学",
+        "行政",
+        "计算机科学",
+        "犯罪学",
+        "人源情报",
+        "法律",
+        "说服"
+      ],
+      "open_slots": 1,
+      "open_from": []
+    },
+    {
+      "name": "神秘事件调查员/阴谋论家",
+      "skills": [
+        "人类学",
+        "考古学",
+        "计算机科学",
+        "犯罪学",
+        "历史",
+        "神秘学",
+        "说服",
+        "搜寻"
+      ],
+      "open_slots": 0,
+      "open_from": []
+    },
+    {
+      "name": "野外探险家",
+      "skills": [
+        "警觉",
+        "运动",
+        "射击",
+        "导航",
+        "骑术",
+        "搜寻",
+        "潜藏",
+        "生存"
+      ],
+      "open_slots": 0,
+      "open_from": []
+    },
+    {
+      "name": "摄影师",
+      "skills": [
+        "警觉",
+        "艺术（摄影）",
+        "计算机科学",
+        "说服",
+        "搜寻",
+        "潜藏"
+      ],
+      "open_slots": 2,
+      "open_from": []
+    },
+    {
+      "name": "电脑狂热者/黑客",
+      "skills": [
+        "计算机科学",
+        "工艺（微电子）",
+        "科学（数学）",
+        "信号情报"
+      ],
+      "open_slots": 4,
+      "open_from": []
+    },
+    {
+      "name": "顾问",
+      "skills": [
+        "行政",
+        "急救",
+        "外语（任选）",
+        "人源情报",
+        "法律",
+        "说服",
+        "精神治疗",
+        "搜寻"
+      ],
+      "open_slots": 0,
+      "open_from": []
+    },
+    {
+      "name": "刑事专家",
+      "skills": [
+        "会计学",
+        "行政",
+        "计算机科学",
+        "犯罪学",
+        "法证学",
+        "法律",
+        "药学",
+        "搜寻"
+      ],
+      "open_slots": 0,
+      "open_from": []
+    },
+    {
+      "name": "警官",
+      "skills": [
+        "警觉",
+        "犯罪学",
+        "机动车驾驶",
+        "射击",
+        "人源情报",
+        "法律",
+        "近战武器",
+        "徒手搏斗"
+      ],
+      "open_slots": 0,
+      "open_from": []
+    },
+    {
+      "name": "消防员",
+      "skills": [
+        "警觉",
+        "爆破",
+        "机动车驾驶",
+        "急救",
+        "法证学",
+        "重型机械",
+        "导航",
+        "搜寻"
+      ],
+      "open_slots": 0,
+      "open_from": []
+    },
+    {
+      "name": "黑帮/卧底",
+      "skills": [
+        "警觉",
+        "犯罪学",
+        "闪避",
+        "机动车驾驶",
+        "说服",
+        "潜藏"
+      ],
+      "open_slots": 2,
+      "open_from": [
+        "运动",
+        "外语",
+        "射击",
+        "人源情报",
+        "近战武器",
+        "药学",
+        "徒手搏斗"
+      ]
+    },
+    {
+      "name": "审讯官",
+      "skills": [
+        "犯罪学",
+        "外语（任选）",
+        "外语（任选）",
+        "人源情报",
+        "法律",
+        "说服",
+        "药学",
+        "搜寻"
+      ],
+      "open_slots": 0,
+      "open_from": []
+    },
+    {
+      "name": "人文学科学位",
+      "skills": [
+        "人类学或考古学",
+        "艺术（任选）",
+        "外语（任选）",
+        "历史",
+        "说服"
+      ],
+      "open_slots": 3,
+      "open_from": []
+    },
+    {
+      "name": "军官",
+      "skills": [
+        "行政",
+        "射击",
+        "历史",
+        "军事科学（任选）",
+        "导航",
+        "说服",
+        "徒手搏斗"
+      ],
+      "open_slots": 1,
+      "open_from": [
+        "炮术",
+        "重型机械",
+        "重型武器",
+        "人源情报",
+        "特种载具",
+        "信号情报"
+      ]
+    },
+    {
+      "name": "工商管理硕士",
+      "skills": [
+        "会计学",
+        "行政",
+        "人源情报",
+        "法律",
+        "说服"
+      ],
+      "open_slots": 3,
+      "open_from": []
+    },
+    {
+      "name": "护士/辅助医护人员/医学本科",
+      "skills": [
+        "警觉",
+        "急救",
+        "医学",
+        "说服",
+        "药学",
+        "精神治疗",
+        "科学（生物学）",
+        "搜寻"
+      ],
+      "open_slots": 0,
+      "open_from": []
+    },
+    {
+      "name": "神职人员",
+      "skills": [
+        "外语（任选）",
+        "外语（任选）",
+        "外语（任选）",
+        "历史",
+        "人源情报",
+        "神秘学",
+        "说服",
+        "精神治疗"
+      ],
+      "open_slots": 0,
+      "open_from": []
+    },
+    {
+      "name": "老兵",
+      "skills": [
+        "警觉",
+        "闪避",
+        "射击",
+        "急救",
+        "重型武器",
+        "近战武器",
+        "潜藏",
+        "徒手搏斗"
+      ],
+      "open_slots": 0,
+      "open_from": []
+    },
+    {
+      "name": "飞行员或水手",
+      "skills": [
+        "警觉",
+        "工艺（机械）",
+        "急救",
+        "外语（任选）",
+        "导航",
+        "特种载具（任选）",
+        "生存",
+        "游泳"
+      ],
+      "open_slots": 0,
+      "open_from": []
+    },
+    {
+      "name": "理科研究生",
+      "skills": [
+        "行政",
+        "计算机科学",
+        "工艺（任选）",
+        "外语（任选）",
+        "科学（任选）",
+        "科学（任选）"
+      ],
+      "open_slots": 1,
+      "open_from": [
+        "会计学",
+        "法证学",
+        "法律",
+        "药学"
+      ],
+      "note": "原文共 7 项，记录待核"
+    },
+    {
+      "name": "社会工作者/刑事司法",
+      "skills": [
+        "行政",
+        "犯罪学",
+        "法证学",
+        "外语（任选）",
+        "人源情报",
+        "法律",
+        "说服",
+        "搜寻"
+      ],
+      "open_slots": 0,
+      "open_from": []
+    },
+    {
+      "name": "陆军/海军陆战队",
+      "skills": [
+        "警觉",
+        "炮术",
+        "运动",
+        "机动车驾驶",
+        "射击",
+        "重型武器",
+        "军事科学（陆军）",
+        "徒手搏斗"
+      ],
+      "open_slots": 0,
+      "open_from": []
+    },
+    {
+      "name": "翻译人员",
+      "skills": [
+        "人类学",
+        "外语（任选）",
+        "外语（任选）",
+        "外语（任选）",
+        "历史",
+        "人源情报",
+        "说服"
+      ],
+      "open_slots": 1,
+      "open_from": []
+    },
+    {
+      "name": "城市探险家",
+      "skills": [
+        "警觉",
+        "运动",
+        "工艺（任选）",
+        "法律",
+        "导航",
+        "说服",
+        "搜寻",
+        "潜藏"
+      ],
+      "open_slots": 0,
+      "open_from": []
+    }
+  ],
+  "armors": [
+    {
+      "name": "防暴头盔",
+      "ap": "+1",
+      "cost": "常规",
+      "note": "可叠加；仅对近战/投掷/徒手有效；无法隐藏"
+    },
+    {
+      "name": "凯夫拉尔头盔",
+      "ap": "+1",
+      "cost": "常规",
+      "note": "可叠加；无法隐藏"
+    },
+    {
+      "name": "凯夫拉尔防弹背心",
+      "ap": "3",
+      "cost": "常规",
+      "note": "穿在外衣下需警觉检定察觉"
+    },
+    {
+      "name": "增强凯夫拉尔防弹背心",
+      "ap": "4",
+      "cost": "显著",
+      "note": "需警觉 +20% 察觉"
+    },
+    {
+      "name": "战术防弹衣",
+      "ap": "5",
+      "cost": "显著",
+      "note": "无法隐藏"
+    },
+    {
+      "name": "防爆服",
+      "ap": "10",
+      "cost": "极端",
+      "note": "含头盔；无法隐藏"
+    }
+  ],
+  "weapons": [
+    {
+      "name": "赤手空拳",
+      "category": "徒手/近战",
+      "skill": "徒手搏斗",
+      "range": null,
+      "damage": "1D4-1",
+      "lethality": null,
+      "radius": null,
+      "ammo": null,
+      "armor_piercing": null,
+      "cost": "无",
+      "restricted": false,
+      "special_training": false,
+      "aliases": []
+    },
+    {
+      "name": "黄铜指虎",
+      "category": "徒手/近战",
+      "skill": "徒手搏斗",
+      "range": null,
+      "damage": "1D4",
+      "lethality": null,
+      "radius": null,
+      "ammo": null,
+      "armor_piercing": null,
+      "cost": "细微",
+      "restricted": false,
+      "special_training": false,
+      "aliases": []
+    },
+    {
+      "name": "重型手电筒",
+      "category": "徒手/近战",
+      "skill": "徒手搏斗",
+      "range": null,
+      "damage": "1D4",
+      "lethality": null,
+      "radius": null,
+      "ammo": null,
+      "armor_piercing": null,
+      "cost": "细微",
+      "restricted": false,
+      "special_training": false,
+      "aliases": []
+    },
+    {
+      "name": "钢趾靴",
+      "category": "徒手/近战",
+      "skill": "徒手搏斗",
+      "range": null,
+      "damage": "1D4",
+      "lethality": null,
+      "radius": null,
+      "ammo": null,
+      "armor_piercing": null,
+      "cost": "细微",
+      "restricted": false,
+      "special_training": false,
+      "aliases": []
+    },
+    {
+      "name": "绞具",
+      "category": "徒手/近战",
+      "skill": "徒手搏斗",
+      "range": null,
+      "damage": "特殊（1D6/轮）",
+      "lethality": null,
+      "radius": null,
+      "ammo": null,
+      "armor_piercing": null,
+      "cost": "细微",
+      "restricted": false,
+      "special_training": false,
+      "aliases": []
+    },
+    {
+      "name": "匕首",
+      "category": "徒手/近战",
+      "skill": "近战武器",
+      "range": null,
+      "damage": "1D4",
+      "lethality": null,
+      "radius": null,
+      "ammo": null,
+      "armor_piercing": 3,
+      "cost": "细微",
+      "restricted": false,
+      "special_training": false,
+      "aliases": []
+    },
+    {
+      "name": "短柄斧",
+      "category": "徒手/近战",
+      "skill": "近战武器",
+      "range": null,
+      "damage": "1D4",
+      "lethality": null,
+      "radius": null,
+      "ammo": null,
+      "armor_piercing": null,
+      "cost": "细微",
+      "restricted": false,
+      "special_training": false,
+      "aliases": []
+    },
+    {
+      "name": "大型匕首",
+      "category": "徒手/近战",
+      "skill": "近战武器",
+      "range": null,
+      "damage": "1D6",
+      "lethality": null,
+      "radius": null,
+      "ammo": null,
+      "armor_piercing": 3,
+      "cost": "细微",
+      "restricted": false,
+      "special_training": false,
+      "aliases": []
+    },
+    {
+      "name": "格斗短剑",
+      "category": "徒手/近战",
+      "skill": "近战武器",
+      "range": null,
+      "damage": "1D6",
+      "lethality": null,
+      "radius": null,
+      "ammo": null,
+      "armor_piercing": 3,
+      "cost": "细微",
+      "restricted": false,
+      "special_training": false,
+      "aliases": []
+    },
+    {
+      "name": "高尔夫球棒",
+      "category": "徒手/近战",
+      "skill": "近战武器",
+      "range": null,
+      "damage": "1D6",
+      "lethality": null,
+      "radius": null,
+      "ammo": null,
+      "armor_piercing": null,
+      "cost": "细微",
+      "restricted": false,
+      "special_training": false,
+      "aliases": []
+    },
+    {
+      "name": "木棍",
+      "category": "徒手/近战",
+      "skill": "近战武器",
+      "range": null,
+      "damage": "1D6",
+      "lethality": null,
+      "radius": null,
+      "ammo": null,
+      "armor_piercing": null,
+      "cost": "细微",
+      "restricted": false,
+      "special_training": false,
+      "aliases": []
+    },
+    {
+      "name": "警棍",
+      "category": "徒手/近战",
+      "skill": "近战武器",
+      "range": null,
+      "damage": "1D6",
+      "lethality": null,
+      "radius": null,
+      "ammo": null,
+      "armor_piercing": null,
+      "cost": "细微",
+      "restricted": false,
+      "special_training": false,
+      "aliases": []
+    },
+    {
+      "name": "伸缩警棍",
+      "category": "徒手/近战",
+      "skill": "近战武器",
+      "range": null,
+      "damage": "1D6",
+      "lethality": null,
+      "radius": null,
+      "ammo": null,
+      "armor_piercing": null,
+      "cost": "细微",
+      "restricted": false,
+      "special_training": false,
+      "aliases": []
+    },
+    {
+      "name": "大砍刀",
+      "category": "徒手/近战",
+      "skill": "近战武器",
+      "range": null,
+      "damage": "1D8",
+      "lethality": null,
+      "radius": null,
+      "ammo": null,
+      "armor_piercing": null,
+      "cost": "细微",
+      "restricted": false,
+      "special_training": false,
+      "aliases": []
+    },
+    {
+      "name": "印第安战斧",
+      "category": "徒手/近战",
+      "skill": "近战武器",
+      "range": null,
+      "damage": "1D8",
+      "lethality": null,
+      "radius": null,
+      "ammo": null,
+      "armor_piercing": null,
+      "cost": "细微",
+      "restricted": false,
+      "special_training": false,
+      "aliases": []
+    },
+    {
+      "name": "剑",
+      "category": "徒手/近战",
+      "skill": "近战武器",
+      "range": null,
+      "damage": "1D8",
+      "lethality": null,
+      "radius": null,
+      "ammo": null,
+      "armor_piercing": null,
+      "cost": "细微",
+      "restricted": false,
+      "special_training": false,
+      "aliases": []
+    },
+    {
+      "name": "棒球棍",
+      "category": "徒手/近战",
+      "skill": "近战武器",
+      "range": null,
+      "damage": "1D8",
+      "lethality": null,
+      "radius": null,
+      "ammo": null,
+      "armor_piercing": null,
+      "cost": "细微",
+      "restricted": false,
+      "special_training": false,
+      "aliases": []
+    },
+    {
+      "name": "步枪枪托",
+      "category": "徒手/近战",
+      "skill": "近战武器",
+      "range": null,
+      "damage": "1D8",
+      "lethality": null,
+      "radius": null,
+      "ammo": null,
+      "armor_piercing": null,
+      "cost": "细微",
+      "restricted": false,
+      "special_training": false,
+      "aliases": []
+    },
+    {
+      "name": "长矛",
+      "category": "徒手/近战",
+      "skill": "近战武器",
+      "range": null,
+      "damage": "1D8",
+      "lethality": null,
+      "radius": null,
+      "ammo": null,
+      "armor_piercing": 3,
+      "cost": "细微",
+      "restricted": false,
+      "special_training": false,
+      "aliases": []
+    },
+    {
+      "name": "刺刀",
+      "category": "徒手/近战",
+      "skill": "近战武器",
+      "range": null,
+      "damage": "1D8",
+      "lethality": null,
+      "radius": null,
+      "ammo": null,
+      "armor_piercing": 3,
+      "cost": "细微",
+      "restricted": false,
+      "special_training": false,
+      "aliases": []
+    },
+    {
+      "name": "伐木斧",
+      "category": "徒手/近战",
+      "skill": "近战武器",
+      "range": null,
+      "damage": "1D10",
+      "lethality": null,
+      "radius": null,
+      "ammo": null,
+      "armor_piercing": null,
+      "cost": "细微",
+      "restricted": false,
+      "special_training": false,
+      "aliases": []
+    },
+    {
+      "name": "长剑",
+      "category": "徒手/近战",
+      "skill": "近战武器",
+      "range": null,
+      "damage": "1D10",
+      "lethality": null,
+      "radius": null,
+      "ammo": null,
+      "armor_piercing": null,
+      "cost": "常规",
+      "restricted": false,
+      "special_training": false,
+      "aliases": []
+    },
+    {
+      "name": "双手剑",
+      "category": "徒手/近战",
+      "skill": "近战武器",
+      "range": null,
+      "damage": "1D12",
+      "lethality": null,
+      "radius": null,
+      "ammo": null,
+      "armor_piercing": null,
+      "cost": "常规",
+      "restricted": false,
+      "special_training": true,
+      "aliases": []
+    },
+    {
+      "name": "轻型手枪",
+      "category": "枪械",
+      "skill": "射击",
+      "range": "10m",
+      "damage": "1D8",
+      "lethality": null,
+      "radius": null,
+      "ammo": "7（转轮6）",
+      "armor_piercing": null,
+      "cost": "常规",
+      "restricted": false,
+      "special_training": false,
+      "aliases": []
+    },
+    {
+      "name": "中型手枪",
+      "category": "枪械",
+      "skill": "射击",
+      "range": "15m",
+      "damage": "1D10",
+      "lethality": null,
+      "radius": null,
+      "ammo": "15（转轮6）",
+      "armor_piercing": null,
+      "cost": "常规",
+      "restricted": false,
+      "special_training": false,
+      "aliases": []
+    },
+    {
+      "name": "重型手枪",
+      "category": "枪械",
+      "skill": "射击",
+      "range": "20m",
+      "damage": "1D12",
+      "lethality": null,
+      "radius": null,
+      "ammo": "10（转轮6）",
+      "armor_piercing": null,
+      "cost": "常规",
+      "restricted": false,
+      "special_training": false,
+      "aliases": []
+    },
+    {
+      "name": "霰弹枪（霰弹弹丸）",
+      "category": "枪械",
+      "skill": "射击",
+      "range": "75m",
+      "damage": "2D8",
+      "lethality": null,
+      "radius": null,
+      "ammo": "5",
+      "armor_piercing": null,
+      "cost": "常规",
+      "restricted": false,
+      "special_training": false,
+      "aliases": [],
+      "note": "基础距离以外伤害减半，且护甲对其有双倍效果"
+    },
+    {
+      "name": "霰弹枪（独头弹）",
+      "category": "枪械",
+      "skill": "射击",
+      "range": "75m",
+      "damage": "2D8",
+      "lethality": null,
+      "radius": null,
+      "ammo": "5",
+      "armor_piercing": null,
+      "cost": "常规",
+      "restricted": false,
+      "special_training": false,
+      "aliases": []
+    },
+    {
+      "name": "霰弹枪（非致命弹药）",
+      "category": "枪械",
+      "skill": "射击",
+      "range": "10m",
+      "damage": "1D6（击昏）",
+      "lethality": null,
+      "radius": null,
+      "ammo": "5",
+      "armor_piercing": null,
+      "cost": "常规",
+      "restricted": false,
+      "special_training": false,
+      "aliases": []
+    },
+    {
+      "name": "轻型步枪",
+      "category": "枪械",
+      "skill": "射击",
+      "range": "100m",
+      "damage": "1D12",
+      "lethality": "10%",
+      "radius": null,
+      "ammo": "10 或 30",
+      "armor_piercing": 3,
+      "cost": "常规",
+      "restricted": false,
+      "special_training": false,
+      "aliases": []
+    },
+    {
+      "name": "卡宾枪",
+      "category": "枪械",
+      "skill": "射击",
+      "range": "100m",
+      "damage": "1D12",
+      "lethality": "10%",
+      "radius": null,
+      "ammo": "10 或 30",
+      "armor_piercing": 3,
+      "cost": "常规",
+      "restricted": false,
+      "special_training": false,
+      "aliases": []
+    },
+    {
+      "name": "冲锋枪",
+      "category": "枪械",
+      "skill": "射击",
+      "range": "50m",
+      "damage": "1D10",
+      "lethality": "10%",
+      "radius": null,
+      "ammo": "30",
+      "armor_piercing": null,
+      "cost": "显著",
+      "restricted": false,
+      "special_training": false,
+      "aliases": [
+        "SMG"
+      ]
+    },
+    {
+      "name": "重型步枪",
+      "category": "枪械",
+      "skill": "射击",
+      "range": "150m",
+      "damage": "1D12+2",
+      "lethality": "10%",
+      "radius": null,
+      "ammo": "10 或 20",
+      "armor_piercing": 5,
+      "cost": "显著",
+      "restricted": false,
+      "special_training": false,
+      "aliases": []
+    },
+    {
+      "name": "超重型步枪",
+      "category": "枪械",
+      "skill": "射击",
+      "range": "250m",
+      "damage": null,
+      "lethality": "20%",
+      "radius": null,
+      "ammo": "10",
+      "armor_piercing": 5,
+      "cost": "重大",
+      "restricted": false,
+      "special_training": false,
+      "aliases": []
+    },
+    {
+      "name": "手榴弹",
+      "category": "重型武器",
+      "skill": "运动",
+      "range": "20m",
+      "damage": null,
+      "lethality": "15%",
+      "radius": "10m",
+      "ammo": null,
+      "armor_piercing": null,
+      "cost": "细微",
+      "restricted": true,
+      "special_training": false,
+      "aliases": []
+    },
+    {
+      "name": "火箭推进榴弹发射器",
+      "category": "重型武器",
+      "skill": "重型武器",
+      "range": "200m",
+      "damage": null,
+      "lethality": "30%",
+      "radius": "10m",
+      "ammo": "1",
+      "armor_piercing": 20,
+      "cost": "常规",
+      "restricted": true,
+      "special_training": false,
+      "aliases": [
+        "RPG"
+      ]
+    },
+    {
+      "name": "手持式喷火器",
+      "category": "重型武器",
+      "skill": "重型武器",
+      "range": "5m",
+      "damage": null,
+      "lethality": "10%",
+      "radius": "1m",
+      "ammo": "20",
+      "armor_piercing": null,
+      "cost": "显著",
+      "restricted": false,
+      "special_training": false,
+      "aliases": []
+    },
+    {
+      "name": "军用喷火器",
+      "category": "重型武器",
+      "skill": "重型武器",
+      "range": "10m",
+      "damage": null,
+      "lethality": "10%",
+      "radius": "2m",
+      "ammo": "5",
+      "armor_piercing": null,
+      "cost": "显著",
+      "restricted": true,
+      "special_training": false,
+      "aliases": []
+    },
+    {
+      "name": "通用机关枪",
+      "category": "重型武器",
+      "skill": "重型武器",
+      "range": "300m",
+      "damage": null,
+      "lethality": "15%",
+      "radius": "视射击模式",
+      "ammo": "100",
+      "armor_piercing": 3,
+      "cost": "重大",
+      "restricted": true,
+      "special_training": false,
+      "aliases": [
+        "GPMG"
+      ]
+    },
+    {
+      "name": "榴弹发射器",
+      "category": "重型武器",
+      "skill": "重型武器",
+      "range": "150m",
+      "damage": null,
+      "lethality": "15%",
+      "radius": "10m",
+      "ammo": "1（转轮6）",
+      "armor_piercing": null,
+      "cost": "重大",
+      "restricted": true,
+      "special_training": false,
+      "aliases": [
+        "GL"
+      ]
+    },
+    {
+      "name": "榴弹炮机关枪",
+      "category": "重型武器",
+      "skill": "重型武器",
+      "range": "300m",
+      "damage": null,
+      "lethality": "15%",
+      "radius": "10m",
+      "ammo": "30",
+      "armor_piercing": null,
+      "cost": "重大",
+      "restricted": true,
+      "special_training": false,
+      "aliases": [],
+      "note": "发射弹幕（5发榴弹）时致死等级 20%"
+    },
+    {
+      "name": "重型机关枪",
+      "category": "重型武器",
+      "skill": "重型武器",
+      "range": "400m",
+      "damage": null,
+      "lethality": "20%",
+      "radius": "视射击模式",
+      "ammo": "100",
+      "armor_piercing": 5,
+      "cost": "重大",
+      "restricted": true,
+      "special_training": false,
+      "aliases": [
+        "HMG"
+      ]
+    },
+    {
+      "name": "轻型机关枪",
+      "category": "重型武器",
+      "skill": "重型武器",
+      "range": "200m",
+      "damage": null,
+      "lethality": "10%",
+      "radius": "视射击模式",
+      "ammo": "100 或 200",
+      "armor_piercing": 3,
+      "cost": "重大",
+      "restricted": true,
+      "special_training": false,
+      "aliases": [
+        "LMG"
+      ]
+    },
+    {
+      "name": "自动火炮",
+      "category": "重型武器",
+      "skill": "重型武器",
+      "range": "400m",
+      "damage": null,
+      "lethality": "30%",
+      "radius": "3m",
+      "ammo": "100",
+      "armor_piercing": 5,
+      "cost": "极端",
+      "restricted": true,
+      "special_training": false,
+      "aliases": []
+    },
+    {
+      "name": "转轮机枪",
+      "category": "重型武器",
+      "skill": "重型武器",
+      "range": "300m",
+      "damage": null,
+      "lethality": "20%",
+      "radius": "3m（连续扫射）",
+      "ammo": "4000",
+      "armor_piercing": 5,
+      "cost": "极端",
+      "restricted": true,
+      "special_training": false,
+      "aliases": [
+        "机炮"
+      ]
+    },
+    {
+      "name": "机炮",
+      "category": "重型武器",
+      "skill": "重型武器",
+      "range": "300m",
+      "damage": null,
+      "lethality": "20%",
+      "radius": "3m（连续扫射）",
+      "ammo": "4000",
+      "armor_piercing": 5,
+      "cost": "极端",
+      "restricted": true,
+      "special_training": false,
+      "aliases": [
+        "转轮机枪"
+      ]
+    },
+    {
+      "name": "铵油炸药",
+      "category": "爆炸物/火炮",
+      "skill": "爆破",
+      "range": null,
+      "damage": null,
+      "lethality": "30%",
+      "radius": "20m",
+      "ammo": null,
+      "armor_piercing": null,
+      "cost": "细微",
+      "restricted": false,
+      "special_training": false,
+      "aliases": []
+    },
+    {
+      "name": "C4塑胶炸药包",
+      "category": "爆炸物/火炮",
+      "skill": "爆破",
+      "range": null,
+      "damage": null,
+      "lethality": "30%",
+      "radius": "2m",
+      "ammo": null,
+      "armor_piercing": null,
+      "cost": "细微",
+      "restricted": true,
+      "special_training": false,
+      "aliases": [
+        "C4"
+      ],
+      "note": "570 克"
+    },
+    {
+      "name": "简易爆炸装置",
+      "category": "爆炸物/火炮",
+      "skill": "爆破",
+      "range": null,
+      "damage": null,
+      "lethality": "15%",
+      "radius": "10m",
+      "ammo": null,
+      "armor_piercing": null,
+      "cost": "细微",
+      "restricted": false,
+      "special_training": false,
+      "aliases": [
+        "IED"
+      ]
+    },
+    {
+      "name": "大型简易爆炸装置",
+      "category": "爆炸物/火炮",
+      "skill": "爆破",
+      "range": null,
+      "damage": null,
+      "lethality": "60%",
+      "radius": "75m",
+      "ammo": null,
+      "armor_piercing": null,
+      "cost": "常规",
+      "restricted": false,
+      "special_training": false,
+      "aliases": []
+    },
+    {
+      "name": "重型反坦克地雷",
+      "category": "爆炸物/火炮",
+      "skill": "爆破",
+      "range": null,
+      "damage": null,
+      "lethality": "25%",
+      "radius": "10m",
+      "ammo": null,
+      "armor_piercing": 20,
+      "cost": "常规",
+      "restricted": true,
+      "special_training": false,
+      "aliases": []
+    },
+    {
+      "name": "通用炸弹",
+      "category": "爆炸物/火炮",
+      "skill": "炮术",
+      "range": "空投",
+      "damage": null,
+      "lethality": "70%",
+      "radius": "100m",
+      "ammo": null,
+      "armor_piercing": 10,
+      "cost": "显著",
+      "restricted": true,
+      "special_training": false,
+      "aliases": []
+    },
+    {
+      "name": "重型迫击炮",
+      "category": "爆炸物/火炮",
+      "skill": "炮术",
+      "range": "4km",
+      "damage": null,
+      "lethality": "35%",
+      "radius": "50m",
+      "ammo": null,
+      "armor_piercing": 5,
+      "cost": "重大",
+      "restricted": true,
+      "special_training": false,
+      "aliases": []
+    },
+    {
+      "name": "轻型迫击炮",
+      "category": "爆炸物/火炮",
+      "skill": "炮术",
+      "range": "2km",
+      "damage": null,
+      "lethality": "20%",
+      "radius": "25m",
+      "ammo": null,
+      "armor_piercing": null,
+      "cost": "重大",
+      "restricted": true,
+      "special_training": false,
+      "aliases": []
+    },
+    {
+      "name": "反坦克制导导弹",
+      "category": "爆炸物/火炮",
+      "skill": "炮术",
+      "range": "4km",
+      "damage": null,
+      "lethality": "45%",
+      "radius": "50m",
+      "ammo": null,
+      "armor_piercing": 25,
+      "cost": "极端",
+      "restricted": true,
+      "special_training": false,
+      "aliases": [
+        "ATGM"
+      ]
+    },
+    {
+      "name": "火炮",
+      "category": "爆炸物/火炮",
+      "skill": "炮术",
+      "range": "5km",
+      "damage": null,
+      "lethality": "50%",
+      "radius": "100m",
+      "ammo": null,
+      "armor_piercing": 10,
+      "cost": "极端",
+      "restricted": true,
+      "special_training": false,
+      "aliases": []
+    },
+    {
+      "name": "巡航导弹",
+      "category": "爆炸物/火炮",
+      "skill": "炮术",
+      "range": "100km",
+      "damage": null,
+      "lethality": "80%",
+      "radius": "150m",
+      "ammo": null,
+      "armor_piercing": 15,
+      "cost": "极端",
+      "restricted": true,
+      "special_training": true,
+      "aliases": []
+    },
+    {
+      "name": "胡椒喷雾钥匙扣",
+      "category": "特殊/非致命",
+      "skill": "敏捷×5",
+      "range": "1m",
+      "damage": null,
+      "effect": "目标 -20% 持续 1 小时",
+      "lethality": null,
+      "radius": null,
+      "ammo": null,
+      "armor_piercing": null,
+      "cost": "细微",
+      "restricted": false,
+      "special_training": false,
+      "aliases": []
+    },
+    {
+      "name": "胡椒喷雾罐",
+      "category": "特殊/非致命",
+      "skill": "敏捷×5",
+      "range": "3m",
+      "damage": null,
+      "effect": "目标 -20% 持续 1 小时",
+      "lethality": null,
+      "radius": null,
+      "ammo": null,
+      "armor_piercing": null,
+      "cost": "细微",
+      "restricted": false,
+      "special_training": false,
+      "aliases": []
+    },
+    {
+      "name": "投掷用催泪瓦斯手雷",
+      "category": "特殊/非致命",
+      "skill": "运动",
+      "range": "20m",
+      "damage": null,
+      "effect": "半径 10m，-40% 持续 1 小时",
+      "lethality": null,
+      "radius": "10m",
+      "ammo": null,
+      "armor_piercing": null,
+      "cost": "细微",
+      "restricted": false,
+      "special_training": false,
+      "aliases": []
+    },
+    {
+      "name": "发射用催泪瓦斯爆弹",
+      "category": "特殊/非致命",
+      "skill": "重型武器",
+      "range": "50m",
+      "damage": null,
+      "effect": "半径 10m，-40% 持续 1 小时",
+      "lethality": null,
+      "radius": "10m",
+      "ammo": null,
+      "armor_piercing": null,
+      "cost": "细微",
+      "restricted": true,
+      "special_training": false,
+      "aliases": []
+    },
+    {
+      "name": "投掷用闪光弹",
+      "category": "特殊/非致命",
+      "skill": "运动",
+      "range": "20m",
+      "damage": null,
+      "effect": "半径 10m，-40%",
+      "lethality": null,
+      "radius": "10m",
+      "ammo": null,
+      "armor_piercing": null,
+      "cost": "细微",
+      "restricted": true,
+      "special_training": true,
+      "aliases": []
+    },
+    {
+      "name": "发射用闪光弹",
+      "category": "特殊/非致命",
+      "skill": "重型武器",
+      "range": "50m",
+      "damage": null,
+      "effect": "半径 10m，-40%",
+      "lethality": null,
+      "radius": "10m",
+      "ammo": null,
+      "armor_piercing": null,
+      "cost": "细微",
+      "restricted": true,
+      "special_training": false,
+      "aliases": []
+    },
+    {
+      "name": "电击枪",
+      "category": "特殊/非致命",
+      "skill": "敏捷×5",
+      "range": "1m",
+      "damage": null,
+      "effect": "-20% 持续 1D20 轮",
+      "lethality": null,
+      "radius": null,
+      "ammo": null,
+      "armor_piercing": null,
+      "cost": "细微",
+      "restricted": false,
+      "special_training": false,
+      "aliases": []
+    },
+    {
+      "name": "电棍",
+      "category": "特殊/非致命",
+      "skill": "敏捷×5",
+      "range": "1m",
+      "damage": null,
+      "effect": "-20% 持续 1D20 轮",
+      "lethality": null,
+      "radius": null,
+      "ammo": null,
+      "armor_piercing": null,
+      "cost": "细微",
+      "restricted": false,
+      "special_training": false,
+      "aliases": []
+    },
+    {
+      "name": "投射式电击枪",
+      "category": "特殊/非致命",
+      "skill": "射击",
+      "range": "4m",
+      "damage": null,
+      "effect": "-20% 持续 1D20 轮",
+      "lethality": null,
+      "radius": null,
+      "ammo": "4",
+      "armor_piercing": null,
+      "cost": "常规",
+      "restricted": false,
+      "special_training": true,
+      "aliases": []
+    }
+  ],
+  "traumas": [
+    {
+      "name": "极端暴力",
+      "effects": {
+        "神秘学": 10,
+        "san": -5,
+        "cha": -3,
+        "bonds": -3,
+        "adaptation": "适应暴力行为"
+      }
+    },
+    {
+      "name": "关押或入狱",
+      "effects": {
+        "神秘学": 10,
+        "san": -5,
+        "pow": -3,
+        "pow_note": "不影响理智",
+        "adaptation": "适应无助感"
+      }
+    },
+    {
+      "name": "艰苦经历",
+      "effects": {
+        "神秘学": 10,
+        "five_skills": 10,
+        "five_skills_note": "任选五个技能（非自然知识除外）各 +10%（最高 90%）",
+        "san": -5,
+        "remove_bond": 1
+      }
+    },
+    {
+      "name": "人类不应知道之事",
+      "effects": {
+        "非自然知识": 10,
+        "神秘学": 20,
+        "san": "-POW",
+        "san_note": "理智减意志",
+        "mental_disorder": "罹患一项由非自然引起的精神疾病",
+        "bp_reset": "崩溃点重置为新理智-意志"
+      }
+    }
+  ],
+  "cost_categories": [
+    {
+      "name": "细微开销",
+      "range": "≤$150",
+      "desc": "日常开销，默认拥有"
+    },
+    {
+      "name": "常规开销",
+      "range": "$200–$800",
+      "desc": "手枪/步枪、当日机票、短租"
+    },
+    {
+      "name": "显著开销",
+      "range": "$1000–$5000",
+      "desc": "带夜视瞄准镜的精良步枪、二手车"
+    },
+    {
+      "name": "重大开销",
+      "range": "$6000–$30000",
+      "desc": "重武器、专业仿品"
+    },
+    {
+      "name": "极端开销",
+      "range": "$36000+",
+      "desc": "仅富豪或黑色预算"
+    }
+  ]
+}

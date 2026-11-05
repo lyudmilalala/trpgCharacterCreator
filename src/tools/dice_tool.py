@@ -1,102 +1,42 @@
-"""骰子工具：真实随机掷骰（铁律③）。
+"""骰子工具 —— 复用权威 assets/dice.py 的真实随机逻辑。
 
-支持：
-- 关键字 "attributes"：一次掷出 6 项基础属性（STR/CON/DEX/INT/POW/CHA），每项 4D6 去最低取和。
-- 通用 NdM 表达式：如 "2d6"、"1d100"、"3d6+2"、"4d6dl"(drop lowest)。
-- 多个表达式可用英文逗号分隔，逐个掷出并返回结果。
-
-使用 secrets.SystemRandom 基于操作系统熵源，保证结果真实随机，不依赖、也不接受任何预设/编造值。
+关键约束：所有结果来自 dice.py 的 `random.SystemRandom`（加密级熵源），
+严禁模型编造掷骰结果。每次调用都返回真实随机明细供玩家核对。
 """
 from __future__ import annotations
 
 import json
-import random
-import re
-from typing import List, Optional
 
 from langchain.tools import tool
 
-_rng = random.SystemRandom()
+from tools.authoritative import load_dice
 
-_ATTR_ORDER = ["STR", "CON", "DEX", "INT", "POW", "CHA"]
+_dice = load_dice()
 
-# NdM[算子][修饰]；算子: dl(去最低) / dh(去最高) / kh(保最高) / kl(保最低)
-_DICE_RE = re.compile(
-    r"^(?P<n>\d{1,2})d(?P<m>\d{1,4})(?P<op>dl|dh|kh|kl)?(?P<mod>[+-]\d{1,3})?$",
-    re.IGNORECASE,
-)
-
-
-def _roll_one_die(sides: int) -> int:
-    return _rng.randint(1, sides)
-
-
-def _roll_group(n: int, sides: int, op: Optional[str]) -> dict:
-    """掷 n 个 dSides，按算子处理，返回 rolls / kept / dropped / total。"""
-    rolls = [_roll_one_die(sides) for _ in range(n)]
-    kept = list(rolls)
-    dropped: List[int] = []
-    if op:
-        norm = op.lower()
-        if norm in ("dl", "kh"):  # 去最低 / 保最高 → 丢掉最小的一个
-            idx = min(range(len(kept)), key=lambda i: kept[i])
-        elif norm in ("dh", "kl"):  # 去最高 / 保最低 → 丢掉最大的一个
-            idx = max(range(len(kept)), key=lambda i: kept[i])
-        else:
-            idx = None
-        if idx is not None and len(kept) > 1:
-            dropped.append(kept.pop(idx))
-    total = sum(kept)
-    return {"rolls": rolls, "kept": kept, "dropped": dropped, "total": total}
-
-
-def _parse_single(expr: str) -> dict:
-    m = _DICE_RE.match(expr.strip())
-    if not m:
-        raise ValueError(
-            f"无法识别的掷骰表达式：{expr!r}。合法形式示例：2d6、1d100、3d6+2、4d6dl。"
-        )
-    n = int(m.group("n"))
-    sides = int(m.group("m"))
-    if n < 1 or n > 100:
-        raise ValueError(f"骰子数量需在 1..100 之间：{expr!r}")
-    if sides < 2 or sides > 1000:
-        raise ValueError(f"骰子面数需在 2..1000 之间：{expr!r}")
-    op = m.group("op")
-    mod = int(m.group("mod")) if m.group("mod") else 0
-    res = _roll_group(n, sides, op)
-    res["expr"] = expr.strip()
-    res["modifier"] = mod
-    res["total"] = res["total"] + mod
-    return res
+# 属性掷骰的关键词别名 → 统一触发 4D6 去最低 ×6
+_ATTR_ALIASES = {"attributes", "属性", "4d6去最低", "4d6dl", "4d6 drop lowest", "4d6"}
+# D100 别名
+_D100_ALIASES = {"d100", "1d100", "百分骰", "d%", "dpercent"}
 
 
 @tool
 def roll(expr: str) -> str:
-    """真实随机掷骰（铁律③/铁律③禁止编造骰点）。
+    """真实随机掷骰（复用权威 dice.py，加密级熵源 SystemRandom，绝不编造结果）。
 
-    Args:
-        expr: 掷骰表达式。可用值：
-            - "attributes"：\u4e00次掷出 6 项基础属性 STR/CON/DEX/INT/POW/CHA，每项 4D6 去最低取和（结果即 3..18 的属性值）。
-            - 通用 NdM：如 "2d6"、"1d100"、"3d6+2"、"4d6dl"（dl=去最低，dh=去最高，kh=保最高，kl=保最低）。
-            - 多个表达式用英文逗号分隔，如 "2d6, 1d100"。
+    支持的输入：
+    - "attributes" / "属性" / "4d6去最低"：掷六次 4D6 去最低，得到 6 个属性的原始值（未分配），
+      并附每次掷骰明细供玩家核对。六个值由玩家/规则按需分配到力量/敏捷/体质/智力/意志/魅力。
+    - "d100" / "1d100"：D100 检定，返回 1–100。
+    - 任意 "NdM"（如 "3d6"、"2d10"、"4d6"）：通用掷骰，返回各骰明细与总和。
 
-    Returns:
-        JSON 字符串：{'results': [...], 'attribute_rolls': {STR:.., ...}（当按 attributes）。每个结果含 expr/rolls/kept/dropped/total。
+    参数 expr: 骰子表达式或关键词。
     """
-    raw = (expr or "").strip()
-    out: dict = {"results": [], "attribute_rolls": {}}
-    if raw.lower() == "attributes":
-        for attr in _ATTR_ORDER:
-            res = _roll_group(4, 6, "dl")
-            out["results"].append(
-                {"expr": f"{attr}: 4d6dl", "attribute": attr, **{k: res[k] for k in ("rolls", "kept", "dropped", "total")}}
-            )
-            out["attribute_rolls"][attr] = res["total"]
-        return json.dumps(out, ensure_ascii=False)
-    parts = [p.strip() for p in raw.split(",") if p.strip()]
-    if not parts:
-        raise ValueError("掷骰表达式不能为空。例如：attributes、2d6、1d100。")
-    for p in parts:
-        out["results"].append(_parse_single(p))
-    return json.dumps(out, ensure_ascii=False)
+    e = (expr or "").strip()
+    try:
+        if e.lower() in _ATTR_ALIASES:
+            return json.dumps(_dice.generate_attributes("roll"), ensure_ascii=False)
+        if e.lower().replace(" ", "") in {"d100", "1d100"} or e.lower() in _D100_ALIASES:
+            return json.dumps(_dice.d100(), ensure_ascii=False)
+        return json.dumps(_dice.roll(e), ensure_ascii=False)
+    except Exception as ex:  # noqa: BLE001 —— 把可读错误返回给 Agent，不阻断
+        return json.dumps({"error": f"骰子表达式无法解析或非法: {ex}"}, ensure_ascii=False)

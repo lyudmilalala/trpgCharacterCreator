@@ -1,0 +1,113 @@
+{
+  "meta": {
+    "draft_version": 1,
+    "ruleset": "delta-green",
+    "game": "Delta Green",
+    "note": "空草稿模板。字段与「角色卡字段清单.md」一一对应。生成助手对话中逐步填充本文件，再用 validate_sheet.py 检查完成度。",
+    "updated_at": null
+  },
+  "identity": {
+    "name": null,
+    "alias": null,
+    "profession": null,
+    "rank": null,
+    "employer": null,
+    "nationality": null,
+    "gender": null,
+    "age": null,
+    "birthday": null,
+    "education": null,
+    "case_officer": null,
+    "agent_signature": null
+  },
+  "attributes": {
+    "method": null,
+    "STR": null,
+    "CON": null,
+    "DEX": null,
+    "INT": null,
+    "POW": null,
+    "CHA": null
+  },
+  "derived": {
+    "hp": null,
+    "wp": null,
+    "san": null,
+    "bp": null,
+    "san_max": null,
+    "bond_value": null
+  },
+  "skills": {
+    "会计学": null,
+    "警觉": null,
+    "人类学": null,
+    "考古学": null,
+    "艺术": null,
+    "炮术": null,
+    "运动": null,
+    "行政": null,
+    "计算机科学": null,
+    "工艺": null,
+    "犯罪学": null,
+    "爆破": null,
+    "乔装": null,
+    "闪避": null,
+    "机动车驾驶": null,
+    "射击": null,
+    "急救": null,
+    "外语": null,
+    "法证学": null,
+    "重型机械": null,
+    "重型武器": null,
+    "历史": null,
+    "法律": null,
+    "医学": null,
+    "近战武器": null,
+    "军事科学": null,
+    "导航": null,
+    "神秘学": null,
+    "说服": null,
+    "药学": null,
+    "特种载具": null,
+    "精神治疗": null,
+    "骑术": null,
+    "科学": null,
+    "搜寻": null,
+    "信号情报": null,
+    "潜藏": null,
+    "手术": null,
+    "生存": null,
+    "游泳": null,
+    "徒手搏斗": null,
+    "非自然知识": null,
+    "人源情报": null,
+    "specializations": {},
+    "custom": []
+  },
+  "profession": {
+    "default_choices": [],
+    "optional_skills": [],
+    "extra_points": []
+  },
+  "bonds": [],
+  "motivation_trauma": {
+    "motivations": [],
+    "trauma": null
+  },
+  "equipment": {
+    "armor": null,
+    "weapons": [],
+    "gear_other": null
+  },
+  "background": {
+    "personal_notes": null,
+    "appearance": null,
+    "family_impact": null,
+    "special_training": null,
+    "recruitment": null
+  },
+  "dynamic": {
+    "wounds": null,
+    "mental_disorder": null
+  }
+}
