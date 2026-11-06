@@ -4,8 +4,10 @@
 
 职责：
 1. 属性掷骰：4D6 去掉最低 ×6（或购点 72 点，由调用方分配）。
-2. 通用掷骰：NdM 求和、4D6 去最低、D100，返回每次掷骰明细供玩家核对。
-3. 作为「扣子机器人」骰子插件/工具的后端逻辑参考实现。
+2. 预设骰型：d4（四面）、d6（六面）、d10（十面）、d20（二十面）。
+3. 百分骰 D100：两个十面骰组合——一个十位一个个位（00+0 记为 100）。
+4. 通用掷骰：NdM 求和、4D6 去最低，返回每次掷骰明细供玩家核对。
+5. 作为「扣子机器人」骰子插件/工具的后端逻辑参考实现。
 
 关键约束：所有结果来自 `random.SystemRandom`（加密级熵源），
 严禁用模型编造掷骰结果。
@@ -93,10 +95,42 @@ def generate_attributes(method="roll"):
     raise ValueError("购点方式由调用方分配 72 点，不使用本函数生成")
 
 
+# 预设骰型：四面/六面/十面/二十面
+DICE_SIDES = {"d4": 4, "d6": 6, "d10": 10, "d20": 20}
+
+
+def roll_preset(name, count=1):
+    """掷 count 个预设骰型。
+
+    name ∈ d4/d6/d10/d20。返回 dict：expr、dice(各骰明细)、sum。
+    """
+    key = (name or "").strip().lower()
+    if key not in DICE_SIDES:
+        raise ValueError(f"未知预设骰型: {name!r}，支持 d4/d6/d10/d20；百分骰请用 d100()")
+    if count < 1:
+        raise ValueError("骰子数量必须为正")
+    sides = DICE_SIDES[key]
+    dice, total = roll_dice(count, sides)
+    return {"expr": f"{count}{key}", "dice": dice, "sum": total}
+
+
 def d100():
-    """D100 检定。返回 1–100。"""
-    dice, total = roll_dice(1, 100)
-    return {"result": total, "detail": dice[0]}
+    """百分骰（D100）：两个十面骰组合，一个作十位、一个作个位。
+
+    十位骰面 0–9 表示 00/10/…/90，个位骰面 0–9 表示 0–9；
+    组合值 = 十位×10 + 个位，其中 00+0 按规则记为 100。返回 1–100。
+    """
+    tens = rng.randint(0, 9)
+    units = rng.randint(0, 9)
+    value = tens * 10 + units
+    if value == 0:
+        value = 100
+    return {
+        "result": value,
+        "tens": tens,
+        "units": units,
+        "detail": f"十位骰[{tens}] + 个位骰[{units}] -> {value}",
+    }
 
 
 if __name__ == "__main__":
@@ -110,4 +144,12 @@ if __name__ == "__main__":
     print("== 通用掷骰 ==")
     print("  3d6 :", roll("3d6"))
     print("  2d10:", roll("2d10"))
-    print("  d100:", d100())
+    print("== 预设骰型 ==")
+    print("  d4 :", roll_preset("d4"))
+    print("  2d6:", roll_preset("d6", 2))
+    print("  d10:", roll_preset("d10"))
+    print("  d20:", roll_preset("d20"))
+
+    print("== 百分骰（双十面组合）==")
+    for _ in range(3):
+        print("  d100:", d100())
