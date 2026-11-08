@@ -1,14 +1,17 @@
-"""权威数据资产加载器。
+"""权威数据资产加载器（多规则感知）。
 
-统一从 assets/ 加载本次挂载的权威文件，供骰子/校验/导出工具复用：
-- dice.py            → 骰子逻辑（真实随机）
-- validate_sheet.py  → 校验逻辑（多规则版：meta.ruleset → 注册表 → 动态加载数据包）
-- 可选项清单.json     → 单一事实来源
-- 规则注册表.json     → 多规则入口
-- 角色卡草稿.json     → 草稿模板
-- character-sheet.html → 角色卡版式（导出渲染基底）
+目录结构（每个规则一个文件夹，脚本与数据带规则名，避免多规则互相污染）：
+    assets/
+      规则注册表.json         全局多规则入口（唯一，位于根）
+      系统提示词.md           全局智能体人设（唯一，位于根）
+      delta_green/            delta-green 规则包（规则文件夹）
+        delta_green_dice.py              骰子逻辑（真实随机，规则名前缀）
+        delta_green_validator_sheet.py   校验逻辑（规则名前缀）
+        可选项清单.json                  单一事实来源（规则数据）
+        角色卡字段清单.md / 规则说明 / 角色卡草稿.json / character-sheet.html
 
-任何规则数据都不得在工具内硬编码，必须取自这些权威资产。
+工具通过「草稿 meta.ruleset → 本地注册表 → 查规则文件夹」动态解析数据包，
+任何规则数据都不在工具内硬编码，必须取自规则文件夹内的权威资产。
 """
 from __future__ import annotations
 
@@ -18,10 +21,20 @@ import os
 from typing import Any, Dict
 
 _ASSET_DIR = os.path.join(os.getenv("COZE_WORKSPACE_PATH", "/workspace/projects"), "assets")
+_DEFAULT_RULESET = "delta-green"
 
 
-def _load_module(filename: str, module_name: str):
-    path = os.path.join(_ASSET_DIR, filename)
+def rule_folder(ruleset_id: str) -> str:
+    """规则 id → 规则文件夹名（delta-green → delta_green）。"""
+    return ruleset_id.replace("-", "_").replace(" ", "_")
+
+
+def _rule_dir(ruleset_id: str) -> str:
+    return os.path.join(_ASSET_DIR, rule_folder(ruleset_id))
+
+
+def _load_module(ruleset_id: str, filename: str, module_name: str):
+    path = os.path.join(_rule_dir(ruleset_id), filename)
     spec = importlib.util.spec_from_file_location(module_name, path)
     if spec is None or spec.loader is None:
         raise ImportError(f"无法加载权威模块：{path}")
@@ -33,41 +46,75 @@ def _load_module(filename: str, module_name: str):
 _MODULE_CACHE: Dict[str, Any] = {}
 
 
-def load_dice() -> Any:
-    """权威骰子模块（assets/dice.py）。"""
-    if "dice" not in _MODULE_CACHE:
-        _MODULE_CACHE["dice"] = _load_module("dice.py", "auth_dice")
-    return _MODULE_CACHE["dice"]
+def _registry_entry(ruleset_id: str) -> Dict[str, Any]:
+    reg = load_registry()
+    entry = next((r for r in reg["rulesets"] if r["id"] == ruleset_id), None)
+    if entry is None:
+        raise ValueError(f"规则系统「{ruleset_id}」未登记于规则注册表")
+    return entry
 
 
-def load_validator() -> Any:
-    """权威校验模块（assets/validate_sheet.py）。"""
-    if "validate" not in _MODULE_CACHE:
-        _MODULE_CACHE["validate"] = _load_module("validate_sheet.py", "auth_validate")
-    return _MODULE_CACHE["validate"]
+def _module_key(tag: str, ruleset_id: str) -> str:
+    return f"{tag}#{ruleset_id}"
 
 
-def _load_json(name: str) -> Dict[str, Any]:
-    with open(os.path.join(_ASSET_DIR, name), "r", encoding="utf-8") as f:
+def load_dice(ruleset_id: str = _DEFAULT_RULESET) -> Any:
+    """权威骰子模块（assets/<rule>/delta_green_dice.py）。"""
+    key = _module_key("dice", ruleset_id)
+    if key not in _MODULE_CACHE:
+        _MODULE_CACHE[key] = _load_module(
+            ruleset_id, f"{rule_folder(ruleset_id)}_dice.py", f"auth_dice_{rule_folder(ruleset_id)}"
+        )
+    return _MODULE_CACHE[key]
+
+
+def load_validator(ruleset_id: str = _DEFAULT_RULESET) -> Any:
+    """权威校验模块（assets/<rule>/delta_green_validator_sheet.py）。"""
+    key = _module_key("validator", ruleset_id)
+    if key not in _MODULE_CACHE:
+        _MODULE_CACHE[key] = _load_module(
+            ruleset_id,
+            f"{rule_folder(ruleset_id)}_validator_sheet.py",
+            f"auth_validate_{rule_folder(ruleset_id)}",
+        )
+    return _MODULE_CACHE[key]
+
+
+def _str(entry: Dict[str, Any], key: str) -> str:
+    v = entry.get(key, "")
+    return v if isinstance(v, str) else ""
+
+
+def _load_json_from_rule(ruleset_id: str, filename: str) -> Dict[str, Any]:
+    with open(os.path.join(_rule_dir(ruleset_id), filename), "r", encoding="utf-8") as f:
         return json.load(f)
 
 
-def load_options() -> Dict[str, Any]:
-    """可选项清单（单一事实来源）。"""
-    return _load_json("可选项清单.json")
+def load_options(ruleset_id: str = _DEFAULT_RULESET) -> Dict[str, Any]:
+    """可选项清单（单一事实来源），取自规则文件夹。"""
+    entry = _registry_entry(ruleset_id)
+    return _load_json_from_rule(ruleset_id, _str(entry, "options"))
 
 
 def load_registry() -> Dict[str, Any]:
-    """多规则注册表。"""
-    return _load_json("规则注册表.json")
+    """多规则注册表（全局唯一，位于 assets 根）。"""
+    with open(os.path.join(_ASSET_DIR, "规则注册表.json"), "r", encoding="utf-8") as f:
+        return json.load(f)
 
 
-def load_draft_template() -> Dict[str, Any]:
-    """草稿模板。"""
-    return _load_json("角色卡草稿.json")
+def load_draft_template(ruleset_id: str = _DEFAULT_RULESET) -> Dict[str, Any]:
+    """草稿模板，取自规则文件夹。"""
+    entry = _registry_entry(ruleset_id)
+    return _load_json_from_rule(ruleset_id, _str(entry, "draft_template"))
 
 
-def read_card_html() -> str:
+def read_card_html(ruleset_id: str = _DEFAULT_RULESET) -> str:
     """读取权威角色卡 HTML 版式（character-sheet.html，原样返回）。"""
-    with open(os.path.join(_ASSET_DIR, "character-sheet.html"), "r", encoding="utf-8") as f:
+    with open(os.path.join(_rule_dir(ruleset_id), "character-sheet.html"), "r", encoding="utf-8") as f:
+        return f.read()
+
+
+def read_system_prompt() -> str:
+    """全局智能体人设（系统提示词.md 全文）。"""
+    with open(os.path.join(_ASSET_DIR, "系统提示词.md"), "r", encoding="utf-8") as f:
         return f.read()

@@ -21,7 +21,13 @@ import re
 import sys
 
 _DIR = os.path.dirname(os.path.abspath(__file__))
-_REGISTRY_PATH = os.path.join(_DIR, "规则注册表.json")
+# 多规则架构：全局规则注册表位于 assets 根（本规则目录的上级）；
+# 依次回退查找【本规则目录 → assets 根】，确保注册表仅维护一份全局入口。
+_REG_PATH_CANDIDATES = [
+    os.path.join(_DIR, "规则注册表.json"),
+    os.path.join(os.path.dirname(_DIR), "规则注册表.json"),
+]
+_REGISTRY_PATH = next((p for p in _REG_PATH_CANDIDATES if os.path.exists(p)), _REG_PATH_CANDIDATES[0])
 with open(_REGISTRY_PATH, "r", encoding="utf-8") as _f:
     REGISTRY = json.load(_f)
 
