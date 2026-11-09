@@ -13,6 +13,7 @@ from storage.memory.memory_saver import get_memory_saver
 from tools.dice_tool import roll
 from tools.export_sheet_tool import export_sheet
 from tools.validate_sheet_tool import validate_sheet
+from tools.options_tool import list_options
 
 LLM_CONFIG = "config/agent_llm_config.json"
 
@@ -67,7 +68,7 @@ def build_agent(ctx=None):
     return create_agent(
         model=llm,
         system_prompt=persona,
-        tools=[roll, validate_sheet, export_sheet],
+        tools=[roll, list_options, validate_sheet, export_sheet],
         checkpointer=get_memory_saver(),
         state_schema=AgentState,
     )

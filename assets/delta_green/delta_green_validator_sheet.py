@@ -121,7 +121,12 @@ def validate(d):
     if not prof:
         missing.append("职业未选择")
     elif prof not in PROFESSIONS:
-        warn.append(f"职业「{prof}」不在规定 {len(PROFESSIONS)} 职业表；若为自建新职业请确认符合规则「创建新职业」一节")
+        # 铁律：职业须严格取自权威可选项清单；清单外一律视为自创，默认禁止通过。
+        # 仅当草稿显式声明 identity.self_created=true（符合规则「创建新职业」章节）时才放行为自建。
+        if (idn.get("self_created") or "").strip().lower() in ("true", "1", "yes", "是"):
+            warn.append(f"职业「{prof}」不在 {len(PROFESSIONS)} 职业表中，但已显式声明为自建新职业（见规则「创建新职业」一节）")
+        else:
+            invalid.append(f"职业「{prof}」不在权威可选项清单（共 {len(PROFESSIONS)} 个职业）内，属自创，禁止通过")
 
     # ---- 基础属性 ----
     attrs = d.get("attributes", {})
