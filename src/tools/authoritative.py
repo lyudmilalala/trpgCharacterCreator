@@ -1,17 +1,21 @@
 """权威数据资产加载器（多规则感知）。
 
-目录结构（每个规则一个文件夹，脚本与数据带规则名，避免多规则互相污染）：
+目录结构：
     assets/
-      规则注册表.json         全局多规则入口（唯一，位于根）
-      系统提示词.md           全局智能体人设（唯一，位于根）
+      规则注册表.json          全局多规则入口（唯一，位于根）
+      系统提示词.md            全局智能体人设（唯一，位于根）
+      dice.py                 通用骰子（所有规则共用 d4/d6/d10/d20/d100/NdM/4D6去最低）
       delta_green/            delta-green 规则包（规则文件夹）
-        delta_green_dice.py              骰子逻辑（真实随机，规则名前缀）
         delta_green_validator_sheet.py   校验逻辑（规则名前缀）
         可选项清单.json                  单一事实来源（规则数据）
         角色卡字段清单.md / 规则说明 / 角色卡草稿.json / character-sheet.html
 
-工具通过「草稿 meta.ruleset → 本地注册表 → 查规则文件夹」动态解析数据包，
-任何规则数据都不在工具内硬编码，必须取自规则文件夹内的权威资产。
+说明：
+- 骰子是**通用**能力，所有规则共用同一套固定骰型，故置于全局共享层（assets/dice.py），
+  不归入任何单一规则文件夹。
+- 校验逻辑与规则数据按规则分目录隔离（规则文件夹 + 规则名前缀），避免多规则互相污染。
+- 工具通过「草稿 meta.ruleset → 本地注册表 → 查规则文件夹」动态解析数据包，
+  任何规则数据都不在工具内硬编码，必须取自权威资产。
 """
 from __future__ import annotations
 
@@ -58,13 +62,22 @@ def _module_key(tag: str, ruleset_id: str) -> str:
     return f"{tag}#{ruleset_id}"
 
 
+def _load_shared_module(filename: str, module_name: str):
+    """从全局共享层（assets 根）加载模块（如通用骰子 dice.py）。"""
+    path = os.path.join(_ASSET_DIR, filename)
+    spec = importlib.util.spec_from_file_location(module_name, path)
+    if spec is None or spec.loader is None:
+        raise ImportError(f"无法加载权威模块：{path}")
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
 def load_dice(ruleset_id: str = _DEFAULT_RULESET) -> Any:
-    """权威骰子模块（assets/<rule>/delta_green_dice.py）。"""
-    key = _module_key("dice", ruleset_id)
+    """权威**通用**骰子模块（全局共享 assets/dice.py，所有规则共用同一套骰型）。"""
+    key = "dice#shared"
     if key not in _MODULE_CACHE:
-        _MODULE_CACHE[key] = _load_module(
-            ruleset_id, f"{rule_folder(ruleset_id)}_dice.py", f"auth_dice_{rule_folder(ruleset_id)}"
-        )
+        _MODULE_CACHE[key] = _load_shared_module("dice.py", "auth_dice_shared")
     return _MODULE_CACHE[key]
 
 
