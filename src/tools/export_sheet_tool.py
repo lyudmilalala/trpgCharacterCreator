@@ -1,22 +1,30 @@
-"""角色卡导出工具。
+"""角色卡导出工具 —— 输出预填可编辑的 XLSX 人物卡。
 
-仅在 validate_sheet（权威 assets/validate_sheet.py）判定 can_export=true 时允许导出：
-1. 用权威校验做最终门禁（can_export=false 时明确拒绝，绝不导出）；
-2. 以权威 assets/character-sheet.html 为版式基底，注入草稿数据生成填充好的互动网页角色卡；
-3. 写入 /tmp → 上传对象存储 → 返回可下载的签名 URL。
+流程与铁律：
+1. 仅当权威校验（assets/delta_green/delta_green_validator_sheet.py）判定 can_export=true 才允许导出；
+2. 用 openpyxl 生成「绿色三角洲-半自动人物卡 v0.4.6.xlsx」，单 sheet「人物卡」，字段全部预填且可编辑；
+   若草稿 identity.avatar 含图片（data URI），裁切后作为头像内嵌；
+3. 写入 /tmp → 上传对象存储 → 返回可下载的签名 URL（落盘可编辑，可离线继续改）。
 
-导出门禁与版式均严格取自权威资产，不写死任何规则数据。
+不 mock、不伪造；武器/职业等仅呈现草稿（草稿本身已通过权威校验与可选项门禁）。
 """
 from __future__ import annotations
 
+import base64
+import io
 import json
 import os
 import re
 import tempfile
 
 from langchain.tools import tool
+from openpyxl import Workbook
+from openpyxl.styles import Alignment, Border, Font, PatternFill, Side
+from openpyxl.utils import get_column_letter
 
-from tools.authoritative import load_options, load_validator, read_card_html
+from tools.authoritative import load_options, load_validator
+
+SHEET_TITLE = "绿色三角洲-半自动人物卡 v0.4.6"
 
 
 def _safe_filename(name: str) -> str:
@@ -24,165 +32,249 @@ def _safe_filename(name: str) -> str:
     return f"deltagreen_character_{stem[:48]}"
 
 
-def _weapon_defs(options: dict) -> dict:
-    """把可选项清单的武器表映射为 {名称或别名: 展示定义}，供网页角色卡渲染武器行。"""
-    defs: dict = {}
+# ---------- 样式 ----------
+_TITLE_FILL = PatternFill("solid", fgColor="1F3864")
+_SEC_FILL = PatternFill("solid", fgColor="2E5395")
+_LABEL_FILL = PatternFill("solid", fgColor="D6E4F0")
+_WHITE_F = Font(color="FFFFFF", bold=True, size=11)
+_BOLD_F = Font(bold=True, size=10)
+_BASE_F = Font(size=10)
+_THIN = Side(style="thin", color="9DB6D2")
+_BORDER = Border(left=_THIN, right=_THIN, top=_THIN, bottom=_THIN)
+_CTR = Alignment(horizontal="center", vertical="center")
+_WRAP = Alignment(vertical="top", wrap_text=True)
+
+
+def _cell(ws, row, col, value, font=None, fill=None, align=None, border=True):
+    c = ws.cell(row=row, column=col, value=value)
+    c.font = font or _BASE_F
+    if fill:
+        c.fill = fill
+    if align:
+        c.alignment = align
+    if border:
+        c.border = _BORDER
+    return c
+
+
+def _title(ws, row, text, ncols):
+    ws.merge_cells(start_row=row, start_column=1, end_row=row, end_column=ncols)
+    _cell(ws, row, 1, text, font=_WHITE_F, fill=_TITLE_FILL, align=_CTR)
+
+
+def _section(ws, row, text, ncols):
+    ws.merge_cells(start_row=row, start_column=1, end_row=row, end_column=ncols)
+    _cell(ws, row, 1, text, font=_WHITE_F, fill=_SEC_FILL, align=_CTR)
+    ws.row_dimensions[row].height = 20
+
+
+def _kv(ws, row, label, value, c0=1, align=None):
+    _cell(ws, row, c0, label, font=_BOLD_F, fill=_LABEL_FILL)
+    _cell(ws, row, c0 + 1, value, align=align or _WRAP)
+
+
+def _attrs_block(ws, row, draft, O):
+    attrs = draft.get("attributes", {})
+    method = (attrs.get("method") or "").strip()
+    ATTR_CN = O.get("ATTR_CN", {})
+    nrow = row
+    for i, key in enumerate(O["ATTRS"]):
+        _cell(ws, nrow, 1, f"{ATTR_CN.get(key, key)}({key})", font=_BOLD_F, fill=_LABEL_FILL)
+        _cell(ws, nrow, 2, attrs.get(key, ""), align=_CTR)
+        nrow += 1
+    return nrow
+
+
+def _skill_rows(ws, row, draft, O):
+    skills = draft.get("skills", {})
+    SKILLS = O.get("SKILLS", [])
+    nrow = row
+    for sk in SKILLS:
+        _cell(ws, nrow, 1, sk, font=_BASE_F)
+        _cell(ws, nrow, 2, skills.get(sk, ""), align=_CTR)
+        nrow += 1
+    return nrow
+
+
+def _weapon_lines(draft, options) -> list:
+    by_name = {}
     for w in options.get("weapons", []):
-        note_parts = []
-        if w.get("restricted"):
-            note_parts.append("受限")
-        if w.get("special_training"):
-            note_parts.append("需特训")
-        if w.get("note"):
-            note_parts.append(w["note"])
-        d = {
-            "name": w.get("name", ""),
-            "skill": w.get("skill") or "—",
-            "range": w.get("range") or "—",
-            "damage": w.get("damage") or "—",
-            "ap": w.get("armor_piercing") or "—",
-            "leth": w.get("lethality") or "—",
-            "rad": w.get("radius") or "—",
-            "ammo": w.get("ammo") or "—",
-            "cost": w.get("cost") or "无",
-            "note": "；".join(note_parts) if note_parts else "",
-        }
-        defs[d["name"]] = d
-        for alias in w.get("aliases") or []:
-            defs[alias] = d
-    return defs
+        by_name[w["name"]] = w
+    lines = []
+    for label in draft.get("equipment", {}).get("weapons", []) or []:
+        line = {"label": label, "canonical": label, "skill": "", "range": "", "damage": "", "ammo": ""}
+        w = by_name.get(label)
+        if w:
+            line.update(canonical=label, skill=w.get("skill") or "",
+                        range=w.get("range") or "", damage=w.get("damage") or "",
+                        ammo=w.get("ammo") or "")
+        lines.append(line)
+    return lines
 
 
-def _build_filled_html(auth_html: str, draft: dict, options: dict) -> str:
-    """以权威 HTML 为基底，注入草稿数据（DOM 填充脚本），返回填充版页面。"""
-    draft_json = json.dumps(draft, ensure_ascii=False)
-    weapons_json = json.dumps(_weapon_defs(options), ensure_ascii=False)
+def _parse_avatar(data_uri: str):
+    """data URI → (bytes, ext)。返回 None 表示无图。"""
+    if not data_uri:
+        return None
+    m = re.match(r"data:image/(png|jpe?g|webp|gif);base64,(.+)", data_uri, re.I | re.S)
+    if not m:
+        return None
+    ext = "png" if m.group(1).lower() == "png" else "jpg"
+    try:
+        raw = base64.b64decode(m.group(2))
+    except Exception:  # noqa: BLE001
+        return None
+    if not raw:
+        return None
+    return raw, ext
 
-    inject = """
-<script id="draft-inject">
-window.__DRAFT__ = __DRAFTJSON__;
-window.__WEAPONS__ = __WEAPONSJSON__;
-(function () {
-  "use strict";
-  function $(id) { return document.getElementById(id); }
-  function fire(el, ev) { if (el) { el.dispatchEvent(new Event(ev, { bubbles: true })); } }
-  function setField(sel, val) {
-    if (val === undefined || val === null || val === "") return;
-    var el = document.querySelector(sel);
-    if (el) { el.value = val; fire(el, "input"); }
-    return el;
-  }
-  function setByLabel(keyword, value) {
-    if (value === undefined || value === null || value === "") return;
-    var fs = document.querySelectorAll("main .field, #details .field, #background .field, #gear .field");
-    for (var i = 0; i < fs.length; i++) {
-      var lab = fs[i].querySelector("label");
-      if (lab && lab.textContent.indexOf(keyword) !== -1) {
-        var inp = fs[i].querySelector("input, select, textarea");
-        if (inp) { inp.value = value; fire(inp, "input"); }
-        break;
-      }
-    }
-  }
-  function join(a) {
-    return (a || []).filter(function (v) {
-      return v !== undefined && v !== null && String(v).trim() !== "";
-    }).join(" / ");
-  }
-  function run() {
-    var D = window.__DRAFT__ || {};
-    var ATTR_CN = ["力量", "敏捷", "体质", "智力", "意志", "魅力"];
-    var ATTR_EN = ["STR", "DEX", "CON", "INT", "POW", "CHA"];
-    var a = D.attributes || {};
-    ATTR_EN.forEach(function (en, i) {
-      if (a[en] !== undefined && a[en] !== null && a[en] !== "") {
-        setField('[data-attr="' + ATTR_CN[i] + '"]', a[en]);
-      }
-    });
-    var idn = D.identity || {};
-    var prof = (idn.profession || "").trim();
-    var sel = $("prof-sel");
-    if (prof && sel) { sel.value = prof; fire(sel, "change"); }
-    var sk = D.skills || {};
-    Object.keys(sk).forEach(function (name) {
-      var v = sk[name];
-      if (v !== null && v !== undefined && v !== "") {
-        setField('[data-skill="' + name + '"]', v);
-      }
-    });
-    var eq = D.equipment || {};
-    if (eq.armor) { var as = $("armor-sel"); if (as) { as.value = eq.armor; fire(as, "change"); } }
-    var wb = $("weapon-body");
-    if (wb && (eq.weapons || []).length) {
-      wb.innerHTML = "";
-      var W = window.__WEAPONS__ || {};
-      (eq.weapons || []).forEach(function (nm) {
-        var wd = W[nm]; if (!wd) return;
-        var tr = document.createElement("tr"); tr.className = "wd-row";
-        var cols = [wd.name, wd.skill, wd.range, wd.damage, wd.ap, wd.leth, wd.rad, wd.ammo, wd.cost];
-        cols.forEach(function (v, idx) {
-          var td = document.createElement("td");
-          if (idx === 0) { td.innerHTML = v + (wd.note ? '<div class="tn">' + wd.note + "</div>" : ""); }
-          else { td.textContent = v; }
-          tr.appendChild(td);
-        });
-        var tdBtn = document.createElement("td");
-        var btn = document.createElement("button"); btn.type = "button"; btn.textContent = "移除";
-        btn.addEventListener("click", function () { tr.parentNode.removeChild(tr); });
-        tdBtn.appendChild(btn); tr.appendChild(tdBtn); wb.appendChild(tr);
-      });
-    }
-    var bonds = D.bonds || [];
-    var bc = $("bond-count"); if (bc) { bc.textContent = bonds.length; }
-    var bl = $("bonds-list");
-    if (bl && bonds.length) {
-      bl.innerHTML = "";
-      bonds.forEach(function (b, i) {
-        var f1 = document.createElement("div"); f1.className = "field";
-        var l1 = document.createElement("label"); l1.textContent = "重要关系 " + (i + 1) + "（对象 / 关系描述）";
-        var i1 = document.createElement("input"); i1.type = "text"; i1.value = b.desc || "";
-        f1.appendChild(l1); f1.appendChild(i1); bl.appendChild(f1);
-        var f2 = document.createElement("div"); f2.className = "field";
-        var l2 = document.createElement("label"); l2.textContent = "关系值";
-        var i2 = document.createElement("input"); i2.type = "number"; i2.min = "0";
-        i2.value = (b.value === undefined || b.value === null) ? "" : b.value;
-        f2.appendChild(l2); f2.appendChild(i2); bl.appendChild(f2);
-      });
-    }
-    setByLabel("姓名", idn.name);
-    setByLabel("代号 / 别名", idn.alias);
-    setByLabel("年龄 / 生日", join([idn.age, idn.birthday]));
-    setByLabel("国籍 / 性别", join([idn.nationality, idn.gender]));
-    setByLabel("教育及职业经历", idn.education);
-    var mt = D.motivation_trauma || {};
-    setByLabel("人生动力", (mt.motivations || []).join("；"));
-    setByLabel("创伤经历", mt.trauma);
-    var bg = D.background || {};
-    setByLabel("外貌与特征", bg.appearance);
-    setByLabel("个人细项与注释", bg.personal_notes);
-    setByLabel("对家庭和亲友", bg.family_impact);
-    setByLabel("特殊训练", bg.special_training);
-    setByLabel("征召此名特工", bg.recruitment);
-    if (eq.gear_other) { setByLabel("随身装备 / 配给", eq.gear_other); }
-  }
-  if (document.readyState === "loading") { document.addEventListener("DOMContentLoaded", run); } else { run(); }
-})();
-</script>
-""".replace("__DRAFTJSON__", draft_json).replace("__WEAPONSJSON__", weapons_json)
 
-    if "</body>" in auth_html:
-        filled = auth_html.replace("</body>", inject + "\n</body>", 1)
-    else:
-        filled = auth_html + inject
-    return filled
+def _insert_avatar(ws, data_uri, anchor="B3"):
+    parsed = _parse_avatar(data_uri)
+    if not parsed:
+        return
+    raw, ext = parsed
+    try:
+        from PIL import Image as PILImage
+        img = PILImage.open(io.BytesIO(raw))
+        # 居中正方形裁切 → 约 180px
+        w, h = img.size
+        side = min(w, h)
+        left = (w - side) // 2
+        top = (h - side) // 2
+        img = img.crop((left, top, left + side, top + side)).resize((180, 180))
+        buf = io.BytesIO()
+        img.convert("RGB").save(buf, format="JPEG", quality=90)
+        buf.seek(0)
+        tmp = os.path.join(tempfile.gettempdir(), f"avatar_{os.getpid()}.jpg")
+        with open(tmp, "wb") as f:
+            f.write(buf.read())
+        from openpyxl.drawing.image import Image as XLImage
+        xi = XLImage(tmp)
+        ws.add_image(xi, anchor)
+    except Exception:  # noqa: BLE001
+        pass
+
+
+def _build_workbook_bytes(draft: dict, options: dict) -> bytes:
+    O = load_validator().derive(options if options else load_options())
+    wb = Workbook()
+    ws = wb.active
+    ws.title = "人物卡"
+    ws.sheet_view.showGridLines = False
+    ws.column_dimensions["A"].width = 24
+    ws.column_dimensions["B"].width = 40
+    ws.column_dimensions["C"].width = 24
+    ws.column_dimensions["D"].width = 40
+
+    idn = draft.get("identity", {}) or {}
+    der = draft.get("derived", {}) or {}
+    eq = draft.get("equipment", {}) or {}
+    mt = draft.get("motivation_trauma", {}) or {}
+    bg = draft.get("background", {}) or {}
+    dyn = draft.get("dynamic", {}) or {}
+    meta = draft.get("meta", {}) or {}
+
+    r = 1
+    _title(ws, r, SHEET_TITLE, 4); r += 1
+    _cell(ws, r, 1, "规则系统", font=_BOLD_F, fill=_LABEL_FILL)
+    _cell(ws, r, 2, f"{meta.get('game', '')}（{meta.get('ruleset', '')}）")
+    _cell(ws, r, 3, "草稿版本", font=_BOLD_F, fill=_LABEL_FILL)
+    _cell(ws, r, 4, meta.get("draft_version", "")); r += 1
+
+    # 头像区（放在右上：占用 B/C/D 顶部若干行），先画框
+    _insert_avatar(ws, idn.get("avatar"), anchor="C2")
+
+    _section(ws, r, "一、身份信息", 4); r += 1
+    for label, key in [("姓名", "name"), ("代号 / 别名", "alias"), ("职业", "profession"),
+                       ("军衔 / 职务", "rank"), ("隶属机构", "employer"), ("国籍", "nationality"),
+                       ("性别", "gender"), ("年龄", "age"), ("生日", "birthday"),
+                       ("教育及职业经历", "education"), ("案件负责官员", "case_officer"),
+                       ("特工签名", "agent_signature"), ("外貌与照片", "appearance")]:
+        val = idn.get(key) or (bg.get(key) if key in ("appearance",) else "")
+        _kv(ws, r, label, val); r += 1
+
+    # 属性 + 衍生 左右分栏
+    _section(ws, r, "二、核心属性与衍生数值", 4); r += 1
+    _cell(ws, r, 1, "属性", font=_BOLD_F, fill=_LABEL_FILL)
+    _cell(ws, r, 2, "数值", font=_BOLD_F, fill=_LABEL_FILL, align=_CTR)
+    _cell(ws, r, 3, "衍生", font=_BOLD_F, fill=_LABEL_FILL)
+    _cell(ws, r, 4, "数值", font=_BOLD_F, fill=_LABEL_FILL, align=_CTR)
+    r += 1
+    attrs_start = r
+    end_attrs = _attrs_block(ws, r, draft, O)
+    derived_keys = [("hp", "生命值 HP"), ("wp", "意志 WP"), ("san", "理智 SAN"),
+                    ("san_max", "理智上限"), ("bp", "突破点 BP"), ("bond_value", "重要关系值")]
+    for i, (key, cn) in enumerate(derived_keys):
+        rr = attrs_start + i
+        if rr >= end_attrs:
+            rr = end_attrs + (i - (end_attrs - attrs_start))
+        _cell(ws, rr, 3, cn, font=_BOLD_F, fill=_LABEL_FILL)
+        _cell(ws, rr, 4, der.get(key, ""), align=_CTR)
+    r = max(end_attrs, attrs_start + len(derived_keys)) + 1
+
+    _section(ws, r, "三、技能", 4); r += 1
+    _cell(ws, r, 1, "技能", font=_BOLD_F, fill=_LABEL_FILL)
+    _cell(ws, r, 2, "数值", font=_BOLD_F, fill=_LABEL_FILL, align=_CTR)
+    _cell(ws, r, 3, "技能", font=_BOLD_F, fill=_LABEL_FILL)
+    _cell(ws, r, 4, "数值", font=_BOLD_F, fill=_LABEL_FILL, align=_CTR)
+    r += 1
+    skills = draft.get("skills", {}) or {}
+    SKILLS = O.get("SKILLS", [])
+    half = (len(SKILLS) + 1) // 2
+    col_a = SKILLS[:half]
+    col_b = SKILLS[half:]
+    for i in range(half):
+        sa = col_a[i] if i < len(col_a) else ""
+        sb = col_b[i] if i < len(col_b) else ""
+        _cell(ws, r, 1, sa); _cell(ws, r, 2, skills.get(sa, ""), align=_CTR)
+        _cell(ws, r, 3, sb); _cell(ws, r, 4, skills.get(sb, ""), align=_CTR)
+        r += 1
+
+    _section(ws, r, "四、重要关系", 4); r += 1
+    _cell(ws, r, 1, "重要关系", font=_BOLD_F, fill=_LABEL_FILL)
+    _cell(ws, r, 2, "数值", font=_BOLD_F, fill=_LABEL_FILL, align=_CTR); r += 1
+    for b in draft.get("bonds", []) or []:
+        _cell(ws, r, 1, b.get("desc", "")); _cell(ws, r, 2, b.get("value", ""), align=_CTR); r += 1
+
+    _section(ws, r, "五、装备与武器", 4); r += 1
+    _kv(ws, r, "护甲", eq.get("armor", "") or ""); r += 1
+    _cell(ws, r, 1, "武器", font=_BOLD_F, fill=_LABEL_FILL)
+    _cell(ws, r, 2, "技术", font=_BOLD_F, fill=_LABEL_FILL)
+    _cell(ws, r, 3, "射程/伤害/弹量", font=_BOLD_F, fill=_LABEL_FILL); r += 1
+    for wl in _weapon_lines(draft, options):
+        _cell(ws, r, 1, wl["canonical"])
+        _cell(ws, r, 2, wl["skill"], align=_CTR)
+        _cell(ws, r, 3, " | ".join([x for x in (wl["range"], wl["damage"], wl["ammo"]) if x]), align=_WRAP)
+        r += 1
+    _kv(ws, r, "随身装备 / 配给", eq.get("gear_other", "") or ""); r += 1
+
+    _section(ws, r, "六、人生动力 / 创伤经历", 4); r += 1
+    _kv(ws, r, "人生动力", "；".join(mt.get("motivations", []) or [])); r += 1
+    _kv(ws, r, "创伤经历", mt.get("trauma", "") or ""); r += 1
+
+    _section(ws, r, "七、背景与外貌", 4); r += 1
+    for label, key in [("外貌与特征", "appearance"), ("个人细项与注释", "personal_notes"),
+                       ("对家庭和亲友", "family_impact"), ("特殊训练", "special_training"),
+                       ("征召此名特工", "recruitment")]:
+        _kv(ws, r, label, bg.get(key, "") or ""); r += 1
+
+    _section(ws, r, "八、动态记录", 4); r += 1
+    _kv(ws, r, "伤口", dyn.get("wounds", "") or ""); r += 1
+    _kv(ws, r, "精神障碍", dyn.get("mental_disorder", "") or ""); r += 1
+
+    buf = io.BytesIO()
+    wb.save(buf)
+    return buf.getvalue()
 
 
 @tool
 def export_sheet(draft_json: str) -> str:
     """导出角色卡（导出门禁：权威校验 can_export=false 时一律拒绝，绝不导出）。
 
-    校验通过后，以权威 character-sheet.html 版式为基底渲染（填充草稿数值的互动网页角色卡），
-    写入临时文件并上传对象存储，返回可下载的签名 URL（可打印 / 存为 PDF）。
+    校验通过后，生成「绿色三角洲-半自动人物卡 v0.4.6.xlsx」（单 sheet「人物卡」，
+    字段全部预填且可编辑；草稿 identity.avatar 若为图片 data URI 则裁切后内嵌为头像），
+    写入临时文件并上传对象存储，返回可下载的签名 URL。
 
     Args:
         draft_json: 通过 validate_sheet 校验（can_export=true）的角色卡草稿 JSON 字符串。
@@ -206,39 +298,36 @@ def export_sheet(draft_json: str) -> str:
                     + " invalid=" + json.dumps(check.get("invalid", []), ensure_ascii=False),
         }, ensure_ascii=False)
 
+    ruleset = (draft.get("meta") or {}).get("ruleset") or "delta-green"
     try:
-        options = load_options()
-        filled_html = _build_filled_html(read_card_html(), draft, options)
-        filled_bytes = filled_html.encode("utf-8")
+        options = load_options(ruleset)
+        xlsx_bytes = _build_workbook_bytes(draft, options)
     except Exception as e:  # noqa: BLE001
-        return json.dumps({"ok": False, "error": f"渲染角色卡失败：{e}"}, ensure_ascii=False)
+        return json.dumps({"ok": False, "error": f"生成 XLSX 角色卡失败：{e}"}, ensure_ascii=False)
 
-    # 写入 /tmp
     agent_name = ((draft.get("identity") or {}).get("name") or "agent")
-    tmp_path = os.path.join(tempfile.gettempdir(), _safe_filename(agent_name) + ".html")
+    filename = "绿色三角洲-半自动人物卡 v0.4.6.xlsx"
+    obj_name = f"{_safe_filename(agent_name)}_v0.4.6.xlsx"  # 对象存储键需 ASCII（S3 拒绝中文名）
+    tmp_path = os.path.join(tempfile.gettempdir(), obj_name)
     try:
         with open(tmp_path, "wb") as f:
-            f.write(filled_bytes)
+            f.write(xlsx_bytes)
     except Exception as e:  # noqa: BLE001
         return json.dumps({"ok": False, "error": f"写临时文件失败：{e}"}, ensure_ascii=False)
 
-    # 上传对象存储
     try:
         from storage.s3.s3_storage import S3SyncStorage
         bucket = _resolve_bucket_name()
-        storage = S3SyncStorage(
-            access_key="coze",
-            secret_key="coze",
-            bucket_name=bucket,
-        )
+        storage = S3SyncStorage(access_key="coze", secret_key="coze", bucket_name=bucket)
         obj_key = storage.upload_file(
-            file_content=filled_bytes,
-            file_name=_safe_filename(agent_name) + ".html",
-            content_type="text/html; charset=utf-8",
+            file_content=xlsx_bytes,
+            file_name=obj_name,
+            content_type="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
             bucket=bucket,
         )
         url = storage.generate_presigned_url(key=obj_key, bucket=bucket, expire_time=3600)
-        return json.dumps({"ok": True, "url": url, "object_key": obj_key}, ensure_ascii=False)
+        return json.dumps({"ok": True, "url": url, "object_key": obj_key,
+                           "filename": filename}, ensure_ascii=False)
     except Exception as e:  # noqa: BLE001
         return json.dumps({"ok": False, "error": f"上传对象存储失败：{e}"}, ensure_ascii=False)
 
@@ -247,7 +336,6 @@ def _resolve_bucket_name() -> str:
     name = os.environ.get("COZE_BUCKET_NAME")
     if name:
         return name
-    # 从工作负载身份中读取
     try:
         from coze_workload_identity import Client as CozeEnvClient
         c = CozeEnvClient()

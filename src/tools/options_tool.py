@@ -1,73 +1,273 @@
-"""list_options 工具：向智能体提供「权威可选项清单」的唯一读取入口。
+"""权威可选项读取与模糊匹配工具。
 
-用途：模型在向玩家展示职业/技能/护甲/武器/创伤等选项前，必须先调用本工具取回
-权威清单中的精确字符串；清单之外的值一律视为自创，禁止给出，也禁止导出。
-
-数据来源严格为 assets/<规则包>/可选项清单.json（单一事实来源），不做任何推断。
+- list_options : 以《可选项清单.json》为唯一事实来源，向智能体暴露精确可选项。
+    - 组合职业（如「飞行员或水手」）会拆分为 飞行员 / 水手 两个分项展示，
+      二者共享同一组技能点 / 重要关系数（canonical 仍指向原组合名）。
+    - 武器携带精确统计（skill/range/damage/lethality/radius/ammo/AP/cost 等）。
+- resolve_choice: 把玩家不精确的描述 / 俗名 / 昵称，模糊匹配回归到权威清单中的精确名称，
+   并返回该精确项的完整参数（职业含其专业技能点分配规则），供智能体据此推荐与落卡。
 """
-import json
-from langchain.tools import tool
+from __future__ import annotations
 
-from tools.authoritative import load_registry, load_options, rule_folder
+import json
+import re
+import difflib
+
+from langchain.tools import tool
+from tools.authoritative import load_options, load_validator
+
+_DEFAULT = "delta-green"
+
+
+def _derive(options) -> dict:
+    return load_validator().derive(options)
+
+
+def _norm(s: str) -> str:
+    return re.sub(r"\s+", "", (s or "").strip())
+
+
+def _split_combo(name: str):
+    return [x.strip() for x in name.split("或") if x.strip()]
+
+
+def _prof_groups(options) -> dict:
+    """canonical 组合名 -> 该职业的技能点/参数集合"""
+    groups = {}
+    for p in options.get("professions", []):
+        occ = []
+        for f in p.get("occupational_fixed", []):
+            occ.append(f"{f.get('skill', '')} {f.get('value', '')}".strip())
+        for c in p.get("occupational_choices", []):
+            for op in c.get("options", []):
+                occ.append(f"{op.get('skill', '')} {op.get('value', '')}".strip())
+        groups[p["name"]] = {
+            "bonds": p.get("bonds"),
+            "occupational_skills": sorted(set(occ)),
+            "optional_skills": [o.get("skill", "") for o in p.get("optional_skills", [])],
+            "recommended_attrs": p.get("recommended_attrs") or [],
+        }
+    return groups
+
+
+def _split_index(options) -> dict:
+    """分项(飞行员) -> 组合名(飞行员或水手)"""
+    idx = {}
+    for p in options.get("professions", []):
+        for part in _split_combo(p["name"]):
+            idx[part] = p["name"]
+    return idx
+
+
+def _weapon_rows(options) -> list:
+    from tools.authoritative import _DEFAULT_RULESET  # 仅为兼容占位，不使用
+    rows = []
+    for w in options.get("weapons", []):
+        rows.append({
+            "name": w["name"],
+            "skill": w.get("skill"),
+            "range": w.get("range"),
+            "damage": w.get("damage"),
+            "lethality": w.get("lethality"),
+            "radius": w.get("radius"),
+            "ammo": w.get("ammo"),
+            "armor_piercing": w.get("armor_piercing"),
+            "cost": w.get("cost"),
+            "restricted": bool(w.get("restricted")),
+            "special_training": bool(w.get("special_training")),
+            "aliases": w.get("aliases") or [],
+        })
+    return rows
 
 
 @tool
-def list_options(ruleset_id: str = "delta-green") -> str:
-    """读取指定规则（默认 delta-green）的『权威可选项清单』，返回该规则下所有可选职业/技能/护甲/武器/创伤等合法取值的精确字符串。
+def list_options(ruleset_id: str = _DEFAULT) -> str:
+    """读取当前规则下权威可选项：职业（含组合拆分）、技能、护甲、武器（含统计）、创伤、属性生成方式等。
 
-    给出任何职业/技能/护甲/武器/创伤选项之前必须先调用本工具，且只能使用返回结果中存在的精确名称。
+    所有职业/技能/护甲/武器/创伤必须严格取自本工具返回结果中的精确名称；组合职业已拆分展示，
+    例如「飞行员或水手」会同时给出 飞行员、水手 两个分项，二者使用同一套技能点与重要关系数。
     """
-    try:
-        options = load_options(ruleset_id)
-    except Exception as e:  # noqa: BLE001
-        return json.dumps({"ok": False, "error": f"无法加载规则 {ruleset_id} 的可选项清单：{e}"}, ensure_ascii=False)
+    opt = load_options(ruleset_id)
+    O = _derive(opt)
+    groups = _prof_groups(opt)
+    split_idx = _split_index(opt)
 
-    # 注册表入口（用于展示名）
-    meta = {}
-    try:
-        for r in load_registry().get("rulesets", []):
-            if r.get("id") == ruleset_id:
-                meta = r
-                break
-    except Exception:  # noqa: BLE001
-        meta = {}
+    profs, seen = [], set()
+    for canonical in O["PROFESSIONS"]:
+        parts = _split_combo(canonical)
+        g = groups.get(canonical, {})
+        display = parts if len(parts) > 1 else [canonical]
+        for part in display:
+            if part in seen:
+                continue
+            seen.add(part)
+            profs.append({
+                "name": part,                       # 给玩家看到/选择的分项名
+                "canonical": canonical,             # 规则书精确定名（组）
+                "is_split": len(parts) > 1,
+                "bonds": g.get("bonds"),
+                "occupational_skills": g.get("occupational_skills") or [],
+                "optional_skills": g.get("optional_skills") or [],
+            })
 
-    attrs = options.get("attributes", {})
-    methods = []
-    for gm in attrs.get("generation_methods", []):
-        d = {"key": gm.get("key"), "name": gm.get("name")}
-        if gm.get("total") is not None:
-            d["total"] = gm["total"]
-        methods.append(d)
-
-    weapons = [
-        {
-            "name": w.get("name"),
-            "restricted": bool(w.get("restricted")),
-            "special_training": bool(w.get("special_training")),
-        }
-        for w in options.get("weapons", [])
-    ]
+    attr_methods = []
+    for m in opt["attributes"]["generation_methods"]:
+        attr_methods.append({k: m.get(k) for k in ("key", "name", "total")})
 
     payload = {
         "ok": True,
         "ruleset_id": ruleset_id,
-        "ruleset_display": meta.get("display_name") or meta.get("name") or ruleset_id,
-        "ruleset_folder": rule_folder(ruleset_id),
-        "attribute_min": attrs.get("min"),
-        "attribute_max": attrs.get("max"),
-        "attribute_generation_methods": methods,
-        "professions": [
-            {"name": p.get("name"), "bonds": p.get("bonds")} for p in options.get("professions", [])
-        ],
-        "skills": [s.get("name") for s in options.get("skills", [])],
-        "extra_skill_points": options.get("extra_skill_points"),
-        "armors": [a.get("name") for a in options.get("armors", [])],
-        "weapons": weapons,
-        "traumas": [t.get("name") for t in options.get("traumas", [])],
-        "_note": (
-            "职业/技能/武器/护甲/创伤必须逐字使用以上精确名称，禁止拆分组合名（如只能用『飞行员或水手』，"
-            "不可单写『飞行员』或『水手』），禁止给出清单外的任何值（如『学生』不在清单内，禁止提供）。"
-        ),
+        "attribute_min": opt["attributes"].get("min"),
+        "attribute_max": opt["attributes"].get("max"),
+        "attribute_generation_methods": attr_methods,
+        "professions": profs,
+        "skills": O["SKILLS"],
+        "extra_skill_points": opt.get("extra_skill_points"),
+        "armors": O["ARMORS"],
+        "weapons": _weapon_rows(opt),
+        "traumas": O["TRAUMAS"],
+        "note": "职业分项(飞行员/水手等)与组合名(飞行员或水手)共享同一套技能点/重要关系；写入卡中可用分项名或精确组合名。",
     }
     return json.dumps(payload, ensure_ascii=False)
+
+
+# 语义关键词 → 权威精确项（仅使用清单中真实存在的名称；用于把描述性/俗名请求映射回精确项）
+OCCUPATION_KEYWORDS = {
+    "天空": ["飞行员或水手"], "飞行": ["飞行员或水手"], "驾驶": ["飞行员或水手"],
+    "航空": ["飞行员或水手"], "机师": ["飞行员或水手"],
+    "船": ["飞行员或水手"], "航海": ["飞行员或水手"], "水手": ["飞行员或水手"],
+    "考古": ["人类学家或历史学家"], "历史": ["人类学家或历史学家"], "遗迹": ["人类学家或历史学家"],
+    "博物馆": ["人类学家或历史学家"],
+    "计算机": ["计算机科学家或工程师"], "编程": ["计算机科学家或工程师"],
+    "软件": ["计算机科学家或工程师"], "工程师": ["计算机科学家或工程师"],
+    "医生": ["医生"], "大夫": ["医生"], "医疗": ["医生"], "医院": ["医生"],
+    "护士": ["护士或护理人员"], "护理": ["护士或护理人员"],
+    "科学家": ["科学家"], "研究": ["科学家"], "实验室": ["科学家"],
+    "特种": ["特种作战员"], "突击": ["特种作战员"],
+    "士兵": ["士兵或海军陆战队员"], "军队": ["士兵或海军陆战队员"], "军人": ["士兵或海军陆战队员"],
+    "海军": ["士兵或海军陆战队员"],
+    "罪犯": ["罪犯"], "犯罪": ["罪犯"], "黑帮": ["罪犯"], "骗子": ["罪犯"],
+    "消防": ["消防队员"], "救火": ["消防队员"],
+    "外交": ["外事官员"], "领事": ["外事官员"], "外事": ["外事官员"],
+    "情报分析": ["情报分析员"], "分析师": ["情报分析员"],
+    "情报": ["情报官员", "情报分析员"],
+    "律师": ["律师或商务主管"], "法律": ["律师或商务主管"], "诉讼": ["律师或商务主管"],
+    "商务": ["律师或商务主管", "项目群经理"], "主管": ["律师或商务主管", "项目群经理"],
+    "商人": ["律师或商务主管"],
+    "媒体": ["媒体专家"], "记者": ["媒体专家"], "新闻": ["媒体专家"],
+    "警察": ["警察"], "警官": ["警察"], "刑警": ["警察"], "侦探": ["警察"],
+    "项目管理": ["项目群经理"], "项目经理": ["项目群经理"],
+    "联邦": ["联邦探员"], "探员": ["联邦探员"], "特工": ["联邦探员"],
+}
+
+WEAPON_KEYWORDS = {
+    "双截棍": ["伸缩警棍", "警棍", "木棍", "高尔夫球棒"],
+    "棍": ["伸缩警棍", "警棍", "木棍", "棒球棍", "高尔夫球棒"],
+    "剑": ["剑", "长剑", "双手剑", "格斗短剑"],
+    "刀": ["匕首", "大型匕首", "格斗短剑", "大砍刀"],
+    "匕首": ["匕首", "大型匕首"],
+    "手枪": ["轻型手枪", "中型手枪", "重型手枪"], "左轮": ["重型手枪"],
+    "步枪": ["轻型步枪", "卡宾枪", "重型步枪", "超重型步枪"],
+    "卡宾": ["卡宾枪"], "狙击": ["超重型步枪", "重型步枪"],
+    "霰弹": ["霰弹枪（霰弹弹丸）", "霰弹枪（独头弹）"], "猎枪": ["霰弹枪（霰弹弹丸）"],
+    "冲锋枪": ["冲锋枪"],
+    "电击": ["电击枪", "电棍", "投射式电击枪"], "泰瑟": ["电击枪"],
+    "机枪": ["通用机关枪", "重型机关枪", "轻型机关枪", "转轮机枪", "机炮"],
+    "手榴弹": ["手榴弹", "投掷用闪光弹", "投掷用催泪瓦斯手雷"],
+    "炸药": ["铵油炸药", "C4塑胶炸药包", "简易爆炸装置"],
+    "斧": ["短柄斧", "伐木斧", "印第安战斧"],
+    "矛": ["长矛"],
+    "喷火器": ["手持式喷火器", "军用喷火器"],
+    "胡椒": ["胡椒喷雾罐", "胡椒喷雾钥匙扣"],
+}
+
+
+def _keyword_hits(query: str, kw_map: dict, max_n: int) -> list:
+    """按关键词长度降序扫描 query，返回命中的权威精确名（去重、保序）。"""
+    hits = []
+    for kw in sorted(kw_map, key=len, reverse=True):
+        if not kw:
+            continue
+        if kw in query:
+            for cand in kw_map[kw]:
+                if cand not in hits:
+                    hits.append(cand)
+    return hits[:max_n]
+
+
+def _resolve_choice_impl(free_text: str, category: str, ruleset_id: str) -> str:
+    opt = load_options(ruleset_id)
+    O = _derive(opt)
+    q = _norm(free_text)
+    if not q:
+        return json.dumps({"ok": False, "error": "匹配文本为空"}, ensure_ascii=False)
+
+    choices = []
+
+    if category in ("occupation", "职业", "profession"):
+        split_idx = _split_index(opt)
+        groups = _prof_groups(opt)
+        hit_canon = _keyword_hits(q, OCCUPATION_KEYWORDS, 4)
+        chosen = hit_canon
+        # 关键词未命中时兜底：把 query 与「分项名+组合名」做 difflib
+        if not chosen:
+            cands = list(split_idx.keys()) + list(groups.keys())
+            chosen = [split_idx.get(m, m) for m in difflib.get_close_matches(q, cands, n=4, cutoff=0.3)]
+        for canonical in chosen:
+            g = groups.get(canonical, {})
+            choices.append({
+                "matched_term": f"「{free_text}」→ {canonical}",
+                "canonical": canonical,
+                "is_split": canonical in split_idx.values() or any(canonical == v for v in split_idx.values()),
+                "bonds": g.get("bonds"),
+                "occupational_skills": g.get("occupational_skills"),
+                "optional_skills": g.get("optional_skills"),
+                "recommended_attrs": g.get("recommended_attrs"),
+            })
+    elif category in ("weapon", "武器"):
+        rows = _weapon_rows(opt)
+        hit_names = _keyword_hits(q, WEAPON_KEYWORDS, 6)
+        chosen = hit_names
+        if not chosen:
+            cands, alias_of = [], {}
+            for r in rows:
+                cands.append(r["name"]); alias_of[r["name"]] = r
+                for a in r["aliases"]:
+                    cands.append(a); alias_of[a] = r
+            for m in difflib.get_close_matches(q, cands, n=6, cutoff=0.3):
+                r = alias_of.get(m)
+                if r and r["name"] not in chosen:
+                    chosen.append(r["name"])
+        for name in chosen:
+            r = next((w for w in rows if w["name"] == name), None)
+            if not r:
+                continue
+            choices.append({
+                "matched_term": f"「{free_text}」→ {name}",
+                "canonical": r["name"],
+                "skill": r["skill"], "range": r["range"], "damage": r["damage"],
+                "lethality": r["lethality"], "radius": r["radius"], "ammo": r["ammo"],
+                "armor_piercing": r["armor_piercing"], "cost": r["cost"],
+                "restricted": r["restricted"], "special_training": r["special_training"],
+            })
+    elif category in ("armor", "护甲"):
+        for n in difflib.get_close_matches(q, O["ARMORS"], n=3, cutoff=0.4):
+            choices.append({"matched_term": n, "canonical": n})
+    else:
+        return json.dumps({"ok": False, "error": f"未知类别：{category}"}, ensure_ascii=False)
+
+    if not choices:
+        return json.dumps({"ok": False, "matched": [], "error":
+                           f"未在权威清单中找到与「{free_text}」相近的「{category}」"}, ensure_ascii=False)
+    return json.dumps({"ok": True, "category": category, "matched": choices}, ensure_ascii=False)
+
+
+@tool
+def resolve_choice(free_text: str, category: str = "occupation",
+                   ruleset_id: str = _DEFAULT) -> str:
+    """根据玩家对职业/武器的非精确描述或俗名，返回权威清单中的最接近精确项及其完整参数。
+    category 取值：occupation(职业) / weapon(武器) / armor(护甲)。
+    例：描述“热爱天空”→ 职业返回 飞行员（canonical=飞行员或水手，含其专业技能点分配）；
+        说“我要一根双截棍”→ 武器返回 伸缩警棍 等最接近精确定名，并把玩家称谓记为匹配词。
+    """
+    return _resolve_choice_impl(free_text, category, ruleset_id)

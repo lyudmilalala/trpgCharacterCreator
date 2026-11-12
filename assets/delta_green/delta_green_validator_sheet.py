@@ -37,6 +37,18 @@ def norm_name(s):
     return re.sub(r"[\s　]+", "", s)      # 去空白
 
 
+def _split_combo(name):
+    """把『飞行员或水手』式组合名拆成 飞行员 / 水手 两个可独立指代的分项。"""
+    return [x.strip() for x in name.split("或") if x.strip()]
+
+
+# 玩家常用俗名 → 规则书精确武器名（用于把不精确称谓落卡并对齐精确定名与统计）
+# 仅收录确认过的映射；其余不精确称谓交由 resolve_choice 模糊匹配到精确定名。
+_COLLOQUIAL_WEAPONS = {
+    "双截棍": "伸缩警棍",
+}
+
+
 def ceil_div(a, b):
     return (a + b - 1) // b
 
@@ -83,7 +95,29 @@ def derive(options):
         weapon_names.add(norm_name(w["name"]))
         for alias in w.get("aliases", []):
             weapon_names.add(norm_name(alias))
+    prof_alias = {}
+    for p in options["professions"]:
+        for part in _split_combo(p["name"]):
+            prof_alias[part] = p["name"]
+    o["PROF_ALIAS"] = prof_alias
+    weapon_names = set()
+    weapon_alias = {}
+    for w in options["weapons"]:
+        canon = norm_name(w["name"])
+        weapon_names.add(canon)
+        weapon_alias[canon] = w["name"]
+        for alias in w.get("aliases", []):
+            na = norm_name(alias)
+            weapon_names.add(na)
+            weapon_alias[na] = w["name"]
+    # 玩家俗名 → 精确定名（把“双截棍”一类不精确称谓落卡并对齐统计）
+    for _coll, _canon in _COLLOQUIAL_WEAPONS.items():
+        na = norm_name(_coll)
+        if na not in weapon_names:
+            weapon_names.add(na)
+        weapon_alias.setdefault(na, _canon)
     o["WEAPON_NAMES"] = weapon_names
+    o["WEAPON_ALIAS"] = weapon_alias
     return o
 
 
@@ -112,15 +146,19 @@ def validate(d):
     ARMORS = O["ARMORS"]
     TRAUMAS = O["TRAUMAS"]
     WEAPON_NAMES = O["WEAPON_NAMES"]
+    PROF_ALIAS = O["PROF_ALIAS"]
+    WEAPON_ALIAS = O["WEAPON_ALIAS"]
 
     # ---- 身份信息 ----
     idn = d.get("identity", {})
     if not (idn.get("name") or "").strip():
         missing.append("姓名未填写")
     prof = (idn.get("profession") or "").strip()
+    # 组合名拆分别名：如「飞行员或水手」拆出的“飞行员/水手”，归组回原组合名以共享同一套技能点/参数
+    prof_group = PROF_ALIAS.get(prof, prof)
     if not prof:
         missing.append("职业未选择")
-    elif prof not in PROFESSIONS:
+    elif prof_group not in PROFESSIONS:
         # 铁律：职业须严格取自权威可选项清单；清单外一律视为自创，默认禁止通过。
         # 仅当草稿显式声明 identity.self_created=true（符合规则「创建新职业」章节）时才放行为自建。
         if (idn.get("self_created") or "").strip().lower() in ("true", "1", "yes", "是"):
@@ -206,8 +244,8 @@ def validate(d):
 
     # ---- 重要关系 ----
     bonds = d.get("bonds", [])
-    if prof in PROFESSIONS:
-        need = PROFESSIONS[prof]
+    if prof_group in PROFESSIONS:
+        need = PROFESSIONS[prof_group]
         if len(bonds) != need:
             invalid.append(f"重要关系数量应为 {need}，当前 {len(bonds)}")
     cha = vals.get("CHA")
@@ -235,7 +273,8 @@ def validate(d):
     for w in eq.get("weapons", []):
         if not (w or "").strip():
             continue
-        if norm_name(w) not in WEAPON_NAMES:
+        canon_w = WEAPON_ALIAS.get(norm_name(w), norm_name(w))
+        if canon_w not in WEAPON_NAMES:
             invalid.append(f"武器「{w}」不在规定武器表")
 
     # ---- 人生动力与创伤 ----
