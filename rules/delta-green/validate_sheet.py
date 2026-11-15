@@ -21,13 +21,11 @@ import re
 import sys
 
 _DIR = os.path.dirname(os.path.abspath(__file__))
-# 多规则架构：全局规则注册表位于 assets 根（本规则目录的上级）；
-# 依次回退查找【本规则目录 → assets 根】，确保注册表仅维护一份全局入口。
-_REG_PATH_CANDIDATES = [
-    os.path.join(_DIR, "规则注册表.json"),
-    os.path.join(os.path.dirname(_DIR), "规则注册表.json"),
-]
-_REGISTRY_PATH = next((p for p in _REG_PATH_CANDIDATES if os.path.exists(p)), _REG_PATH_CANDIDATES[0])
+_ROOT = os.path.dirname(os.path.dirname(_DIR))          # .../multi-ruleset
+_REGISTRY_PATH = os.path.join(_ROOT, "shared", "rules-registry.json")
+
+# 本文件所属的规则标识（rules/<OWN_RULESET>/）；用于拒绝跨规则误用
+OWN_RULESET = os.path.basename(_DIR)
 with open(_REGISTRY_PATH, "r", encoding="utf-8") as _f:
     REGISTRY = json.load(_f)
 
@@ -35,18 +33,6 @@ with open(_REGISTRY_PATH, "r", encoding="utf-8") as _f:
 def norm_name(s):
     s = re.sub(r"[（(].*?[）)]", "", s)  # 去中英文括号及内容
     return re.sub(r"[\s　]+", "", s)      # 去空白
-
-
-def _split_combo(name):
-    """把『飞行员或水手』式组合名拆成 飞行员 / 水手 两个可独立指代的分项。"""
-    return [x.strip() for x in name.split("或") if x.strip()]
-
-
-# 玩家常用俗名 → 规则书精确武器名（用于把不精确称谓落卡并对齐精确定名与统计）
-# 仅收录确认过的映射；其余不精确称谓交由 resolve_choice 模糊匹配到精确定名。
-_COLLOQUIAL_WEAPONS = {
-    "双截棍": "伸缩警棍",
-}
 
 
 def ceil_div(a, b):
@@ -66,7 +52,7 @@ def load_options(ruleset_id):
         return None, f"规则系统「{ruleset_id}」未登记（已登记：{known}）"
     if entry.get("status") != "available":
         return None, f"规则系统「{ruleset_id}」（{entry.get('name', '')}）数据包尚未接入"
-    path = os.path.join(_DIR, entry["options"])
+    path = os.path.join(_ROOT, entry["dir"], entry["options"])
     if not os.path.exists(path):
         return None, f"规则「{ruleset_id}」的数据文件缺失：{entry['options']}"
     return load(path), None
@@ -95,29 +81,7 @@ def derive(options):
         weapon_names.add(norm_name(w["name"]))
         for alias in w.get("aliases", []):
             weapon_names.add(norm_name(alias))
-    prof_alias = {}
-    for p in options["professions"]:
-        for part in _split_combo(p["name"]):
-            prof_alias[part] = p["name"]
-    o["PROF_ALIAS"] = prof_alias
-    weapon_names = set()
-    weapon_alias = {}
-    for w in options["weapons"]:
-        canon = norm_name(w["name"])
-        weapon_names.add(canon)
-        weapon_alias[canon] = w["name"]
-        for alias in w.get("aliases", []):
-            na = norm_name(alias)
-            weapon_names.add(na)
-            weapon_alias[na] = w["name"]
-    # 玩家俗名 → 精确定名（把“双截棍”一类不精确称谓落卡并对齐统计）
-    for _coll, _canon in _COLLOQUIAL_WEAPONS.items():
-        na = norm_name(_coll)
-        if na not in weapon_names:
-            weapon_names.add(na)
-        weapon_alias.setdefault(na, _canon)
     o["WEAPON_NAMES"] = weapon_names
-    o["WEAPON_ALIAS"] = weapon_alias
     return o
 
 
@@ -130,6 +94,15 @@ def validate(d):
         missing.append("规则系统未指定（meta.ruleset）；生成前必须先确认要用的规则与版本")
         return {"ruleset": None, "missing": missing, "invalid": invalid, "warnings": warn,
                 "can_export": False}
+    # 本校验器只处理自己所属规则：跨规则草稿一律拒绝，避免用错数据表算错值
+    if ruleset_id != OWN_RULESET:
+        invalid.append(
+            f"规则系统不匹配：本校验器属于「{OWN_RULESET}」，草稿标注为「{ruleset_id}」。"
+            f"请改用 rules/{ruleset_id}/validate_sheet.py 校验，不得跨规则混用。"
+        )
+        return {"ruleset": ruleset_id, "missing": missing, "invalid": invalid, "warnings": warn,
+                "can_export": False}
+
     options, err = load_options(ruleset_id)
     if err:
         invalid.append(err)
@@ -146,25 +119,16 @@ def validate(d):
     ARMORS = O["ARMORS"]
     TRAUMAS = O["TRAUMAS"]
     WEAPON_NAMES = O["WEAPON_NAMES"]
-    PROF_ALIAS = O["PROF_ALIAS"]
-    WEAPON_ALIAS = O["WEAPON_ALIAS"]
 
     # ---- 身份信息 ----
     idn = d.get("identity", {})
     if not (idn.get("name") or "").strip():
         missing.append("姓名未填写")
     prof = (idn.get("profession") or "").strip()
-    # 组合名拆分别名：如「飞行员或水手」拆出的“飞行员/水手”，归组回原组合名以共享同一套技能点/参数
-    prof_group = PROF_ALIAS.get(prof, prof)
     if not prof:
         missing.append("职业未选择")
-    elif prof_group not in PROFESSIONS:
-        # 铁律：职业须严格取自权威可选项清单；清单外一律视为自创，默认禁止通过。
-        # 仅当草稿显式声明 identity.self_created=true（符合规则「创建新职业」章节）时才放行为自建。
-        if (idn.get("self_created") or "").strip().lower() in ("true", "1", "yes", "是"):
-            warn.append(f"职业「{prof}」不在 {len(PROFESSIONS)} 职业表中，但已显式声明为自建新职业（见规则「创建新职业」一节）")
-        else:
-            invalid.append(f"职业「{prof}」不在权威可选项清单（共 {len(PROFESSIONS)} 个职业）内，属自创，禁止通过")
+    elif prof not in PROFESSIONS:
+        warn.append(f"职业「{prof}」不在规定 {len(PROFESSIONS)} 职业表；若为自建新职业请确认符合规则「创建新职业」一节")
 
     # ---- 基础属性 ----
     attrs = d.get("attributes", {})
@@ -236,11 +200,6 @@ def validate(d):
             invalid.append(f"技能「{sk}」={n} 超出 0–99")
         elif n > SKILL_CAP:
             warn.append(f"技能「{sk}」={n} 超过 {SKILL_CAP}，需掌局者允许")
-        else:
-            # 非本职/任何技能均保有基础值（如闪避基础 30），终值不应低于基础值
-            base_v = next((s["base"] for s in options["skills"] if s["name"] == sk), 0)
-            if n < base_v:
-                warn.append(f"技能「{sk}」={n} 低于其基础值 {base_v}（每个技能都从基础值起步，非本职亦然）")
 
     # ---- 额外技能点 ----
     extra = d.get("profession", {}).get("extra_points", [])
@@ -249,8 +208,8 @@ def validate(d):
 
     # ---- 重要关系 ----
     bonds = d.get("bonds", [])
-    if prof_group in PROFESSIONS:
-        need = PROFESSIONS[prof_group]
+    if prof in PROFESSIONS:
+        need = PROFESSIONS[prof]
         if len(bonds) != need:
             invalid.append(f"重要关系数量应为 {need}，当前 {len(bonds)}")
     cha = vals.get("CHA")
@@ -278,8 +237,7 @@ def validate(d):
     for w in eq.get("weapons", []):
         if not (w or "").strip():
             continue
-        canon_w = WEAPON_ALIAS.get(norm_name(w), norm_name(w))
-        if canon_w not in WEAPON_NAMES:
+        if norm_name(w) not in WEAPON_NAMES:
             invalid.append(f"武器「{w}」不在规定武器表")
 
     # ---- 人生动力与创伤 ----

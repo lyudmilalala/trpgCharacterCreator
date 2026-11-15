@@ -1,0 +1,1011 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>克苏鲁的呼唤 第七版 · 调查员角色卡</title>
+<style>
+:root{
+  --paper:#f6efdd; --paper-2:#efe5cc; --ink:#2a241c; --ink-soft:#5b5142;
+  --accent:#7d2b2b; --accent-2:#3d5a4a; --line:#c8b696; --line-strong:#9c8763;
+  --focus:#7d2b2b; --radius:3px;
+  --font-body:"Georgia","Times New Roman","Songti SC","SimSun",serif;
+  --font-ui:"Helvetica Neue",Arial,"PingFang SC","Microsoft YaHei",sans-serif;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:#4a423a;color:var(--ink);font-family:var(--font-body);line-height:1.5;padding:16px}
+.sheet{max-width:980px;margin:0 auto;background:var(--paper);border:1px solid var(--line-strong);
+  box-shadow:0 8px 28px rgba(0,0,0,.35);padding:26px 28px 30px;position:relative}
+.sheet::before{content:"";position:absolute;inset:8px;border:1px solid var(--line);pointer-events:none}
+header.masthead{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end;justify-content:space-between;
+  border-bottom:2px solid var(--accent);padding-bottom:10px;margin-bottom:18px}
+h1{font-size:23px;margin:0;letter-spacing:.06em;font-weight:700}
+.subtitle{font-family:var(--font-ui);font-size:11px;color:var(--ink-soft);letter-spacing:.14em;text-transform:uppercase;margin-top:3px}
+.toolbar{display:flex;gap:8px;flex-wrap:wrap}
+button{font-family:var(--font-ui);font-size:12px;padding:7px 13px;border:1px solid var(--line-strong);
+  background:var(--paper-2);color:var(--ink);border-radius:var(--radius);cursor:pointer}
+button:hover{background:#e6dabf}
+button.primary{background:var(--accent);color:#fdf6e8;border-color:var(--accent)}
+button.primary:hover{background:#8f3535}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{
+  outline:2px solid var(--focus);outline-offset:1px}
+section{margin-bottom:16px;break-inside:avoid}
+h2{font-size:13px;font-family:var(--font-ui);letter-spacing:.12em;text-transform:uppercase;
+  color:var(--accent);border-bottom:1px solid var(--line);padding-bottom:4px;margin:0 0 10px;font-weight:700}
+h3{font-size:12px;font-family:var(--font-ui);margin:0 0 6px;color:var(--ink-soft);letter-spacing:.06em}
+.grid{display:grid;gap:8px 14px}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.g5{grid-template-columns:repeat(5,minmax(0,1fr))}
+.field{display:flex;flex-direction:column;gap:2px;min-width:0}
+.field > label{font-family:var(--font-ui);font-size:10px;letter-spacing:.08em;color:var(--ink-soft);
+  text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+input,select,textarea{font-family:var(--font-body);font-size:13px;color:var(--ink);background:#fdf9ef;
+  border:1px solid var(--line);border-radius:var(--radius);padding:5px 7px;width:100%;min-width:0}
+input[type=number]{font-variant-numeric:tabular-nums}
+textarea{resize:vertical;min-height:46px;line-height:1.45}
+.derived{background:var(--paper-2);border:1px solid var(--line);padding:10px 12px;border-radius:var(--radius)}
+.derived .val{font-family:var(--font-ui);font-size:20px;font-weight:700;color:var(--accent-2);
+  font-variant-numeric:tabular-nums;line-height:1.2}
+.derived .lbl{font-family:var(--font-ui);font-size:10px;letter-spacing:.08em;color:var(--ink-soft);text-transform:uppercase}
+.derived .calc{font-size:10px;color:var(--ink-soft);margin-top:2px}
+table{width:100%;border-collapse:collapse;font-size:12px}
+th,td{border-bottom:1px solid var(--line);padding:4px 6px;text-align:left;vertical-align:middle}
+th{font-family:var(--font-ui);font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-soft);
+  border-bottom:1px solid var(--line-strong);background:rgba(200,182,150,.18)}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+.skill-table td{padding:2px 5px}
+.skill-table .c-occ{width:30px;text-align:center}
+.skill-table .c-name{font-size:12px;white-space:nowrap}
+.skill-table .c-name.spec{font-style:italic}
+.skill-table .c-base{width:52px;text-align:right;color:var(--ink-soft);font-variant-numeric:tabular-nums}
+.skill-table .c-val{width:70px}
+.skill-table .c-spec{width:96px}
+.cell{padding:2px 4px;font-size:12px;border-color:transparent;background:transparent}
+.cell:hover{border-color:var(--line)}
+.cell:focus{border-color:var(--line-strong);background:#fffdf6}
+.skill-cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 22px}
+.hint{font-family:var(--font-ui);font-size:11px;color:var(--ink-soft);margin:6px 0 0}
+.warnbox{font-family:var(--font-ui);font-size:11px;background:#f7e9d2;border-left:3px solid var(--accent);
+  padding:8px 10px;margin:8px 0 0;color:var(--ink)}
+.warnbox:empty{display:none}
+details{border:1px solid var(--line);border-radius:var(--radius);padding:8px 10px;background:rgba(253,249,239,.6)}
+summary{font-family:var(--font-ui);font-size:11px;letter-spacing:.08em;text-transform:uppercase;
+  color:var(--accent);cursor:pointer}
+details[open] summary{margin-bottom:8px}
+.scroll{overflow-x:auto}
+footer{margin-top:20px;border-top:1px solid var(--line);padding-top:10px;
+  font-family:var(--font-ui);font-size:10px;color:var(--ink-soft);line-height:1.6}
+@media (max-width:820px){
+  body{padding:8px}
+  .sheet{padding:18px 16px 22px}
+  .g4,.g5{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .g3{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .skill-cols{grid-template-columns:1fr}
+}
+@media (max-width:520px){
+  .g2,.g3,.g4,.g5{grid-template-columns:1fr}
+  h1{font-size:19px}
+}
+@media print{
+  @page{size:A4;margin:10mm}
+  body{background:#fff;padding:0;color:#000}
+  .sheet{box-shadow:none;border:none;max-width:none;padding:0;background:#fff}
+  .sheet::before{display:none}
+  .toolbar{display:none}
+  section{break-inside:avoid}
+  .skill-cols{grid-template-columns:repeat(2,minmax(0,1fr))}
+  input,select,textarea{background:transparent;border:none;border-bottom:1px solid #999;border-radius:0;padding:0 2px}
+  .derived{background:#f4f4f4}
+  details{break-inside:avoid}
+  a{color:#000;text-decoration:none}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<main class="sheet">
+<header class="masthead">
+  <div>
+    <h1>调查员角色卡</h1>
+    <div class="subtitle">Call of Cthulhu 7th Edition · 克苏鲁的呼唤 第七版</div>
+  </div>
+  <div class="toolbar">
+    <button type="button" id="btn-print" class="primary">打印 / 导出 PDF</button>
+    <button type="button" id="btn-save">保存到本机</button>
+    <button type="button" id="btn-clear">清空</button>
+  </div>
+</header>
+
+<section>
+  <h2>身份</h2>
+  <div class="grid g4">
+    <div class="field"><label for="f-name">姓名</label><input id="f-name" data-field="identity.name" type="text" autocomplete="off"></div>
+    <div class="field"><label for="f-age">年龄</label><input id="f-age" data-field="identity.age" type="number" min="15" max="89"></div>
+    <div class="field"><label for="f-gender">性别</label><input id="f-gender" data-field="identity.gender" type="text"></div>
+    <div class="field"><label for="f-era">时代</label><input id="f-era" data-field="identity.era" type="text" placeholder="1920s / 现代"></div>
+    <div class="field"><label for="f-residence">居住地</label><input id="f-residence" data-field="identity.residence" type="text"></div>
+    <div class="field"><label for="f-birthplace">出生地</label><input id="f-birthplace" data-field="identity.birthplace" type="text"></div>
+    <div class="field"><label for="f-player">玩家</label><input id="f-player" data-field="identity.player" type="text"></div>
+    <div class="field"><label for="f-occupation">职业</label><select id="f-occupation" data-field="identity.occupation"><option value="">— 选择职业 —</option>
+<option value="自定义职业">自定义职业</option>
+<option value="会计师">会计师</option>
+<option value="杂技演员">杂技演员</option>
+<option value="演员-戏剧演员">演员-戏剧演员</option>
+<option value="演员-电影演员">演员-电影演员</option>
+<option value="事务所侦探、保安">事务所侦探、保安</option>
+<option value="精神病医生（古典）">精神病医生（古典）</option>
+<option value="动物训练师">动物训练师</option>
+<option value="文物学家（原作向）">文物学家（原作向）</option>
+<option value="古董商">古董商</option>
+<option value="考古学家（原作向）">考古学家（原作向）</option>
+<option value="建筑师">建筑师</option>
+<option value="艺术家">艺术家</option>
+<option value="精神病院看护">精神病院看护</option>
+<option value="运动员">运动员</option>
+<option value="作家（原作向）">作家（原作向）</option>
+<option value="酒保">酒保</option>
+<option value="猎人">猎人</option>
+<option value="书商">书商</option>
+<option value="赏金猎人">赏金猎人</option>
+<option value="拳击手、摔跤手">拳击手、摔跤手</option>
+<option value="管家、男仆、女仆">管家、男仆、女仆</option>
+<option value="神职人员">神职人员</option>
+<option value="程序员、电子工程师（现代）">程序员、电子工程师（现代）</option>
+<option value="黑客/骇客（现代）">黑客/骇客（现代）</option>
+<option value="牛仔">牛仔</option>
+<option value="工匠">工匠</option>
+<option value="罪犯-刺客">罪犯-刺客</option>
+<option value="罪犯-银行劫匪">罪犯-银行劫匪</option>
+<option value="罪犯-打手、暴徒">罪犯-打手、暴徒</option>
+<option value="罪犯-窃贼">罪犯-窃贼</option>
+<option value="罪犯-欺诈师">罪犯-欺诈师</option>
+<option value="罪犯-独行罪犯">罪犯-独行罪犯</option>
+<option value="罪犯-女飞贼（古典）">罪犯-女飞贼（古典）</option>
+<option value="罪犯-赃物贩子">罪犯-赃物贩子</option>
+<option value="罪犯-赝造者">罪犯-赝造者</option>
+<option value="罪犯-走私者">罪犯-走私者</option>
+<option value="罪犯-混混">罪犯-混混</option>
+<option value="教团首领">教团首领</option>
+<option value="除魅师（现代）">除魅师（现代）</option>
+<option value="设计师">设计师</option>
+<option value="业余艺术爱好者（原作向）">业余艺术爱好者（原作向）</option>
+<option value="潜水员">潜水员</option>
+<option value="医生（原作向）">医生（原作向）</option>
+<option value="流浪者">流浪者</option>
+<option value="司机-私人司机">司机-私人司机</option>
+<option value="司机-司机">司机-司机</option>
+<option value="司机-出租车司机">司机-出租车司机</option>
+<option value="编辑">编辑</option>
+<option value="政府官员">政府官员</option>
+<option value="工程师">工程师</option>
+<option value="艺人">艺人</option>
+<option value="探险家（古典）">探险家（古典）</option>
+<option value="农民">农民</option>
+<option value="联邦探员">联邦探员</option>
+<option value="消防员">消防员</option>
+<option value="驻外记者">驻外记者</option>
+<option value="法医">法医</option>
+<option value="赌徒">赌徒</option>
+<option value="黑帮-黑帮老大">黑帮-黑帮老大</option>
+<option value="黑帮-马仔">黑帮-马仔</option>
+<option value="绅士、淑女">绅士、淑女</option>
+<option value="游民">游民</option>
+<option value="勤杂护工">勤杂护工</option>
+<option value="记者(原作向)-调查记者">记者(原作向)-调查记者</option>
+<option value="记者(原作向)-通讯记者">记者(原作向)-通讯记者</option>
+<option value="法官">法官</option>
+<option value="实验室助理">实验室助理</option>
+<option value="工人-非熟练工人">工人-非熟练工人</option>
+<option value="工人-伐木工">工人-伐木工</option>
+<option value="工人-矿工">工人-矿工</option>
+<option value="律师">律师</option>
+<option value="图书馆管理员（原作向）">图书馆管理员（原作向）</option>
+<option value="技师">技师</option>
+<option value="军官">军官</option>
+<option value="传教士">传教士</option>
+<option value="登山家">登山家</option>
+<option value="博物馆管理员">博物馆管理员</option>
+<option value="音乐家">音乐家</option>
+<option value="护士">护士</option>
+<option value="神秘学家">神秘学家</option>
+<option value="旅行家">旅行家</option>
+<option value="超心理学家">超心理学家</option>
+<option value="药剂师">药剂师</option>
+<option value="摄影师-摄影师">摄影师-摄影师</option>
+<option value="摄影师-摄影记者">摄影师-摄影记者</option>
+<option value="飞行员-飞行员">飞行员-飞行员</option>
+<option value="飞行员-特技飞行员（古典）">飞行员-特技飞行员（古典）</option>
+<option value="警方(原作向)-警探">警方(原作向)-警探</option>
+<option value="警方(原作向)-巡警">警方(原作向)-巡警</option>
+<option value="私家侦探">私家侦探</option>
+<option value="教授（原作向）">教授（原作向）</option>
+<option value="淘金客">淘金客</option>
+<option value="性工作者">性工作者</option>
+<option value="精神病学家">精神病学家</option>
+<option value="心理学家、精神分析学家">心理学家、精神分析学家</option>
+<option value="研究员">研究员</option>
+<option value="海员-军舰海员">海员-军舰海员</option>
+<option value="海员-民船海员">海员-民船海员</option>
+<option value="推销员">推销员</option>
+<option value="科学家">科学家</option>
+<option value="秘书">秘书</option>
+<option value="店老板">店老板</option>
+<option value="士兵、海军陆战队士兵">士兵、海军陆战队士兵</option>
+<option value="间谍">间谍</option>
+<option value="学生、实习生">学生、实习生</option>
+<option value="替身演员">替身演员</option>
+<option value="部落成员">部落成员</option>
+<option value="殡葬师">殡葬师</option>
+<option value="工会活动家">工会活动家</option>
+<option value="服务生">服务生</option>
+<option value="白领工人-职员、主管">白领工人-职员、主管</option>
+<option value="白领工人-中高层管理人员">白领工人-中高层管理人员</option>
+<option value="狂热者">狂热者</option>
+<option value="饲养员">饲养员</option>
+<option value="大使">大使</option>
+<option value="运动员（游泳/潜水）">运动员（游泳/潜水）</option>
+<option value="运动员（高尔夫）">运动员（高尔夫）</option>
+<option value="运动员（网球）">运动员（网球）</option>
+<option value="运动员（田径）">运动员（田径）</option>
+<option value="发言人">发言人</option>
+<option value="保释担保人">保释担保人</option>
+<option value="神职人员(天主教牧师)">神职人员(天主教牧师)</option>
+<option value="神职人员(新教牧师)">神职人员(新教牧师)</option>
+<option value="神职人员(犹太教拉比)">神职人员(犹太教拉比)</option>
+<option value="专栏作家">专栏作家</option>
+<option value="社会主义者/激进主义者">社会主义者/激进主义者</option>
+<option value="撰稿人">撰稿人</option>
+<option value="罪犯（赌博庄家）">罪犯（赌博庄家）</option>
+<option value="罪犯（放高利贷者）">罪犯（放高利贷者）</option>
+<option value="罪犯（扒手）">罪犯（扒手）</option>
+<option value="罪犯（地下钱庄）">罪犯（地下钱庄）</option>
+<option value="罪犯（黑律师）">罪犯（黑律师）</option>
+<option value="牙医">牙医</option>
+<option value="外科医生/内科医生">外科医生/内科医生</option>
+<option value="整形医生">整形医生</option>
+<option value="司机-公交司机">司机-公交司机</option>
+<option value="实地调研员">实地调研员</option>
+<option value="电影摄制人员">电影摄制人员</option>
+<option value="司法科学家">司法科学家</option>
+<option value="运动经理">运动经理</option>
+<option value="商船队船员">商船队船员</option>
+<option value="古典音乐家">古典音乐家</option>
+<option value="赛车手/ 赛艇手">赛车手/ 赛艇手</option>
+<option value="电台播音员">电台播音员</option>
+<option value="推销员（圣经推销员）">推销员（圣经推销员）</option>
+<option value="推销员（旅行推销员）">推销员（旅行推销员）</option>
+<option value="小企业家">小企业家</option>
+<option value="舞台工作人员">舞台工作人员</option>
+<option value="证券经纪人">证券经纪人</option>
+<option value="勘测员">勘测员</option>
+<option value="电话接线员">电话接线员</option>
+<option value="星探">星探</option>
+<option value="医疗技术员">医疗技术员</option>
+<option value="队医">队医</option>
+<option value="寻宝猎人">寻宝猎人</option>
+<option value="西部治安官">西部治安官</option>
+<option value="暴走族">暴走族</option>
+<option value="神职人员(和尚,尼姑)">神职人员(和尚,尼姑)</option>
+<option value="神职人员(神官,巫女)">神职人员(神官,巫女)</option>
+<option value="风水师">风水师</option>
+<option value="家传降妖人">家传降妖人</option>
+<option value="高中生(教育60以下)">高中生(教育60以下)</option>
+<option value="市子（盲人）">市子（盲人）</option>
+<option value="言灵师/阴阳师">言灵师/阴阳师</option>
+<option value="炼丹师">炼丹师</option>
+<option value="外语教师">外语教师</option>
+<option value="非法移民">非法移民</option>
+<option value="相扑力士(SIZ&gt;80,STR&gt;70)">相扑力士(SIZ&gt;80,STR&gt;70)</option>
+<option value="渔民">渔民</option>
+<option value="心理治疗师">心理治疗师</option>
+<option value="女学生">女学生</option>
+<option value="寄居学生">寄居学生</option>
+<option value="动物辅助治疗师">动物辅助治疗师</option>
+<option value="急诊医生/救援队员">急诊医生/救援队员</option>
+<option value="密医">密医</option>
+<option value="科学搜查研究员">科学搜查研究员</option>
+<option value="山岳救援队员">山岳救援队员</option>
+<option value="舞者">舞者</option>
+<option value="服装设计师">服装设计师</option>
+<option value="海上自卫队员">海上自卫队员</option>
+<option value="海警">海警</option>
+<option value="陆上自卫队员">陆上自卫队员</option>
+<option value="私人军事公司成员">私人军事公司成员</option>
+<option value="冒险家教授">冒险家教授</option>
+<option value="评论家">评论家</option>
+<option value="偶像">偶像</option>
+<option value="歌手">歌手</option>
+<option value="搞笑艺人">搞笑艺人</option>
+<option value="运动员艺人">运动员艺人</option>
+<option value="播音员">播音员</option>
+<option value="主持人">主持人</option>
+<option value="电视解说员">电视解说员</option>
+<option value="网络明星">网络明星</option>
+<option value="经纪人">经纪人</option>
+<option value="捉鬼人">捉鬼人</option>
+<option value="占卜师、灵媒师">占卜师、灵媒师</option>
+<option value="机械师">机械师</option>
+<option value="厨师">厨师</option>
+<option value="网络犯罪者">网络犯罪者</option>
+<option value="佣兵">佣兵</option>
+<option value="自宅警备员">自宅警备员</option>
+<option value="壮汉保镖">壮汉保镖</option>
+<option value="游戏测试员">游戏测试员</option>
+<option value="交际花">交际花</option>
+<option value="考古学家">考古学家</option>
+<option value="贵族">贵族</option>
+<option value="作家">作家</option>
+<option value="马车夫">马车夫</option>
+<option value="牧师">牧师</option>
+<option value="咨询侦探">咨询侦探</option>
+<option value="罪犯">罪犯</option>
+<option value="业余艺术爱好者">业余艺术爱好者</option>
+<option value="退役军官">退役军官</option>
+<option value="探险家">探险家</option>
+<option value="记者">记者</option>
+<option value="劳工">劳工</option>
+<option value="医生">医生</option>
+<option value="警察">警察</option>
+<option value="教授/学者">教授/学者</option>
+<option value="佣人">佣人</option>
+<option value="店主">店主</option>
+<option value="士兵">士兵</option>
+<option value="密探">密探</option>
+    </select></div>
+  </div>
+  <p class="hint" id="prof-hint">选择职业后自动带出信用评级范围与技能点公式。职业表共 224 项，均来自本规则数据包。</p>
+</section>
+
+<section>
+  <h2>属性</h2>
+  <div class="grid g5">
+    <div class="field"><label for="a-STR">力量 STR</label><input id="a-STR" data-field="attributes.STR" type="number" step="5" min="15" max="90"></div>
+    <div class="field"><label for="a-CON">体质 CON</label><input id="a-CON" data-field="attributes.CON" type="number" step="5" min="15" max="90"></div>
+    <div class="field"><label for="a-SIZ">体型 SIZ</label><input id="a-SIZ" data-field="attributes.SIZ" type="number" step="5" min="40" max="90"></div>
+    <div class="field"><label for="a-DEX">敏捷 DEX</label><input id="a-DEX" data-field="attributes.DEX" type="number" step="5" min="15" max="90"></div>
+    <div class="field"><label for="a-APP">外貌 APP</label><input id="a-APP" data-field="attributes.APP" type="number" step="5" min="15" max="90"></div>
+    <div class="field"><label for="a-INT">智力 INT</label><input id="a-INT" data-field="attributes.INT" type="number" step="5" min="40" max="90"></div>
+    <div class="field"><label for="a-POW">意志 POW</label><input id="a-POW" data-field="attributes.POW" type="number" step="5" min="15" max="90"></div>
+    <div class="field"><label for="a-EDU">教育 EDU</label><input id="a-EDU" data-field="attributes.EDU" type="number" step="5" min="40" max="90"></div>
+    <div class="field"><label for="a-LUCK">幸运 LUCK</label><input id="a-LUCK" data-field="attributes.LUCK" type="number" step="5" min="15" max="90"></div>
+  </div>
+  <p class="hint">STR / CON / DEX / APP / POW 掷 3D6×5（15–90）；SIZ / INT / EDU 掷 (2D6+6)×5（40–90）；幸运单独掷 3D6×5。掷出的数值由玩家分配。</p>
+</section>
+
+<section>
+  <h2>年龄调整</h2>
+  <div class="grid g5">
+    <div class="field"><label for="adj-edu-checks">EDU 增强检定次数</label><input id="adj-edu-checks" data-field="age_adjustment.edu_checks_count" type="number" min="0" max="4"></div>
+    <div class="field"><label for="adj-edu-gain">EDU 总增益</label><input id="adj-edu-gain" data-field="age_adjustment.edu_gain" type="number" min="0" max="40"></div>
+    <div class="field"><label for="adj-str-siz">STR+SIZ 合计减值</label><input id="adj-str-siz" data-field="age_adjustment.str_siz_total" type="number"></div>
+    <div class="field"><label for="adj-str">减值分配 STR</label><input id="adj-str" data-field="age_adjustment.str_con_dex_split.STR" type="number"></div>
+    <div class="field"><label for="adj-con">减值分配 CON</label><input id="adj-con" data-field="age_adjustment.str_con_dex_split.CON" type="number"></div>
+    <div class="field"><label for="adj-dex">减值分配 DEX</label><input id="adj-dex" data-field="age_adjustment.str_con_dex_split.DEX" type="number"></div>
+    <div class="field"><label for="adj-app">APP 减值</label><input id="adj-app" data-field="age_adjustment.app_penalty" type="number"></div>
+    <div class="field"><label for="adj-mov">MOV 减值</label><input id="adj-mov" data-field="age_adjustment.mov_penalty" type="number"></div>
+  </div>
+  <div class="warnbox" id="age-warn"></div>
+  <details>
+    <summary>年龄调整表（来自规则数据）</summary>
+    <div class="scroll"><table>
+      <caption class="hint" style="text-align:left">年龄档对应的 EDU 增强检定次数与各项减值</caption>
+      <thead><tr><th scope="col">年龄</th><th scope="col" class="num">EDU 检定</th><th scope="col" class="num">STR+SIZ</th><th scope="col" class="num">STR+CON+DEX</th><th scope="col" class="num">APP</th><th scope="col" class="num">MOV</th></tr></thead>
+      <tbody>
+<tr><td>15-19</td><td>0</td><td>-5</td><td>0</td><td>0</td><td>0</td></tr>
+<tr><td>20-39</td><td>1</td><td>0</td><td>0</td><td>0</td><td>0</td></tr>
+<tr><td>40-49</td><td>2</td><td>0</td><td>-5</td><td>-5</td><td>-1</td></tr>
+<tr><td>50-59</td><td>3</td><td>0</td><td>-10</td><td>-10</td><td>-2</td></tr>
+<tr><td>60-69</td><td>4</td><td>0</td><td>-20</td><td>-15</td><td>-3</td></tr>
+<tr><td>70-79</td><td>4</td><td>0</td><td>-40</td><td>-20</td><td>-4</td></tr>
+<tr><td>80-89</td><td>4</td><td>0</td><td>-80</td><td>-25</td><td>-5</td></tr>
+      </tbody>
+    </table></div>
+    <p class="hint">EDU 增强检定：掷 1D100，大于当前 EDU 则 EDU +1D10（上限 99）。属性减值由玩家决定如何在各项之间分配。</p>
+  </details>
+</section>
+
+<section>
+  <h2>衍生属性（自动计算）</h2>
+  <div class="derived">
+    <div class="grid g5">
+      <div><div class="lbl">生命值 HP</div><div class="val" id="d-hp">—</div><div class="calc">(CON+SIZ)/10</div></div>
+      <div><div class="lbl">理智 SAN</div><div class="val" id="d-san">—</div><div class="calc">= POW，上限 99−神话</div></div>
+      <div><div class="lbl">魔法值 MP</div><div class="val" id="d-mp">—</div><div class="calc">POW/5</div></div>
+      <div><div class="lbl">移动力 MOV</div><div class="val" id="d-mov">—</div><div class="calc">基础 8 ± 1 − 年龄</div></div>
+      <div><div class="lbl">闪避</div><div class="val" id="d-dodge">—</div><div class="calc">DEX/2</div></div>
+      <div><div class="lbl">伤害加值 DB</div><div class="val" id="d-db">—</div><div class="calc">STR+SIZ 查表</div></div>
+      <div><div class="lbl">体格 Build</div><div class="val" id="d-build">—</div><div class="calc">STR+SIZ 查表</div></div>
+      <div><div class="lbl">母语</div><div class="val" id="d-native">—</div><div class="calc">= EDU</div></div>
+      <div><div class="lbl">兴趣技能点</div><div class="val" id="d-interest">—</div><div class="calc">INT×2</div></div>
+      <div><div class="lbl">理智上限</div><div class="val" id="d-sanmax">—</div><div class="calc">99 − 克苏鲁神话</div></div>
+    </div>
+  </div>
+  <details>
+    <summary>伤害加值与体格表</summary>
+    <div class="scroll"><table>
+      <caption class="hint" style="text-align:left">STR+SIZ 合计 → 伤害加值 / 体格</caption>
+      <thead><tr><th scope="col">STR+SIZ</th><th scope="col">伤害加值</th><th scope="col" class="num">体格</th></tr></thead>
+      <tbody>
+<tr><td>2-64</td><td>-2</td><td>-2</td></tr>
+<tr><td>65-84</td><td>-1</td><td>-1</td></tr>
+<tr><td>85-124</td><td>0</td><td>0</td></tr>
+<tr><td>125-164</td><td>+1D4</td><td>1</td></tr>
+<tr><td>165-204</td><td>+1D6</td><td>2</td></tr>
+<tr><td>205-284</td><td>+2D6</td><td>3</td></tr>
+<tr><td>285-364</td><td>+3D6</td><td>4</td></tr>
+<tr><td>365-444</td><td>+4D6</td><td>5</td></tr>
+      </tbody>
+    </table></div>
+  </details>
+</section>
+
+<section>
+  <h2>职业与技能点</h2>
+  <div class="grid g4">
+    <div class="field"><label for="p-name">职业名</label><input id="p-name" data-field="profession.name" type="text" readonly></div>
+    <div class="field"><label for="p-credit-range">信用评级范围</label><input id="p-credit-range" data-field="profession.credit_range" type="text" readonly></div>
+    <div class="field"><label for="p-formula">技能点公式</label><input id="p-formula" data-field="profession.skill_points_formula" type="text" readonly></div>
+    <div class="field"><label for="p-credit">信用评级（实际值）</label><input id="p-credit" data-field="profession.credit_rating" type="number" min="0" max="99"></div>
+    <div class="field"><label for="sp-occ-total">本职技能点总额</label><input id="sp-occ-total" data-field="skill_points.occupational_total" type="number" readonly></div>
+    <div class="field"><label for="sp-occ-spent">本职技能点已用</label><input id="sp-occ-spent" data-field="skill_points.occupational_spent" type="number" readonly></div>
+    <div class="field"><label for="sp-int-total">兴趣技能点总额</label><input id="sp-int-total" data-field="skill_points.interest_total" type="number" readonly></div>
+    <div class="field"><label for="sp-int-spent">兴趣技能点已用</label><input id="sp-int-spent" data-field="skill_points.interest_spent" type="number" readonly></div>
+  </div>
+  <div class="field" style="margin-top:8px"><label for="p-occ-skills">本职技能</label><textarea id="p-occ-skills" data-field="profession.occupational_skills" rows="2" readonly></textarea></div>
+  <div class="warnbox" id="sp-warn"></div>
+  <p class="hint">本职技能点 = 职业公式算出的总额，须先把信用评级加进职业范围；兴趣技能点 = INT×2。已用点数按技能表当前值自动累计。</p>
+</section>
+
+<section>
+  <h2>技能</h2>
+  <div class="skill-cols">
+    <table class="skill-table">
+      <caption class="hint" style="text-align:left">技能表（前半）· 勾选=本职 · 基础值来自规则数据</caption>
+      <thead><tr><th scope="col">本职</th><th scope="col">技能</th><th scope="col" class="num">基础</th><th scope="col">值</th><th scope="col">专攻</th></tr></thead>
+      <tbody>
+<tr data-skill-row="会计"><td class="c-occ"><input type="checkbox" data-occ="会计" aria-label="会计设为本职技能"></td><td class="c-name">会计</td><td class="c-base">5</td><td class="c-val"><input class="cell" type="number" min="0" max="99" data-skill="会计" aria-label="会计技能值"></td><td class="c-spec"></td></tr>
+<tr data-skill-row="人类学"><td class="c-occ"><input type="checkbox" data-occ="人类学" aria-label="人类学设为本职技能"></td><td class="c-name">人类学</td><td class="c-base">1</td><td class="c-val"><input class="cell" type="number" min="0" max="99" data-skill="人类学" aria-label="人类学技能值"></td><td class="c-spec"></td></tr>
+<tr data-skill-row="估价"><td class="c-occ"><input type="checkbox" data-occ="估价" aria-label="估价设为本职技能"></td><td class="c-name">估价</td><td class="c-base">5</td><td class="c-val"><input class="cell" type="number" min="0" max="99" data-skill="估价" aria-label="估价技能值"></td><td class="c-spec"></td></tr>
+<tr data-skill-row="考古学"><td class="c-occ"><input type="checkbox" data-occ="考古学" aria-label="考古学设为本职技能"></td><td class="c-name">考古学</td><td class="c-base">1</td><td class="c-val"><input class="cell" type="number" min="0" max="99" data-skill="考古学" aria-label="考古学技能值"></td><td class="c-spec"></td></tr>
+<tr data-skill-row="技艺"><td class="c-occ"><input type="checkbox" data-occ="技艺" aria-label="技艺设为本职技能"></td><td class="c-name spec">技艺</td><td class="c-base">5</td><td class="c-val"><input class="cell" type="number" min="0" max="99" data-skill="技艺" aria-label="技艺技能值"></td><td class="c-spec"><input class="cell spec-input" data-spec="技艺" type="text" placeholder="专攻" aria-label="技艺的专攻方向"></td></tr>
+<tr data-skill-row="取悦"><td class="c-occ"><input type="checkbox" data-occ="取悦" aria-label="取悦设为本职技能"></td><td class="c-name">取悦</td><td class="c-base">15</td><td class="c-val"><input class="cell" type="number" min="0" max="99" data-skill="取悦" aria-label="取悦技能值"></td><td class="c-spec"></td></tr>
+<tr data-skill-row="攀爬"><td class="c-occ"><input type="checkbox" data-occ="攀爬" aria-label="攀爬设为本职技能"></td><td class="c-name">攀爬</td><td class="c-base">20</td><td class="c-val"><input class="cell" type="number" min="0" max="99" data-skill="攀爬" aria-label="攀爬技能值"></td><td class="c-spec"></td></tr>
+<tr data-skill-row="计算机使用"><td class="c-occ"><input type="checkbox" data-occ="计算机使用" aria-label="计算机使用设为本职技能"></td><td class="c-name">计算机使用</td><td class="c-base">5</td><td class="c-val"><input class="cell" type="number" min="0" max="99" data-skill="计算机使用" aria-label="计算机使用技能值"></td><td class="c-spec"></td></tr>
+<tr data-skill-row="信用评级"><td class="c-occ"><input type="checkbox" data-occ="信用评级" aria-label="信用评级设为本职技能"></td><td class="c-name">信用评级</td><td class="c-base">0*</td><td class="c-val"><input class="cell" type="number" min="0" max="99" data-skill="信用评级" aria-label="信用评级技能值"></td><td class="c-spec"></td></tr>
+<tr data-skill-row="克苏鲁神话"><td class="c-occ"><input type="checkbox" data-occ="克苏鲁神话" aria-label="克苏鲁神话设为本职技能"></td><td class="c-name">克苏鲁神话</td><td class="c-base">0</td><td class="c-val"><input class="cell" type="number" min="0" max="99" data-skill="克苏鲁神话" aria-label="克苏鲁神话技能值"></td><td class="c-spec"></td></tr>
+<tr data-skill-row="乔装"><td class="c-occ"><input type="checkbox" data-occ="乔装" aria-label="乔装设为本职技能"></td><td class="c-name">乔装</td><td class="c-base">5</td><td class="c-val"><input class="cell" type="number" min="0" max="99" data-skill="乔装" aria-label="乔装技能值"></td><td class="c-spec"></td></tr>
+<tr data-skill-row="闪避"><td class="c-occ"><input type="checkbox" data-occ="闪避" aria-label="闪避设为本职技能"></td><td class="c-name">闪避</td><td class="c-base">DEX/2</td><td class="c-val"><input class="cell" type="number" min="0" max="99" data-skill="闪避" aria-label="闪避技能值"></td><td class="c-spec"></td></tr>
+<tr data-skill-row="汽车驾驶"><td class="c-occ"><input type="checkbox" data-occ="汽车驾驶" aria-label="汽车驾驶设为本职技能"></td><td class="c-name">汽车驾驶</td><td class="c-base">20</td><td class="c-val"><input class="cell" type="number" min="0" max="99" data-skill="汽车驾驶" aria-label="汽车驾驶技能值"></td><td class="c-spec"></td></tr>
+<tr data-skill-row="电气维修"><td class="c-occ"><input type="checkbox" data-occ="电气维修" aria-label="电气维修设为本职技能"></td><td class="c-name">电气维修</td><td class="c-base">10</td><td class="c-val"><input class="cell" type="number" min="0" max="99" data-skill="电气维修" aria-label="电气维修技能值"></td><td class="c-spec"></td></tr>
+<tr data-skill-row="电子学"><td class="c-occ"><input type="checkbox" data-occ="电子学" aria-label="电子学设为本职技能"></td><td class="c-name">电子学</td><td class="c-base">1</td><td class="c-val"><input class="cell" type="number" min="0" max="99" data-skill="电子学" aria-label="电子学技能值"></td><td class="c-spec"></td></tr>
+<tr data-skill-row="话术"><td class="c-occ"><input type="checkbox" data-occ="话术" aria-label="话术设为本职技能"></td><td class="c-name">话术</td><td class="c-base">5</td><td class="c-val"><input class="cell" type="number" min="0" max="99" data-skill="话术" aria-label="话术技能值"></td><td class="c-spec"></td></tr>
+<tr data-skill-row="格斗"><td class="c-occ"><input type="checkbox" data-occ="格斗" aria-label="格斗设为本职技能"></td><td class="c-name spec">格斗</td><td class="c-base">25</td><td class="c-val"><input class="cell" type="number" min="0" max="99" data-skill="格斗" aria-label="格斗技能值"></td><td class="c-spec"><input class="cell spec-input" data-spec="格斗" type="text" placeholder="专攻" aria-label="格斗的专攻方向"></td></tr>
+<tr data-skill-row="射击"><td class="c-occ"><input type="checkbox" data-occ="射击" aria-label="射击设为本职技能"></td><td class="c-name spec">射击</td><td class="c-base">20</td><td class="c-val"><input class="cell" type="number" min="0" max="99" data-skill="射击" aria-label="射击技能值"></td><td class="c-spec"><input class="cell spec-input" data-spec="射击" type="text" placeholder="专攻" aria-label="射击的专攻方向"></td></tr>
+<tr data-skill-row="急救"><td class="c-occ"><input type="checkbox" data-occ="急救" aria-label="急救设为本职技能"></td><td class="c-name">急救</td><td class="c-base">30</td><td class="c-val"><input class="cell" type="number" min="0" max="99" data-skill="急救" aria-label="急救技能值"></td><td class="c-spec"></td></tr>
+<tr data-skill-row="历史"><td class="c-occ"><input type="checkbox" data-occ="历史" aria-label="历史设为本职技能"></td><td class="c-name">历史</td><td class="c-base">5</td><td class="c-val"><input class="cell" type="number" min="0" max="99" data-skill="历史" aria-label="历史技能值"></td><td class="c-spec"></td></tr>
+<tr data-skill-row="恐吓"><td class="c-occ"><input type="checkbox" data-occ="恐吓" aria-label="恐吓设为本职技能"></td><td class="c-name">恐吓</td><td class="c-base">15</td><td class="c-val"><input class="cell" type="number" min="0" max="99" data-skill="恐吓" aria-label="恐吓技能值"></td><td class="c-spec"></td></tr>
+<tr data-skill-row="跳跃"><td class="c-occ"><input type="checkbox" data-occ="跳跃" aria-label="跳跃设为本职技能"></td><td class="c-name">跳跃</td><td class="c-base">20</td><td class="c-val"><input class="cell" type="number" min="0" max="99" data-skill="跳跃" aria-label="跳跃技能值"></td><td class="c-spec"></td></tr>
+<tr data-skill-row="外语"><td class="c-occ"><input type="checkbox" data-occ="外语" aria-label="外语设为本职技能"></td><td class="c-name spec">外语</td><td class="c-base">1</td><td class="c-val"><input class="cell" type="number" min="0" max="99" data-skill="外语" aria-label="外语技能值"></td><td class="c-spec"><input class="cell spec-input" data-spec="外语" type="text" placeholder="专攻" aria-label="外语的专攻方向"></td></tr>
+<tr data-skill-row="母语"><td class="c-occ"><input type="checkbox" data-occ="母语" aria-label="母语设为本职技能"></td><td class="c-name">母语</td><td class="c-base">EDU</td><td class="c-val"><input class="cell" type="number" min="0" max="99" data-skill="母语" aria-label="母语技能值"></td><td class="c-spec"></td></tr>
+<tr data-skill-row="法律"><td class="c-occ"><input type="checkbox" data-occ="法律" aria-label="法律设为本职技能"></td><td class="c-name">法律</td><td class="c-base">5</td><td class="c-val"><input class="cell" type="number" min="0" max="99" data-skill="法律" aria-label="法律技能值"></td><td class="c-spec"></td></tr>
+<tr data-skill-row="图书馆使用"><td class="c-occ"><input type="checkbox" data-occ="图书馆使用" aria-label="图书馆使用设为本职技能"></td><td class="c-name">图书馆使用</td><td class="c-base">20</td><td class="c-val"><input class="cell" type="number" min="0" max="99" data-skill="图书馆使用" aria-label="图书馆使用技能值"></td><td class="c-spec"></td></tr>
+<tr data-skill-row="聆听"><td class="c-occ"><input type="checkbox" data-occ="聆听" aria-label="聆听设为本职技能"></td><td class="c-name">聆听</td><td class="c-base">20</td><td class="c-val"><input class="cell" type="number" min="0" max="99" data-skill="聆听" aria-label="聆听技能值"></td><td class="c-spec"></td></tr>
+      </tbody>
+    </table>
+    <table class="skill-table">
+      <caption class="hint" style="text-align:left">技能表（后半）</caption>
+      <thead><tr><th scope="col">本职</th><th scope="col">技能</th><th scope="col" class="num">基础</th><th scope="col">值</th><th scope="col">专攻</th></tr></thead>
+      <tbody>
+<tr data-skill-row="锁匠"><td class="c-occ"><input type="checkbox" data-occ="锁匠" aria-label="锁匠设为本职技能"></td><td class="c-name">锁匠</td><td class="c-base">1</td><td class="c-val"><input class="cell" type="number" min="0" max="99" data-skill="锁匠" aria-label="锁匠技能值"></td><td class="c-spec"></td></tr>
+<tr data-skill-row="机械维修"><td class="c-occ"><input type="checkbox" data-occ="机械维修" aria-label="机械维修设为本职技能"></td><td class="c-name">机械维修</td><td class="c-base">10</td><td class="c-val"><input class="cell" type="number" min="0" max="99" data-skill="机械维修" aria-label="机械维修技能值"></td><td class="c-spec"></td></tr>
+<tr data-skill-row="医学"><td class="c-occ"><input type="checkbox" data-occ="医学" aria-label="医学设为本职技能"></td><td class="c-name">医学</td><td class="c-base">1</td><td class="c-val"><input class="cell" type="number" min="0" max="99" data-skill="医学" aria-label="医学技能值"></td><td class="c-spec"></td></tr>
+<tr data-skill-row="博物学"><td class="c-occ"><input type="checkbox" data-occ="博物学" aria-label="博物学设为本职技能"></td><td class="c-name">博物学</td><td class="c-base">10</td><td class="c-val"><input class="cell" type="number" min="0" max="99" data-skill="博物学" aria-label="博物学技能值"></td><td class="c-spec"></td></tr>
+<tr data-skill-row="导航"><td class="c-occ"><input type="checkbox" data-occ="导航" aria-label="导航设为本职技能"></td><td class="c-name">导航</td><td class="c-base">10</td><td class="c-val"><input class="cell" type="number" min="0" max="99" data-skill="导航" aria-label="导航技能值"></td><td class="c-spec"></td></tr>
+<tr data-skill-row="神秘学"><td class="c-occ"><input type="checkbox" data-occ="神秘学" aria-label="神秘学设为本职技能"></td><td class="c-name">神秘学</td><td class="c-base">5</td><td class="c-val"><input class="cell" type="number" min="0" max="99" data-skill="神秘学" aria-label="神秘学技能值"></td><td class="c-spec"></td></tr>
+<tr data-skill-row="操作重型机械"><td class="c-occ"><input type="checkbox" data-occ="操作重型机械" aria-label="操作重型机械设为本职技能"></td><td class="c-name">操作重型机械</td><td class="c-base">1</td><td class="c-val"><input class="cell" type="number" min="0" max="99" data-skill="操作重型机械" aria-label="操作重型机械技能值"></td><td class="c-spec"></td></tr>
+<tr data-skill-row="说服"><td class="c-occ"><input type="checkbox" data-occ="说服" aria-label="说服设为本职技能"></td><td class="c-name">说服</td><td class="c-base">10</td><td class="c-val"><input class="cell" type="number" min="0" max="99" data-skill="说服" aria-label="说服技能值"></td><td class="c-spec"></td></tr>
+<tr data-skill-row="驾驶"><td class="c-occ"><input type="checkbox" data-occ="驾驶" aria-label="驾驶设为本职技能"></td><td class="c-name spec">驾驶</td><td class="c-base">1</td><td class="c-val"><input class="cell" type="number" min="0" max="99" data-skill="驾驶" aria-label="驾驶技能值"></td><td class="c-spec"><input class="cell spec-input" data-spec="驾驶" type="text" placeholder="专攻" aria-label="驾驶的专攻方向"></td></tr>
+<tr data-skill-row="精神分析"><td class="c-occ"><input type="checkbox" data-occ="精神分析" aria-label="精神分析设为本职技能"></td><td class="c-name">精神分析</td><td class="c-base">1</td><td class="c-val"><input class="cell" type="number" min="0" max="99" data-skill="精神分析" aria-label="精神分析技能值"></td><td class="c-spec"></td></tr>
+<tr data-skill-row="心理学"><td class="c-occ"><input type="checkbox" data-occ="心理学" aria-label="心理学设为本职技能"></td><td class="c-name">心理学</td><td class="c-base">10</td><td class="c-val"><input class="cell" type="number" min="0" max="99" data-skill="心理学" aria-label="心理学技能值"></td><td class="c-spec"></td></tr>
+<tr data-skill-row="骑术"><td class="c-occ"><input type="checkbox" data-occ="骑术" aria-label="骑术设为本职技能"></td><td class="c-name">骑术</td><td class="c-base">5</td><td class="c-val"><input class="cell" type="number" min="0" max="99" data-skill="骑术" aria-label="骑术技能值"></td><td class="c-spec"></td></tr>
+<tr data-skill-row="科学"><td class="c-occ"><input type="checkbox" data-occ="科学" aria-label="科学设为本职技能"></td><td class="c-name spec">科学</td><td class="c-base">1</td><td class="c-val"><input class="cell" type="number" min="0" max="99" data-skill="科学" aria-label="科学技能值"></td><td class="c-spec"><input class="cell spec-input" data-spec="科学" type="text" placeholder="专攻" aria-label="科学的专攻方向"></td></tr>
+<tr data-skill-row="妙手"><td class="c-occ"><input type="checkbox" data-occ="妙手" aria-label="妙手设为本职技能"></td><td class="c-name">妙手</td><td class="c-base">10</td><td class="c-val"><input class="cell" type="number" min="0" max="99" data-skill="妙手" aria-label="妙手技能值"></td><td class="c-spec"></td></tr>
+<tr data-skill-row="侦查"><td class="c-occ"><input type="checkbox" data-occ="侦查" aria-label="侦查设为本职技能"></td><td class="c-name">侦查</td><td class="c-base">25</td><td class="c-val"><input class="cell" type="number" min="0" max="99" data-skill="侦查" aria-label="侦查技能值"></td><td class="c-spec"></td></tr>
+<tr data-skill-row="潜行"><td class="c-occ"><input type="checkbox" data-occ="潜行" aria-label="潜行设为本职技能"></td><td class="c-name">潜行</td><td class="c-base">20</td><td class="c-val"><input class="cell" type="number" min="0" max="99" data-skill="潜行" aria-label="潜行技能值"></td><td class="c-spec"></td></tr>
+<tr data-skill-row="生存"><td class="c-occ"><input type="checkbox" data-occ="生存" aria-label="生存设为本职技能"></td><td class="c-name spec">生存</td><td class="c-base">10</td><td class="c-val"><input class="cell" type="number" min="0" max="99" data-skill="生存" aria-label="生存技能值"></td><td class="c-spec"><input class="cell spec-input" data-spec="生存" type="text" placeholder="专攻" aria-label="生存的专攻方向"></td></tr>
+<tr data-skill-row="游泳"><td class="c-occ"><input type="checkbox" data-occ="游泳" aria-label="游泳设为本职技能"></td><td class="c-name">游泳</td><td class="c-base">20</td><td class="c-val"><input class="cell" type="number" min="0" max="99" data-skill="游泳" aria-label="游泳技能值"></td><td class="c-spec"></td></tr>
+<tr data-skill-row="投掷"><td class="c-occ"><input type="checkbox" data-occ="投掷" aria-label="投掷设为本职技能"></td><td class="c-name">投掷</td><td class="c-base">20</td><td class="c-val"><input class="cell" type="number" min="0" max="99" data-skill="投掷" aria-label="投掷技能值"></td><td class="c-spec"></td></tr>
+<tr data-skill-row="追踪"><td class="c-occ"><input type="checkbox" data-occ="追踪" aria-label="追踪设为本职技能"></td><td class="c-name">追踪</td><td class="c-base">10</td><td class="c-val"><input class="cell" type="number" min="0" max="99" data-skill="追踪" aria-label="追踪技能值"></td><td class="c-spec"></td></tr>
+<tr data-skill-row="驯兽"><td class="c-occ"><input type="checkbox" data-occ="驯兽" aria-label="驯兽设为本职技能"></td><td class="c-name">驯兽</td><td class="c-base">5</td><td class="c-val"><input class="cell" type="number" min="0" max="99" data-skill="驯兽" aria-label="驯兽技能值"></td><td class="c-spec"></td></tr>
+<tr data-skill-row="潜水"><td class="c-occ"><input type="checkbox" data-occ="潜水" aria-label="潜水设为本职技能"></td><td class="c-name">潜水</td><td class="c-base">1</td><td class="c-val"><input class="cell" type="number" min="0" max="99" data-skill="潜水" aria-label="潜水技能值"></td><td class="c-spec"></td></tr>
+<tr data-skill-row="爆破"><td class="c-occ"><input type="checkbox" data-occ="爆破" aria-label="爆破设为本职技能"></td><td class="c-name">爆破</td><td class="c-base">1</td><td class="c-val"><input class="cell" type="number" min="0" max="99" data-skill="爆破" aria-label="爆破技能值"></td><td class="c-spec"></td></tr>
+<tr data-skill-row="读唇"><td class="c-occ"><input type="checkbox" data-occ="读唇" aria-label="读唇设为本职技能"></td><td class="c-name">读唇</td><td class="c-base">1</td><td class="c-val"><input class="cell" type="number" min="0" max="99" data-skill="读唇" aria-label="读唇技能值"></td><td class="c-spec"></td></tr>
+<tr data-skill-row="催眠"><td class="c-occ"><input type="checkbox" data-occ="催眠" aria-label="催眠设为本职技能"></td><td class="c-name">催眠</td><td class="c-base">1</td><td class="c-val"><input class="cell" type="number" min="0" max="99" data-skill="催眠" aria-label="催眠技能值"></td><td class="c-spec"></td></tr>
+<tr data-skill-row="炮术"><td class="c-occ"><input type="checkbox" data-occ="炮术" aria-label="炮术设为本职技能"></td><td class="c-name">炮术</td><td class="c-base">1</td><td class="c-val"><input class="cell" type="number" min="0" max="99" data-skill="炮术" aria-label="炮术技能值"></td><td class="c-spec"></td></tr>
+<tr data-skill-row="学识"><td class="c-occ"><input type="checkbox" data-occ="学识" aria-label="学识设为本职技能"></td><td class="c-name spec">学识</td><td class="c-base">1</td><td class="c-val"><input class="cell" type="number" min="0" max="99" data-skill="学识" aria-label="学识技能值"></td><td class="c-spec"><input class="cell spec-input" data-spec="学识" type="text" placeholder="专攻" aria-label="学识的专攻方向"></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="hint">闪避基础值 = DEX/2，母语 = EDU，信用评级由职业范围决定，克苏鲁神话初始 0。带专攻的技能请写明方向（如 格斗→斗殴、射击→手枪、科学→生物学）。</p>
+</section>
+
+<section>
+  <h2>装备</h2>
+  <div class="grid g3">
+    <div class="field"><label for="e-weapon">武器</label><select id="e-weapon"><option value="">— 从武器表选择 —</option>
+<option value="弓箭">弓箭</option>
+<option value="黄铜指虎">黄铜指虎</option>
+<option value="长鞭">长鞭</option>
+<option value="燃烧的火把">燃烧的火把</option>
+<option value="电锯">电锯</option>
+<option value="包皮金属棍(甩棍、大头棍、护身棒)">包皮金属棍(甩棍、大头棍、护身棒)</option>
+<option value="大型棍状物(棒球棍、板球棒、拨火棍等)">大型棍状物(棒球棍、板球棒、拨火棍等)</option>
+<option value="小型棍状物(警棍等)">小型棍状物(警棍等)</option>
+<option value="弩">弩</option>
+<option value="绞具">绞具</option>
+<option value="手斧/镰刀">手斧/镰刀</option>
+<option value="大型刀具(甘蔗刀等)">大型刀具(甘蔗刀等)</option>
+<option value="中型刀具(切肉菜刀等)">中型刀具(切肉菜刀等)</option>
+<option value="小型刀具(弹簧折叠刀等)">小型刀具(弹簧折叠刀等)</option>
+<option value="220v通电导线">220v通电导线</option>
+<option value="催泪瓦斯">催泪瓦斯</option>
+<option value="双节棍">双节棍</option>
+<option value="投石">投石</option>
+<option value="手里剑">手里剑</option>
+<option value="矛、骑士长枪">矛、骑士长枪</option>
+<option value="投矛">投矛</option>
+<option value="大型剑（马刀）">大型剑（马刀）</option>
+<option value="中型剑（佩剑、重剑）">中型剑（佩剑、重剑）</option>
+<option value="轻型剑（花剑、剑杖）">轻型剑（花剑、剑杖）</option>
+<option value="电棍、电击枪(接触)">电棍、电击枪(接触)</option>
+<option value="电击枪(远程)">电击枪(远程)</option>
+<option value="战斗回力镖">战斗回力镖</option>
+<option value="伐木斧">伐木斧</option>
+<option value="燧发枪">燧发枪</option>
+<option value=".22(5.6mm)小型自动手枪">.22(5.6mm)小型自动手枪</option>
+<option value=".25(6.35mm)短口手枪(单管)">.25(6.35mm)短口手枪(单管)</option>
+<option value=".32(7.65mm)左轮手枪">.32(7.65mm)左轮手枪</option>
+<option value=".32(7.65mm)自动手枪">.32(7.65mm)自动手枪</option>
+<option value=".357 马格南左轮">.357 马格南左轮</option>
+<option value=".38(9mm)左轮手枪">.38(9mm)左轮手枪</option>
+<option value=".38(9mm)自动手枪">.38(9mm)自动手枪</option>
+<option value="贝瑞塔 M9">贝瑞塔 M9</option>
+<option value="9mm 格洛克 17">9mm 格洛克 17</option>
+<option value="9mm 鲁格 P08">9mm 鲁格 P08</option>
+<option value=".41(10.4mm) 左轮手枪">.41(10.4mm) 左轮手枪</option>
+<option value=".44(11.2mm) 马格南左轮手枪">.44(11.2mm) 马格南左轮手枪</option>
+<option value=".45(11.43mm) 左轮手枪">.45(11.43mm) 左轮手枪</option>
+<option value=".45(11.43mm) 自动手枪">.45(11.43mm) 自动手枪</option>
+<option value="IMI 沙漠之鹰">IMI 沙漠之鹰</option>
+<option value=".58 (14.7mm)1855 年式春田步枪">.58 (14.7mm)1855 年式春田步枪</option>
+<option value=".22 (5.6mm)栓式枪机步枪">.22 (5.6mm)栓式枪机步枪</option>
+<option value=".30 (7.62mm)杠杆式枪机步枪">.30 (7.62mm)杠杆式枪机步枪</option>
+<option value=".45 马提尼·亨利步枪">.45 马提尼·亨利步枪</option>
+<option value="莫兰上校的气动步枪">莫兰上校的气动步枪</option>
+<option value="加兰德M1、M2步枪">加兰德M1、M2步枪</option>
+<option value="SKS 半自动步枪(56 半)">SKS 半自动步枪(56 半)</option>
+<option value=".303 (7.7mm) 李·恩菲尔德">.303 (7.7mm) 李·恩菲尔德</option>
+<option value=".30——06 (7.62mm) 栓式枪机步枪">.30——06 (7.62mm) 栓式枪机步枪</option>
+<option value=".30——06 (7.62mm) 半自动步枪">.30——06 (7.62mm) 半自动步枪</option>
+<option value=".444 (11.28mm) 马林步枪">.444 (11.28mm) 马林步枪</option>
+<option value="猎象枪(双管)">猎象枪(双管)</option>
+<option value="20 号霰弹枪(双管)">20 号霰弹枪(双管)</option>
+<option value="16 号霰弹枪(双管)">16 号霰弹枪(双管)</option>
+<option value="12 号霰弹枪(双管)">12 号霰弹枪(双管)</option>
+<option value="12 号霰弹枪(泵动)">12 号霰弹枪(泵动)</option>
+<option value="12 号霰弹枪(半自动)">12 号霰弹枪(半自动)</option>
+<option value="12 号霰弹枪(双管,锯短)">12 号霰弹枪(双管,锯短)</option>
+<option value="10 号霰弹枪(双管)">10 号霰弹枪(双管)</option>
+<option value="12 号贝里尼 M3(折叠式枪托)">12 号贝里尼 M3(折叠式枪托)</option>
+<option value="12 号 SPAS (折叠式枪托)">12 号 SPAS (折叠式枪托)</option>
+<option value="AK-47 或 AKM">AK-47 或 AKM</option>
+<option value="AK-74">AK-74</option>
+<option value="巴雷特M82">巴雷特M82</option>
+<option value="FN FAL">FN FAL</option>
+<option value="加利尔突击步枪">加利尔突击步枪</option>
+<option value="M16A2">M16A2</option>
+<option value="M4">M4</option>
+<option value="斯泰尔 AUG">斯泰尔 AUG</option>
+<option value="贝雷塔 M70/90">贝雷塔 M70/90</option>
+<option value="MP18I/MP28II">MP18I/MP28II</option>
+<option value="MP5">MP5</option>
+<option value="MAC-11">MAC-11</option>
+<option value="蝎式冲锋枪">蝎式冲锋枪</option>
+<option value="汤普森冲锋枪">汤普森冲锋枪</option>
+<option value="乌兹微型冲锋枪">乌兹微型冲锋枪</option>
+<option value="1882 年式加特林">1882 年式加特林</option>
+<option value="M1918 式勃朗宁自动步枪">M1918 式勃朗宁自动步枪</option>
+<option value="勃朗宁 M1917A1(7.62mm)">勃朗宁 M1917A1(7.62mm)</option>
+<option value="布伦轻机枪">布伦轻机枪</option>
+<option value="路易斯Ⅰ型机枪">路易斯Ⅰ型机枪</option>
+<option value="GE M134 式 7.62mm 速射机枪">GE M134 式 7.62mm 速射机枪</option>
+<option value="FN 米尼米(5.56mm)，弹夹/弹带">FN 米尼米(5.56mm)，弹夹/弹带</option>
+<option value="维克斯.303 机枪">维克斯.303 机枪</option>
+<option value="莫洛托夫燃烧瓶">莫洛托夫燃烧瓶</option>
+<option value="信号枪(信号弹枪)">信号枪(信号弹枪)</option>
+<option value="M79 40mm 榴弹发射器">M79 40mm 榴弹发射器</option>
+<option value="炸药棒">炸药棒</option>
+<option value="雷管">雷管</option>
+<option value="爆破筒">爆破筒</option>
+<option value="塑胶炸弹(C4) 100克">塑胶炸弹(C4) 100克</option>
+<option value="手榴弹">手榴弹</option>
+<option value="81mm迫击炮">81mm迫击炮</option>
+<option value="75mm野战火炮">75mm野战火炮</option>
+<option value="120mm坦克炮(稳定)">120mm坦克炮(稳定)</option>
+<option value="5英寸舰载炮(稳定)">5英寸舰载炮(稳定)</option>
+<option value="反步兵地雷">反步兵地雷</option>
+<option value="阔剑地雷">阔剑地雷</option>
+<option value="火焰喷射器">火焰喷射器</option>
+<option value="M72 式单发轻型反坦克炮">M72 式单发轻型反坦克炮</option>
+    </select></div>
+    <div class="field"><label for="e-armor">防护物</label><select id="e-armor"><option value="">— 从规则书内防护物选择 —</option>
+<option value="厚重皮夹克">厚重皮夹克</option>
+<option value="一战标准钢盔">一战标准钢盔</option>
+<option value="1英寸（2.5厘米）硬木">1英寸（2.5厘米）硬木</option>
+<option value="现代美军头盔">现代美军头盔</option>
+<option value="重型凯芙拉防弹背心">重型凯芙拉防弹背心</option>
+<option value="1.5 （3.8厘米）英寸防弹玻璃">1.5 （3.8厘米）英寸防弹玻璃</option>
+<option value="1 英寸钢板">1 英寸钢板</option>
+<option value="大号沙包">大号沙包</option>
+<option value="皮肤">皮肤</option>
+<option value="生化网状装甲">生化网状装甲</option>
+<option value="砖墙">砖墙</option>
+    </select></div>
+    <div class="field"><label for="e-vehicle">载具</label><select id="e-vehicle"><option value="">— 从规则书内载具选择 —</option>
+<option value="经济车">经济车</option>
+<option value="标准车">标准车</option>
+<option value="豪华车">豪华车</option>
+<option value="跑车">跑车</option>
+<option value="敞篷小卡车">敞篷小卡车</option>
+<option value="6吨卡车">6吨卡车</option>
+<option value="半拖车">半拖车</option>
+<option value="轻摩托">轻摩托</option>
+<option value="重摩托">重摩托</option>
+<option value="坦克">坦克</option>
+<option value="蒸汽列车">蒸汽列车</option>
+<option value="现代列车">现代列车</option>
+    </select></div>
+  </div>
+  <div class="scroll" style="margin-top:8px"><table>
+    <caption class="hint" style="text-align:left">已选武器（数据自动带出，不可改写）</caption>
+    <thead><tr><th scope="col">武器</th><th scope="col">技能</th><th scope="col">伤害</th><th scope="col">射程</th><th scope="col">每轮</th><th scope="col">装弹</th><th scope="col">故障</th><th scope="col">价格</th></tr></thead>
+    <tbody id="weapon-body"><tr><td colspan="8" class="hint">尚未选择武器</td></tr></tbody>
+  </table></div>
+  <div class="grid g4" style="margin-top:8px">
+    <div class="field"><label for="e-living">生活水平</label><select id="e-living" data-field="equipment.living_standard">
+      <option value="">—</option><option>身无分文</option><option>拮据</option><option>标准</option><option>小康</option><option>富裕</option><option>富豪</option></select></div>
+    <div class="field"><label for="e-cash">现金</label><input id="e-cash" data-field="equipment.cash" type="text"></div>
+    <div class="field"><label for="e-assets">其他资产</label><input id="e-assets" data-field="equipment.assets" type="text"></div>
+    <div class="field"><label for="e-spending">消费水平</label><input id="e-spending" data-field="equipment.spending_level" type="text"></div>
+  </div>
+  <div class="field" style="margin-top:8px"><label for="e-gear">其他随身物品</label><textarea id="e-gear" data-field="equipment.gear_other" rows="2"></textarea></div>
+  <details style="margin-top:8px">
+    <summary>生活水平与信用评级对照（1920s 美元）</summary>
+    <div class="scroll"><table>
+      <thead><tr><th scope="col">生活水平</th><th scope="col">信用评级</th><th scope="col">现金</th><th scope="col">其他资产</th><th scope="col">消费水平</th></tr></thead>
+      <tbody>
+<tr><td>身无分文</td><td>0</td><td>0.5</td><td>没有</td><td>0.5</td></tr>
+<tr><td>拮据</td><td>1-9</td><td>CR x 1</td><td>CR x 10</td><td>2</td></tr>
+<tr><td>标准</td><td>10-49</td><td>CR × 2</td><td>CR × 50</td><td>10</td></tr>
+<tr><td>小康</td><td>50-89</td><td>CR × 5</td><td>CR × 500</td><td>50</td></tr>
+<tr><td>富裕</td><td>90-98</td><td>CR × 20</td><td>CR × 2000</td><td>250</td></tr>
+<tr><td>富豪</td><td>99</td><td>5万</td><td>500万+</td><td>5000</td></tr>
+      </tbody>
+    </table></div>
+  </details>
+  <details>
+    <summary>生活水平与信用评级对照（现代美元）</summary>
+    <div class="scroll"><table>
+      <thead><tr><th scope="col">生活水平</th><th scope="col">信用评级</th><th scope="col">现金</th><th scope="col">其他资产</th><th scope="col">消费水平</th></tr></thead>
+      <tbody>
+<tr><td>身无分文</td><td>0</td><td>10</td><td>没有</td><td>10</td></tr>
+<tr><td>拮据</td><td>1-9</td><td>CR x 20</td><td>CR x 200</td><td>40</td></tr>
+<tr><td>标准</td><td>10-49</td><td>CR × 40</td><td>CR × 1000</td><td>200</td></tr>
+<tr><td>小康</td><td>50-89</td><td>CR × 100</td><td>CR × 10000</td><td>1000</td></tr>
+<tr><td>富裕</td><td>90-98</td><td>CR × 400</td><td>CR × 40000</td><td>5000</td></tr>
+<tr><td>富豪</td><td>99</td><td>100万</td><td>1亿+</td><td>10万</td></tr>
+      </tbody>
+    </table></div>
+  </details>
+</section>
+
+<section>
+  <h2>背景</h2>
+  <div class="grid g2">
+    <div class="field"><label for="b-desc">个人描述</label><textarea id="b-desc" data-field="background.personal_description" rows="2"></textarea></div>
+    <div class="field"><label for="b-ideo">思想与信念</label><textarea id="b-ideo" data-field="background.ideology_beliefs" rows="2"></textarea></div>
+    <div class="field"><label for="b-people">重要之人</label><textarea id="b-people" data-field="background.significant_people" rows="2"></textarea></div>
+    <div class="field"><label for="b-places">意义非凡之地</label><textarea id="b-places" data-field="background.meaningful_locations" rows="2"></textarea></div>
+    <div class="field"><label for="b-items">宝贵之物</label><textarea id="b-items" data-field="background.treasured_possessions" rows="2"></textarea></div>
+    <div class="field"><label for="b-traits">特质</label><textarea id="b-traits" data-field="background.traits" rows="2"></textarea></div>
+    <div class="field"><label for="b-wounds">伤口与疤痕</label><textarea id="b-wounds" data-field="background.wounds_scars" rows="2"></textarea></div>
+    <div class="field"><label for="b-phobia">恐惧症与狂躁症</label><textarea id="b-phobia" data-field="background.phobias_manias" rows="2"></textarea></div>
+  </div>
+</section>
+
+<section>
+  <h2>动态状态</h2>
+  <div class="grid g4">
+    <div class="field"><label for="dy-wounds">当前伤势</label><textarea id="dy-wounds" data-field="dynamic.wounds" rows="2"></textarea></div>
+    <div class="field"><label for="dy-insanity">疯狂状态</label><textarea id="dy-insanity" data-field="dynamic.insanity" rows="2"></textarea></div>
+    <div class="field"><label for="dy-tomes">神话典籍</label><textarea id="dy-tomes" data-field="dynamic.mythos_tomes" rows="2"></textarea></div>
+    <div class="field"><label for="dy-enc">神话遭遇</label><textarea id="dy-enc" data-field="dynamic.encounters" rows="2"></textarea></div>
+  </div>
+</section>
+
+<footer>
+  <div>规则：克苏鲁的呼唤 第七版（coc7）· 数据版本：调查员手册 v1.21 / 空白卡 CY23.2Plus</div>
+  <div>职业、技能、武器、防护物、载具、生活水平均取自本规则数据包 options.json；武器伤害与射程等数值不可改写，非规则书装备须先与掌局者商议。</div>
+  <div>属性生成、技能基础值来自空白卡转录数据（调查员手册第三章标注「大部分内容在规则书中涉及，略去不译」）。</div>
+</footer>
+</main>
+
+<script>
+(function(){
+  "use strict";
+  try{
+    var PROF = {"自定义职业": {"credit_range": "", "skill_points": "教育×4", "occupational_skills": "不多于8个本职技能。在右侧职业属性中输入第二职业属性的数值（留空则视为EDU）并自行设置起始信誉。使用自定义职业前，请先咨询你的守秘人。"}, "会计师": {"credit_range": "30-70", "skill_points": "教育×4", "occupational_skills": "会计，法律，图书馆，聆听，说服，侦查，任意其他两项个人或时代特长。"}, "杂技演员": {"credit_range": "9-20", "skill_points": "教育×2＋敏捷×2", "occupational_skills": "攀爬，闪避，跳跃，投掷，侦查，游泳，任意两项其他个人或时代特长。"}, "演员-戏剧演员": {"credit_range": "9-40", "skill_points": "教育×2＋外貌×2", "occupational_skills": "技艺（表演），乔装，格斗，历史，两项社交技能（取悦、话术、恐吓、说服），心理学，任意一项其他个人或时代特长。"}, "演员-电影演员": {"credit_range": "20-90", "skill_points": "教育×2＋外貌×2", "occupational_skills": "技艺（表演），乔装，汽车驾驶，两项社交技能（取悦、话术、恐吓、说服），心理学，任意两项其他个人或时代特长（如骑乘或格斗）。"}, "事务所侦探、保安": {"credit_range": "20-45", "skill_points": "教育×2＋力量或敏捷×2", "occupational_skills": "一项社交技能（取悦、话术、恐吓、说服），格斗（斗殴），射击，法律，图书馆，心理学，潜行，追踪。"}, "精神病医生（古典）": {"credit_range": "10-60", "skill_points": "教育×4", "occupational_skills": "法律，聆听，医学，外语，精神分析，心理学，科学（生物学，化学）。"}, "动物训练师": {"credit_range": "10-40", "skill_points": "教育×2＋外貌或意志×2", "occupational_skills": "跳跃，聆听，自然，心理学，科学（动物学），潜行，追踪，任意一项其他个人或时代特长。"}, "文物学家（原作向）": {"credit_range": "30-70", "skill_points": "教育×4", "occupational_skills": "估价，技艺（任一），历史，图书馆，外语，一项社交技能（取悦、话术、恐吓、说服），侦查，任意一项其他个人或时代特长。"}, "古董商": {"credit_range": "30-50", "skill_points": "教育×4", "occupational_skills": "会计，估价，汽车驾驶，两项社交技能（取悦、话术、恐吓、说服），历史，图书馆，导航。"}, "考古学家（原作向）": {"credit_range": "10-40", "skill_points": "教育×4", "occupational_skills": "估价，考古，历史，外语，图书馆，侦查，机械维修，导航或科学（任一：如化学、物理、地理等）。"}, "建筑师": {"credit_range": "30-70", "skill_points": "教育×4", "occupational_skills": "会计，技艺（技术制图），法律，母语，计算机或图书馆，说服，心理学，科学（数学）。"}, "艺术家": {"credit_range": "9-50", "skill_points": "教育×2＋敏捷或意志×2", "occupational_skills": "技艺（任一），历史或自然，一项社交技能（取悦、话术、恐吓、说服），外语，心理学，侦查，任意两项其他个人或时代特长。"}, "精神病院看护": {"credit_range": "8-20", "skill_points": "教育×2＋力量或敏捷×2", "occupational_skills": "闪避，格斗（斗殴），急救，两项社交技能（取悦、话术、恐吓、说服），聆听，心理学，潜行。"}, "运动员": {"credit_range": "9-70", "skill_points": "教育×2＋力量或敏捷×2", "occupational_skills": "攀爬，跳跃，格斗（斗殴），骑乘，一项社交技能（取悦、话术、恐吓、说服），游泳，投掷，任意一项其他个人或时代特长。"}, "作家（原作向）": {"credit_range": "9-30", "skill_points": "教育×4", "occupational_skills": "技艺（文学），历史，图书馆，自然或神秘学，外语，母语，心理学，任意一项其他个人或时代特长。"}, "酒保": {"credit_range": "8-25", "skill_points": "教育×2＋外貌×2", "occupational_skills": "会计，两项社交技能（取悦、话术、恐吓、说服），格斗（斗殴），聆听，心理学，侦查，任意一项其他个人或时代特长。"}, "猎人": {"credit_range": "20-50", "skill_points": "教育×2＋力量或敏捷×2", "occupational_skills": "射击，聆听或侦查，自然，导航，外语或生存（任一），科学（生物学或植物学），潜行，追踪。"}, "书商": {"credit_range": "20-40", "skill_points": "教育×4", "occupational_skills": "会计，估价，汽车驾驶，历史，图书馆，母语，外语，一项社交技能（取悦、话术、恐吓、说服）。"}, "赏金猎人": {"credit_range": "9-30", "skill_points": "教育×2＋力量或敏捷×2", "occupational_skills": "汽车驾驶，电子学或电气维修，格斗或射击，一项社交技能（取悦、话术、恐吓、说服），法律，心理学，追踪，潜行。"}, "拳击手、摔跤手": {"credit_range": "9-60", "skill_points": "教育×2＋力量×2", "occupational_skills": "闪避，格斗（斗殴），恐吓，跳跃，心理学，侦查，任意两项其他个人或时代特长。"}, "管家、男仆、女仆": {"credit_range": "9-40", "skill_points": "教育×4", "occupational_skills": "会计或估价，技艺（任一：如烹饪、裁缝、理发），急救，聆听，外语，心理学，侦查，任意一项其他个人或时代特长。"}, "神职人员": {"credit_range": "9-60", "skill_points": "教育×4", "occupational_skills": "会计，历史，图书馆，聆听，外语，一项社交技能（取悦、话术、恐吓、说服），心理学，任意一项其他技能。"}, "程序员、电子工程师（现代）": {"credit_range": "10-70", "skill_points": "教育×4", "occupational_skills": "计算机，电气维修，电子学、图书馆，科学（数学），侦查，任意两项其他个人或时代特长。"}, "黑客/骇客（现代）": {"credit_range": "10-70", "skill_points": "教育×4", "occupational_skills": "计算机，电气维修，电子学，图书馆，侦查，一项社交技能（取悦、话术、恐吓、说服），任意两项其他技能。"}, "牛仔": {"credit_range": "9-20", "skill_points": "教育×2＋力量或敏捷×2", "occupational_skills": "闪避，格斗或射击，急救或自然，跳跃，骑乘，生存（任一），投掷，追踪。"}, "工匠": {"credit_range": "10-40", "skill_points": "教育×2＋敏捷×2", "occupational_skills": "会计，技艺（任二），机械维修，自然，侦查，任意两项其他个人或时代特长。"}, "罪犯-刺客": {"credit_range": "30-60", "skill_points": "教育×2＋力量或敏捷×2", "occupational_skills": "乔装，电气维修，格斗，射击，锁匠，机械维修，潜行，心理学。"}, "罪犯-银行劫匪": {"credit_range": "5-75", "skill_points": "教育×2＋力量或敏捷×2", "occupational_skills": "汽车驾驶，电气维修或机械维修，格斗，射击，恐吓，锁匠，操作重型机械，任意一项其他个人或时代特长。"}, "罪犯-打手、暴徒": {"credit_range": "5-30", "skill_points": "教育×2＋力量×2", "occupational_skills": "汽车驾驶，格斗，射击，两项社交技能（取悦、话术、恐吓、说服），心理学，潜行，侦查。"}, "罪犯-窃贼": {"credit_range": "5-40", "skill_points": "教育×2＋敏捷×2", "occupational_skills": "估价，攀爬，电气维修或机械维修，聆听，锁匠，妙手，潜行，侦查。"}, "罪犯-欺诈师": {"credit_range": "10-65", "skill_points": "教育×2＋外貌×2", "occupational_skills": "估价，技艺（表演），法律或外语，聆听，两项社交技能（取悦、话术、恐吓、说服），心理学，妙手。"}, "罪犯-独行罪犯": {"credit_range": "5-65", "skill_points": "教育×2＋敏捷或外貌×2", "occupational_skills": "技艺（表演）或乔装，估价，一项社交技能（取悦、话术、恐吓、说服），格斗或射击，锁匠或机械维修，潜行，心理学，侦查。"}, "罪犯-女飞贼（古典）": {"credit_range": "10-80", "skill_points": "教育×2＋外貌×2", "occupational_skills": "技艺（任意），两项社交技能（取悦、话术、恐吓、说服），格斗（斗殴）或射击（手枪），汽车驾驶，聆听，潜行，任意一项其他个人或时代特长。"}, "罪犯-赃物贩子": {"credit_range": "20-40", "skill_points": "教育×2＋外貌×2", "occupational_skills": "会计，估价，技艺（伪造），历史，一项社交技能（取悦、话术、恐吓、说服），图书馆，侦查，任意一项其他技能。"}, "罪犯-赝造者": {"credit_range": "20-60", "skill_points": "教育×4", "occupational_skills": "会计，估价，技艺（伪造），历史，图书馆，侦查，妙手，任意一项其他个人或时代特长（如计算机）。"}, "罪犯-走私者": {"credit_range": "20-60", "skill_points": "教育×2＋外貌或敏捷×2", "occupational_skills": "射击，聆听，导航，一项社交技能（取悦、话术、恐吓、说服），汽车驾驶或驾驶（飞行器或船），心理学，妙手，侦查。"}, "罪犯-混混": {"credit_range": "3-10", "skill_points": "教育×2＋力量或敏捷×2", "occupational_skills": "攀爬，一项社交技能（取悦、话术、恐吓、说服），格斗，射击，跳跃，妙手，潜行，投掷。"}, "教团首领": {"credit_range": "30-60", "skill_points": "教育×4", "occupational_skills": "会计，两项社交技能（取悦、话术、恐吓、说服），神秘学，心理学，侦查，任意其他两项其他个人特长。"}, "除魅师（现代）": {"credit_range": "20-50", "skill_points": "教育×4", "occupational_skills": "两项社交技能（取悦、话术、恐吓、说服），汽车驾驶，格斗（斗殴）或射击，历史，神秘学，心理学，潜行。※经KP允许 可用催眠替换其中一项。"}, "设计师": {"credit_range": "20-60", "skill_points": "教育×4", "occupational_skills": "会计，技艺（摄影），技艺（任一），计算机或图书馆，机械维修，心理学，侦查，任意一项其他个人特长。"}, "业余艺术爱好者（原作向）": {"credit_range": "50-99", "skill_points": "教育×2＋外貌×2", "occupational_skills": "技艺（任一），射击，外语，骑乘，一项社交技能（取悦、话术、恐吓、说服），任意三项其他个人或时代特长。"}, "潜水员": {"credit_range": "9-30", "skill_points": "教育×2＋敏捷×2", "occupational_skills": "潜水，急救，机械维修，驾驶（船），科学（生物），侦查，游泳，任意一项其他个人或时代特长。"}, "医生（原作向）": {"credit_range": "30-80", "skill_points": "教育×4", "occupational_skills": "急救、医学、外语（拉丁文）、心理学、科学（生物学，制药），任两种其他学术或个人特长。"}, "流浪者": {"credit_range": "0-5", "skill_points": "教育×2＋外貌或敏捷或力量×2", "occupational_skills": "攀爬，跳跃，聆听，导航，一项社交技能（取悦、话术、恐吓、说服），潜行，任意两项其他个人或时代特长。"}, "司机-私人司机": {"credit_range": "10-40", "skill_points": "教育×2＋敏捷×2", "occupational_skills": "汽车驾驶，两项社交技能（取悦、话术、恐吓、说服），聆听，机械维修，导航，侦查，任意一项其他个人或时代特长。"}, "司机-司机": {"credit_range": "9-20", "skill_points": "教育×2＋力量或敏捷×2", "occupational_skills": "会计，汽车驾驶，聆听，一项社交技能（取悦、话术、恐吓、说服），机械维修，导航，心理学，任意一项其他个人或时代特长。"}, "司机-出租车司机": {"credit_range": "9-30", "skill_points": "教育×2＋敏捷×2", "occupational_skills": "会计，汽车驾驶，电气维修，话术，机械维修，导航，侦查，任意一项其他个人或时代特长。"}, "编辑": {"credit_range": "10-30", "skill_points": "教育×4", "occupational_skills": "会计，历史，母语，两项社交技能（取悦、话术、恐吓、说服），心理学，侦查，任意一项其他个人或时代特长。"}, "政府官员": {"credit_range": "50-90", "skill_points": "教育×2＋外貌×2", "occupational_skills": "取悦，历史，恐吓，话术，聆听，母语，说服，心理学。"}, "工程师": {"credit_range": "30-60", "skill_points": "教育×4", "occupational_skills": "技艺（技术制图），电气维修，图书馆，机械维修，操作重型机械，科学（工程学，物理），任意一项其他个人或时代特长。"}, "艺人": {"credit_range": "9-70", "skill_points": "教育×2＋外貌×2", "occupational_skills": "技艺（表演类，如表演、演唱、喜剧等），乔装，两项社交技能（取悦、话术、恐吓、说服），聆听，心理学，任意两项其他个人或时代特长。"}, "探险家（古典）": {"credit_range": "55-80", "skill_points": "教育×2＋外貌或敏捷或力量×2", "occupational_skills": "攀爬或游泳，射击，历史，跳跃，自然，导航，外语，生存。"}, "农民": {"credit_range": "9-30", "skill_points": "教育×2＋力量或敏捷×2", "occupational_skills": "技艺（耕作），汽车驾驶（或运货马车），一项社交技能（取悦、话术、恐吓、说服），机械维修，自然，操作重型机械，追踪，任意一项其他个人或时代特长"}, "联邦探员": {"credit_range": "20-40", "skill_points": "教育×4", "occupational_skills": "汽车驾驶，格斗（斗殴），射击，法律，说服，潜行，侦查，任意一项其他个人或时代特长。"}, "消防员": {"credit_range": "9-30", "skill_points": "教育×2＋力量或敏捷×2", "occupational_skills": "攀爬，闪避，汽车驾驶，急救，跳跃，机械维修，操作重型机械，投掷。"}, "驻外记者": {"credit_range": "10-40", "skill_points": "教育×4", "occupational_skills": "历史，外语，母语，聆听，两项社交技能（取悦、话术、恐吓、说服），心理学，任意一项其他个人或时代特长。"}, "法医": {"credit_range": "40-60", "skill_points": "教育×4", "occupational_skills": "外语（拉丁文），图书馆，医学，说服，科学（生物学，药学，司法科学），侦查。"}, "赌徒": {"credit_range": "8-50", "skill_points": "教育×2＋外貌或敏捷×2", "occupational_skills": "会计，技艺（表演），两项社交技能（取悦、话术、恐吓、说服），聆听，心理学，妙手，侦查。"}, "黑帮-黑帮老大": {"credit_range": "60-95", "skill_points": "教育×2＋外貌×2", "occupational_skills": "格斗，射击，法律，聆听，两项社交技能（取悦、话术、恐吓、说服），心理学，侦查。"}, "黑帮-马仔": {"credit_range": "9-20", "skill_points": "教育×2＋力量或敏捷×2", "occupational_skills": "汽车驾驶，格斗，射击，两项社交技能（取悦、话术、恐吓、说服），心理学，任意两项其他个人或时代特长。"}, "绅士、淑女": {"credit_range": "40-90", "skill_points": "教育×2＋外貌×2", "occupational_skills": "技艺（任一），两项社交技能（取悦、话术、恐吓、说服），射击（步枪/霰弹枪），历史，外语（任一），导航，骑乘。"}, "游民": {"credit_range": "0-5", "skill_points": "教育×2＋外貌或敏捷×2", "occupational_skills": "技艺（任一），攀爬，跳跃，聆听，锁匠或妙手，导航，潜行，任意一项其他个人或时代特长。"}, "勤杂护工": {"credit_range": "6-15", "skill_points": "教育×2＋力量×2", "occupational_skills": "电气维修，一项社交技能（取悦、话术、恐吓、说服），格斗（斗殴），急救，聆听，机械维修，心理学，潜行。"}, "记者(原作向)-调查记者": {"credit_range": "9-30", "skill_points": "教育×4", "occupational_skills": "技艺（艺术或摄影），一项社交技能（取悦、话术、恐吓、说服），历史，图书馆，母语，心理学，任意两项其他个人或时代特长。"}, "记者(原作向)-通讯记者": {"credit_range": "9-30", "skill_points": "教育×4", "occupational_skills": "技艺（表演），历史，聆听，母语，一项社交技能（取悦、话术、恐吓、说服），心理学，潜行，侦查。"}, "法官": {"credit_range": "50-80", "skill_points": "教育×4", "occupational_skills": "历史，恐吓，法律，图书馆，聆听，母语，说服，心理学。"}, "实验室助理": {"credit_range": "10-30", "skill_points": "教育×4", "occupational_skills": "计算机或图书馆，电气维修，外语，科学（化学和任意两项），侦查，任意一项其他个人特长。"}, "工人-非熟练工人": {"credit_range": "9-30", "skill_points": "教育×2＋力量或敏捷×2", "occupational_skills": "汽车驾驶，电气维修，格斗，急救，机械维修，操作重型机械，投掷，任意一项其他个人或时代特长。"}, "工人-伐木工": {"credit_range": "9-30", "skill_points": "教育×2＋力量或敏捷×2", "occupational_skills": "攀爬，闪避，格斗（链锯），急救，跳跃，机械维修，自然或科学（生物学或植物学），投掷。"}, "工人-矿工": {"credit_range": "9-30", "skill_points": "教育×2＋力量或敏捷×2", "occupational_skills": "攀爬，科学（地质），跳跃，机械维修，操作重型机械，潜行，侦查，任意一项其他个人或时代特长。"}, "律师": {"credit_range": "30-80", "skill_points": "教育×4", "occupational_skills": "会计，法律，图书馆，两项社交技能（取悦、话术、恐吓、说服），心理学，两项其他技能。"}, "图书馆管理员（原作向）": {"credit_range": "9-35", "skill_points": "教育×4", "occupational_skills": "会计，图书馆，外语，母语，任意四项其他个人特长或专业书籍主题。"}, "技师": {"credit_range": "9-40", "skill_points": "教育×4", "occupational_skills": "技艺（木工、焊接、管道工等），攀爬，汽车驾驶，电气维修，机械维修，操作重型机械，任意两项其他个人或时代或技术特长。"}, "军官": {"credit_range": "20-70", "skill_points": "教育×2＋力量或敏捷×2", "occupational_skills": "会计，射击，导航，急救，两项社交技能（取悦、话术、恐吓、说服），心理学，任意一项其他个人或时代特长。"}, "传教士": {"credit_range": "0-30", "skill_points": "教育×2＋外貌×2", "occupational_skills": "技艺（任一），急救，机械维修，医学，自然，一项社交技能（取悦、话术、恐吓、说服），任意两项其他个人或时代特长。"}, "登山家": {"credit_range": "30-60", "skill_points": "教育×2＋力量或敏捷×2", "occupational_skills": "攀爬，急救，跳跃，聆听，导航，外语，生存（阿尔卑斯或类似），追踪。"}, "博物馆管理员": {"credit_range": "10-30", "skill_points": "教育×4", "occupational_skills": "会计，估价，考古，历史，图书馆，神秘学，外语，侦查。"}, "音乐家": {"credit_range": "9-30", "skill_points": "教育×2＋意志或敏捷×2", "occupational_skills": "技艺（乐器），一项社交技能（取悦、话术、恐吓、说服），聆听，心理学，四项其他技能。"}, "护士": {"credit_range": "9-30", "skill_points": "教育×4", "occupational_skills": "急救，聆听，医学，一项社交技能（取悦、话术、恐吓、说服），心理学，科学（生物学，化学），侦查。"}, "神秘学家": {"credit_range": "9-65", "skill_points": "教育×4", "occupational_skills": "人类学，历史，图书馆，一项社交技能（取悦、话术、恐吓、说服），神秘学，外语，科学（天文），任意一项其他个人或时代特长 ※经KP允许 可以包含克苏鲁神话"}, "旅行家": {"credit_range": "5-20", "skill_points": "教育×2＋力量或敏捷×2", "occupational_skills": "射击，急救，聆听，自然，导航，侦查，生存（任一），追踪。"}, "超心理学家": {"credit_range": "9-30", "skill_points": "教育×4", "occupational_skills": "人类学，技艺（摄影），历史，图书馆，神秘学，外语，心理学，任意一项其他个人或时代特长。"}, "药剂师": {"credit_range": "35-75", "skill_points": "教育×4", "occupational_skills": "会计，急救，外语（拉丁文），图书馆，一项社交技能（取悦、话术、恐吓、说服），心理学，科学（制药，化学）。"}, "摄影师-摄影师": {"credit_range": "9-30", "skill_points": "教育×4", "occupational_skills": "技艺（摄影），一项社交技能（取悦、话术、恐吓、说服），心理学，科学（化学），潜行，侦查，任意两项其他个人或时代特长。"}, "摄影师-摄影记者": {"credit_range": "10-30", "skill_points": "教育×4", "occupational_skills": "技艺（摄影），攀爬，一项社交技能（取悦、话术、恐吓、说服），外语，心理学，科学（化学），任意两项其他个人或时代特长。"}, "飞行员-飞行员": {"credit_range": "20-70", "skill_points": "教育×2＋敏捷×2", "occupational_skills": "电气维修，机械维修，导航，操作重型机械，驾驶（飞行器），科学（天文），任意两项其他个人或时代特长。"}, "飞行员-特技飞行员（古典）": {"credit_range": "30-60", "skill_points": "教育×4", "occupational_skills": "会计，电气维修，聆听，机械维修，导航，驾驶（飞行器），侦查，任意一项其他个人或时代特长。"}, "警方(原作向)-警探": {"credit_range": "20-50", "skill_points": "教育×2＋力量或敏捷×2", "occupational_skills": "技艺（表演）或乔装，射击，法律，聆听，一项社交技能（取悦、话术、恐吓、说服），心理学，侦查，一项其他技能。"}, "警方(原作向)-巡警": {"credit_range": "9-30", "skill_points": "教育×2＋力量或敏捷×2", "occupational_skills": "格斗（斗殴），射击，急救，一项社交技能（取悦、话术、恐吓、说服），法律，心理学，侦查和下面的一种个人特长：汽车驾驶或骑乘。"}, "私家侦探": {"credit_range": "9-30", "skill_points": "教育×2＋力量或敏捷×2", "occupational_skills": "技艺（摄影），乔装，法律，图书馆，一项社交技能（取悦、话术、恐吓、说服），心理学，侦查，一项其他个人或时代特长（如计算机、锁匠、格斗、射击）。"}, "教授（原作向）": {"credit_range": "20-70", "skill_points": "教育×4", "occupational_skills": "图书馆，外语，母语，心理学，任意四项其他学术、时代或个人特长。"}, "淘金客": {"credit_range": "0-10", "skill_points": "教育×2＋力量或敏捷×2", "occupational_skills": "攀爬、急救、历史、机械维修、导航、科学（地质），侦查，任意一项其他个人或时代特长。"}, "性工作者": {"credit_range": "5-50", "skill_points": "教育×2＋外貌×2", "occupational_skills": "技艺（任一），两项社交技能（取悦、话术、恐吓、说服），闪避，心理学，妙手，潜行，任意一项其他个人或时代特长。"}, "精神病学家": {"credit_range": "30-80", "skill_points": "教育×4", "occupational_skills": "外语，聆听，医学，说服，精神分析，心理学，科学（生物学，化学）。"}, "心理学家、精神分析学家": {"credit_range": "10-40", "skill_points": "教育×4", "occupational_skills": "会计，图书馆，聆听，说服，精神分析，心理学，任意两项其他学术、个人或时代特长。"}, "研究员": {"credit_range": "9-30", "skill_points": "教育×4", "occupational_skills": "历史，图书馆，一项社交技能（取悦、话术、恐吓、说服），外语，侦查，任意三项其他学术领域。"}, "海员-军舰海员": {"credit_range": "9-30", "skill_points": "教育×2＋敏捷或力量×2", "occupational_skills": "电工或机械维修，格斗，射击，急救，导航，驾驶（船），生存（海上），游泳。"}, "海员-民船海员": {"credit_range": "20-40", "skill_points": "教育×2＋敏捷或力量×2", "occupational_skills": "急救，机械维修，自然，导航，一项社交技能（取悦、话术、恐吓、说服），驾驶（船），侦查，游泳。"}, "推销员": {"credit_range": "9-40", "skill_points": "教育×2＋外貌×2", "occupational_skills": "会计，两项社交技能（取悦、话术、恐吓、说服），汽车驾驶，聆听，心理学，潜行或妙手，一项其他技能。"}, "科学家": {"credit_range": "9-50", "skill_points": "教育×4", "occupational_skills": "任意三项科学专业领域，计算机或图书馆，外语，母语，一项社交技能（取悦、话术、恐吓、说服），侦查。"}, "秘书": {"credit_range": "9-30", "skill_points": "教育×2＋敏捷或外貌×2", "occupational_skills": "会计，技艺（打字或速记），两项社交技能（取悦、话术、恐吓、说服），母语，图书馆或计算机，心理学，任意一项其他个人或时代特长。"}, "店老板": {"credit_range": "20-40", "skill_points": "教育×2＋外貌或敏捷×2", "occupational_skills": "会计，两项社交技能（取悦、话术、恐吓、说服），电气维修，聆听，机械维修，心理学，侦查。"}, "士兵、海军陆战队士兵": {"credit_range": "9-30", "skill_points": "教育×2＋力量或敏捷×2", "occupational_skills": "攀爬或游泳，闪避，格斗，射击，潜行，生存，下面任选两项：急救、机械维修、外语。"}, "间谍": {"credit_range": "20-60", "skill_points": "教育×2＋外貌或敏捷×2", "occupational_skills": "技艺（表演）或乔装，射击，聆听，外语，一项社交技能（取悦、话术、恐吓、说服），心理学，妙手，潜行。"}, "学生、实习生": {"credit_range": "5-10", "skill_points": "教育×4", "occupational_skills": "语言（母语或外语），图书馆，聆听，三个学习的专业，任意两项其他个人或时代特长。"}, "替身演员": {"credit_range": "10-50", "skill_points": "教育×2＋力量或敏捷×2", "occupational_skills": "攀爬，闪避，电气维修或机械维修，格斗，急救，跳跃，游泳，下面任选一项：潜水、汽车驾驶、驾驶（任一），骑乘。"}, "部落成员": {"credit_range": "0-15", "skill_points": "教育×2＋力量或敏捷×2", "occupational_skills": "攀爬，格斗或投掷，聆听，自然，神秘学，侦查，游泳，生存（任一）。"}, "殡葬师": {"credit_range": "20-40", "skill_points": "教育×4", "occupational_skills": "会计，汽车驾驶，一项社交技能（取悦、话术、恐吓、说服），历史，神秘学，心理学，科学（生物学，化学）。"}, "工会活动家": {"credit_range": "5-50", "skill_points": "教育×4", "occupational_skills": "会计，两项社交技能（取悦、话术、恐吓、说服），格斗（斗殴），法律，聆听，操作重型机械，心理学。"}, "服务生": {"credit_range": "9-20", "skill_points": "教育×2＋外貌或敏捷×2", "occupational_skills": "会计，技艺（任一），闪避，聆听，两项社交技能（取悦、话术、恐吓、说服），心理学，任意一项其他个人或时代特长。"}, "白领工人-职员、主管": {"credit_range": "9-20", "skill_points": "教育×4", "occupational_skills": "会计，语言，法律，图书馆或计算机，聆听，一项社交技能（取悦、话术、恐吓、说服），任意两项其他个人或时代特长。"}, "白领工人-中高层管理人员": {"credit_range": "20-80", "skill_points": "教育×4", "occupational_skills": "会计，外语，法律，两项社交技能（取悦、话术、恐吓、说服），心理学，任意两项其他个人或时代特长。"}, "狂热者": {"credit_range": "0-30", "skill_points": "教育×2＋外貌或意志×2", "occupational_skills": "历史，两项社交技能（取悦、话术、恐吓、说服），心理学，潜行，任意三项其他个人或时代特长。"}, "饲养员": {"credit_range": "9-40", "skill_points": "教育×4", "occupational_skills": "驯兽，会计，闪避，急救，自然，医学，科学（制药，动物学）。"}, "大使": {"credit_range": "50-90", "skill_points": "教育×2＋外貌×2", "occupational_skills": "取悦，历史，恐吓，话术，聆听，母语，说服，心理学。(用一到两种外语取代前面两种技能)"}, "运动员（游泳/潜水）": {"credit_range": "9-20", "skill_points": "教育×2＋力量或敏捷×2", "occupational_skills": "攀爬，跳跃，格斗（斗殴），外语，一项社交技能（取悦、话术、恐吓、说服），游泳，投掷，任意一项其他个人或时代特长。"}, "运动员（高尔夫）": {"credit_range": "50-70", "skill_points": "教育×2＋力量或敏捷×2", "occupational_skills": "攀爬，跳跃，格斗（斗殴），骑术，一项社交技能（取悦、话术、恐吓、说服），游泳，投掷，任意一项其他个人或时代特长。"}, "运动员（网球）": {"credit_range": "30-70", "skill_points": "教育×2＋力量或敏捷×2", "occupational_skills": "跳跃，格斗（斗殴），闪避，一项社交技能（取悦、话术、恐吓、说服），心理学，侦察，投掷，任意一项其他个人或时代特长。"}, "运动员（田径）": {"credit_range": "9-20", "skill_points": "教育×2＋力量或敏捷×2", "occupational_skills": "攀爬，跳跃，格斗（斗殴），外语，一项社交技能（取悦、话术、恐吓、说服），闪避，投掷，任意一项其他个人或时代特长。"}, "发言人": {"credit_range": "50-80", "skill_points": "教育×4", "occupational_skills": "乔装，闪避，三项社交技能（取悦、话术、恐吓、说服），心理学，外语，任意一项其他个人或时代特长。"}, "保释担保人": {"credit_range": "50-80", "skill_points": "教育×4", "occupational_skills": "会计，两项社交技能（取悦、话术、恐吓、说服），法律，图书馆，心理学，任意两项其他个人或时代特长。"}, "神职人员(天主教牧师)": {"credit_range": "20-70", "skill_points": "教育×4", "occupational_skills": "会计，母语，外语(拉丁文)，图书馆，神秘学，一项社交技能（取悦、话术、恐吓、说服），心理学，任意一项其他技能。"}, "神职人员(新教牧师)": {"credit_range": "9-60", "skill_points": "教育×4", "occupational_skills": "会计，历史，图书馆，聆听，外语，一项社交技能（取悦、话术、恐吓、说服），心理学，任意一项其他技能。"}, "神职人员(犹太教拉比)": {"credit_range": "9-60", "skill_points": "教育×4", "occupational_skills": "母语，外语（希伯来语），历史，图书馆，神秘学，一项社交技能（取悦、话术、恐吓、说服），心理学，任意一项其他技能。"}, "专栏作家": {"credit_range": "30-70", "skill_points": "教育×4", "occupational_skills": "乔装，一项社交技能（取悦、话术、恐吓、说服），历史或图书馆，母语，外语，心理学，潜行。"}, "社会主义者/激进主义者": {"credit_range": "0-30", "skill_points": "教育×2＋外貌或意志×2", "occupational_skills": "格斗（斗殴），两项社交技能（取悦、话术、恐吓、说服），射击（手枪），外语，心理学，任意两项其他个人或时代特长。"}, "撰稿人": {"credit_range": "20-60", "skill_points": "教育×4", "occupational_skills": "母语，艺术（文学），两项社交技能（取悦、话术、恐吓、说服），历史，图书馆，聆听，心理学。"}, "罪犯（赌博庄家）": {"credit_range": "50-80", "skill_points": "教育×2＋敏捷或外貌×2", "occupational_skills": "会计,两项社交技能（取悦、话术、恐吓、说服）,心理学，侦察，妙手，任意一项其他个人或时代特长。"}, "罪犯（放高利贷者）": {"credit_range": "50-80", "skill_points": "教育×2＋敏捷或外貌×2", "occupational_skills": "会计，估价，两项社交技能（取悦、话术、恐吓、说服）,心理学，侦察，任意两项其他个人或时代特长。"}, "罪犯（扒手）": {"credit_range": "9-30", "skill_points": "教育×2＋敏捷×2", "occupational_skills": "乔装，一项社交技能（取悦、话术、恐吓、说服）,潜行，聆听，心理学，侦察，妙手，任意一项其他个人或时代特长。"}, "罪犯（地下钱庄）": {"credit_range": "30-70", "skill_points": "教育×4", "occupational_skills": "会计，法律，图书馆，聆听，说服，侦察，任意其他两项个人或时代特长。"}, "罪犯（黑律师）": {"credit_range": "30-80", "skill_points": "教育×4", "occupational_skills": "会计，法律，图书馆，两项社交技能（取悦、话术、恐吓、说服），心理学，两项其他技能。"}, "牙医": {"credit_range": "30-70", "skill_points": "教育×4", "occupational_skills": "急救、医学、外语（拉丁文）、心理学、科学（生物学，制药），任两种其他学术或个人特长。"}, "外科医生/内科医生": {"credit_range": "50-80", "skill_points": "教育×4", "occupational_skills": "急救、医学、外语（拉丁文）、心理学、科学（生物学，制药），任两种其他学术或个人特长。"}, "整形医生": {"credit_range": "30-80", "skill_points": "教育×4", "occupational_skills": "急救、医学、外语（拉丁文）、心理学、科学（生物学，制药），任两种其他学术或个人特长。"}, "司机-公交司机": {"credit_range": "30-50", "skill_points": "教育×2＋敏捷×2", "occupational_skills": "会计，汽车驾驶，电气维修，机械维修，导航，一项社交技能（取悦、话术、恐吓、说服），心理学，任意一项其他个人或时代特长。"}, "实地调研员": {"credit_range": "9-30", "skill_points": "教育×4", "occupational_skills": "会计，攀爬或跳跃，急救，图书馆，外语，一项社交技能（取悦、话术、恐吓、说服），两项研究领域相关技能。"}, "电影摄制人员": {"credit_range": "9-30", "skill_points": "教育×2＋意志或敏捷×2", "occupational_skills": "艺术/工艺(任一,如摄影)，攀爬，汽车驾驶，电气维修，机械维修，一项社交技能（取悦、话术、恐吓、说服），任意两项其他个人或时代特长。"}, "司法科学家": {"credit_range": "30-50", "skill_points": "教育×4", "occupational_skills": "艺术（摄影），医学，法律，科学（化学，司法科学，药学），侦察，任意一项其他个人或时代特长。"}, "运动经理": {"credit_range": "20-70", "skill_points": "教育×2＋力量或敏捷×2", "occupational_skills": "会计，格斗（斗殴），闪避，两项社交技能（取悦、话术、恐吓、说服），急救，心理学，任意一项其他个人或时代特长。"}, "商船队船员": {"credit_range": "20-30", "skill_points": "教育×2＋力量或敏捷×2", "occupational_skills": "人类学，攀爬，电气维修或机械维修，跳跃，操作重型机械，外语，生存（海上），任意一项其他个人或时代特长。"}, "古典音乐家": {"credit_range": "9-30", "skill_points": "教育×2＋意志或敏捷×2", "occupational_skills": "会计，技艺（乐器），一项社交技能（取悦、话术、恐吓、说服），聆听，心理学，三项其他技能。"}, "赛车手/ 赛艇手": {"credit_range": "30-70", "skill_points": "教育×2＋敏捷×2", "occupational_skills": "汽车驾驶，电气维修，机械维修，驾驶（船），心理学，侦察，任意两项其他个人或时代特长。"}, "电台播音员": {"credit_range": "50-80", "skill_points": "教育×4", "occupational_skills": "艺术（表演），母语，取悦，话术，说服，心理学，任意两项其他个人或时代特长。"}, "推销员（圣经推销员）": {"credit_range": "9-40", "skill_points": "教育×2＋外貌×2", "occupational_skills": "会计，两项社交技能（取悦、话术、恐吓、说服），汽车驾驶，聆听，心理学，潜行或妙手，一项其他技能。"}, "推销员（旅行推销员）": {"credit_range": "9-30", "skill_points": "教育×2＋外貌×2", "occupational_skills": "会计，两项社交技能（取悦、话术、恐吓、说服），汽车驾驶，导航，聆听，心理学，一项其他技能。"}, "小企业家": {"credit_range": "50-70", "skill_points": "教育×4", "occupational_skills": "会计，两项社交技能（取悦、话术、恐吓、说服），心理学，四项经营业务相关技能。"}, "舞台工作人员": {"credit_range": "9-20", "skill_points": "教育×2＋力量或敏捷×2", "occupational_skills": "艺术/ 工艺（任一），母语，两项社交技能（取悦、话术、恐吓、说服），乔装，心理学，任意两项其他个人或时代特长。"}, "证券经纪人": {"credit_range": "60-90", "skill_points": "教育×4", "occupational_skills": "会计，估价，母语，两项社交技能（取悦、话术、恐吓、说服），心理学，任意两项其他个人或时代特长。"}, "勘测员": {"credit_range": "20-60", "skill_points": "教育×4", "occupational_skills": "会计，艺术（摄影），图书馆，博物学，导航，生存（任一），侦察，任意一项其他个人或时代特长。"}, "电话接线员": {"credit_range": "20-50", "skill_points": "教育×4", "occupational_skills": "母语，外语，两项社交技能（取悦、话术、恐吓、说服），聆听，心理学，任意两项其他个人或时代特长。"}, "星探": {"credit_range": "9-30", "skill_points": "教育×4", "occupational_skills": "会计，两项社交技能（取悦、话术、恐吓、说服），法律，心理学，侦察，任意两项其他个人或时代特长。"}, "医疗技术员": {"credit_range": "30-60", "skill_points": "教育×4", "occupational_skills": "艺术（摄影），电气维修，图书馆，机械维修，医学，科学（生物，化学，药学）。"}, "队医": {"credit_range": "9-30", "skill_points": "教育×4", "occupational_skills": "两项社交技能（取悦、话术、恐吓、说服），急救，医学，科学（药学），心理学，侦察，任意一项其他个人或时代特长。"}, "寻宝猎人": {"credit_range": "9-30", "skill_points": "教育×2＋力量或敏捷×2", "occupational_skills": "估价，攀爬，汽车驾驶或驾驶（飞行器或船），电气维修或机械维修，历史，跳跃，一项社交技能（取悦、话术、恐吓、说服），侦察。"}, "西部治安官": {"credit_range": "20-50", "skill_points": "教育×2＋力量或敏捷×2", "occupational_skills": "汽车驾驶，射击（任一），格斗（斗殴，鞭），法律，说服或心理学，骑术，追踪。"}, "暴走族": {"credit_range": "5-10", "skill_points": "教育×2＋力量或敏捷×2", "occupational_skills": "格斗（斗殴），汽车驾驶，机械维修，话术，恐吓，任意三项其他个人或时代特长。"}, "神职人员(和尚,尼姑)": {"credit_range": "5-60", "skill_points": "教育×4", "occupational_skills": "艺术（书法），历史或图书馆，外语（汉语或梵语），学识（佛教），一项社交技能（取悦、话术、恐吓、说服），心理学，聆听，任意一项其他个人或时代特长。"}, "神职人员(神官,巫女)": {"credit_range": "20-60", "skill_points": "教育×4", "occupational_skills": "艺术（书法，另任一），图书馆，神秘学，学识（神道教），一项社交技能（取悦、话术、恐吓、说服），心理学，任意一项其他个人或时代特长。"}, "风水师": {"credit_range": "20-50", "skill_points": "教育×4", "occupational_skills": "艺术（任一），图书馆，神秘学，学识（道教），一项社交技能（取悦、话术、恐吓、说服），科学（天文，地质），任意一项其他个人或时代特长。"}, "家传降妖人": {"credit_range": "9-20", "skill_points": "教育×2＋力量或敏捷×2", "occupational_skills": "格斗（斗殴），博物学，神秘学，学识（佛教或神道教），心理学，潜行，任意两项其他个人或时代特长。"}, "高中生(教育60以下)": {"credit_range": "5-10", "skill_points": "教育×4", "occupational_skills": "攀爬、潜行、跳跃、图书馆、格斗（任一）、母语、科学（任一）或历史、外语（英语或其他）。"}, "市子（盲人）": {"credit_range": "5-30", "skill_points": "教育×4", "occupational_skills": "艺术（表演），聆听，学识（神道教），神秘学，历史，话术或说服，心理学，任意一项特长。※经KP同意，可以用「灵媒」技能代替一项自选技能。"}, "言灵师/阴阳师": {"credit_range": "9-20", "skill_points": "教育×4", "occupational_skills": "艺术（书法，另任一），历史或图书馆，母语，学识（阴阳道），科学（天文），神秘学，任意一项其他个人或时代特长。"}, "炼丹师": {"credit_range": "30-50", "skill_points": "教育×4", "occupational_skills": "图书馆，医学，神秘学，科学（化学），博物学，学识（道教），外语（汉语），急救或精神分析。"}, "外语教师": {"credit_range": "30-60", "skill_points": "教育×4", "occupational_skills": "历史，聆听，母语，心理学，两项社交技能（取悦、话术、恐吓、说服），任意两项其他个人或时代特长。"}, "非法移民": {"credit_range": "0-5", "skill_points": "教育×2＋力量或敏捷×2", "occupational_skills": "乔装，话术，聆听，侦察，潜行，妙手，心理学，任意一项其他个人或时代特长。"}, "相扑力士(SIZ>80,STR>70)": {"credit_range": "9-60", "skill_points": "教育×2＋力量×2", "occupational_skills": "闪避，格斗（斗殴），恐吓，跳跃，心理学，侦察，任意两项其他个人或时代特长。(你的体型可以超过99)"}, "渔民": {"credit_range": "9-30", "skill_points": "教育×2＋力量或敏捷×2", "occupational_skills": "机械维修，操作重型机械，游泳，驾驶（船），科学（天文），导航，博物学，侦察。"}, "心理治疗师": {"credit_range": "30-50", "skill_points": "教育×4", "occupational_skills": "艺术（任一），两项社交技能（取悦、话术、恐吓、说服），法律，外语，心理学，精神分析，任意一项其他个人或时代特长。"}, "女学生": {"credit_range": "5-10", "skill_points": "教育×4", "occupational_skills": "一项社交技能（取悦、话术、恐吓、说服），自行车驾驶，急救，聆听，艺术/ 工艺（任一），图书馆，格斗（矛）或射击（弓术），外语（任一）。"}, "寄居学生": {"credit_range": "5-10", "skill_points": "教育×4", "occupational_skills": "急救，会计，手艺（木匠），说服，图书馆，外语（任一），任意两项其他个人或时代特长。"}, "动物辅助治疗师": {"credit_range": "30-50", "skill_points": "教育×2＋外貌或意志×2", "occupational_skills": "聆听，心理学，精神分析，科学（动物学），跳跃，追踪，博物学，任意一项其他个人或时代特长。\n跳跃，追踪，博物学，任意一项其他个人或时代特长。"}, "急诊医生/救援队员": {"credit_range": "10-50", "skill_points": "教育×4", "occupational_skills": "医学，急救，科学（化学），锁匠，机械维修，电气维修，攀爬，跳跃。"}, "密医": {"credit_range": "10-70", "skill_points": "教育×4", "occupational_skills": "医学，急救，会计，一项社交技能（取悦、话术、恐吓、说服），法律，科学（药学），外语，任意一项其他个人或时代特长。"}, "科学搜查研究员": {"credit_range": "30-50", "skill_points": "教育×4", "occupational_skills": "艺术（摄影），医学，法律，科学（化学，司法科学，药学），侦察，任意一项其他个人或时代特长。"}, "山岳救援队员": {"credit_range": "10-50", "skill_points": "教育×2＋力量或敏捷×2", "occupational_skills": "急救，聆听，跳跃，追踪，攀爬，导航，生存（山地），外语。"}, "舞者": {"credit_range": "9-70", "skill_points": "教育×2＋外貌×2", "occupational_skills": "技艺（表演类，如表演、演唱、喜剧等），乔装，两项社交技能（取悦、话术、恐吓、说服），聆听，心理学，任意两项其他个人或时代特长。"}, "服装设计师": {"credit_range": "20-60", "skill_points": "教育×4", "occupational_skills": "会计，技艺（摄影），技艺（任一），计算机或图书馆，乔装，心理学，侦察，任意一项其他个人特长。※可以通过成功的「侦察」检定，从对方的服饰判定其地位和收入等。"}, "海上自卫队员": {"credit_range": "9-30", "skill_points": "教育×4", "occupational_skills": "电气维修或机械维修，格斗，射击，急救，导航，驾驶（船），生存（海上），游泳。"}, "海警": {"credit_range": "20-40", "skill_points": "教育×4", "occupational_skills": "急救，机械维修，博物学，导航，一项社交技能（取悦、话术、恐吓、说服），驾驶（船），侦察，游泳。"}, "陆上自卫队员": {"credit_range": "9-30", "skill_points": "教育×2＋力量或敏捷×2", "occupational_skills": "攀爬或游泳，闪避，格斗，射击，潜行，生存，下面任选两项：急救、机械维修、外语。"}, "私人军事公司成员": {"credit_range": "9-30", "skill_points": "教育×2＋力量或敏捷×2", "occupational_skills": "攀爬或游泳，闪避，格斗，射击，潜行，生存，下面任选两项：急救、机械维修、外语。"}, "冒险家教授": {"credit_range": "55-80", "skill_points": "教育×2＋外貌或敏捷或力量×2", "occupational_skills": "攀爬或游泳，射击，历史，跳跃，博物学，导航，外语，生存。"}, "评论家": {"credit_range": "30-70", "skill_points": "教育×4", "occupational_skills": "乔装，一项社交技能（取悦、话术、恐吓、说服），历史或图书馆，母语，外语，心理学，潜行。"}, "偶像": {"credit_range": "9-70", "skill_points": "教育×2＋外貌×2", "occupational_skills": "技艺（表演,歌唱,舞蹈），乔装，两项社交技能（取悦、话术、恐吓、说服），聆听，心理学，任意两项其他个人或时代特长。"}, "歌手": {"credit_range": "9-70", "skill_points": "教育×2＋外貌×2", "occupational_skills": "技艺（歌唱,舞蹈,乐器），乔装，两项社交技能（取悦、话术、恐吓、说服），聆听，心理学，任意两项其他个人或时代特长。"}, "搞笑艺人": {"credit_range": "9-70", "skill_points": "教育×2＋外貌×2", "occupational_skills": "技艺（表演,杂技,喜剧），乔装，两项社交技能（取悦、话术、恐吓、说服），聆听，心理学，任意两项其他个人或时代特长。"}, "运动员艺人": {"credit_range": "9-20", "skill_points": "教育×2＋敏捷×2", "occupational_skills": "攀爬，闪避，跳跃，投掷，侦察，游泳，任意两项其他个人或时代特长。"}, "播音员": {"credit_range": "50-80", "skill_points": "教育×4", "occupational_skills": "艺术（表演），母语，取悦，话术，说服，心理学，任意两项其他个人或时代特长。"}, "主持人": {"credit_range": "50-80", "skill_points": "教育×4", "occupational_skills": "艺术（表演），母语，取悦，话术，说服，心理学，任意两项其他个人或时代特长。"}, "电视解说员": {"credit_range": "50-80", "skill_points": "教育×4", "occupational_skills": "艺术（表演），母语，取悦，话术，说服，心理学，任意两项其他个人或时代特长。"}, "网络明星": {"credit_range": "9-70", "skill_points": "教育×2＋外貌×2", "occupational_skills": "技艺（表演，歌唱，喜剧），乔装，两项社交技能（取悦、话术、恐吓、说服），聆听，心理学，计算机，电气维修。"}, "经纪人": {"credit_range": "30-70", "skill_points": "教育×4", "occupational_skills": "汽车驾驶、两项社交技能（取悦、话术、恐吓、说服），潜行，聆听，法律，任意两项其他个人或时代特长。"}, "捉鬼人": {"credit_range": "9-30", "skill_points": "教育×2＋敏捷×2", "occupational_skills": "神秘学，科学（物理，化学，生物），机械维修，艺术（摄影），电气维修，一项社交技能（取悦、话术、恐吓、说服）。"}, "占卜师、灵媒师": {"credit_range": "9-30", "skill_points": "教育×2＋教育或外貌×2", "occupational_skills": "艺术（表演），历史，图书馆，两项社交技能（取悦、话术、恐吓、说服），神秘学，心理学，任意一项其他个人或时代特长。"}, "机械师": {"credit_range": "9-40", "skill_points": "教育×4", "occupational_skills": "技艺（木工、焊接、管道工等），攀爬，汽车驾驶，电气维修，机械维修，操作重型机械，任意两项其他个人或时代或技术特长。"}, "厨师": {"credit_range": "9-30", "skill_points": "教育×2＋敏捷×2", "occupational_skills": "手艺（烹饪），科学（生物，化学），格斗（斗殴），博物学，侦察，外语，任意一项其他个人或时代特长。"}, "网络犯罪者": {"credit_range": "10-70", "skill_points": "教育×4", "occupational_skills": "计算机，电气维修，电子学，图书馆，侦察，一项社交技能（取悦、话术、恐吓、说服），任意两项其他技能。"}, "佣兵": {"credit_range": "9-30", "skill_points": "教育×2＋力量或敏捷×2", "occupational_skills": "攀爬或游泳，闪避，格斗，射击，潜行，生存，下面任选两项：急救、机械维修、外语。"}, "自宅警备员": {"credit_range": "1-10", "skill_points": "教育×4", "occupational_skills": "计算机，聆听，潜行，图书馆，母语，任意三项符合尼特族形象的特长。"}, "壮汉保镖": {"credit_range": "9-30", "skill_points": "教育×2＋力量或敏捷×2", "occupational_skills": "格斗（斗殴），射击，急救，一项社交技能（取悦、话术、恐吓、说服），法律，心理学，侦察和下面的一种个人特长：汽车驾驶或骑术。"}, "游戏测试员": {"credit_range": "9-20", "skill_points": "教育×4", "occupational_skills": "手艺（游戏），计算机，电气维修，电子学，聆听，一项社交技能（取悦、话术、恐吓、说服），任意两项其他个人或时代特长。"}, "交际花": {"credit_range": "9-30", "skill_points": "教育×2＋外貌×2", "occupational_skills": "艺术（任意），估价，潜行，一项社交技能（取悦、话术、恐吓、说服），急救，其他语言（欧洲），心理学，骑术，（乔装、钳工）中的一种，任意一项其他个人或时代特长"}, "考古学家": {"credit_range": "30-60", "skill_points": "教育×4", "occupational_skills": "会计，艺术（任意），估价，历史，图书馆，其他语言（欧洲），一项社交技能（取悦、话术、恐吓、说服），心理学，侦查，任意两项其他个人或时代特长"}, "贵族": {"credit_range": "70-99", "skill_points": "教育×2＋教育或外貌×2", "occupational_skills": "拉丁语，法律，其他语言（欧洲），一项社交技能（取悦、话术、恐吓、说服），骑术，射击（霰弹枪），任意三项其他个人或时代特长"}, "作家": {"credit_range": "10-40", "skill_points": "教育×4", "occupational_skills": "艺术（写作），历史，图书馆，其他语言（欧洲），母语，一项社交技能（取悦、话术、恐吓、说服），心理学，任意两项其他个人或时代特长"}, "马车夫": {"credit_range": "3-10", "skill_points": "教育×2＋敏捷×2", "occupational_skills": "闪避，马车驾驶，跳跃，聆听，机械维修，博物学，导航，一项社交技能（取悦、话术、恐吓、说服），侦查，格斗（鞭），任意一项其他个人或时代特长"}, "牧师": {"credit_range": "20-65", "skill_points": "教育×2＋外貌或意志×2", "occupational_skills": "历史，拉丁语，图书馆，一项社交技能（取悦、话术、恐吓、说服），心理学，任意两项其他个人或时代特长"}, "咨询侦探": {"credit_range": "10-60", "skill_points": "教育×4", "occupational_skills": "人类学，估价，科学（化学），急救，历史，法律，图书馆，聆听，心理学，其他语言（任意），侦查，追踪，任意两项其他个人或时代特长"}, "罪犯": {"credit_range": "9-30", "skill_points": "教育×2＋外貌或敏捷或力量×2", "occupational_skills": "估价，乔装，一项社交技能（取悦、话术、恐吓、说服），潜行，锁匠，格斗（任意两项），任意一项其他个人或时代特长"}, "业余艺术爱好者": {"credit_range": "10-70", "skill_points": "教育×2＋外貌×2", "occupational_skills": "任意六项个人或时代特长"}, "退役军官": {"credit_range": "40-75", "skill_points": "教育×4", "occupational_skills": "潜行，急救，射击（手枪、来复枪）,导航，其他语言（任意）,一项社交技能（取悦、话术、恐吓、说服）,心理学，骑术,格斗（剑），侦查，（攀爬、游泳）中的一种"}, "探险家": {"credit_range": "45-70", "skill_points": "教育×2＋外貌或敏捷或力量×2", "occupational_skills": "人类学，考古学，估价，科学（生物学），攀爬，急救，射击（手枪、来复枪），格斗（斗殴），博物学，导航，其他语言（任意），驾驶（小艇，船，热气球），骑术，潜行，侦查，游泳，追踪"}, "记者": {"credit_range": "9-30", "skill_points": "教育×2＋外貌或敏捷×2", "occupational_skills": "估价，闪避，两项社交技能（取悦、话术、恐吓、说服），图书馆，聆听，其他语言（欧洲），母语，艺术及手艺（摄影），心理学，侦查。"}, "劳工": {"credit_range": "0-10", "skill_points": "教育×2＋力量×2", "occupational_skills": "估价，一项社交技能（取悦、话术、恐吓、说服），闪避，急救，机械维修，重型机械操作，任意一项其他个人或时代特长，以及从以下任选两种：（攀爬，斗殴，手艺（任意），马车驾驶，驾驶：船）"}, "医生": {"credit_range": "30-70", "skill_points": "教育×4", "occupational_skills": "科学（生物学、药剂学），急救，拉丁语，图书馆，医学，心理学，任意两项其他个人或时代特长"}, "警察": {"credit_range": "9-30", "skill_points": "教育×2＋力量或敏捷×2", "occupational_skills": "格斗（斗殴），闪避，一项社交技能（取悦、话术、恐吓、说服），急救，射击（手枪），法律，聆听，心理学，潜行，侦查"}, "教授/学者": {"credit_range": "20-50", "skill_points": "教育×4", "occupational_skills": "图书馆，其他语言（欧洲），一项社交技能（取悦、话术、恐吓、说服），心理学，至多六种额外的学识技巧作为个人专长"}, "佣人": {"credit_range": "0-10", "skill_points": "教育×2＋外貌或敏捷×2", "occupational_skills": "手艺（任意），闪避，聆听，潜行，任意一项其他个人或时代特长，以及从以下中最多选取三个：（会计，估价，马车驾驶，礼仪，急救，其他语言（欧洲），说服）"}, "店主": {"credit_range": "9-30", "skill_points": "教育×2＋外貌或敏捷×2", "occupational_skills": "会计，估价，手艺（任意），聆听，一项社交技能（取悦、话术、恐吓、说服），心理学，侦查，任意一项其他个人或时代特长"}, "士兵": {"credit_range": "9-30", "skill_points": "教育×2＋力量或敏捷×2", "occupational_skills": "闪避，急救，潜行，聆听，机械维修，射击（来复枪），潜行，侦查，任意两项其他个人或时代特长"}, "密探": {"credit_range": "30-70", "skill_points": "教育×2＋外貌或敏捷×2", "occupational_skills": "乔装，一项社交技能（取悦、话术、恐吓、说服），潜行，历史，图书馆，聆听，锁匠，导航，其他语言（欧洲），心理学，侦查，格斗（任意）"}};
+    var WEAPONS = {"弓箭": {"name": "弓箭", "skill": "弓术", "damage": "1D6+半DB", "range": "30码", "impale": "×", "attacks_per_round": "1", "capacity": "1", "malfunction": "97", "era": "1920s,现代", "price": "7/75", "invented": "——", "category": "常规武器"}, "黄铜指虎": {"name": "黄铜指虎", "skill": "斗殴", "damage": "1D3+1+DB", "range": "接触", "impale": "×", "attacks_per_round": "1", "capacity": "——", "malfunction": "——", "era": "1920s,现代", "price": "1/10", "invented": "——", "category": ""}, "长鞭": {"name": "长鞭", "skill": "鞭子", "damage": "1D3+半DB", "range": "10英尺", "impale": "×", "attacks_per_round": "1", "capacity": "——", "malfunction": "——", "era": "1920s", "price": "5/50", "invented": "——", "category": ""}, "燃烧的火把": {"name": "燃烧的火把", "skill": "斗殴", "damage": "1D6+燃烧", "range": "接触", "impale": "×", "attacks_per_round": "1", "capacity": "——", "malfunction": "——", "era": "1920s,现代", "price": "0.05/0.5", "invented": "——", "category": ""}, "电锯": {"name": "电锯", "skill": "电锯", "damage": "2D8", "range": "接触", "impale": "√", "attacks_per_round": "1", "capacity": "——", "malfunction": "95", "era": "现代", "price": "——/300", "invented": "1926年", "category": ""}, "包皮金属棍(甩棍、大头棍、护身棒)": {"name": "包皮金属棍(甩棍、大头棍、护身棒)", "skill": "斗殴", "damage": "1D8+DB", "range": "接触", "impale": "×", "attacks_per_round": "1", "capacity": "——", "malfunction": "——", "era": "1920s,现代", "price": "2/15", "invented": "1940年", "category": ""}, "大型棍状物(棒球棍、板球棒、拨火棍等)": {"name": "大型棍状物(棒球棍、板球棒、拨火棍等)", "skill": "斗殴", "damage": "1D8+DB", "range": "接触", "impale": "×", "attacks_per_round": "1", "capacity": "——", "malfunction": "——", "era": "1920s,现代", "price": "3/35", "invented": "——", "category": ""}, "小型棍状物(警棍等)": {"name": "小型棍状物(警棍等)", "skill": "斗殴", "damage": "1D6+DB", "range": "接触", "impale": "×", "attacks_per_round": "1", "capacity": "——", "malfunction": "——", "era": "1920s,现代", "price": "3/35", "invented": "——", "category": ""}, "弩": {"name": "弩", "skill": "弓术", "damage": "1D8+2", "range": "50码", "impale": "√", "attacks_per_round": "1/2", "capacity": "1", "malfunction": "96", "era": "1920s,现代", "price": "10/100", "invented": "前210年", "category": ""}, "绞具": {"name": "绞具", "skill": "绞具", "damage": "1D6+DB", "range": "接触", "impale": "√", "attacks_per_round": "1", "capacity": "——", "malfunction": "——", "era": "1920s,现代", "price": "0.5/3", "invented": "——", "category": ""}, "手斧/镰刀": {"name": "手斧/镰刀", "skill": "斧", "damage": "1D6+1+DB", "range": "接触", "impale": "√", "attacks_per_round": "1", "capacity": "——", "malfunction": "——", "era": "1920s,现代", "price": "3/9", "invented": "——", "category": ""}, "大型刀具(甘蔗刀等)": {"name": "大型刀具(甘蔗刀等)", "skill": "斗殴", "damage": "1D8+DB", "range": "接触", "impale": "√", "attacks_per_round": "1", "capacity": "——", "malfunction": "——", "era": "1920s,现代", "price": "4/50", "invented": "——", "category": ""}, "中型刀具(切肉菜刀等)": {"name": "中型刀具(切肉菜刀等)", "skill": "斗殴", "damage": "1D4+2+DB", "range": "接触", "impale": "√", "attacks_per_round": "1", "capacity": "——", "malfunction": "——", "era": "1920s,现代", "price": "2/15", "invented": "——", "category": ""}, "小型刀具(弹簧折叠刀等)": {"name": "小型刀具(弹簧折叠刀等)", "skill": "斗殴", "damage": "1D4+DB", "range": "接触", "impale": "√", "attacks_per_round": "1", "capacity": "——", "malfunction": "——", "era": "1920s,现代", "price": "2/6", "invented": "——", "category": ""}, "220v通电导线": {"name": "220v通电导线", "skill": "斗殴", "damage": "2D8+眩晕", "range": "接触", "impale": "×", "attacks_per_round": "1", "capacity": "——", "malfunction": "95", "era": "现代", "price": "——", "invented": "1894年", "category": ""}, "催泪瓦斯": {"name": "催泪瓦斯", "skill": "斗殴", "damage": "眩晕", "range": "6英尺", "impale": "×", "attacks_per_round": "1", "capacity": "25次", "malfunction": "——", "era": "1920s,现代", "price": "——/10", "invented": "1912年", "category": ""}, "双节棍": {"name": "双节棍", "skill": "链枷", "damage": "1D8+DB", "range": "接触", "impale": "×", "attacks_per_round": "1", "capacity": "——", "malfunction": "——", "era": "1920s,现代", "price": "1/10", "invented": "960年", "category": ""}, "投石": {"name": "投石", "skill": "投掷", "damage": "1D4+半DB", "range": "STR/5码", "impale": "×", "attacks_per_round": "1", "capacity": "——", "malfunction": "——", "era": "1920s,现代", "price": "——", "invented": "——", "category": ""}, "手里剑": {"name": "手里剑", "skill": "投掷", "damage": "1D3+半DB", "range": "STR/5码", "impale": "√", "attacks_per_round": "2", "capacity": "一次性", "malfunction": "100", "era": "1920s,现代", "price": "0.5/3", "invented": "——", "category": ""}, "矛、骑士长枪": {"name": "矛、骑士长枪", "skill": "矛", "damage": "1D8+1", "range": "接触", "impale": "√", "attacks_per_round": "1", "capacity": "——", "malfunction": "——", "era": "1920s,现代", "price": "25/150", "invented": "——", "category": ""}, "投矛": {"name": "投矛", "skill": "投掷", "damage": "1D8+半DB", "range": "STR/5码", "impale": "√", "attacks_per_round": "1", "capacity": "——", "malfunction": "——", "era": "罕见", "price": "1/25", "invented": "——", "category": ""}, "大型剑（马刀）": {"name": "大型剑（马刀）", "skill": "剑", "damage": "1D8+1+DB", "range": "接触", "impale": "√", "attacks_per_round": "1", "capacity": "——", "malfunction": "——", "era": "1920s,现代", "price": "30/75", "invented": "——", "category": ""}, "中型剑（佩剑、重剑）": {"name": "中型剑（佩剑、重剑）", "skill": "剑", "damage": "1D6+1+DB", "range": "接触", "impale": "√", "attacks_per_round": "1", "capacity": "——", "malfunction": "——", "era": "1920s,现代", "price": "15/100", "invented": "——", "category": ""}, "轻型剑（花剑、剑杖）": {"name": "轻型剑（花剑、剑杖）", "skill": "剑", "damage": "1D6+DB", "range": "接触", "impale": "√", "attacks_per_round": "1", "capacity": "——", "malfunction": "——", "era": "1920s,现代", "price": "25/100", "invented": "——", "category": ""}, "电棍、电击枪(接触)": {"name": "电棍、电击枪(接触)", "skill": "斗殴", "damage": "1D3+眩晕", "range": "接触", "impale": "×", "attacks_per_round": "1", "capacity": "——", "malfunction": "97", "era": "现代", "price": "——/200", "invented": "2006年", "category": ""}, "电击枪(远程)": {"name": "电击枪(远程)", "skill": "手枪", "damage": "1D3+眩晕", "range": "15英尺", "impale": "×", "attacks_per_round": "1", "capacity": "3", "malfunction": "95", "era": "现代", "price": "——/400", "invented": "1974年", "category": ""}, "战斗回力镖": {"name": "战斗回力镖", "skill": "投掷", "damage": "1D8+半DB", "range": "STR/5码", "impale": "×", "attacks_per_round": "1", "capacity": "——", "malfunction": "——", "era": "罕见", "price": "2/4", "invented": "——", "category": ""}, "伐木斧": {"name": "伐木斧", "skill": "斧", "damage": "1D8+2+DB", "range": "接触", "impale": "√", "attacks_per_round": "1", "capacity": "——", "malfunction": "——", "era": "1920s,现代", "price": "5/10", "invented": "——", "category": ""}, "燧发枪": {"name": "燧发枪", "skill": "手枪", "damage": "1D6+1", "range": "10", "impale": "√", "attacks_per_round": "1/4", "capacity": "1", "malfunction": "95", "era": "罕见", "price": "30/300", "invented": "1547年", "category": "手枪"}, ".22(5.6mm)小型自动手枪": {"name": ".22(5.6mm)小型自动手枪", "skill": "手枪", "damage": "1D6", "range": "10", "impale": "√", "attacks_per_round": "1(3)", "capacity": "6", "malfunction": "100", "era": "1920s,现代", "price": "25/190", "invented": "1857年", "category": ""}, ".25(6.35mm)短口手枪(单管)": {"name": ".25(6.35mm)短口手枪(单管)", "skill": "手枪", "damage": "1D6", "range": "3", "impale": "√", "attacks_per_round": "1", "capacity": "1", "malfunction": "100", "era": "1920s", "price": "12/55", "invented": "1920年", "category": ""}, ".32(7.65mm)左轮手枪": {"name": ".32(7.65mm)左轮手枪", "skill": "手枪", "damage": "1D8", "range": "15", "impale": "√", "attacks_per_round": "1(3)", "capacity": "6", "malfunction": "100", "era": "1920s,现代", "price": "15/200", "invented": "1930年", "category": ""}, ".32(7.65mm)自动手枪": {"name": ".32(7.65mm)自动手枪", "skill": "手枪", "damage": "1D8", "range": "15", "impale": "√", "attacks_per_round": "1(3)", "capacity": "8", "malfunction": "99", "era": "1920s,现代", "price": "20/350", "invented": "1930年", "category": ""}, ".357 马格南左轮": {"name": ".357 马格南左轮", "skill": "手枪", "damage": "1D8+1D4", "range": "15", "impale": "√", "attacks_per_round": "1(3)", "capacity": "6", "malfunction": "100", "era": "现代", "price": "——/425", "invented": "1934年", "category": ""}, ".38(9mm)左轮手枪": {"name": ".38(9mm)左轮手枪", "skill": "手枪", "damage": "1D10", "range": "15", "impale": "√", "attacks_per_round": "1(3)", "capacity": "6", "malfunction": "100", "era": "1920s,现代", "price": "25/200", "invented": "1898年", "category": ""}, ".38(9mm)自动手枪": {"name": ".38(9mm)自动手枪", "skill": "手枪", "damage": "1D10", "range": "15", "impale": "√", "attacks_per_round": "1(3)", "capacity": "8", "malfunction": "99", "era": "1920s,现代", "price": "30/375", "invented": "1898年", "category": ""}, "贝瑞塔 M9": {"name": "贝瑞塔 M9", "skill": "手枪", "damage": "1D10", "range": "15", "impale": "√", "attacks_per_round": "1(3)", "capacity": "15", "malfunction": "98", "era": "现代", "price": "——/500", "invented": "1990年", "category": ""}, "9mm 格洛克 17": {"name": "9mm 格洛克 17", "skill": "手枪", "damage": "1D10", "range": "15", "impale": "√", "attacks_per_round": "1(3)", "capacity": "17", "malfunction": "98", "era": "现代", "price": "——/500", "invented": "1983年", "category": ""}, "9mm 鲁格 P08": {"name": "9mm 鲁格 P08", "skill": "手枪", "damage": "1D10", "range": "15", "impale": "√", "attacks_per_round": "1(3)", "capacity": "8", "malfunction": "99", "era": "1920s,现代", "price": "75/600", "invented": "1902年", "category": ""}, ".41(10.4mm) 左轮手枪": {"name": ".41(10.4mm) 左轮手枪", "skill": "手枪", "damage": "1D10", "range": "15", "impale": "√", "attacks_per_round": "1(3)", "capacity": "8", "malfunction": "100", "era": "1920s,罕见", "price": "30/——", "invented": "1860年", "category": ""}, ".44(11.2mm) 马格南左轮手枪": {"name": ".44(11.2mm) 马格南左轮手枪", "skill": "手枪", "damage": "1D10+1D4+2", "range": "15", "impale": "√", "attacks_per_round": "1(3)", "capacity": "6", "malfunction": "100", "era": "现代", "price": "475", "invented": "1950年", "category": ""}, ".45(11.43mm) 左轮手枪": {"name": ".45(11.43mm) 左轮手枪", "skill": "手枪", "damage": "1D10+2", "range": "15", "impale": "√", "attacks_per_round": "1(3)", "capacity": "6", "malfunction": "100", "era": "1920s,现代", "price": "30/300", "invented": "1904年", "category": ""}, ".45(11.43mm) 自动手枪": {"name": ".45(11.43mm) 自动手枪", "skill": "手枪", "damage": "1D10+2", "range": "15", "impale": "√", "attacks_per_round": "1(3)", "capacity": "7", "malfunction": "100", "era": "1920s,现代", "price": "40/375", "invented": "1904年", "category": ""}, "IMI 沙漠之鹰": {"name": "IMI 沙漠之鹰", "skill": "手枪", "damage": "1D10+1D6+3", "range": "15", "impale": "√", "attacks_per_round": "1(3)", "capacity": "7", "malfunction": "94", "era": "现代", "price": "650", "invented": "1982年", "category": ""}, ".58 (14.7mm)1855 年式春田步枪": {"name": ".58 (14.7mm)1855 年式春田步枪", "skill": "步枪/霰弹枪", "damage": "1D10+4", "range": "60", "impale": "√", "attacks_per_round": "1/4", "capacity": "1", "malfunction": "95", "era": "罕见", "price": "25/350", "invented": "1885年", "category": "步枪"}, ".22 (5.6mm)栓式枪机步枪": {"name": ".22 (5.6mm)栓式枪机步枪", "skill": "步枪/霰弹枪", "damage": "1D6+1", "range": "30", "impale": "√", "attacks_per_round": "1", "capacity": "6", "malfunction": "99", "era": "1920s,现代", "price": "13/70", "invented": "1857年", "category": ""}, ".30 (7.62mm)杠杆式枪机步枪": {"name": ".30 (7.62mm)杠杆式枪机步枪", "skill": "步枪/霰弹枪", "damage": "2D6", "range": "50", "impale": "√", "attacks_per_round": "1", "capacity": "6", "malfunction": "98", "era": "1920s,现代", "price": "19/150", "invented": "1866年", "category": ""}, ".45 马提尼·亨利步枪": {"name": ".45 马提尼·亨利步枪", "skill": "步枪/霰弹枪", "damage": "1D8+1D6+3", "range": "80", "impale": "√", "attacks_per_round": "1/3", "capacity": "1", "malfunction": "100", "era": "1920s", "price": "20/200", "invented": "1871年", "category": ""}, "莫兰上校的气动步枪": {"name": "莫兰上校的气动步枪", "skill": "步枪/霰弹枪", "damage": "2D6+1", "range": "20", "impale": "√", "attacks_per_round": "1/3", "capacity": "1", "malfunction": "88", "era": "1920s", "price": "200", "invented": "——", "category": ""}, "加兰德M1、M2步枪": {"name": "加兰德M1、M2步枪", "skill": "步枪/霰弹枪", "damage": "2D6+4", "range": "110", "impale": "√", "attacks_per_round": "1", "capacity": "8", "malfunction": "100", "era": "二战及以后", "price": "400", "invented": "1936年", "category": ""}, "SKS 半自动步枪(56 半)": {"name": "SKS 半自动步枪(56 半)", "skill": "步枪/霰弹枪", "damage": "2D6+1", "range": "90", "impale": "√", "attacks_per_round": "1(2)", "capacity": "10", "malfunction": "97", "era": "现代", "price": "500", "invented": "1945年", "category": ""}, ".303 (7.7mm) 李·恩菲尔德": {"name": ".303 (7.7mm) 李·恩菲尔德", "skill": "步枪/霰弹枪", "damage": "2D6+4", "range": "110", "impale": "√", "attacks_per_round": "1", "capacity": "5", "malfunction": "100", "era": "1920s,现代", "price": "50/300", "invented": "1895年", "category": ""}, ".30——06 (7.62mm) 栓式枪机步枪": {"name": ".30——06 (7.62mm) 栓式枪机步枪", "skill": "步枪/霰弹枪", "damage": "2D6+4", "range": "110", "impale": "√", "attacks_per_round": "1", "capacity": "5", "malfunction": "100", "era": "1920s,现代", "price": "75/175", "invented": "1952年", "category": ""}, ".30——06 (7.62mm) 半自动步枪": {"name": ".30——06 (7.62mm) 半自动步枪", "skill": "步枪/霰弹枪", "damage": "2D6+4", "range": "110", "impale": "√", "attacks_per_round": "1", "capacity": "5", "malfunction": "100", "era": "现代", "price": "275", "invented": "1955年", "category": ""}, ".444 (11.28mm) 马林步枪": {"name": ".444 (11.28mm) 马林步枪", "skill": "步枪/霰弹枪", "damage": "2D8+4", "range": "110", "impale": "√", "attacks_per_round": "1", "capacity": "5", "malfunction": "98", "era": "现代", "price": "400", "invented": "1894年", "category": ""}, "猎象枪(双管)": {"name": "猎象枪(双管)", "skill": "步枪/霰弹枪", "damage": "3D6+4", "range": "100", "impale": "√", "attacks_per_round": "1 or 2", "capacity": "2", "malfunction": "100", "era": "1920s,现代", "price": "400/1000", "invented": "——", "category": ""}, "20 号霰弹枪(双管)": {"name": "20 号霰弹枪(双管)", "skill": "步枪/霰弹枪", "damage": "2D6/1D6/1D3", "range": "10/20/50", "impale": "×", "attacks_per_round": "1 or 2", "capacity": "2", "malfunction": "100", "era": "1920s", "price": "35/稀有", "invented": "霰弹枪信息请自行查阅", "category": "霰弹枪"}, "16 号霰弹枪(双管)": {"name": "16 号霰弹枪(双管)", "skill": "步枪/霰弹枪", "damage": "2D6+2/1D6+1/1D4", "range": "10/20/50", "impale": "×", "attacks_per_round": "1 or 2", "capacity": "2", "malfunction": "100", "era": "1920s", "price": "40/稀有", "invented": "", "category": ""}, "12 号霰弹枪(双管)": {"name": "12 号霰弹枪(双管)", "skill": "步枪/霰弹枪", "damage": "4D6/2D6/1D6", "range": "10/20/50", "impale": "×", "attacks_per_round": "1 or 2", "capacity": "2", "malfunction": "100", "era": "1920s,现代", "price": "40/200", "invented": "", "category": ""}, "12 号霰弹枪(泵动)": {"name": "12 号霰弹枪(泵动)", "skill": "步枪/霰弹枪", "damage": "4D6/2D6/1D6", "range": "10/20/50", "impale": "×", "attacks_per_round": "1", "capacity": "5", "malfunction": "100", "era": "现代", "price": "45/100", "invented": "", "category": ""}, "12 号霰弹枪(半自动)": {"name": "12 号霰弹枪(半自动)", "skill": "步枪/霰弹枪", "damage": "4D6/2D6/1D6", "range": "10/20/50", "impale": "×", "attacks_per_round": "1(2)", "capacity": "5", "malfunction": "100", "era": "1920s,现代", "price": "45/100", "invented": "", "category": ""}, "12 号霰弹枪(双管,锯短)": {"name": "12 号霰弹枪(双管,锯短)", "skill": "步枪/霰弹枪", "damage": "4D6/1D6", "range": "5/10", "impale": "×", "attacks_per_round": "1 or 2", "capacity": "2", "malfunction": "100", "era": "1920s", "price": "N/A", "invented": "", "category": ""}, "10 号霰弹枪(双管)": {"name": "10 号霰弹枪(双管)", "skill": "步枪/霰弹枪", "damage": "4D6+2/2D6+1/1D4", "range": "10/20/50", "impale": "×", "attacks_per_round": "1 or 2", "capacity": "2", "malfunction": "100", "era": "1920s，罕见", "price": "稀有", "invented": "", "category": ""}, "12 号贝里尼 M3(折叠式枪托)": {"name": "12 号贝里尼 M3(折叠式枪托)", "skill": "步枪/霰弹枪", "damage": "4D6/2D6/1D6", "range": "10/20/50", "impale": "×", "attacks_per_round": "1(2)", "capacity": "7", "malfunction": "100", "era": "现代", "price": "——/895", "invented": "", "category": ""}, "12 号 SPAS (折叠式枪托)": {"name": "12 号 SPAS (折叠式枪托)", "skill": "步枪/霰弹枪", "damage": "4D6/2D6/1D6", "range": "10/20/50", "impale": "×", "attacks_per_round": "1", "capacity": "8", "malfunction": "98", "era": "现代", "price": "——/600", "invented": "1979年", "category": ""}, "AK-47 或 AKM": {"name": "AK-47 或 AKM", "skill": "步枪/霰弹枪", "damage": "2D6+1", "range": "100", "impale": "√", "attacks_per_round": "1(2)or全自动", "capacity": "30", "malfunction": "100", "era": "现代", "price": "——/200", "invented": "1951年", "category": "突击步枪"}, "AK-74": {"name": "AK-74", "skill": "步枪/霰弹枪", "damage": "2D6+1", "range": "110", "impale": "√", "attacks_per_round": "1(2)or全自动", "capacity": "30", "malfunction": "97", "era": "现代", "price": "——/1000", "invented": "1974年", "category": ""}, "巴雷特M82": {"name": "巴雷特M82", "skill": "步枪/霰弹枪", "damage": "2D10+1D8+6", "range": "250", "impale": "√", "attacks_per_round": "1", "capacity": "11", "malfunction": "96", "era": "现代", "price": "——/3000", "invented": "1989年", "category": ""}, "FN FAL": {"name": "FN FAL", "skill": "步枪/霰弹枪", "damage": "2D6+4", "range": "110", "impale": "√", "attacks_per_round": "1(2)or3连射", "capacity": "20", "malfunction": "97", "era": "现代", "price": "——/1500", "invented": "1954年", "category": ""}, "加利尔突击步枪": {"name": "加利尔突击步枪", "skill": "步枪/霰弹枪", "damage": "2D6", "range": "110", "impale": "√", "attacks_per_round": "1(2)or连射", "capacity": "20", "malfunction": "98", "era": "现代", "price": "——/2000", "invented": "1972年", "category": ""}, "M16A2": {"name": "M16A2", "skill": "步枪/霰弹枪", "damage": "2D6", "range": "110", "impale": "√", "attacks_per_round": "1(2)or3连射", "capacity": "30", "malfunction": "97", "era": "现代", "price": "N/A", "invented": "1964年", "category": ""}, "M4": {"name": "M4", "skill": "步枪/霰弹枪", "damage": "2D6", "range": "90", "impale": "√", "attacks_per_round": "1or3连射", "capacity": "30", "malfunction": "97", "era": "现代", "price": "N/A", "invented": "1994年", "category": ""}, "斯泰尔 AUG": {"name": "斯泰尔 AUG", "skill": "步枪/霰弹枪", "damage": "2D6", "range": "110", "impale": "√", "attacks_per_round": "1(2)or全自动", "capacity": "30", "malfunction": "99", "era": "现代", "price": "——/1100", "invented": "1978年", "category": ""}, "贝雷塔 M70/90": {"name": "贝雷塔 M70/90", "skill": "步枪/霰弹枪", "damage": "2D6", "range": "110", "impale": "√", "attacks_per_round": "1or全自动", "capacity": "30", "malfunction": "99", "era": "现代", "price": "——/2800", "invented": "——", "category": ""}, "MP18I/MP28II": {"name": "MP18I/MP28II", "skill": "冲锋枪", "damage": "1D10", "range": "20", "impale": "√", "attacks_per_round": "1(2)or全自动", "capacity": "20/30/32", "malfunction": "96", "era": "1920s", "price": "1000/20000", "invented": "1917年", "category": "冲锋枪"}, "MP5": {"name": "MP5", "skill": "冲锋枪", "damage": "1D10", "range": "20", "impale": "√", "attacks_per_round": "1(2)or全自动", "capacity": "15/30", "malfunction": "97", "era": "现代", "price": "N/A", "invented": "1966年", "category": ""}, "MAC-11": {"name": "MAC-11", "skill": "冲锋枪", "damage": "1D10", "range": "15", "impale": "√", "attacks_per_round": "1(3)or全自动", "capacity": "32", "malfunction": "96", "era": "现代", "price": "——/750", "invented": "1970年", "category": ""}, "蝎式冲锋枪": {"name": "蝎式冲锋枪", "skill": "冲锋枪", "damage": "1D8", "range": "15", "impale": "√", "attacks_per_round": "1(3)or全自动", "capacity": "20", "malfunction": "96", "era": "现代", "price": "N/A", "invented": "1961年", "category": ""}, "汤普森冲锋枪": {"name": "汤普森冲锋枪", "skill": "冲锋枪", "damage": "1D10+2", "range": "20", "impale": "√", "attacks_per_round": "1or全自动", "capacity": "20/30/50", "malfunction": "96", "era": "1920s", "price": "200+/1600", "invented": "1938年", "category": ""}, "乌兹微型冲锋枪": {"name": "乌兹微型冲锋枪", "skill": "冲锋枪", "damage": "1D10", "range": "20", "impale": "√", "attacks_per_round": "1(2)or全自动", "capacity": "32", "malfunction": "98", "era": "现代", "price": "——/1000", "invented": "1954年", "category": ""}, "1882 年式加特林": {"name": "1882 年式加特林", "skill": "机枪", "damage": "2D6+4", "range": "100", "impale": "√", "attacks_per_round": "全自动", "capacity": "200", "malfunction": "96", "era": "1920s，罕见", "price": "2000/14000", "invented": "1882年", "category": "机枪"}, "M1918 式勃朗宁自动步枪": {"name": "M1918 式勃朗宁自动步枪", "skill": "机枪", "damage": "2D6+4", "range": "90", "impale": "√", "attacks_per_round": "1(2)or全自动", "capacity": "20", "malfunction": "100", "era": "1920s", "price": "800/1500", "invented": "1917年", "category": ""}, "勃朗宁 M1917A1(7.62mm)": {"name": "勃朗宁 M1917A1(7.62mm)", "skill": "机枪", "damage": "2D6+4", "range": "150", "impale": "√", "attacks_per_round": "全自动", "capacity": "250", "malfunction": "96", "era": "1920s", "price": "3000/30000", "invented": "1916年", "category": ""}, "布伦轻机枪": {"name": "布伦轻机枪", "skill": "机枪", "damage": "2D6+4", "range": "110", "impale": "√", "attacks_per_round": "1or全自动", "capacity": "30/100", "malfunction": "96", "era": "1920s", "price": "3000/50000", "invented": "1938年", "category": ""}, "路易斯Ⅰ型机枪": {"name": "路易斯Ⅰ型机枪", "skill": "机枪", "damage": "2D6+4", "range": "110", "impale": "√", "attacks_per_round": "全自动", "capacity": "27/97", "malfunction": "96", "era": "1920s", "price": "3000/20000", "invented": "1914年", "category": ""}, "GE M134 式 7.62mm 速射机枪": {"name": "GE M134 式 7.62mm 速射机枪", "skill": "机枪", "damage": "2D6+4", "range": "200", "impale": "√", "attacks_per_round": "全自动", "capacity": "4000", "malfunction": "98", "era": "现代", "price": "N/A", "invented": "1963年", "category": ""}, "FN 米尼米(5.56mm)，弹夹/弹带": {"name": "FN 米尼米(5.56mm)，弹夹/弹带", "skill": "机枪", "damage": "2D6", "range": "110", "impale": "√", "attacks_per_round": "全自动", "capacity": "30/200", "malfunction": "99", "era": "现代", "price": "N/A", "invented": "1982年", "category": ""}, "维克斯.303 机枪": {"name": "维克斯.303 机枪", "skill": "机枪", "damage": "2D6+4", "range": "110", "impale": "√", "attacks_per_round": "全自动", "capacity": "250", "malfunction": "99", "era": "1920s", "price": "N/A", "invented": "1912年", "category": ""}, "莫洛托夫燃烧瓶": {"name": "莫洛托夫燃烧瓶", "skill": "投掷", "damage": "2D6+燃烧", "range": "STR码", "impale": "√", "attacks_per_round": "1/2", "capacity": "一次性", "malfunction": "95", "era": "1920s,现代", "price": "N/A", "invented": "1936年", "category": "特殊武器"}, "信号枪(信号弹枪)": {"name": "信号枪(信号弹枪)", "skill": "手枪", "damage": "1D10+1D3+燃烧", "range": "10", "impale": "√", "attacks_per_round": "1/2", "capacity": "1", "malfunction": "100", "era": "1920s,现代", "price": "15/75", "invented": "——", "category": ""}, "M79 40mm 榴弹发射器": {"name": "M79 40mm 榴弹发射器", "skill": "重武器", "damage": "3D10/2码", "range": "20", "impale": "√", "attacks_per_round": "1/3", "capacity": "1", "malfunction": "99", "era": "现代", "price": "N/A", "invented": "1961年", "category": ""}, "炸药棒": {"name": "炸药棒", "skill": "投掷", "damage": "4D10/3码", "range": "STR英尺", "impale": "√", "attacks_per_round": "1/2", "capacity": "一次性", "malfunction": "99", "era": "1920s,现代", "price": "2/5", "invented": "——", "category": ""}, "雷管": {"name": "雷管", "skill": "电气维修", "damage": "2D10/1码", "range": "N/A", "impale": "√", "attacks_per_round": "N/A", "capacity": "一次性", "malfunction": "100", "era": "1920s,现代", "price": "20/整盒", "invented": "1865年", "category": ""}, "爆破筒": {"name": "爆破筒", "skill": "爆破", "damage": "1D10/3码", "range": "就地", "impale": "√", "attacks_per_round": "一次使用", "capacity": "一次性", "malfunction": "95", "era": "1920s,现代", "price": "N/A", "invented": "1899年", "category": ""}, "塑胶炸弹(C4) 100克": {"name": "塑胶炸弹(C4) 100克", "skill": "爆破", "damage": "6D10/3码", "range": "就地", "impale": "√", "attacks_per_round": "一次使用", "capacity": "一次性", "malfunction": "99", "era": "现代", "price": "N/A", "invented": "1956年", "category": ""}, "手榴弹": {"name": "手榴弹", "skill": "投掷", "damage": "4D10/3码", "range": "STR英尺", "impale": "√", "attacks_per_round": "1/2", "capacity": "一次性", "malfunction": "99", "era": "1920s,现代", "price": "N/A", "invented": "1232年", "category": ""}, "81mm迫击炮": {"name": "81mm迫击炮", "skill": "炮术", "damage": "6D10/6码", "range": "500码", "impale": "√", "attacks_per_round": "2", "capacity": "独立装弹", "malfunction": "100", "era": "现代", "price": "N/A", "invented": "1904年", "category": ""}, "75mm野战火炮": {"name": "75mm野战火炮", "skill": "炮术", "damage": "10D10/2码", "range": "500码", "impale": "√", "attacks_per_round": "1/4", "capacity": "独立装弹", "malfunction": "99", "era": "1920s,现代", "price": "1500/——", "invented": "1897年", "category": ""}, "120mm坦克炮(稳定)": {"name": "120mm坦克炮(稳定)", "skill": "炮术", "damage": "10D10/2码", "range": "2000码", "impale": "√", "attacks_per_round": "1", "capacity": "独立装弹", "malfunction": "100", "era": "现代", "price": "N/A", "invented": "1916年", "category": ""}, "5英寸舰载炮(稳定)": {"name": "5英寸舰载炮(稳定)", "skill": "炮术", "damage": "15D10/4码", "range": "3000码", "impale": "√", "attacks_per_round": "1", "capacity": "自动上弹", "malfunction": "98", "era": "现代", "price": "N/A", "invented": "1910年", "category": ""}, "反步兵地雷": {"name": "反步兵地雷", "skill": "爆破", "damage": "4D10/5码", "range": "就地", "impale": "√", "attacks_per_round": "布置", "capacity": "一次性", "malfunction": "99", "era": "1920s,现代", "price": "N/A", "invented": "1403年", "category": ""}, "阔剑地雷": {"name": "阔剑地雷", "skill": "爆破", "damage": "6D6/20码", "range": "就地", "impale": "√", "attacks_per_round": "布置", "capacity": "一次性", "malfunction": "99", "era": "现代", "price": "N/A", "invented": "1952年", "category": ""}, "火焰喷射器": {"name": "火焰喷射器", "skill": "喷射器", "damage": "2D6+燃烧", "range": "25码", "impale": "√", "attacks_per_round": "1", "capacity": "至少10", "malfunction": "93", "era": "1920s,现代", "price": "N/A", "invented": "1901年", "category": ""}, "M72 式单发轻型反坦克炮": {"name": "M72 式单发轻型反坦克炮", "skill": "重武器", "damage": "8d10/1码", "range": "150码", "impale": "√", "attacks_per_round": "1", "capacity": "1", "malfunction": "98", "era": "现代", "price": "N/A", "invented": "1963年", "category": ""}};
+    var ARMORS = {"厚重皮夹克": {"name": "厚重皮夹克", "armor_value": "1", "mov_penalty": "0", "covers": "躯干", "users": "人类、人型生物", "vs_piercing": "×", "era": "1920s,现代", "price": "10/55", "note": "在危险的情形下,米戈通常会披上这些由发着微光的绿色黏液所织成的网状物这种装甲在对抗钝击、火焰、电击等伤害时会提供 8 点装甲值。\n\n人类也能穿戴这种生化网状物，但会因毛发和肌肉被撕离而在每次脱下装甲时受到 1 点伤害。因为人类并不会分泌合适的、能够照料到这些装甲的营养液，一件生化网状装甲将会缓慢地分解。\n\n每被人类穿戴过一次，一件生化网状装甲将降低一点护甲值。当失去所有护甲值时，这件装甲将分崩离析，变成一池弥散着蒸汽的黏性物质。穿戴该装甲是否会带来明显的副作用，则仍未可知。"}, "一战标准钢盔": {"name": "一战标准钢盔", "armor_value": "2", "mov_penalty": "0", "covers": "头部", "users": "人类、有明显头颅的生物", "vs_piercing": "√", "era": "1920s", "price": "N/A", "note": ""}, "1英寸（2.5厘米）硬木": {"name": "1英寸（2.5厘米）硬木", "armor_value": "3", "mov_penalty": "——", "covers": "——", "users": "——", "vs_piercing": "√", "era": "——", "price": "0.5/10 m²", "note": ""}, "现代美军头盔": {"name": "现代美军头盔", "armor_value": "5", "mov_penalty": "0", "covers": "头部", "users": "人类、有明显头颅的生物", "vs_piercing": "√", "era": "现代", "price": "N/A", "note": ""}, "重型凯芙拉防弹背心": {"name": "重型凯芙拉防弹背心", "armor_value": "8", "mov_penalty": "0", "covers": "躯干", "users": "人类、人型生物", "vs_piercing": "√", "era": "现代", "price": "N/A", "note": ""}, "1.5 （3.8厘米）英寸防弹玻璃": {"name": "1.5 （3.8厘米）英寸防弹玻璃", "armor_value": "15", "mov_penalty": "——", "covers": "——", "users": "——", "vs_piercing": "√", "era": "现代", "price": "100 m²", "note": ""}, "1 英寸钢板": {"name": "1 英寸钢板", "armor_value": "19", "mov_penalty": "——", "covers": "——", "users": "——", "vs_piercing": "√", "era": "——", "price": "1/10 m²", "note": ""}, "大号沙包": {"name": "大号沙包", "armor_value": "20", "mov_penalty": "——", "covers": "——", "users": "——", "vs_piercing": "√", "era": "1920s,现代", "price": "0.01/3", "note": ""}, "皮肤": {"name": "皮肤", "armor_value": "视情况", "mov_penalty": "——", "covers": "全身", "users": "大象,深潜者,鳄鱼等", "vs_piercing": "?", "era": "——", "price": "——", "note": ""}, "生化网状装甲": {"name": "生化网状装甲", "armor_value": "8", "mov_penalty": "？", "covers": "全身", "users": "米戈、人型生物", "vs_piercing": "?", "era": "——", "price": "N/A", "note": ""}, "砖墙": {"name": "砖墙", "armor_value": "10", "mov_penalty": "——", "covers": "——", "users": "——", "vs_piercing": "√", "era": "1920s,现代", "price": "5/60 m²", "note": ""}};
+    var AGES = [{"range": "15-19", "edu_checks": 0, "str_siz_total": -5, "str_con_dex_total": 0, "app": 0, "mov": 0, "luck": "掷 2 次幸运取较高"}, {"range": "20-39", "edu_checks": 1, "str_siz_total": 0, "str_con_dex_total": 0, "app": 0, "mov": 0, "luck": ""}, {"range": "40-49", "edu_checks": 2, "str_siz_total": 0, "str_con_dex_total": -5, "app": -5, "mov": -1, "luck": ""}, {"range": "50-59", "edu_checks": 3, "str_siz_total": 0, "str_con_dex_total": -10, "app": -10, "mov": -2, "luck": ""}, {"range": "60-69", "edu_checks": 4, "str_siz_total": 0, "str_con_dex_total": -20, "app": -15, "mov": -3, "luck": ""}, {"range": "70-79", "edu_checks": 4, "str_siz_total": 0, "str_con_dex_total": -40, "app": -20, "mov": -4, "luck": ""}, {"range": "80-89", "edu_checks": 4, "str_siz_total": 0, "str_con_dex_total": -80, "app": -25, "mov": -5, "luck": ""}];
+    var DB = [{"str_siz": "2-64", "db": "-2", "build": -2}, {"str_siz": "65-84", "db": "-1", "build": -1}, {"str_siz": "85-124", "db": "0", "build": 0}, {"str_siz": "125-164", "db": "+1D4", "build": 1}, {"str_siz": "165-204", "db": "+1D6", "build": 2}, {"str_siz": "205-284", "db": "+2D6", "build": 3}, {"str_siz": "285-364", "db": "+3D6", "build": 4}, {"str_siz": "365-444", "db": "+4D6", "build": 5}];
+    var STORE = 'coc7-sheet-v1';
+
+    function $(s){ return document.querySelector(s); }
+    function val(sel){ var e=$(sel); return e ? e.value.trim() : ''; }
+    function num(sel){ var v=val(sel); if(v==='') return null; var n=parseInt(v,10); return isNaN(n)?null:n; }
+    function setText(sel,t){ var e=$(sel); if(e) e.textContent = t; }
+
+    function ageRow(age){
+      if(age===null) return null;
+      for(var i=0;i<AGES.length;i++){
+        var m=/^(\d+)-(\d+)$/.exec(AGES[i].range);
+        if(m && age>=+m[1] && age<=+m[2]) return AGES[i];
+      }
+      return null;
+    }
+    function dbLookup(total){
+      if(total===null) return null;
+      for(var i=0;i<DB.length;i++){
+        var m=/^(\d+)-(\d+)$/.exec(DB[i].str_siz);
+        if(m && total>=+m[1] && total<=+m[2]) return DB[i];
+      }
+      if(total>444){
+        var extra=Math.floor((total-365)/80);
+        return {db:'+'+ (4+extra) +'D6', build:5+extra};
+      }
+      return null;
+    }
+
+    function recalc(){
+      var STR=num('#a-STR'), CON=num('#a-CON'), SIZ=num('#a-SIZ'), DEX=num('#a-DEX'),
+          APP=num('#a-APP'), INT=num('#a-INT'), POW=num('#a-POW'), EDU=num('#a-EDU');
+      var movPen=num('#adj-mov') || 0;
+      var mythos=num('[data-skill="克苏鲁神话"]') || 0;
+
+      setText('#d-hp', (CON!==null&&SIZ!==null)?Math.floor((CON+SIZ)/10):'—');
+      setText('#d-mp', (POW!==null)?Math.floor(POW/5):'—');
+      setText('#d-san', (POW!==null)?POW:'—');
+      setText('#d-sanmax', 99-mythos);
+      setText('#d-dodge', (DEX!==null)?Math.floor(DEX/2):'—');
+      setText('#d-native', (EDU!==null)?EDU:'—');
+      setText('#d-interest', (INT!==null)?INT*2:'—');
+
+      var mov='—';
+      if(STR!==null&&DEX!==null&&SIZ!==null){
+        var m=8;
+        if(STR>SIZ&&DEX>SIZ) m+=1;
+        else if(STR<=SIZ&&DEX<=SIZ) m-=1;
+        mov=m+movPen;
+      }
+      setText('#d-mov', mov);
+
+      var row=dbLookup((STR!==null&&SIZ!==null)?STR+SIZ:null);
+      setText('#d-db', row?row.db:'—');
+      setText('#d-build', row?String(row.build):'—');
+
+      var dodgeInput=$('[data-skill="闪避"]');
+      if(dodgeInput && dodgeInput.value==='' && DEX!==null) dodgeInput.placeholder=String(Math.floor(DEX/2));
+      var nativeInput=$('[data-skill="母语"]');
+      if(nativeInput && nativeInput.value==='' && EDU!==null) nativeInput.placeholder=String(EDU);
+
+      // 技能点累计
+      var occSpent=0, intSpent=0;
+      document.querySelectorAll('[data-skill]').forEach(function(inp){
+        var v=parseInt(inp.value,10); if(isNaN(v)) return;
+        var name=inp.getAttribute('data-skill');
+        var baseEl=inp.closest('tr').querySelector('.c-base');
+        var base=0;
+        if(name==='闪避'&&DEX!==null) base=Math.floor(DEX/2);
+        else if(name==='母语'&&EDU!==null) base=EDU;
+        else base=parseInt(baseEl.textContent,10)||0;
+        var gain=Math.max(0,v-base);
+        var isOcc=inp.closest('tr').querySelector('[data-occ]').checked;
+        if(isOcc) occSpent+=gain; else intSpent+=gain;
+      });
+      var occTotal=num('#sp-occ-total'), intTotal=num('#sp-int-total');
+      var occEl=$('#sp-occ-spent'); if(occEl) occEl.value=occSpent;
+      var intEl=$('#sp-int-spent'); if(intEl) intEl.value=intSpent;
+
+      // 警告
+      var w=[];
+      if(occTotal!==null && occSpent>occTotal) w.push('本职技能点超支：已用 '+occSpent+' / 总额 '+occTotal);
+      if(intTotal!==null && intSpent>intTotal) w.push('兴趣技能点超支：已用 '+intSpent+' / 总额 '+intTotal);
+      var credit=num('#p-credit'), range=val('#p-credit-range');
+      if(credit!==null && range){
+        var m2=/^(\d+)-(\d+)$/.exec(range);
+        if(m2 && (credit<+m2[1]||credit>+m2[2])) w.push('信用评级 '+credit+' 不在职业范围 '+range+' 内');
+      }
+      var box=$('#sp-warn'); if(box) box.textContent=w.join('；');
+
+      // 年龄警告
+      var age=num('#f-age'), aw=[];
+      var ar=ageRow(age);
+      if(ar){
+        var need=ar.edu_checks||0;
+        var got=num('#adj-edu-checks')||0;
+        if(got<need) aw.push('年龄档 '+ar.range+' 需 '+need+' 次 EDU 增强检定，当前记录 '+got+' 次');
+        var sum=(num('#adj-str')||0)+(num('#adj-con')||0)+(num('#adj-dex')||0);
+        if(ar.str_con_dex_total!==0 && sum!==ar.str_con_dex_total)
+          aw.push('STR/CON/DEX 减值分配合计应为 '+ar.str_con_dex_total+'，当前 '+sum);
+        if((num('#adj-app')||0)!==ar.app) aw.push('APP 减值应为 '+ar.app);
+        if((num('#adj-mov')||0)!==ar.mov) aw.push('MOV 减值应为 '+ar.mov);
+      }
+      var ab=$('#age-warn'); if(ab) ab.textContent=aw.join('；');
+    }
+
+    // 职业选择联动
+    function onProf(){
+      var name=val('#f-occupation');
+      var p=PROF[name];
+      $('#p-name').value = p?name:'';
+      $('#p-credit-range').value = p?p.credit_range:'';
+      $('#p-formula').value = p?p.skill_points:'';
+      $('#p-occ-skills').value = p?p.occupational_skills:'';
+      // 自动勾选本职技能：术语别名 + 前缀匹配；「一项社交技能（取悦、话术…）」这类选择池不代勾
+      var SKILL_ALIAS={'艺术及手艺':'技艺','艺术':'技艺','手艺':'技艺','表演':'技艺','摄影':'技艺',
+        '其他语言':'外语','语言':'外语','拉丁语':'外语','希腊语':'外语','英语':'外语','法语':'外语','德语':'外语',
+        '来复枪':'射击','步枪':'射击','手枪':'射击','霰弹枪':'射击','弓术':'射击',
+        '斗殴':'格斗','斧':'格斗','剑':'格斗','矛':'格斗',
+        '汽车':'汽车驾驶','计算机':'计算机使用','电脑':'计算机使用',
+        '考古':'考古学','博物':'博物学','图书':'图书馆使用','重型机械':'操作重型机械'};
+      function normSkill(t){
+        t=String(t||'').replace(/[（(].*?[）)]/g,'').trim();
+        return SKILL_ALIAS[t]||t;
+      }
+      function collectPools(text){
+        var pools=[], re=/([^，,、。；;]*)[（(]([^）)]*)[）)]/g, m;
+        while((m=re.exec(text))!==null){
+          if(/一项|两项|三项|四项|任意|其他|技能|特长/.test(m[1])){
+            m[2].split(/[、，,]/).forEach(function(x){ var v=normSkill(x); if(v) pools.push(v); });
+          }
+        }
+        return pools;
+      }
+      function matchSkill(text, sk, pools){
+        if(pools.indexOf(sk)>-1) return false;
+        var parts=String(text).split(/[，,、。；;\s]+/);
+        for(var i=0;i<parts.length;i++){
+          var t=normSkill(parts[i]);
+          if(!t) continue;
+          if(t===sk) return true;
+          if(t.length>=2 && sk.indexOf(t)===0) return true;
+          if(sk.length>=2 && t.indexOf(sk)===0) return true;
+        }
+        return false;
+      }
+      var pools = (p && p.occupational_skills) ? collectPools(p.occupational_skills) : [];
+      document.querySelectorAll('[data-occ]').forEach(function(cb){
+        var sk=cb.getAttribute('data-occ');
+        cb.checked = !!(p && p.occupational_skills && matchSkill(p.occupational_skills, sk, pools));
+      });
+      var poolNote = pools.length ? ('　｜　需玩家自选：'+pools.join('、')+' 中的若干项（按职业说明的数量）') : '';
+      if(p && poolNote) $('#prof-hint').textContent += poolNote;
+      // 计算本职技能点总额
+      var total=null;
+      if(p && p.skill_points){
+        var f=p.skill_points.split(/[或\/]/)[0];
+        var map={力量:'#a-STR',体质:'#a-CON',体型:'#a-SIZ',敏捷:'#a-DEX',外貌:'#a-APP',智力:'#a-INT',意志:'#a-POW',教育:'#a-EDU',幸运:'#a-LUCK'};
+        var re=/([\u4e00-\u9fa5]+)\s*[×xX*]\s*(\d+)/g, m, sum=0, found=false;
+        while((m=re.exec(f))!==null){
+          var sel=map[m[1]];
+          if(sel){ var v=num(sel); if(v!==null){ sum+=v*parseInt(m[2],10); found=true; } }
+        }
+        if(found) total=sum;
+      }
+      $('#sp-occ-total').value = total===null?'':total;
+      var INT=num('#a-INT');
+      $('#sp-int-total').value = INT!==null?INT*2:'';
+      $('#prof-hint').textContent = p
+        ? ('已选「'+name+'」：信用评级 '+p.credit_range+'，技能点 '+p.skill_points+'。本职技能已自动勾选，请核对。')
+        : '选择职业后自动带出信用评级范围与技能点公式。';
+      recalc();
+    }
+
+    // 武器
+    function onWeapon(){
+      var n=val('#e-weapon'), body=$('#weapon-body');
+      if(!body) return;
+      if(!n){ body.innerHTML='<tr><td colspan="8" class="hint">尚未选择武器</td></tr>'; return; }
+      var w=WEAPONS[n]; if(!w) return;
+      body.innerHTML='<tr><td>'+w.name+'</td><td>'+w.skill+'</td><td>'+w.damage+'</td><td>'+(w.range||'—')+
+        '</td><td>'+(w.attacks_per_round||'—')+'</td><td>'+(w.capacity||'—')+'</td><td>'+
+        (w.malfunction||'—')+'</td><td>'+(w.price||'—')+'</td></tr>';
+    }
+
+    // 保存/恢复
+    function collect(){
+      var o={};
+      document.querySelectorAll('[data-field]').forEach(function(el){ o[el.getAttribute('data-field')]=el.value; });
+      document.querySelectorAll('[data-skill]').forEach(function(el){ o['skill:'+el.getAttribute('data-skill')]=el.value; });
+      document.querySelectorAll('[data-spec]').forEach(function(el){ o['spec:'+el.getAttribute('data-spec')]=el.value; });
+      document.querySelectorAll('[data-occ]').forEach(function(el){ o['occ:'+el.getAttribute('data-occ')]=el.checked?'1':''; });
+      return o;
+    }
+    function apply(o){
+      document.querySelectorAll('[data-field]').forEach(function(el){ var v=o[el.getAttribute('data-field')]; if(v!==undefined) el.value=v; });
+      document.querySelectorAll('[data-skill]').forEach(function(el){ var v=o['skill:'+el.getAttribute('data-skill')]; if(v!==undefined) el.value=v; });
+      document.querySelectorAll('[data-spec]').forEach(function(el){ var v=o['spec:'+el.getAttribute('data-spec')]; if(v!==undefined) el.value=v; });
+      document.querySelectorAll('[data-occ]').forEach(function(el){ var v=o['occ:'+el.getAttribute('data-occ')]; if(v!==undefined) el.checked=(v==='1'); });
+    }
+    function save(){
+      try{ localStorage.setItem(STORE, JSON.stringify(collect())); alert('已保存到本机浏览器'); }
+      catch(e){ alert('保存失败：浏览器禁用了本地存储'); }
+    }
+    function restore(){
+      try{
+        var s=localStorage.getItem(STORE);
+        if(s){ apply(JSON.parse(s)); onProf(); onWeapon(); recalc(); }
+      }catch(e){}
+    }
+    function clearAll(){
+      if(!confirm('清空当前角色卡的所有输入？')) return;
+      document.querySelectorAll('input,select,textarea').forEach(function(el){
+        if(el.type==='checkbox'||el.type==='radio') el.checked=false;
+        else if(el.tagName==='SELECT') el.selectedIndex=0;
+        else el.value='';
+      });
+      try{ localStorage.removeItem(STORE); }catch(e){}
+      onProf(); onWeapon(); recalc();
+    }
+
+    document.addEventListener('input', function(e){
+      if(e.target.closest('#f-occupation')) return;
+      recalc();
+    });
+    document.addEventListener('change', function(e){
+      if(e.target.id==='f-occupation') onProf();
+      if(e.target.id==='e-weapon') onWeapon();
+      if(e.target.id==='e-living'){
+        var lv=e.target.value, map={'身无分文':'0','拮据':'1-9','标准':'10-49','小康':'50-89','富裕':'90-98','富豪':'99'};
+        if(map[lv]){ var c=$('#p-credit'); if(c && !c.value) c.value=map[lv].split('-')[0]; }
+        recalc();
+      }
+    });
+    $('#btn-print').addEventListener('click', function(){ window.print(); });
+    $('#btn-save').addEventListener('click', save);
+    $('#btn-clear').addEventListener('click', clearAll);
+    var ageEl=$('#f-age');
+    if(ageEl) ageEl.addEventListener('change', function(){
+      var ar=ageRow(num('#f-age'));
+      if(ar){
+        $('#adj-edu-checks').value=ar.edu_checks;
+        $('#adj-str-siz').value=ar.str_siz_total;
+        $('#adj-app').value=ar.app;
+        $('#adj-mov').value=ar.mov;
+        recalc();
+      }
+    });
+
+    restore();
+    recalc();
+  }catch(err){
+    if(window.console) console.error('角色卡脚本初始化失败', err);
+  }
+})();
+</script>
+</body>
+</html>

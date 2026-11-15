@@ -29,8 +29,8 @@ def _windowed_messages(old, new):
 
 
 def _load_persona(workspace_path: str) -> str:
-    """读取权威人设全文 assets/系统提示词.md 作为 system_prompt；缺失时回退到配置文件 sp。"""
-    persona_path = os.path.join(workspace_path, "assets", "系统提示词.md")
+    """读取多规则人设全文 shared/system-prompt.md 作为 system_prompt；缺失时回退到配置文件 sp。"""
+    persona_path = os.path.join(workspace_path, "shared", "system-prompt.md")
     if os.path.exists(persona_path):
         with open(persona_path, "r", encoding="utf-8") as f:
             text = f.read().strip()
@@ -53,7 +53,7 @@ def build_agent(ctx=None):
     api_key = os.getenv("COZE_WORKLOAD_IDENTITY_API_KEY")
     base_url = os.getenv("COZE_INTEGRATION_MODEL_BASE_URL")
 
-    # 人设全文取自权威资产 assets/系统提示词.md（推荐实现 Agent 采用其全文作为 system_prompt）
+    # 人设全文取自权威多规则资产 shared/system-prompt.md（推荐实现 Agent 采用其全文作为 system_prompt）
     persona = _load_persona(workspace_path)
 
     llm = ChatOpenAI(

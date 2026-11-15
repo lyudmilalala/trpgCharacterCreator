@@ -80,6 +80,16 @@ def _weapon_rows(options) -> list:
     return rows
 
 
+def _guard_dg(ruleset_id: str):
+    """DG 专属辅助工具守卫：仅对 delta-green 结构生效，防跨规则误用。"""
+    if ruleset_id != "delta-green":
+        return json.dumps({
+            "ok": False,
+            "error": f"该辅助能力基于 delta-green 数据结构；规则「{ruleset_id}」请按 shared/rules-registry.json 的 coc7 步骤引导。",
+        }, ensure_ascii=False)
+    return None
+
+
 @tool
 def list_options(ruleset_id: str = _DEFAULT) -> str:
     """读取当前规则下权威可选项：职业（含组合拆分）、技能、护甲、武器（含统计）、创伤、属性生成方式等。
@@ -87,6 +97,9 @@ def list_options(ruleset_id: str = _DEFAULT) -> str:
     所有职业/技能/护甲/武器/创伤必须严格取自本工具返回结果中的精确名称；组合职业已拆分展示，
     例如「飞行员或水手」会同时给出 飞行员、水手 两个分项，二者使用同一套技能点与重要关系数。
     """
+    guard = _guard_dg(ruleset_id)
+    if guard:
+        return guard
     opt = load_options(ruleset_id)
     O = _derive(opt)
     groups = _prof_groups(opt)
@@ -196,6 +209,9 @@ def _keyword_hits(query: str, kw_map: dict, max_n: int) -> list:
 
 
 def _resolve_choice_impl(free_text: str, category: str, ruleset_id: str) -> str:
+    guard = _guard_dg(ruleset_id)
+    if guard:
+        return guard
     opt = load_options(ruleset_id)
     O = _derive(opt)
     q = _norm(free_text)
@@ -292,6 +308,9 @@ def init_skills(ruleset_id: str = _DEFAULT, profession: str = "") -> str:
     Returns:
         JSON：每技能的 基础值/初始铺底值 与待定选择；无该职业时返回清晰错误。
     """
+    guard = _guard_dg(ruleset_id)
+    if guard:
+        return guard
     try:
         opt = load_options(ruleset_id)
     except Exception as e:  # noqa: BLE001

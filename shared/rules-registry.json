@@ -1,0 +1,63 @@
+{
+  "version": 2,
+  "structure": {
+    "shared": "共用资源：骰子工具、本注册表、系统提示词。任何规则都可调用，但不得在此放规则专属数据。",
+    "rules": "规则专属目录 rules/<ruleset>/：规则文档、可选项清单、字段清单、草稿模板、校验器、角色卡 HTML 全部隔离在各规则目录内，互不引用。"
+  },
+  "shared": {
+    "dice": "shared/dice.py",
+    "system_prompt": "shared/system-prompt.md"
+  },
+  "rulesets": [
+    {
+      "id": "delta-green",
+      "name": "Delta Green（绿色三角洲）",
+      "status": "available",
+      "dir": "rules/delta-green",
+      "rules_doc": "rules.md",
+      "options": "options.json",
+      "fields": "fields.md",
+      "draft_template": "draft-template.json",
+      "validator": "validate_sheet.py",
+      "sheet_html": "character-sheet.html",
+      "attribute_count": 6,
+      "generation_steps": [
+        "确认规则与版本",
+        "决定属性生成方式（掷骰 4D6 去最低×6 或购点 72）",
+        "分配属性",
+        "选择职业（18 项）",
+        "分配技能点",
+        "设定重要关系（Bond）",
+        "选择护甲、武器与随身装备",
+        "填写背景与动机创伤",
+        "校验完成度并导出"
+      ],
+      "dice_usage": "共用 shared/dice.py：属性 4D6 去最低×6、d100 检定、通用 NdM"
+    },
+    {
+      "id": "coc7",
+      "name": "克苏鲁的呼唤 第七版（Call of Cthulhu 7e）",
+      "status": "available",
+      "dir": "rules/coc7",
+      "rules_doc": "rules.md",
+      "options": "options.json",
+      "fields": "fields.md",
+      "draft_template": "draft-template.json",
+      "validator": "validate_sheet.py",
+      "sheet_html": "character-sheet.html",
+      "attribute_count": 8,
+      "generation_steps": [
+        "确认规则与版本",
+        "决定年龄与属性掷骰（3D6×5 / (2D6+6)×5，幸运 3D6×5）",
+        "玩家分配属性",
+        "应用年龄调整（EDU 增强检定、属性减值）",
+        "选择职业（224 项，确认信用范围与技能点公式）",
+        "分配本职技能点与兴趣技能点（信用评级须落入职业范围）",
+        "创建角色背景（信念、重要之人、宝贵之物等）",
+        "按信用评级确定生活水平并选择武器与防护物",
+        "校验完成度并导出"
+      ],
+      "dice_usage": "共用 shared/dice.py：3D6×5、(2D6+6)×5、1D100 增强检定、1D10、D100"
+    }
+  ]
+}
