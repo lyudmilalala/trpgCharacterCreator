@@ -333,6 +333,21 @@ def validate(d):
             base = attr["EDU"]
         if base is not None and v < base:
             invalid.append(f"技能「{name}」={v} 低于基础成功率 {base}")
+    # 反向检查：草稿里出现的技能名必须来自本规则技能表。
+    # 只遍历规则表无法发现「玩家/模型自己编了一个技能」的情况。
+    # specializations / custom 是草稿结构键，不是技能名。
+    for name in skills:
+        if name in ("specializations", "custom"):
+            continue
+        if name not in O["SKILLS"]:
+            invalid.append(
+                f"技能「{name}」不在本规则技能表内（共 {len(O['SKILLS'])} 项）；不得自创技能"
+            )
+    if skills.get("custom"):
+        invalid.append(
+            "skills.custom 不允许写入自创技能（本规则技能全部来自规则数据）；"
+            "专攻方向请填 skills.specializations"
+        )
     if filled < 8:
         warn.append(f"已填技能仅 {filled} 项，通常建卡后会有较多技能有值")
 

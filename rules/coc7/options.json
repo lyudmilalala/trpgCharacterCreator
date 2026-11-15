@@ -5,12 +5,14 @@
   "version": "调查员手册 v1.21 / 空白卡 CY23.2Plus"
  },
  "source_notes": [
-  "属性掷骰、年龄调整、衍生属性公式：COC7空白卡CY23.2Plus.xlsx「建卡」「属性注释」页（调查员手册第三章标注「大部分内容在规则书中涉及，略去不译」，故以空白卡转录数据为准）",
-  "技能基础成功率：同上「人物卡」页技能表",
-  "职业表：同上「职业列表」页（含规则书第四章职业与扩展职业）",
-  "武器表：同上「武器列表 战斗」页",
-  "防护物与载具：同上「防具表 载具表」页，仅取标注为「规则书内」的条目；该页明确注明其余为非规则书内容，使用前需与掌局者商议，故未纳入",
-  "生活水平与信用评级：同上「资产及物价参考」页"
+  "属性骰型、衍生属性公式、DB/体格表、MOV 规则、年龄调整的 MOV 减值：空白卡「属性注释」页",
+  "年龄调整的 EDU 增强检定次数与各项属性减值（含 15-19 岁的 EDU-5）：空白卡「建卡」页",
+  "技能基础成功率：空白卡「人物卡」页技能表（含专攻技能位）",
+  "职业表：空白卡「职业列表」页",
+  "武器表：空白卡「武器列表 战斗」页",
+  "防护物与载具：空白卡「防具表 载具表」页，仅取标注为「规则书内」的条目；该页明确注明其余为非规则书内容、使用前需与掌局者商议，故未纳入",
+  "生活水平与信用评级：空白卡「资产及物价参考」页",
+  "调查员手册第三章标注「大部分的内容都在规则书中涉及，略去不译」，故数值以上述空白卡转录页为准"
  ],
  "attributes": {
   "list": [
@@ -59,7 +61,8 @@
    "key": "LUCK",
    "name": "幸运",
    "roll": "3D6×5",
-   "note": "独立掷骰，不占八项属性"
+   "note": "独立掷骰，不占八项属性",
+   "source_text": "↓投掷3D6×5来决定幸运，把得到的数字填到下面最左侧的格子里，也可以使用中间的的自动幸运掷骰。其余衍生属性都会自动计算↓"
   },
   "generation_methods": [
    {
@@ -74,63 +77,77 @@
     "edu_checks": 0,
     "str_siz_total": -5,
     "str_con_dex_total": 0,
+    "edu_delta": -5,
     "app": 0,
     "mov": 0,
-    "luck": "掷 2 次幸运取较高"
+    "luck": "掷 2 次幸运取较高",
+    "source_text": "15-19岁：力量和体型合计-5，EDU-5。决定幸运值时可掷骰2次，取较好值。"
    },
    {
     "range": "20-39",
     "edu_checks": 1,
     "str_siz_total": 0,
     "str_con_dex_total": 0,
+    "edu_delta": 0,
     "app": 0,
     "mov": 0,
-    "luck": ""
+    "luck": "",
+    "source_text": "20-39岁：进行1次EDU增强检定。"
    },
    {
     "range": "40-49",
     "edu_checks": 2,
     "str_siz_total": 0,
     "str_con_dex_total": -5,
+    "edu_delta": 0,
     "app": -5,
     "mov": -1,
-    "luck": ""
+    "luck": "",
+    "source_text": "40-49岁：进行2次EDU增强检定。力量体质敏捷合计-5。外貌-5。"
    },
    {
     "range": "50-59",
     "edu_checks": 3,
     "str_siz_total": 0,
     "str_con_dex_total": -10,
+    "edu_delta": 0,
     "app": -10,
     "mov": -2,
-    "luck": ""
+    "luck": "",
+    "source_text": "50-59岁：进行3次EDU增强检定。力量体质敏捷合计-10。外貌-10。"
    },
    {
     "range": "60-69",
     "edu_checks": 4,
     "str_siz_total": 0,
     "str_con_dex_total": -20,
+    "edu_delta": 0,
     "app": -15,
     "mov": -3,
-    "luck": ""
+    "luck": "",
+    "source_text": "60-69岁：进行4次EDU增强检定。力量体质敏捷合计-20。外貌-15。"
    },
    {
     "range": "70-79",
     "edu_checks": 4,
     "str_siz_total": 0,
     "str_con_dex_total": -40,
+    "edu_delta": 0,
     "app": -20,
     "mov": -4,
-    "luck": ""
+    "luck": "",
+    "source_text": "70-79岁：进行4次EDU增强检定。力量体质敏捷合计-40。外貌-20。"
    },
    {
     "range": "80-89",
     "edu_checks": 4,
     "str_siz_total": 0,
     "str_con_dex_total": -80,
+    "edu_delta": 0,
     "app": -25,
     "mov": -5,
-    "luck": ""
+    "luck": "",
+    "source_text": "80-89岁：进行4次EDU增强检定。力量体质敏捷合计-80。外貌-25。"
    }
   ],
   "age_note": "EDU 增强检定：掷 1D100，若大于当前 EDU 则 EDU+1D10（不超过 99）；年龄减值由玩家决定如何在 STR/CON/DEX 之间分配（合计等于表中数值），MOV 减值自动生效。"
@@ -202,6 +219,12 @@
   "dodge": {
    "formula": "DEX/2",
    "round": "向下取整"
+  },
+  "interest_points": {
+   "formula": "INT×2"
+  },
+  "san_max": {
+   "formula": "99 − 克苏鲁神话"
   }
  },
  "skill_points": {
@@ -273,6 +296,7 @@
   {
    "name": "闪避",
    "specialized": false,
+   "base": 0,
    "base_formula": "DEX/2（向下取整）"
   },
   {
@@ -336,6 +360,7 @@
   {
    "name": "母语",
    "specialized": false,
+   "base": 0,
    "base_formula": "EDU"
   },
   {
@@ -555,7 +580,7 @@
    "credit_range": "30-70",
    "skill_points": "教育×4",
    "occupational_skills": "估价，技艺（任一），历史，图书馆，外语，一项社交技能（取悦、话术、恐吓、说服），侦查，任意一项其他个人或时代特长。",
-   "suggested_contacts": "任意特长数"
+   "suggested_contacts": "书商，古董收藏者，历史研究学会。"
   },
   {
    "name": "古董商",
@@ -569,7 +594,7 @@
    "credit_range": "10-40",
    "skill_points": "教育×4",
    "occupational_skills": "估价，考古，历史，外语，图书馆，侦查，机械维修，导航或科学（任一：如化学、物理、地理等）。",
-   "suggested_contacts": "自定义职业属性"
+   "suggested_contacts": "赞助人，博物馆，大学。"
   },
   {
    "name": "建筑师",
@@ -583,77 +608,77 @@
    "credit_range": "9-50",
    "skill_points": "教育×2＋敏捷或意志×2",
    "occupational_skills": "技艺（任一），历史或自然，一项社交技能（取悦、话术、恐吓、说服），外语，心理学，侦查，任意两项其他个人或时代特长。",
-   "suggested_contacts": "×"
+   "suggested_contacts": "美术馆，美术批评家，富有的赞助人，广告业者。"
   },
   {
    "name": "精神病院看护",
    "credit_range": "8-20",
    "skill_points": "教育×2＋力量或敏捷×2",
    "occupational_skills": "闪避，格斗（斗殴），急救，两项社交技能（取悦、话术、恐吓、说服），聆听，心理学，潜行。",
-   "suggested_contacts": "×"
+   "suggested_contacts": "医护人员，患者和患者家属。允许接触医疗记录、药品或其他医疗用品。"
   },
   {
    "name": "运动员",
    "credit_range": "9-70",
    "skill_points": "教育×2＋力量或敏捷×2",
    "occupational_skills": "攀爬，跳跃，格斗（斗殴），骑乘，一项社交技能（取悦、话术、恐吓、说服），游泳，投掷，任意一项其他个人或时代特长。",
-   "suggested_contacts": "×"
+   "suggested_contacts": "体育界，体育专栏作家，其他明星。"
   },
   {
    "name": "作家（原作向）",
    "credit_range": "9-30",
    "skill_points": "教育×4",
    "occupational_skills": "技艺（文学），历史，图书馆，自然或神秘学，外语，母语，心理学，任意一项其他个人或时代特长。",
-   "suggested_contacts": "×"
+   "suggested_contacts": "出版社，文学评论家，历史学家等。"
   },
   {
    "name": "酒保",
    "credit_range": "8-25",
    "skill_points": "教育×2＋外貌×2",
    "occupational_skills": "会计，两项社交技能（取悦、话术、恐吓、说服），格斗（斗殴），聆听，心理学，侦查，任意一项其他个人或时代特长。",
-   "suggested_contacts": "×"
+   "suggested_contacts": "常客，可能有犯罪组织。"
   },
   {
    "name": "猎人",
    "credit_range": "20-50",
    "skill_points": "教育×2＋力量或敏捷×2",
    "occupational_skills": "射击，聆听或侦查，自然，导航，外语或生存（任一），科学（生物学或植物学），潜行，追踪。",
-   "suggested_contacts": "×"
+   "suggested_contacts": "外国政府官员，狩猎监管人员，前客户(大多很有钱)，黑市商人与黑社会，动物园主。"
   },
   {
    "name": "书商",
    "credit_range": "20-40",
    "skill_points": "教育×4",
    "occupational_skills": "会计，估价，汽车驾驶，历史，图书馆，母语，外语，一项社交技能（取悦、话术、恐吓、说服）。",
-   "suggested_contacts": "√"
+   "suggested_contacts": "目录学家、其他书商、图书馆和大学、客户。"
   },
   {
    "name": "赏金猎人",
    "credit_range": "9-30",
    "skill_points": "教育×2＋力量或敏捷×2",
    "occupational_skills": "汽车驾驶，电子学或电气维修，格斗或射击，一项社交技能（取悦、话术、恐吓、说服），法律，心理学，追踪，潜行。",
-   "suggested_contacts": "×"
+   "suggested_contacts": "保释业者，本地警察，线人。"
   },
   {
    "name": "拳击手、摔跤手",
    "credit_range": "9-60",
    "skill_points": "教育×2＋力量×2",
    "occupational_skills": "闪避，格斗（斗殴），恐吓，跳跃，心理学，侦查，任意两项其他个人或时代特长。",
-   "suggested_contacts": "×"
+   "suggested_contacts": "运动会主办者，记者，犯罪组织，专业训练人员。"
   },
   {
    "name": "管家、男仆、女仆",
    "credit_range": "9-40",
    "skill_points": "教育×4",
    "occupational_skills": "会计或估价，技艺（任一：如烹饪、裁缝、理发），急救，聆听，外语，心理学，侦查，任意一项其他个人或时代特长。",
-   "suggested_contacts": "计算方式"
+   "suggested_contacts": ""
   },
   {
    "name": "神职人员",
    "credit_range": "9-60",
    "skill_points": "教育×4",
    "occupational_skills": "会计，历史，图书馆，聆听，外语，一项社交技能（取悦、话术、恐吓、说服），心理学，任意一项其他技能。",
-   "suggested_contacts": "所有属性的点数相加"
+   "suggested_contacts": "教会高层、地方教会、小区领导。"
   },
   {
    "name": "程序员、电子工程师（现代）",
@@ -1304,7 +1329,7 @@
    "credit_range": "50-90",
    "skill_points": "教育×2＋外貌×2",
    "occupational_skills": "取悦，历史，恐吓，话术，聆听，母语，说服，心理学。(用一到两种外语取代前面两种技能)",
-   "suggested_contacts": "《克苏鲁的呼唤调查员伴侣》\n职业"
+   "suggested_contacts": "联邦政府，新闻媒体，外国政府"
   },
   {
    "name": "运动员（游泳/潜水）",
@@ -1346,14 +1371,14 @@
    "credit_range": "50-80",
    "skill_points": "教育×4",
    "occupational_skills": "会计，两项社交技能（取悦、话术、恐吓、说服），法律，图书馆，心理学，任意两项其他个人或时代特长。",
-   "suggested_contacts": "使用前请征得KP同意。"
+   "suggested_contacts": "警察，法庭，街头路人，犯罪组织，赏金猎人。"
   },
   {
    "name": "神职人员(天主教牧师)",
    "credit_range": "20-70",
    "skill_points": "教育×4",
    "occupational_skills": "会计，母语，外语(拉丁文)，图书馆，神秘学，一项社交技能（取悦、话术、恐吓、说服），心理学，任意一项其他技能。",
-   "suggested_contacts": "仅限1920年代使用"
+   "suggested_contacts": "教会高层、地方教会、小区领导。"
   },
   {
    "name": "神职人员(新教牧师)",
@@ -1591,7 +1616,7 @@
    "credit_range": "20-50",
    "skill_points": "教育×2＋力量或敏捷×2",
    "occupational_skills": "汽车驾驶，射击（任一），格斗（斗殴，鞭），法律，说服或心理学，骑术，追踪。",
-   "suggested_contacts": "《日本秘史》\n职业"
+   "suggested_contacts": "地方官员，本地居民，本地罪犯。"
   },
   {
    "name": "暴走族",
@@ -1633,7 +1658,7 @@
    "credit_range": "5-10",
    "skill_points": "教育×4",
    "occupational_skills": "攀爬、潜行、跳跃、图书馆、格斗（任一）、母语、科学（任一）或历史、外语（英语或其他）。",
-   "suggested_contacts": "使用前请征得KP同意。"
+   "suggested_contacts": "其他学生，教师。"
   },
   {
    "name": "市子（盲人）",
@@ -1682,7 +1707,7 @@
    "credit_range": "9-30",
    "skill_points": "教育×2＋力量或敏捷×2",
    "occupational_skills": "机械维修，操作重型机械，游泳，驾驶（船），科学（天文），导航，博物学，侦察。",
-   "suggested_contacts": "日系特定规则\n《克苏鲁2010》\n《克苏鲁与帝国》\n《克苏鲁2015》\n职业"
+   "suggested_contacts": "地方渔业部门，海警，养殖业者，潜水员。"
   },
   {
    "name": "心理治疗师",
@@ -1724,7 +1749,7 @@
    "credit_range": "10-70",
    "skill_points": "教育×4",
    "occupational_skills": "医学，急救，会计，一项社交技能（取悦、话术、恐吓、说服），法律，科学（药学），外语，任意一项其他个人或时代特长。",
-   "suggested_contacts": "使用前请征得KP同意。"
+   "suggested_contacts": ""
   },
   {
    "name": "科学搜查研究员",
@@ -1738,7 +1763,7 @@
    "credit_range": "10-50",
    "skill_points": "教育×2＋力量或敏捷×2",
    "occupational_skills": "急救，聆听，跳跃，追踪，攀爬，导航，生存（山地），外语。",
-   "suggested_contacts": "172（女学生）,173（寄居学生）号职业\n仅限1920年代使用"
+   "suggested_contacts": ""
   },
   {
    "name": "舞者",
@@ -1927,7 +1952,7 @@
    "credit_range": "9-30",
    "skill_points": "教育×2＋外貌×2",
    "occupational_skills": "艺术（任意），估价，潜行，一项社交技能（取悦、话术、恐吓、说服），急救，其他语言（欧洲），心理学，骑术，（乔装、钳工）中的一种，任意一项其他个人或时代特长",
-   "suggested_contacts": "《克苏鲁煤气灯》\n职业"
+   "suggested_contacts": ""
   },
   {
    "name": "考古学家",
@@ -1962,14 +1987,14 @@
    "credit_range": "20-65",
    "skill_points": "教育×2＋外貌或意志×2",
    "occupational_skills": "历史，拉丁语，图书馆，一项社交技能（取悦、话术、恐吓、说服），心理学，任意两项其他个人或时代特长",
-   "suggested_contacts": "使用前请征得KP同意。"
+   "suggested_contacts": ""
   },
   {
    "name": "咨询侦探",
    "credit_range": "10-60",
    "skill_points": "教育×4",
    "occupational_skills": "人类学，估价，科学（化学），急救，历史，法律，图书馆，聆听，心理学，其他语言（任意），侦查，追踪，任意两项其他个人或时代特长",
-   "suggested_contacts": "仅限维多利亚时代使用"
+   "suggested_contacts": ""
   },
   {
    "name": "罪犯",
@@ -2076,7 +2101,8 @@
    "era": "1920s,现代",
    "price": "7/75",
    "invented": "——",
-   "category": "常规武器"
+   "category": "常规武器",
+   "note": "一般来说冷兵器都是一回合攻击一次。并且可以格挡甚至缴械。"
   },
   {
    "name": "黄铜指虎",
@@ -2090,7 +2116,8 @@
    "era": "1920s,现代",
    "price": "1/10",
    "invented": "——",
-   "category": ""
+   "category": "常规武器",
+   "note": "一般来说冷兵器都是一回合攻击一次。并且可以格挡甚至缴械。"
   },
   {
    "name": "长鞭",
@@ -2104,7 +2131,8 @@
    "era": "1920s",
    "price": "5/50",
    "invented": "——",
-   "category": ""
+   "category": "常规武器",
+   "note": "一般来说冷兵器都是一回合攻击一次。并且可以格挡甚至缴械。"
   },
   {
    "name": "燃烧的火把",
@@ -2118,7 +2146,8 @@
    "era": "1920s,现代",
    "price": "0.05/0.5",
    "invented": "——",
-   "category": ""
+   "category": "常规武器",
+   "note": "一般来说冷兵器都是一回合攻击一次。并且可以格挡甚至缴械。"
   },
   {
    "name": "电锯",
@@ -2132,7 +2161,8 @@
    "era": "现代",
    "price": "——/300",
    "invented": "1926年",
-   "category": ""
+   "category": "常规武器",
+   "note": "一般来说冷兵器都是一回合攻击一次。并且可以格挡甚至缴械。"
   },
   {
    "name": "包皮金属棍(甩棍、大头棍、护身棒)",
@@ -2146,7 +2176,8 @@
    "era": "1920s,现代",
    "price": "2/15",
    "invented": "1940年",
-   "category": ""
+   "category": "常规武器",
+   "note": "一般来说冷兵器都是一回合攻击一次。并且可以格挡甚至缴械。"
   },
   {
    "name": "大型棍状物(棒球棍、板球棒、拨火棍等)",
@@ -2160,7 +2191,8 @@
    "era": "1920s,现代",
    "price": "3/35",
    "invented": "——",
-   "category": ""
+   "category": "常规武器",
+   "note": "一般来说冷兵器都是一回合攻击一次。并且可以格挡甚至缴械。"
   },
   {
    "name": "小型棍状物(警棍等)",
@@ -2174,7 +2206,8 @@
    "era": "1920s,现代",
    "price": "3/35",
    "invented": "——",
-   "category": ""
+   "category": "常规武器",
+   "note": "一般来说冷兵器都是一回合攻击一次。并且可以格挡甚至缴械。"
   },
   {
    "name": "弩",
@@ -2188,7 +2221,8 @@
    "era": "1920s,现代",
    "price": "10/100",
    "invented": "前210年",
-   "category": ""
+   "category": "常规武器",
+   "note": "一般来说冷兵器都是一回合攻击一次。并且可以格挡甚至缴械。"
   },
   {
    "name": "绞具",
@@ -2202,7 +2236,8 @@
    "era": "1920s,现代",
    "price": "0.5/3",
    "invented": "——",
-   "category": ""
+   "category": "常规武器",
+   "note": "一般来说冷兵器都是一回合攻击一次。并且可以格挡甚至缴械。"
   },
   {
    "name": "手斧/镰刀",
@@ -2216,7 +2251,8 @@
    "era": "1920s,现代",
    "price": "3/9",
    "invented": "——",
-   "category": ""
+   "category": "常规武器",
+   "note": "一般来说冷兵器都是一回合攻击一次。并且可以格挡甚至缴械。"
   },
   {
    "name": "大型刀具(甘蔗刀等)",
@@ -2230,7 +2266,8 @@
    "era": "1920s,现代",
    "price": "4/50",
    "invented": "——",
-   "category": ""
+   "category": "常规武器",
+   "note": "一般来说冷兵器都是一回合攻击一次。并且可以格挡甚至缴械。"
   },
   {
    "name": "中型刀具(切肉菜刀等)",
@@ -2244,7 +2281,8 @@
    "era": "1920s,现代",
    "price": "2/15",
    "invented": "——",
-   "category": ""
+   "category": "常规武器",
+   "note": "一般来说冷兵器都是一回合攻击一次。并且可以格挡甚至缴械。"
   },
   {
    "name": "小型刀具(弹簧折叠刀等)",
@@ -2258,7 +2296,8 @@
    "era": "1920s,现代",
    "price": "2/6",
    "invented": "——",
-   "category": ""
+   "category": "常规武器",
+   "note": "一般来说冷兵器都是一回合攻击一次。并且可以格挡甚至缴械。"
   },
   {
    "name": "220v通电导线",
@@ -2272,7 +2311,8 @@
    "era": "现代",
    "price": "——",
    "invented": "1894年",
-   "category": ""
+   "category": "常规武器",
+   "note": "但是匕首，小型棍等很难被缴械，\n\n精通这种格斗技巧的甚至无法被格挡"
   },
   {
    "name": "催泪瓦斯",
@@ -2286,7 +2326,8 @@
    "era": "1920s,现代",
    "price": "——/10",
    "invented": "1912年",
-   "category": ""
+   "category": "常规武器",
+   "note": "但是匕首，小型棍等很难被缴械，\n\n精通这种格斗技巧的甚至无法被格挡"
   },
   {
    "name": "双节棍",
@@ -2300,7 +2341,8 @@
    "era": "1920s,现代",
    "price": "1/10",
    "invented": "960年",
-   "category": ""
+   "category": "常规武器",
+   "note": "但是匕首，小型棍等很难被缴械，\n\n精通这种格斗技巧的甚至无法被格挡"
   },
   {
    "name": "投石",
@@ -2314,7 +2356,8 @@
    "era": "1920s,现代",
    "price": "——",
    "invented": "——",
-   "category": ""
+   "category": "常规武器",
+   "note": "但是匕首，小型棍等很难被缴械，\n\n精通这种格斗技巧的甚至无法被格挡"
   },
   {
    "name": "手里剑",
@@ -2328,7 +2371,8 @@
    "era": "1920s,现代",
    "price": "0.5/3",
    "invented": "——",
-   "category": ""
+   "category": "常规武器",
+   "note": "但是匕首，小型棍等很难被缴械，\n\n精通这种格斗技巧的甚至无法被格挡"
   },
   {
    "name": "矛、骑士长枪",
@@ -2342,7 +2386,8 @@
    "era": "1920s,现代",
    "price": "25/150",
    "invented": "——",
-   "category": ""
+   "category": "常规武器",
+   "note": "但是匕首，小型棍等很难被缴械，\n\n精通这种格斗技巧的甚至无法被格挡"
   },
   {
    "name": "投矛",
@@ -2356,7 +2401,8 @@
    "era": "罕见",
    "price": "1/25",
    "invented": "——",
-   "category": ""
+   "category": "常规武器",
+   "note": "但是匕首，小型棍等很难被缴械，\n\n精通这种格斗技巧的甚至无法被格挡"
   },
   {
    "name": "大型剑（马刀）",
@@ -2370,7 +2416,8 @@
    "era": "1920s,现代",
    "price": "30/75",
    "invented": "——",
-   "category": ""
+   "category": "常规武器",
+   "note": "但是匕首，小型棍等很难被缴械，\n\n精通这种格斗技巧的甚至无法被格挡"
   },
   {
    "name": "中型剑（佩剑、重剑）",
@@ -2384,7 +2431,8 @@
    "era": "1920s,现代",
    "price": "15/100",
    "invented": "——",
-   "category": ""
+   "category": "常规武器",
+   "note": "但是匕首，小型棍等很难被缴械，\n\n精通这种格斗技巧的甚至无法被格挡"
   },
   {
    "name": "轻型剑（花剑、剑杖）",
@@ -2398,7 +2446,8 @@
    "era": "1920s,现代",
    "price": "25/100",
    "invented": "——",
-   "category": ""
+   "category": "常规武器",
+   "note": "但是匕首，小型棍等很难被缴械，\n\n精通这种格斗技巧的甚至无法被格挡"
   },
   {
    "name": "电棍、电击枪(接触)",
@@ -2412,7 +2461,8 @@
    "era": "现代",
    "price": "——/200",
    "invented": "2006年",
-   "category": ""
+   "category": "常规武器",
+   "note": "但是匕首，小型棍等很难被缴械，\n\n精通这种格斗技巧的甚至无法被格挡"
   },
   {
    "name": "电击枪(远程)",
@@ -2426,7 +2476,8 @@
    "era": "现代",
    "price": "——/400",
    "invented": "1974年",
-   "category": ""
+   "category": "常规武器",
+   "note": "但是匕首，小型棍等很难被缴械，\n\n精通这种格斗技巧的甚至无法被格挡"
   },
   {
    "name": "战斗回力镖",
@@ -2440,7 +2491,8 @@
    "era": "罕见",
    "price": "2/4",
    "invented": "——",
-   "category": ""
+   "category": "常规武器",
+   "note": "但是匕首，小型棍等很难被缴械，\n\n精通这种格斗技巧的甚至无法被格挡"
   },
   {
    "name": "伐木斧",
@@ -2454,7 +2506,8 @@
    "era": "1920s,现代",
    "price": "5/10",
    "invented": "——",
-   "category": ""
+   "category": "常规武器",
+   "note": "但是匕首，小型棍等很难被缴械，\n\n精通这种格斗技巧的甚至无法被格挡"
   },
   {
    "name": "燧发枪",
@@ -2468,7 +2521,8 @@
    "era": "罕见",
    "price": "30/300",
    "invented": "1547年",
-   "category": "手枪"
+   "category": "手枪",
+   "note": "正常来说每回合只能击发一次，\n括号内是连发最大数。"
   },
   {
    "name": ".22(5.6mm)小型自动手枪",
@@ -2482,7 +2536,8 @@
    "era": "1920s,现代",
    "price": "25/190",
    "invented": "1857年",
-   "category": ""
+   "category": "手枪",
+   "note": "正常来说每回合只能击发一次，\n括号内是连发最大数。"
   },
   {
    "name": ".25(6.35mm)短口手枪(单管)",
@@ -2496,7 +2551,8 @@
    "era": "1920s",
    "price": "12/55",
    "invented": "1920年",
-   "category": ""
+   "category": "手枪",
+   "note": "正常来说每回合只能击发一次，\n括号内是连发最大数。"
   },
   {
    "name": ".32(7.65mm)左轮手枪",
@@ -2510,7 +2566,8 @@
    "era": "1920s,现代",
    "price": "15/200",
    "invented": "1930年",
-   "category": ""
+   "category": "手枪",
+   "note": "正常来说每回合只能击发一次，\n括号内是连发最大数。"
   },
   {
    "name": ".32(7.65mm)自动手枪",
@@ -2524,7 +2581,8 @@
    "era": "1920s,现代",
    "price": "20/350",
    "invented": "1930年",
-   "category": ""
+   "category": "手枪",
+   "note": "正常来说每回合只能击发一次，\n括号内是连发最大数。"
   },
   {
    "name": ".357 马格南左轮",
@@ -2538,7 +2596,8 @@
    "era": "现代",
    "price": "——/425",
    "invented": "1934年",
-   "category": ""
+   "category": "手枪",
+   "note": "正常来说每回合只能击发一次，\n括号内是连发最大数。"
   },
   {
    "name": ".38(9mm)左轮手枪",
@@ -2552,7 +2611,8 @@
    "era": "1920s,现代",
    "price": "25/200",
    "invented": "1898年",
-   "category": ""
+   "category": "手枪",
+   "note": "正常来说每回合只能击发一次，\n括号内是连发最大数。"
   },
   {
    "name": ".38(9mm)自动手枪",
@@ -2566,7 +2626,8 @@
    "era": "1920s,现代",
    "price": "30/375",
    "invented": "1898年",
-   "category": ""
+   "category": "手枪",
+   "note": "正常来说每回合只能击发一次，\n括号内是连发最大数。"
   },
   {
    "name": "贝瑞塔 M9",
@@ -2580,7 +2641,8 @@
    "era": "现代",
    "price": "——/500",
    "invented": "1990年",
-   "category": ""
+   "category": "手枪",
+   "note": "如果连发则每次投掷都会承受一个惩罚骰"
   },
   {
    "name": "9mm 格洛克 17",
@@ -2594,7 +2656,8 @@
    "era": "现代",
    "price": "——/500",
    "invented": "1983年",
-   "category": ""
+   "category": "手枪",
+   "note": "如果连发则每次投掷都会承受一个惩罚骰"
   },
   {
    "name": "9mm 鲁格 P08",
@@ -2608,7 +2671,8 @@
    "era": "1920s,现代",
    "price": "75/600",
    "invented": "1902年",
-   "category": ""
+   "category": "手枪",
+   "note": "如果连发则每次投掷都会承受一个惩罚骰"
   },
   {
    "name": ".41(10.4mm) 左轮手枪",
@@ -2622,7 +2686,8 @@
    "era": "1920s,罕见",
    "price": "30/——",
    "invented": "1860年",
-   "category": ""
+   "category": "手枪",
+   "note": "如果连发则每次投掷都会承受一个惩罚骰"
   },
   {
    "name": ".44(11.2mm) 马格南左轮手枪",
@@ -2636,7 +2701,8 @@
    "era": "现代",
    "price": "475",
    "invented": "1950年",
-   "category": ""
+   "category": "手枪",
+   "note": "如果连发则每次投掷都会承受一个惩罚骰"
   },
   {
    "name": ".45(11.43mm) 左轮手枪",
@@ -2650,7 +2716,8 @@
    "era": "1920s,现代",
    "price": "30/300",
    "invented": "1904年",
-   "category": ""
+   "category": "手枪",
+   "note": "如果连发则每次投掷都会承受一个惩罚骰"
   },
   {
    "name": ".45(11.43mm) 自动手枪",
@@ -2664,7 +2731,8 @@
    "era": "1920s,现代",
    "price": "40/375",
    "invented": "1904年",
-   "category": ""
+   "category": "手枪",
+   "note": "如果连发则每次投掷都会承受一个惩罚骰"
   },
   {
    "name": "IMI 沙漠之鹰",
@@ -2678,7 +2746,8 @@
    "era": "现代",
    "price": "650",
    "invented": "1982年",
-   "category": ""
+   "category": "手枪",
+   "note": "如果连发则每次投掷都会承受一个惩罚骰"
   },
   {
    "name": ".58 (14.7mm)1855 年式春田步枪",
@@ -2692,7 +2761,8 @@
    "era": "罕见",
    "price": "25/350",
    "invented": "1885年",
-   "category": "步枪"
+   "category": "步枪",
+   "note": "这种步枪是不可连发的\n通常一次只能发射一发\n\n威力极大"
   },
   {
    "name": ".22 (5.6mm)栓式枪机步枪",
@@ -2706,7 +2776,8 @@
    "era": "1920s,现代",
    "price": "13/70",
    "invented": "1857年",
-   "category": ""
+   "category": "步枪",
+   "note": "这种步枪是不可连发的\n通常一次只能发射一发\n\n威力极大"
   },
   {
    "name": ".30 (7.62mm)杠杆式枪机步枪",
@@ -2720,7 +2791,8 @@
    "era": "1920s,现代",
    "price": "19/150",
    "invented": "1866年",
-   "category": ""
+   "category": "步枪",
+   "note": "这种步枪是不可连发的\n通常一次只能发射一发\n\n威力极大"
   },
   {
    "name": ".45 马提尼·亨利步枪",
@@ -2734,7 +2806,8 @@
    "era": "1920s",
    "price": "20/200",
    "invented": "1871年",
-   "category": ""
+   "category": "步枪",
+   "note": "这种步枪是不可连发的\n通常一次只能发射一发\n\n威力极大"
   },
   {
    "name": "莫兰上校的气动步枪",
@@ -2748,7 +2821,8 @@
    "era": "1920s",
    "price": "200",
    "invented": "——",
-   "category": ""
+   "category": "步枪",
+   "note": "这种步枪是不可连发的\n通常一次只能发射一发\n\n威力极大"
   },
   {
    "name": "加兰德M1、M2步枪",
@@ -2762,7 +2836,8 @@
    "era": "二战及以后",
    "price": "400",
    "invented": "1936年",
-   "category": ""
+   "category": "步枪",
+   "note": "这种步枪是不可连发的\n通常一次只能发射一发\n\n威力极大"
   },
   {
    "name": "SKS 半自动步枪(56 半)",
@@ -2776,7 +2851,8 @@
    "era": "现代",
    "price": "500",
    "invented": "1945年",
-   "category": ""
+   "category": "步枪",
+   "note": "这种步枪是不可连发的\n通常一次只能发射一发\n\n威力极大"
   },
   {
    "name": ".303 (7.7mm) 李·恩菲尔德",
@@ -2790,7 +2866,8 @@
    "era": "1920s,现代",
    "price": "50/300",
    "invented": "1895年",
-   "category": ""
+   "category": "步枪",
+   "note": "这种步枪是不可连发的\n通常一次只能发射一发\n\n威力极大"
   },
   {
    "name": ".30——06 (7.62mm) 栓式枪机步枪",
@@ -2804,7 +2881,8 @@
    "era": "1920s,现代",
    "price": "75/175",
    "invented": "1952年",
-   "category": ""
+   "category": "步枪",
+   "note": "这种步枪是不可连发的\n通常一次只能发射一发\n\n威力极大"
   },
   {
    "name": ".30——06 (7.62mm) 半自动步枪",
@@ -2818,7 +2896,8 @@
    "era": "现代",
    "price": "275",
    "invented": "1955年",
-   "category": ""
+   "category": "步枪",
+   "note": "这种步枪是不可连发的\n通常一次只能发射一发\n\n威力极大"
   },
   {
    "name": ".444 (11.28mm) 马林步枪",
@@ -2832,7 +2911,8 @@
    "era": "现代",
    "price": "400",
    "invented": "1894年",
-   "category": ""
+   "category": "步枪",
+   "note": "这种步枪是不可连发的\n通常一次只能发射一发\n\n威力极大"
   },
   {
    "name": "猎象枪(双管)",
@@ -2846,7 +2926,8 @@
    "era": "1920s,现代",
    "price": "400/1000",
    "invented": "——",
-   "category": ""
+   "category": "步枪",
+   "note": "这种步枪是不可连发的\n通常一次只能发射一发\n\n威力极大"
   },
   {
    "name": "20 号霰弹枪(双管)",
@@ -2860,7 +2941,8 @@
    "era": "1920s",
    "price": "35/稀有",
    "invented": "霰弹枪信息请自行查阅",
-   "category": "霰弹枪"
+   "category": "霰弹枪",
+   "note": "霰弹枪的伤害分三个范围\n\nXD6的X代表弹丸数\n\n霰弹枪属于非贯穿武器"
   },
   {
    "name": "16 号霰弹枪(双管)",
@@ -2873,8 +2955,9 @@
    "malfunction": "100",
    "era": "1920s",
    "price": "40/稀有",
-   "invented": "",
-   "category": ""
+   "invented": "霰弹枪信息请自行查阅",
+   "category": "霰弹枪",
+   "note": "霰弹枪的伤害分三个范围\n\nXD6的X代表弹丸数\n\n霰弹枪属于非贯穿武器"
   },
   {
    "name": "12 号霰弹枪(双管)",
@@ -2887,8 +2970,9 @@
    "malfunction": "100",
    "era": "1920s,现代",
    "price": "40/200",
-   "invented": "",
-   "category": ""
+   "invented": "霰弹枪信息请自行查阅",
+   "category": "霰弹枪",
+   "note": "霰弹枪的伤害分三个范围\n\nXD6的X代表弹丸数\n\n霰弹枪属于非贯穿武器"
   },
   {
    "name": "12 号霰弹枪(泵动)",
@@ -2901,8 +2985,9 @@
    "malfunction": "100",
    "era": "现代",
    "price": "45/100",
-   "invented": "",
-   "category": ""
+   "invented": "霰弹枪信息请自行查阅",
+   "category": "霰弹枪",
+   "note": "霰弹枪的伤害分三个范围\n\nXD6的X代表弹丸数\n\n霰弹枪属于非贯穿武器"
   },
   {
    "name": "12 号霰弹枪(半自动)",
@@ -2915,8 +3000,9 @@
    "malfunction": "100",
    "era": "1920s,现代",
    "price": "45/100",
-   "invented": "",
-   "category": ""
+   "invented": "霰弹枪信息请自行查阅",
+   "category": "霰弹枪",
+   "note": "霰弹枪的伤害分三个范围\n\nXD6的X代表弹丸数\n\n霰弹枪属于非贯穿武器"
   },
   {
    "name": "12 号霰弹枪(双管,锯短)",
@@ -2929,8 +3015,9 @@
    "malfunction": "100",
    "era": "1920s",
    "price": "N/A",
-   "invented": "",
-   "category": ""
+   "invented": "霰弹枪信息请自行查阅",
+   "category": "霰弹枪",
+   "note": "霰弹枪的伤害分三个范围\n\nXD6的X代表弹丸数\n\n霰弹枪属于非贯穿武器"
   },
   {
    "name": "10 号霰弹枪(双管)",
@@ -2943,8 +3030,9 @@
    "malfunction": "100",
    "era": "1920s，罕见",
    "price": "稀有",
-   "invented": "",
-   "category": ""
+   "invented": "霰弹枪信息请自行查阅",
+   "category": "霰弹枪",
+   "note": "霰弹枪的伤害分三个范围\n\nXD6的X代表弹丸数\n\n霰弹枪属于非贯穿武器"
   },
   {
    "name": "12 号贝里尼 M3(折叠式枪托)",
@@ -2957,8 +3045,9 @@
    "malfunction": "100",
    "era": "现代",
    "price": "——/895",
-   "invented": "",
-   "category": ""
+   "invented": "霰弹枪信息请自行查阅",
+   "category": "霰弹枪",
+   "note": "霰弹枪的伤害分三个范围\n\nXD6的X代表弹丸数\n\n霰弹枪属于非贯穿武器"
   },
   {
    "name": "12 号 SPAS (折叠式枪托)",
@@ -2972,7 +3061,8 @@
    "era": "现代",
    "price": "——/600",
    "invented": "1979年",
-   "category": ""
+   "category": "霰弹枪",
+   "note": "霰弹枪的伤害分三个范围\n\nXD6的X代表弹丸数\n\n霰弹枪属于非贯穿武器"
   },
   {
    "name": "AK-47 或 AKM",
@@ -2986,7 +3076,8 @@
    "era": "现代",
    "price": "——/200",
    "invented": "1951年",
-   "category": "突击步枪"
+   "category": "突击步枪",
+   "note": "单发射击以[步枪]技能判定，\n\n多发点射全自动射击以[冲锋枪]技能判定"
   },
   {
    "name": "AK-74",
@@ -3000,7 +3091,8 @@
    "era": "现代",
    "price": "——/1000",
    "invented": "1974年",
-   "category": ""
+   "category": "突击步枪",
+   "note": "单发射击以[步枪]技能判定，\n\n多发点射全自动射击以[冲锋枪]技能判定"
   },
   {
    "name": "巴雷特M82",
@@ -3014,7 +3106,8 @@
    "era": "现代",
    "price": "——/3000",
    "invented": "1989年",
-   "category": ""
+   "category": "突击步枪",
+   "note": "单发射击以[步枪]技能判定，\n\n多发点射全自动射击以[冲锋枪]技能判定"
   },
   {
    "name": "FN FAL",
@@ -3028,7 +3121,8 @@
    "era": "现代",
    "price": "——/1500",
    "invented": "1954年",
-   "category": ""
+   "category": "突击步枪",
+   "note": "单发射击以[步枪]技能判定，\n\n多发点射全自动射击以[冲锋枪]技能判定"
   },
   {
    "name": "加利尔突击步枪",
@@ -3042,7 +3136,8 @@
    "era": "现代",
    "price": "——/2000",
    "invented": "1972年",
-   "category": ""
+   "category": "突击步枪",
+   "note": "单发射击以[步枪]技能判定，\n\n多发点射全自动射击以[冲锋枪]技能判定"
   },
   {
    "name": "M16A2",
@@ -3056,7 +3151,8 @@
    "era": "现代",
    "price": "N/A",
    "invented": "1964年",
-   "category": ""
+   "category": "突击步枪",
+   "note": "单发射击以[步枪]技能判定，\n\n多发点射全自动射击以[冲锋枪]技能判定"
   },
   {
    "name": "M4",
@@ -3070,7 +3166,8 @@
    "era": "现代",
    "price": "N/A",
    "invented": "1994年",
-   "category": ""
+   "category": "突击步枪",
+   "note": "单发射击以[步枪]技能判定，\n\n多发点射全自动射击以[冲锋枪]技能判定"
   },
   {
    "name": "斯泰尔 AUG",
@@ -3084,7 +3181,8 @@
    "era": "现代",
    "price": "——/1100",
    "invented": "1978年",
-   "category": ""
+   "category": "突击步枪",
+   "note": "单发射击以[步枪]技能判定，\n\n多发点射全自动射击以[冲锋枪]技能判定"
   },
   {
    "name": "贝雷塔 M70/90",
@@ -3098,7 +3196,8 @@
    "era": "现代",
    "price": "——/2800",
    "invented": "——",
-   "category": ""
+   "category": "突击步枪",
+   "note": "单发射击以[步枪]技能判定，\n\n多发点射全自动射击以[冲锋枪]技能判定"
   },
   {
    "name": "MP18I/MP28II",
@@ -3112,7 +3211,8 @@
    "era": "1920s",
    "price": "1000/20000",
    "invented": "1917年",
-   "category": "冲锋枪"
+   "category": "冲锋枪",
+   "note": "哒哒哒哒哒哒哒哒哒哒哒哒"
   },
   {
    "name": "MP5",
@@ -3126,7 +3226,8 @@
    "era": "现代",
    "price": "N/A",
    "invented": "1966年",
-   "category": ""
+   "category": "冲锋枪",
+   "note": "哒哒哒哒哒哒哒哒哒哒哒哒"
   },
   {
    "name": "MAC-11",
@@ -3140,7 +3241,8 @@
    "era": "现代",
    "price": "——/750",
    "invented": "1970年",
-   "category": ""
+   "category": "冲锋枪",
+   "note": "哒哒哒哒哒哒哒哒哒哒哒哒"
   },
   {
    "name": "蝎式冲锋枪",
@@ -3154,7 +3256,8 @@
    "era": "现代",
    "price": "N/A",
    "invented": "1961年",
-   "category": ""
+   "category": "冲锋枪",
+   "note": "哒哒哒哒哒哒哒哒哒哒哒哒"
   },
   {
    "name": "汤普森冲锋枪",
@@ -3168,7 +3271,8 @@
    "era": "1920s",
    "price": "200+/1600",
    "invented": "1938年",
-   "category": ""
+   "category": "冲锋枪",
+   "note": "哒哒哒哒哒哒哒哒哒哒哒哒"
   },
   {
    "name": "乌兹微型冲锋枪",
@@ -3182,7 +3286,8 @@
    "era": "现代",
    "price": "——/1000",
    "invented": "1954年",
-   "category": ""
+   "category": "冲锋枪",
+   "note": "哒哒哒哒哒哒哒哒哒哒哒哒"
   },
   {
    "name": "1882 年式加特林",
@@ -3196,7 +3301,8 @@
    "era": "1920s，罕见",
    "price": "2000/14000",
    "invented": "1882年",
-   "category": "机枪"
+   "category": "机枪",
+   "note": "这恐怕是换弹最慢的单兵武器了"
   },
   {
    "name": "M1918 式勃朗宁自动步枪",
@@ -3210,7 +3316,8 @@
    "era": "1920s",
    "price": "800/1500",
    "invented": "1917年",
-   "category": ""
+   "category": "机枪",
+   "note": "这恐怕是换弹最慢的单兵武器了"
   },
   {
    "name": "勃朗宁 M1917A1(7.62mm)",
@@ -3224,7 +3331,8 @@
    "era": "1920s",
    "price": "3000/30000",
    "invented": "1916年",
-   "category": ""
+   "category": "机枪",
+   "note": "这恐怕是换弹最慢的单兵武器了"
   },
   {
    "name": "布伦轻机枪",
@@ -3238,7 +3346,8 @@
    "era": "1920s",
    "price": "3000/50000",
    "invented": "1938年",
-   "category": ""
+   "category": "机枪",
+   "note": "这恐怕是换弹最慢的单兵武器了"
   },
   {
    "name": "路易斯Ⅰ型机枪",
@@ -3252,7 +3361,8 @@
    "era": "1920s",
    "price": "3000/20000",
    "invented": "1914年",
-   "category": ""
+   "category": "机枪",
+   "note": "单发射击使用步枪技能"
   },
   {
    "name": "GE M134 式 7.62mm 速射机枪",
@@ -3266,7 +3376,8 @@
    "era": "现代",
    "price": "N/A",
    "invented": "1963年",
-   "category": ""
+   "category": "机枪",
+   "note": "单发射击使用步枪技能"
   },
   {
    "name": "FN 米尼米(5.56mm)，弹夹/弹带",
@@ -3280,7 +3391,8 @@
    "era": "现代",
    "price": "N/A",
    "invented": "1982年",
-   "category": ""
+   "category": "机枪",
+   "note": "单发射击使用步枪技能"
   },
   {
    "name": "维克斯.303 机枪",
@@ -3294,7 +3406,8 @@
    "era": "1920s",
    "price": "N/A",
    "invented": "1912年",
-   "category": ""
+   "category": "机枪",
+   "note": "单发射击使用步枪技能"
   },
   {
    "name": "莫洛托夫燃烧瓶",
@@ -3308,7 +3421,8 @@
    "era": "1920s,现代",
    "price": "N/A",
    "invented": "1936年",
-   "category": "特殊武器"
+   "category": "特殊武器",
+   "note": "阔剑地雷：这种武器的弹道是密集的射束流，其杀伤范围为 120 度。"
   },
   {
    "name": "信号枪(信号弹枪)",
@@ -3322,7 +3436,8 @@
    "era": "1920s,现代",
    "price": "15/75",
    "invented": "——",
-   "category": ""
+   "category": "特殊武器",
+   "note": ""
   },
   {
    "name": "M79 40mm 榴弹发射器",
@@ -3336,7 +3451,8 @@
    "era": "现代",
    "price": "N/A",
    "invented": "1961年",
-   "category": ""
+   "category": "特殊武器",
+   "note": ""
   },
   {
    "name": "炸药棒",
@@ -3350,7 +3466,8 @@
    "era": "1920s,现代",
    "price": "2/5",
    "invented": "——",
-   "category": ""
+   "category": "特殊武器",
+   "note": ""
   },
   {
    "name": "雷管",
@@ -3364,7 +3481,8 @@
    "era": "1920s,现代",
    "price": "20/整盒",
    "invented": "1865年",
-   "category": ""
+   "category": "特殊武器",
+   "note": ""
   },
   {
    "name": "爆破筒",
@@ -3378,7 +3496,8 @@
    "era": "1920s,现代",
    "price": "N/A",
    "invented": "1899年",
-   "category": ""
+   "category": "特殊武器",
+   "note": ""
   },
   {
    "name": "塑胶炸弹(C4) 100克",
@@ -3392,7 +3511,8 @@
    "era": "现代",
    "price": "N/A",
    "invented": "1956年",
-   "category": ""
+   "category": "特殊武器",
+   "note": ""
   },
   {
    "name": "手榴弹",
@@ -3406,7 +3526,8 @@
    "era": "1920s,现代",
    "price": "N/A",
    "invented": "1232年",
-   "category": ""
+   "category": "特殊武器",
+   "note": ""
   },
   {
    "name": "81mm迫击炮",
@@ -3420,7 +3541,8 @@
    "era": "现代",
    "price": "N/A",
    "invented": "1904年",
-   "category": ""
+   "category": "特殊武器",
+   "note": "这些武器通常分三个距离，每超出一个距离便从右边降低一格伤害"
   },
   {
    "name": "75mm野战火炮",
@@ -3434,7 +3556,8 @@
    "era": "1920s,现代",
    "price": "1500/——",
    "invented": "1897年",
-   "category": ""
+   "category": "特殊武器",
+   "note": ""
   },
   {
    "name": "120mm坦克炮(稳定)",
@@ -3448,7 +3571,8 @@
    "era": "现代",
    "price": "N/A",
    "invented": "1916年",
-   "category": ""
+   "category": "特殊武器",
+   "note": ""
   },
   {
    "name": "5英寸舰载炮(稳定)",
@@ -3462,7 +3586,8 @@
    "era": "现代",
    "price": "N/A",
    "invented": "1910年",
-   "category": ""
+   "category": "特殊武器",
+   "note": ""
   },
   {
    "name": "反步兵地雷",
@@ -3476,7 +3601,8 @@
    "era": "1920s,现代",
    "price": "N/A",
    "invented": "1403年",
-   "category": ""
+   "category": "特殊武器",
+   "note": ""
   },
   {
    "name": "阔剑地雷",
@@ -3490,7 +3616,8 @@
    "era": "现代",
    "price": "N/A",
    "invented": "1952年",
-   "category": ""
+   "category": "特殊武器",
+   "note": "伤害栏左侧是近距伤害，右侧是减伤距离"
   },
   {
    "name": "火焰喷射器",
@@ -3504,7 +3631,8 @@
    "era": "1920s,现代",
    "price": "N/A",
    "invented": "1901年",
-   "category": ""
+   "category": "特殊武器",
+   "note": ""
   },
   {
    "name": "M72 式单发轻型反坦克炮",
@@ -3518,7 +3646,8 @@
    "era": "现代",
    "price": "N/A",
    "invented": "1963年",
-   "category": ""
+   "category": "特殊武器",
+   "note": ""
   }
  ],
  "armors": [
@@ -3656,7 +3785,7 @@
    "rideable_build": "≤2",
    "era": "现代",
    "category": "机动车",
-   "note": "规则书内的载具"
+   "note": ""
   },
   {
    "name": "标准车",
@@ -3669,7 +3798,7 @@
    "rideable_build": "≤2",
    "era": "1920s,现代",
    "category": "机动车",
-   "note": "规则书内的载具"
+   "note": ""
   },
   {
    "name": "豪华车",
@@ -3682,7 +3811,7 @@
    "rideable_build": "≤2",
    "era": "现代",
    "category": "机动车",
-   "note": "规则书内的载具"
+   "note": ""
   },
   {
    "name": "跑车",
@@ -3695,7 +3824,7 @@
    "rideable_build": "——",
    "era": "现代",
    "category": "机动车",
-   "note": "规则书内的载具"
+   "note": ""
   },
   {
    "name": "敞篷小卡车",
@@ -3708,7 +3837,7 @@
    "rideable_build": "≤3/后斗≤4",
    "era": "1920s,现代",
    "category": "机动车",
-   "note": "规则书内的载具"
+   "note": ""
   },
   {
    "name": "6吨卡车",
@@ -3721,7 +3850,7 @@
    "rideable_build": "≤3/后斗≤4",
    "era": "现代",
    "category": "机动车",
-   "note": "规则书内的载具"
+   "note": ""
   },
   {
    "name": "半拖车",
@@ -3734,7 +3863,7 @@
    "rideable_build": "≤3/后斗≤6",
    "era": "现代",
    "category": "机动车",
-   "note": "规则书内的载具"
+   "note": ""
   },
   {
    "name": "轻摩托",
@@ -3747,7 +3876,7 @@
    "rideable_build": "——",
    "era": "1920s,现代",
    "category": "机动车",
-   "note": "规则书内的载具"
+   "note": ""
   },
   {
    "name": "重摩托",
@@ -3760,7 +3889,7 @@
    "rideable_build": "——",
    "era": "1920s,现代",
    "category": "机动车",
-   "note": "规则书内的载具"
+   "note": ""
   },
   {
    "name": "坦克",
@@ -3773,7 +3902,7 @@
    "rideable_build": "-1至2",
    "era": "1920s,现代",
    "category": "重型载具",
-   "note": "规则书内的载具"
+   "note": ""
   },
   {
    "name": "蒸汽列车",
@@ -3786,7 +3915,7 @@
    "rideable_build": "≤3，露天车厢≤4",
    "era": "1920s",
    "category": "重型载具",
-   "note": "规则书内的载具"
+   "note": ""
   },
   {
    "name": "现代列车",
@@ -3799,7 +3928,137 @@
    "rideable_build": "≤3",
    "era": "现代",
    "category": "重型载具",
-   "note": "规则书内的载具"
+   "note": ""
+  },
+  {
+   "name": "马（有骑手）",
+   "skill": "骑乘",
+   "mov": "11",
+   "build": "4",
+   "passenger_armor": "0",
+   "passengers": "1",
+   "drivable_build": "-1至2",
+   "rideable_build": "——",
+   "era": "自从人类存在",
+   "category": "其他载具",
+   "note": ""
+  },
+  {
+   "name": "四马马车",
+   "skill": "马车驾驶",
+   "mov": "10",
+   "build": "3",
+   "passenger_armor": "0",
+   "passengers": "6+",
+   "drivable_build": "≤3",
+   "rideable_build": "≤3/后斗≤4",
+   "era": "1920s",
+   "category": "其他载具",
+   "note": ""
+  },
+  {
+   "name": "自行车",
+   "skill": "骑乘",
+   "mov": "10",
+   "build": "0.5",
+   "passenger_armor": "0",
+   "passengers": "1",
+   "drivable_build": "-1至2",
+   "rideable_build": "——",
+   "era": "1920s,现代",
+   "category": "其他载具",
+   "note": ""
+  },
+  {
+   "name": "划艇",
+   "skill": "驾驶：船",
+   "mov": "4",
+   "build": "2",
+   "passenger_armor": "0",
+   "passengers": "3",
+   "drivable_build": "-2至2",
+   "rideable_build": "≤2",
+   "era": "1920s,现代",
+   "category": "水上载具",
+   "note": ""
+  },
+  {
+   "name": "气垫船",
+   "skill": "驾驶：船",
+   "mov": "12",
+   "build": "4",
+   "passenger_armor": "0",
+   "passengers": "22",
+   "drivable_build": "-2至3",
+   "rideable_build": "≤2",
+   "era": "1920s,现代",
+   "category": "水上载具",
+   "note": ""
+  },
+  {
+   "name": "摩托艇",
+   "skill": "驾驶：快艇",
+   "mov": "14",
+   "build": "3",
+   "passenger_armor": "0",
+   "passengers": "6",
+   "drivable_build": "-1至2",
+   "rideable_build": "≤2",
+   "era": "1920s,现代",
+   "category": "水上载具",
+   "note": ""
+  },
+  {
+   "name": "游轮",
+   "skill": "驾驶：船",
+   "mov": "11",
+   "build": "32",
+   "passenger_armor": "0（甲板上）",
+   "passengers": "至少2200",
+   "drivable_build": "-1至2",
+   "rideable_build": "≤4",
+   "era": "1920s,现代",
+   "category": "水上载具",
+   "note": ""
+  },
+  {
+   "name": "战列舰",
+   "skill": "驾驶：轮船",
+   "mov": "11",
+   "build": "65",
+   "passenger_armor": "0（甲板上）",
+   "passengers": "至少1800",
+   "drivable_build": "-1至2",
+   "rideable_build": "≤4",
+   "era": "1920s,现代",
+   "category": "水上载具",
+   "note": ""
+  },
+  {
+   "name": "航空母舰",
+   "skill": "驾驶：战舰",
+   "mov": "11",
+   "build": "75",
+   "passenger_armor": "0（甲板上）",
+   "passengers": "至少3200",
+   "drivable_build": "-1至2",
+   "rideable_build": "≤6",
+   "era": "罕见/现代",
+   "category": "水上载具",
+   "note": ""
+  },
+  {
+   "name": "潜水艇",
+   "skill": "驾驶：战舰",
+   "mov": "12",
+   "build": "24",
+   "passenger_armor": "0（甲板上）",
+   "passengers": "至少120",
+   "drivable_build": "-1至2",
+   "rideable_build": "≤4",
+   "era": "1920s,现代",
+   "category": "水上载具",
+   "note": ""
   }
  ],
  "living_standards": {

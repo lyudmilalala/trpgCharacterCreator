@@ -201,6 +201,21 @@ def validate(d):
         elif n > SKILL_CAP:
             warn.append(f"技能「{sk}」={n} 超过 {SKILL_CAP}，需掌局者允许")
 
+    # 反向检查：草稿里的技能名必须来自本规则技能表，防止自创技能
+    # specializations / custom 是草稿结构键，不是技能名
+    for sk in skills:
+        if sk in ("specializations", "custom"):
+            continue
+        if sk not in SKILLS:
+            invalid.append(
+                f"技能「{sk}」不在本规则技能表内（共 {len(SKILLS)} 项）；不得自创技能"
+            )
+    if skills.get("custom"):
+        invalid.append(
+            "skills.custom 不允许写入自创技能（本规则技能全部来自规则数据）；"
+            "专攻方向请填 skills.specializations"
+        )
+
     # ---- 额外技能点 ----
     extra = d.get("profession", {}).get("extra_points", [])
     if len(extra) < O["EXTRA_COUNT"]:
