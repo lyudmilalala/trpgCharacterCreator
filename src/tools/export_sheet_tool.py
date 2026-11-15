@@ -204,7 +204,7 @@ def _build_workbook_bytes(draft: dict, options: dict) -> bytes:
     attrs_start = r
     end_attrs = _attrs_block(ws, r, draft, O)
     derived_keys = [("hp", "生命值 HP"), ("wp", "意志 WP"), ("san", "理智 SAN"),
-                    ("san_max", "理智上限"), ("bp", "突破点 BP"), ("bond_value", "重要关系值")]
+                    ("san_max", "理智上限"), ("bp", "崩溃点 BP"), ("bond_value", "重要关系值")]
     for i, (key, cn) in enumerate(derived_keys):
         rr = attrs_start + i
         if rr >= end_attrs:
