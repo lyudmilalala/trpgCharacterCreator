@@ -271,3 +271,79 @@ def resolve_choice(free_text: str, category: str = "occupation",
         说“我要一根双截棍”→ 武器返回 伸缩警棍 等最接近精确定名，并把玩家称谓记为匹配词。
     """
     return _resolve_choice_impl(free_text, category, ruleset_id)
+
+
+@tool
+def init_skills(ruleset_id: str = _DEFAULT, profession: str = "") -> str:
+    """铺底全部技能的初始值（含非职业技能的基础值），供后续分配额外技能点。
+
+    Delta Green 规则：无论技能是否本职，每个技能都有其**基础值**（base，如闪避=30、
+    会计学=10、警觉=20）；本职技能再被职业覆盖为指定等级。返回：
+    - base_map：所有 43 项技能的基础值（来自权威可选项清单）；
+    - default_initial：已计入本职固定技能的初始铺底表（direct 取值优先，重复技能记为 highest；
+      待玩家在「二选一/多选一」中选定后才定格的用 pending 标注）；
+    - pending_choices：需要玩家选定的本职「或」选项；
+    - optional_session：可选技能池（玩家再从中挑选若干项加值）。
+
+    Args:
+        ruleset_id: 规则标识（默认 delta-green）。
+        profession: 玩家选定/拆分出的职业（如“飞行员”“人类学家或历史学家”）。
+
+    Returns:
+        JSON：每技能的 基础值/初始铺底值 与待定选择；无该职业时返回清晰错误。
+    """
+    try:
+        opt = load_options(ruleset_id)
+    except Exception as e:  # noqa: BLE001
+        return json.dumps({"ok": False, "error": f"加载可选项清单失败：{e}"}, ensure_ascii=False)
+    if not isinstance(opt, dict) or "skills" not in opt:
+        return json.dumps({"ok": False, "error": "可选项清单缺少 skills 数据"}, ensure_ascii=False)
+
+    # 1) 基础值（所有规则技能，非本职也保有）
+    base_map = {}
+    for s in opt["skills"]:
+        base_map[s["name"]] = s.get("base", 0)
+
+    # 2) 找职业（支持组合名拆分出的分项）
+    prof = (profession or "").strip()
+    combo = None
+    for p in opt.get("professions", []):
+        if p["name"] == prof:
+            combo = p
+            break
+    if combo is None:
+        for p in opt.get("professions", []):
+            if prof in _split_combo(p["name"]):
+                combo = p
+                break
+    if combo is None:
+        return json.dumps({"ok": False, "error": f"职业「{prof}」不在权威职业清单内，无法铺底初始技能值"},
+                          ensure_ascii=False)
+
+    initial = dict(base_map)
+    pending = []
+    # fixed：固定本职技能直接覆盖为指定等级；同一技能多项时记最高，供玩家再定
+    for f in combo.get("occupational_fixed", []):
+        sk = f.get("skill", "")
+        val = f.get("value") or 0
+        if sk in initial and initial[sk] < val:
+            initial[sk] = val
+    # choices：二选一/多选一，先标 pending，由玩家选定后定格
+    for c in combo.get("occupational_choices", []):
+        opts = [{**o, "desc": f"{o.get('skill')} {o.get('value')}"} for o in c.get("options", [])]
+        pending.append({"pick": c.get("pick", 1), "options": opts})
+
+    optional = [{"skill": o.get("skill", ""), "value": o.get("value") or 0,
+                 "desc": f"{o.get('skill')} {o.get('value')}"}
+                for o in combo.get("optional_skills", [])]
+    return json.dumps({
+        "ok": True,
+        "profession": combo["name"],
+        "base_map": base_map,
+        "default_initial": initial,
+        "pending_choices": pending,
+        "optional_pick": combo.get("optional_pick", 0),
+        "optional_session": optional,
+        "hint": "以 default_initial 为各技能起点；非本职技能保留其基础值（如闪避=30），"
+                "本职‘或’选项经玩家选定后再定格对应技能；最后在上面分配额外技能点(8×20)。",
+    }, ensure_ascii=False)

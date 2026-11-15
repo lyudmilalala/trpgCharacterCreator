@@ -236,6 +236,11 @@ def validate(d):
             invalid.append(f"技能「{sk}」={n} 超出 0–99")
         elif n > SKILL_CAP:
             warn.append(f"技能「{sk}」={n} 超过 {SKILL_CAP}，需掌局者允许")
+        else:
+            # 非本职/任何技能均保有基础值（如闪避基础 30），终值不应低于基础值
+            base_v = next((s["base"] for s in options["skills"] if s["name"] == sk), 0)
+            if n < base_v:
+                warn.append(f"技能「{sk}」={n} 低于其基础值 {base_v}（每个技能都从基础值起步，非本职亦然）")
 
     # ---- 额外技能点 ----
     extra = d.get("profession", {}).get("extra_points", [])
