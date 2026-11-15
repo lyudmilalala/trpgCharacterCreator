@@ -344,6 +344,12 @@ def init_skills(ruleset_id: str = _DEFAULT, profession: str = "") -> str:
         "pending_choices": pending,
         "optional_pick": combo.get("optional_pick", 0),
         "optional_session": optional,
+        "final_formula": {
+            "非本职技能": "终值 = 基础值(base) + 额外技能点分配值",
+            "本职技能": "终值 = 职业指定等级 + 额外技能点分配值",
+            "本职或选项(经玩家选定定格后)": "终值 = 所选等级 + 额外技能点分配值",
+        },
         "hint": "以 default_initial 为各技能起点；非本职技能保留其基础值（如闪避=30），"
-                "本职‘或’选项经玩家选定后再定格对应技能；最后在上面分配额外技能点(8×20)。",
+                "本职‘或’选项经玩家选定后再定格对应技能；最后在上面分配额外技能点(8×20)，"
+                "终值一律按 final_formula 计算：非本职=基础值+额外，本职=职业等级+额外。",
     }, ensure_ascii=False)
