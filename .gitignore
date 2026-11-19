@@ -53,3 +53,8 @@ __pycache__/
 
 # CodeGraph index
 .codegraph
+
+# raw/ 是唯一上游原始资源，必须进版本库（覆盖上面的 *.pdf / *.xlsx）
+!raw/**
+!raw/**/*.pdf
+!raw/**/*.xlsx
