@@ -1,7 +1,7 @@
 """角色卡导出工具 —— 输出预填可编辑的 XLSX 人物卡。
 
 流程与铁律：
-1. 仅当权威校验（assets/delta_green/delta_green_validator_sheet.py）判定 can_export=true 才允许导出；
+1. 仅当权威校验（rules/delta-green/validate_sheet.py 等，规则数据与可选项位于 rules/<ruleset>/options.json）判定 can_export=true 才允许导出；
 2. 用 openpyxl 生成「绿色三角洲-半自动人物卡 v0.4.6.xlsx」，单 sheet「人物卡」，字段全部预填且可编辑；
    若草稿 identity.avatar 含图片（data URI），裁切后作为头像内嵌；
 3. 写入 /tmp → 上传对象存储 → 返回可下载的签名 URL（落盘可编辑，可离线继续改）。

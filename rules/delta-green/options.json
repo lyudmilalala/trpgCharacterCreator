@@ -47,12 +47,12 @@
       {
         "key": "roll",
         "name": "掷骰",
-        "desc": "掷 4D6 去掉最低、剩下三值相加，重复六次，任意分配给六属性"
+        "desc": "掷 4D6，去掉最低的骰值，剩下三值相加；重复共六次，得到六个结果，任意分配给六个属性。"
       },
       {
         "key": "point_buy",
         "name": "购点",
-        "desc": "将 72 点任意分配给六属性，每项仍受 3–18 限制",
+        "desc": "将 72 点属性点任意分配给六个属性（每项仍受 3–18 限制）。",
         "total": 72
       }
     ],
@@ -221,7 +221,7 @@
     },
     {
       "name": "外语",
-      "base": 10,
+      "base": 0,
       "specialized": true,
       "specializations": [],
       "specialization_open": true,
@@ -376,7 +376,7 @@
     },
     {
       "name": "人源情报",
-      "base": 0,
+      "base": 10,
       "specialized": false
     }
   ],
@@ -2242,8 +2242,7 @@
         "法证学",
         "法律",
         "药学"
-      ],
-      "note": "原文共 7 项，记录待核"
+      ]
     },
     {
       "name": "社会工作者/刑事司法",
@@ -2748,7 +2747,7 @@
       "restricted": false,
       "special_training": false,
       "aliases": [],
-      "note": "基础距离以外伤害减半，且护甲对其有双倍效果"
+      "note": "霰弹弹丸在基础距离以外伤害减半，且护甲对其有双倍效果"
     },
     {
       "name": "霰弹枪（独头弹）",
@@ -2967,7 +2966,7 @@
       "restricted": true,
       "special_training": false,
       "aliases": [],
-      "note": "发射弹幕（5发榴弹）时致死等级 20%"
+      "note": "发射弹幕（5 发榴弹）时致死等级 20%"
     },
     {
       "name": "重型机关枪",
@@ -3361,7 +3360,7 @@
       "effect": "-20% 持续 1D20 轮",
       "lethality": null,
       "radius": null,
-      "ammo": "4",
+      "ammo": null,
       "armor_piercing": null,
       "cost": "常规",
       "restricted": false,
@@ -3415,7 +3414,7 @@
   "cost_categories": [
     {
       "name": "细微开销",
-      "range": "≤$150",
+      "range": "≤ $150",
       "desc": "日常开销，默认拥有"
     },
     {
