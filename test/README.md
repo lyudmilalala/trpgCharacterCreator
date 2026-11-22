@@ -32,6 +32,14 @@ python test/run_agent_tests.py --ids enter_no_ruleset,validate_dg_empty
 
 退出码：全部通过 = 0，任一失败 = 1（可接 CI）。
 
+## 执行策略（流量控制，必须遵守）
+
+- **默认只跑确定性回归**：`python test/run_agent_tests.py`。确定性用例不调用 LLM、不消耗 token，可随意执行。
+- `--with-llm` 会真实调用大模型并消耗流量，**仅在以下情况才运行**：
+  - 改动涉及对话行为 / 人设 / 工具编排（例如：改了 system-prompt、新增/变更了工具、新增了 Agent 用例）；
+  - 用户明确要求做完整回归。
+- **小修改禁止自动跑 LLM 测试**：只改数据、修校验器逻辑、调整确定性测试等不涉及模型行为的改动，一律只跑确定性回归；不得自动执行 `--with-llm`。
+
 ## 报告内容
 
 - 成功率统计：总体 / 确定性 / LLM 对话 三行。

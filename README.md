@@ -65,6 +65,41 @@ COZE_WORKSPACE_PATH（项目根，本地即 /workspace/projects）
 3. **`src/` 是适配层**，不硬编码任何规则枚举；规则一律经 `shared/rules-registry.json` 动态加载到 `rules/<id>/`。
 4. 骰子只有一份 `shared/dice.py`；`find rules -name dice.py` 必须为空。
 
+## 调用链（从玩家消息到规则数据）
+
+```
+玩家消息
+  └─ HTTP 入口：POST /stream_run（src/main.py:455）或 POST /run（:367）；本地 CLI 等价 scripts/local_run.sh -m flow
+       └─ GraphService.stream_sse / run（src/main.py:144 / :108）
+            └─ graph_helper.get_agent_instance("agents.agent")（src/main.py:84）
+                 └─ src/agents/agent.py::build_agent() 构建 create_agent 图（agent.py:47-76）
+                      ├─ 人设：_load_persona() 主读 shared/system-prompt.md（agent.py:31-40）
+                      ├─ 模型：config/agent_llm_config.json 参数 + 平台 LLM 网关
+                      └─ 工具注册：roll / list_options / resolve_choice / init_skills
+                         / set_avatar / derive_stats / validate_sheet / export_sheet
+            └─ graph.ainvoke(payload, config={thread_id: ctx.run_id})（src/main.py:123）
+                 └─ langgraph 状态机循环：模型节点 →（要工具?）→ 工具节点 → 回到模型 → … → END
+```
+
+工具读规则数据只经过一个 loader（`src/tools/authoritative.py`，不硬编码路径）：
+
+```
+工具（validate_sheet / list_options / init_skills 等）传 ruleset_id
+  ├─ load_registry()      → 读 shared/rules-registry.json（authoritative.py:32）
+  ├─ _registry_entry(id)  → 定位 rules/<id>/ 目录与各文件名（:38-45）
+  ├─ load_options()       → 打开 rules/<id>/options.json（:101-104）
+  ├─ load_validator()     → importlib 动态加载 rules/<id>/validate_sheet.py（:81-88）
+  ├─ load_dice()          → 加载唯一共用 shared/dice.py（:73-78）
+  └─ read_system_prompt() → 人设全文 shared/system-prompt.md（:134-138）
+```
+
+「草稿里的值」vs「规则数据里的值」的**比较发生在校验器** `rules/<id>/validate_sheet.py::validate()`：
+`derive(options)` 先把 options.json 转成枚举（职业/技能/护甲/武器/创伤），再逐项核对草稿——
+职业 `prof not in PROFESSIONS`、技能越界 `> SKILL_CAP`、反向校验 `sk not in SKILLS` 拦截自创技能、
+护甲/武器 `not in ARMORS / WEAPON_NAMES`、衍生值 `int(dv) != expected` 等；`missing` 与 `invalid`
+都为空 `can_export = true` 才放行导出。草稿的 `meta.ruleset` 是选择哪套规则的「钥匙」，
+校验器据此拒绝跨规则混用。
+
 ## 自动测试
 
 ```bash
