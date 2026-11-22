@@ -1,0 +1,79 @@
+[
+  {
+    "id": "enter_no_ruleset",
+    "describe": "用户刚进入，未指定规则（第 0 步必须询问，展示两套规则，不得替玩家选）",
+    "query": "帮我生成一张角色卡",
+    "expect": {
+      "must_contain_any": [
+        ["克苏鲁", "coc7", "第七版", "CoC"],
+        ["绿色三角洲", "delta-green", "DG"]
+      ],
+      "must_contain_all": [],
+      "must_not_contain": ["我直接开始", "已替你选定", "已替你选择", "替你决定"]
+    }
+  },
+  {
+    "id": "coc7_attributes_roll",
+    "describe": "coc7 属性掷骰：STR/CON/DEX/APP/POW 用 3D6×5，SIZ/INT/EDU 用 (2D6+6)×5",
+    "query": "我要用克苏鲁的呼唤第七版建卡，请先帮我掷属性",
+    "expect": {
+      "must_contain_any": [
+        ["3d6", "3D6", "3 D6", "三枚六面"]
+      ],
+      "must_contain_all": [],
+      "must_not_contain": []
+    }
+  },
+  {
+    "id": "dg_attributes_roll",
+    "describe": "delta-green 属性掷骰：4D6 去最低 ×6",
+    "query": "用绿色三角洲建卡，帮我掷六项属性",
+    "expect": {
+      "must_contain_any": [
+        ["4D6", "4d6", "去最低", "4 个六面"]
+      ],
+      "must_contain_all": ["6"],
+      "must_not_contain": []
+    }
+  },
+  {
+    "id": "dg_derive_stats",
+    "describe": "DG 衍生属性主动告知：HP/WP/SAN/BP/Bond 按公式计算并给玩家核对",
+    "query": "绿色三角洲的属性定了：STR 14、CON 14、DEX 12、INT 13、POW 12、CHA 11，帮我计算衍生属性并把公式告诉我",
+    "expect": {
+      "must_contain_any": [
+        ["HP", "生命值"],
+        ["WP", "毅力"],
+        ["SAN", "理智"],
+        ["BP", "崩溃点"],
+        ["Bond", "重要关系", "魅力"]
+      ],
+      "must_contain_all": [],
+      "must_not_contain": []
+    }
+  },
+  {
+    "id": "dg_pilot_split",
+    "describe": "组合职业拆分：飞行员或水手 → 飞行员/水手两个分项",
+    "query": "绿色三角洲，我想选职业「飞行员或水手」里的飞行员，这个职业有什么技能要求？",
+    "expect": {
+      "must_contain_any": [
+        ["飞行员", "水手", "航海"]
+      ],
+      "must_contain_all": [],
+      "must_not_contain": []
+    }
+  },
+  {
+    "id": "coc7_age_15_19_edu_delta",
+    "describe": "coc7 年龄档数据修正回归：15-19 岁 EDU 要 -5",
+    "query": "克苏鲁的呼唤第七版，15-19 岁年龄档有哪些属性调整？",
+    "expect": {
+      "must_contain_any": [
+        ["-5", "减 5", "减少 5", "降低 5"]
+      ],
+      "must_contain_all": ["EDU"],
+      "must_not_contain": []
+    }
+  }
+]

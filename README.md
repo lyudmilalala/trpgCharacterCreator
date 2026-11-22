@@ -1,12 +1,81 @@
-# 项目结构说明
+# TRPG 角色卡生成助手（多规则）
 
-# 本地运行
-## 运行流程
-bash scripts/local_run.sh -m flow
+## 项目架构
 
-## 运行节点
-bash scripts/local_run.sh -m node -n node_name
+```
+COZE_WORKSPACE_PATH（项目根，本地即 /workspace/projects）
+├── .coze                     项目元数据（平台侧运行配置）
+├── .gitignore                版本库忽略规则（含 !raw/** 例外，保护唯一上游）
+├── pyproject.toml            依赖声明（uv；dev 组含 pytest / pytest-asyncio）
+├── uv.lock                   依赖锁定
+├── README.md                 说明文档（本文档）
+├── config/
+│   └── agent_llm_config.json     模型参数配置 + sp 回退人设
+├── src/                      运行时程序（服务进程真正执行的代码）
+│   ├── main.py               FastAPI 入口：/run /stream_run /async_run /node_run /v1/chat/completions
+│   ├── agents/
+│   │   └── agent.py          build_agent：create_agent 组装 LLM + 工具 + 短期记忆；人设主源 shared/system-prompt.md
+│   ├── tools/
+│   │   ├── authoritative.py      注册表驱动加载器（唯一入口：shared/rules-registry.json → rules/<id>/…）
+│   │   ├── dice_tool.py          roll 真实随机骰（复用 shared/dice.py）
+│   │   ├── options_tool.py       list_options / resolve_choice / init_skills
+│   │   ├── derive_tool.py        derive_stats 衍生属性
+│   │   ├── validate_sheet_tool.py  validate_sheet：按草稿 meta.ruleset 复用对应规则校验器
+│   │   ├── export_sheet_tool.py    export_sheet：XLSX 导出 + 对象上传返回 URL
+│   │   └── avatar_tool.py        set_avatar：头像生成/裁切/上传
+│   └── storage/              memory_saver（短期记忆 checkpointer）/ database / s3（对象存储）
+├── scripts/                  运维脚本：setup / pack / http_run / local_run / load_env
+├── raw/                      唯一上游原始资源（只读，不进程序逻辑）
+│   ├── coc/ ...              CoC 空白卡 xlsx、调查员手册 pdf
+│   ├── delta-green/ ...      DG 空白卡 pdf、规则 md、半自动人物卡 xlsx
+│   └── toc/ ...              TOC 人物卡 xlsx、玩家手册 pdf
+├── shared/                   跨规则共用件
+│   ├── dice.py               唯一一份骰子工具（所有规则共用，不复制）
+│   ├── rules-registry.json   规则注册表（多规则唯一入口，登记目录/文件名/生成步骤）
+│   └── system-prompt.md      智能体人设主源（全文，agent 优先读它）
+├── rules/                    规则专属目录（每套 6 个同构文件，互不引用、互不覆盖）
+│   ├── delta-green/          rules.md / options.json / fields.md / draft-template.json / validate_sheet.py / character-sheet.html
+│   └── coc7/                 同上六文件
+├── tools/                    数据可复算脚本（只读上游 → 产物，保证数据可溯源）
+│   ├── extract/<规则>/       从 raw/ 复算 options.json（--compare 逐字节校验）
+│   └── gen/<规则>/           从 options.json 复算 character-sheet.html（--check / 回归比对）
+└── test/                     自动测试与自检
+    ├── cases/*.json          结构化用例（确定性回归 + 真实 Agent 对话）
+    ├── run_agent_tests.py    runner：执行用例并生成报告
+    └── reports/              报告输出（report_<时间戳>.md + latest.md）
+```
 
-# 启动HTTP服务
-bash scripts/http_run.sh -m http -p 5000
+## 目录职责速览
 
+| 目录 | 职责 | 谁读/谁写 |
+| --- | --- | --- |
+| `config/` | 模型参数、sp 回退人设 | src 启动时读 |
+| `src/` | 运行时程序：agent、工具、存储适配 | 服务进程加载 |
+| `scripts/` | 运维/构建/运行脚本 | 开发者/CI |
+| `raw/` | 唯一上游原始资源（xlsx/pdf/md），**只读** | 只有 tools/extract 读 |
+| `shared/` | 跨规则共用：骰子、注册表、人设 | agent 与 loader 读 |
+| `rules/<id>/` | 规则专属数据 + 校验器 + 卡面 | agent 按 meta.ruleset 动态加载 |
+| `tools/` | 数据复算脚本（extract/gen） | 开发者/CI 调用 |
+| `test/` | 结构化自检用例 + runner + 报告 | CI/开发者 |
+
+## 数据与代码边界（铁律）
+
+1. **`raw/` 是唯一上游，只读**。`rules/<规则>/options.json` 不许手改；要改数据 → 改 `tools/extract/` 提取脚本 → 重跑 `--compare` 确认逐字节一致。
+2. **HTML 卡面不许手改**。要改 → 改 `tools/gen/<规则>/gen_sheet.py` → 重跑 `--check`（DG）或回归比对（CoC，无 --check）。
+3. **`src/` 是适配层**，不硬编码任何规则枚举；规则一律经 `shared/rules-registry.json` 动态加载到 `rules/<id>/`。
+4. 骰子只有一份 `shared/dice.py`；`find rules -name dice.py` 必须为空。
+
+## 自动测试
+
+```bash
+python test/run_agent_tests.py                 # 确定性回归（快，不调 LLM）
+python test/run_agent_tests.py --with-llm      # 加跑真实 Agent 对话用例
+```
+
+详见 `test/README.md`。
+
+## 本地运行
+
+- 流式运行：`bash scripts/local_run.sh -m flow`
+- 运行节点：`bash scripts/local_run.sh -m node -n node_name`
+- 启动 HTTP 服务：`bash scripts/http_run.sh -m http -p 5000`

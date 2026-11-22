@@ -1,0 +1,83 @@
+[
+  {
+    "id": "registry_has_two_rules",
+    "check": "registry_has_two_rules",
+    "require": "list_rulesets() 应返回 2 套 available 规则"
+  },
+  {
+    "id": "dg_extract_chain",
+    "check": "dg_extract_chain",
+    "require": "extract_delta_green.py --compare 输出「差异 0 处」"
+  },
+  {
+    "id": "coc7_extract_chain",
+    "check": "coc7_extract_chain",
+    "require": "extract_coc7.py --compare 与仓库 options.json 一致（含 vehicles=22）"
+  },
+  {
+    "id": "dg_gen_chain",
+    "check": "dg_gen_chain",
+    "require": "gen_sheet.py --check 输出「与仓库内 HTML 完全一致，差异 0 处」"
+  },
+  {
+    "id": "coc7_gen_chain",
+    "check": "coc7_gen_chain",
+    "require": "gen_sheet.py --check 输出「与仓库内 HTML 完全一致，差异 0 处」"
+  },
+  {
+    "id": "options_counts",
+    "check": "options_counts",
+    "require": "coc7: professions=224/skills=54/weapons=104/armors=11/vehicles=22；dg: skills=43/professions=18/armors=6/weapons=66"
+  },
+  {
+    "id": "validate_coc7_empty",
+    "check": "validate_draft",
+    "args": {"ruleset": "coc7", "draft": "rules/coc7/draft-template.json"},
+    "require": "coc7 空草稿 can_export=false"
+  },
+  {
+    "id": "validate_dg_empty",
+    "check": "validate_draft",
+    "args": {"ruleset": "delta-green", "draft": "rules/delta-green/draft-template.json"},
+    "require": "dg 空草稿 can_export=false"
+  },
+  {
+    "id": "cross_ruleset_coc_to_dg",
+    "check": "cross_ruleset_reject",
+    "args": {"draft": "rules/coc7/draft-template.json", "validator": "delta-green", "expect_text": "规则系统不匹配"},
+    "require": "CoC 草稿喂 DG 校验器 → invalid 且不崩溃"
+  },
+  {
+    "id": "cross_ruleset_dg_to_coc",
+    "check": "cross_ruleset_reject",
+    "args": {"draft": "rules/delta-green/draft-template.json", "validator": "coc7", "expect_text": "本校验器只处理"},
+    "require": "DG 草稿喂 CoC 校验器 → invalid 且不崩溃"
+  },
+  {
+    "id": "self_made_skill_reject",
+    "check": "self_made_skill_reject",
+    "args": {"draft": "rules/coc7/draft-template.json"},
+    "require": "草稿新增「等离子炮」技能 → 被反向校验拦截"
+  },
+  {
+    "id": "self_made_custom_reject",
+    "check": "self_made_custom_reject",
+    "args": {"draft": "rules/coc7/draft-template.json"},
+    "require": "skills.custom 非空 → 被拦截"
+  },
+  {
+    "id": "dice_d100_range",
+    "check": "dice_d100_range",
+    "require": "shared/dice.py d100 在 1-100 且两种骰均有真实值"
+  },
+  {
+    "id": "dice_attributes_count",
+    "check": "dice_attributes_count",
+    "require": "shared/dice.py generate_attributes('roll') 返回 6 个 3-18"
+  },
+  {
+    "id": "derive_formula_dg",
+    "check": "derive_formula_dg",
+    "require": "STR14 CON14 POW12 CHA11 → HP=14 WP=12 SAN=60 BP=48 Bond=11"
+  }
+]

@@ -58,3 +58,6 @@ __pycache__/
 !raw/**
 !raw/**/*.pdf
 !raw/**/*.xlsx
+
+# 自动生成的测试报告（每次运行覆盖，不进版本库）
+test/reports/

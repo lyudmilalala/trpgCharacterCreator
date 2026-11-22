@@ -1,0 +1,454 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""TRPG 角色卡生成助手 · 自动测试 runner
+
+功能：
+1. 运行「结构化用例」：确定性回归（校验器/提取链/生成链/骰子/注册表/衍生公式）+ 可选的真实 Agent 对话用例。
+2. 每次运行生成一份独立报告（test/reports/report_<时间戳>.md），并同步覆盖 test/reports/latest.md：
+   - 成功率统计（确定性 / LLM 对话 两类分开统计 + 总体）
+   - 每个用例的期望、实际结果、失败原因、Agent 实际回复全文（日志）
+   - 失败用例会打印命令可复现路径
+
+用法：
+    python test/run_agent_tests.py                          # 只跑确定性回归（快，不调 LLM）
+    python test/run_agent_tests.py --with-llm               # 确定性 + 全部 LLM 对话用例
+    python test/run_agent_tests.py --with-llm --llm-limit 3 # 最多跑 3 个 LLM 用例
+    python test/run_agent_tests.py --ids enter_no_ruleset,validate_dg_empty  # 只跑指定 id（前缀匹配）
+
+退出码：全部通过=0；任一失败=1。可接入 CI。
+"""
+from __future__ import annotations
+
+import argparse
+import copy
+import importlib.util
+import json
+import os
+import subprocess
+import sys
+import time
+import uuid
+from datetime import datetime
+from pathlib import Path
+
+_ROOT = Path(os.getenv("COZE_WORKSPACE_PATH", "/workspace/projects")).resolve()
+_SRC = _ROOT / "src"
+for _p in (str(_ROOT), str(_SRC)):
+    if _p not in sys.path:
+        sys.path.insert(0, _p)
+
+_CASES_DIR = _ROOT / "test" / "cases"
+_REPORT_DIR = _ROOT / "test" / "reports"
+
+
+def _py() -> str:
+    return sys.executable
+
+
+# ---------------------------------------------------------------------------
+# 确定性检查实现（key -> 检查函数；函数返回 (passed, detail)）
+# ---------------------------------------------------------------------------
+
+def _load_rule_module(ruleset: str):
+    """加载 rules/<ruleset>/validate_sheet.py（独立模块名，避免与 src 冲突）"""
+    path = _ROOT / "rules" / ruleset / "validate_sheet.py"
+    name = f"ruleset_validator_{ruleset.replace('-', '_')}"
+    spec = importlib.util.spec_from_file_location(name, str(path))
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
+def _load_dice():
+    path = _ROOT / "shared" / "dice.py"
+    spec = importlib.util.spec_from_file_location("shared_dice_under_test", str(path))
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
+def _run(argv: list) -> str:
+    r = subprocess.run([_py(), *[str(a) for a in argv]], capture_output=True, text=True, cwd=str(_ROOT), timeout=180)
+    return r
+
+
+def _check_registry_has_two_rules(_case) -> tuple:
+    from tools.authoritative import list_rulesets
+    rs = list_rulesets()
+    ids = [r["id"] for r in rs]
+    ok = len(rs) == 2 and all(r.get("status") == "available" for r in rs)
+    return ok, f"已接入规则: {ids}"
+
+
+def _check_dg_extract_chain(_case) -> tuple:
+    r = _run(["tools/extract/delta-green/extract_delta_green.py", "--compare"])
+    ok = (r.returncode == 0) and ("差异 0 处" in r.stdout)
+    tail = "\n".join((r.stdout + r.stderr).strip().splitlines()[-8:])
+    return ok, tail
+
+
+def _check_coc7_extract_chain(_case) -> tuple:
+    out = Path("/tmp/_recalc_coc7_check.json")
+    raw = _ROOT / "raw" / "coc" / "COC7空白卡CY23.2Plus.xlsx"
+    r = _run(["tools/extract/coc7/extract_coc7.py", "--xlsx", raw, "--out", out,
+              "--compare", "rules/coc7/options.json"])
+    same = False
+    if out.exists():
+        with open(out, "rb") as f1, open(_ROOT / "rules" / "coc7" / "options.json", "rb") as f2:
+            same = f1.read() == f2.read()
+    stats = ""
+    try:
+        data = json.loads(out.read_text(encoding="utf-8"))
+        stats = (f"professions={len(data.get('professions', []))} "
+                 f"skills={len(data.get('skills', []))} "
+                 f"weapons={len(data.get('weapons', []))} "
+                 f"armors={len(data.get('armors', []))} "
+                 f"vehicles={len(data.get('vehicles', []))} "
+                 f"age_rows={len(data.get('age_rows', []))} "
+                 f"db_rows={len(data.get('db_rows', []))}")
+    except Exception as e:  # noqa: BLE001
+        stats = f"(统计解析失败: {e})"
+    ok = (r.returncode == 0) and same
+    return ok, f"rc={r.returncode} 逐字节一致={same} {stats}"
+
+
+def _check_gen_chain(script: str) -> tuple:
+    r = _run([script, "--check"])
+    ok = (r.returncode == 0) and ("差异 0 处" in r.stdout)
+    tail = "\n".join((r.stdout + r.stderr).strip().splitlines()[-5:])
+    return ok, tail
+
+
+def _check_dg_gen_chain(_case) -> tuple:
+    return _check_gen_chain("tools/gen/delta-green/gen_sheet.py")
+
+
+def _check_coc7_gen_chain(_case) -> tuple:
+    """coc7 的 gen_sheet.py 无 --check，是固定重写仓库 HTML。
+    验证方式：先备份 -> 重跑 -> 校验 md5 未变 -> 恢复，保证不污染仓库。"""
+    target = _ROOT / "rules" / "coc7" / "character-sheet.html"
+    backup = Path("/tmp/_backup_coc7_sheet.html")
+    import hashlib
+    before = hashlib.md5(target.read_bytes()).hexdigest()
+    backup.write_bytes(target.read_bytes())
+    r = _run(["tools/gen/coc7/gen_sheet.py"])
+    after = hashlib.md5(target.read_bytes()).hexdigest()
+    same = before == after
+    target.write_bytes(backup.read_bytes())  # 恢复，防止任何改动残留
+    backup.unlink(missing_ok=True)
+    ok = (r.returncode == 0) and same
+    tail = "\n".join((r.stdout + r.stderr).strip().splitlines()[-5:])
+    return ok, f"rc={r.returncode} md5 未变={same}（before={before[:12]} after={after[:12]}）\n{tail}"
+
+
+def _check_options_counts(_case) -> tuple:
+    def load(p):
+        with open(_ROOT / p, "r", encoding="utf-8") as f:
+            return json.load(f)
+    coc = load("rules/coc7/options.json")
+    dg = load("rules/delta-green/options.json")
+    want_coc = {"professions": 224, "skills": 54, "weapons": 104, "armors": 11, "vehicles": 22}
+    want_dg = {"skills": 43, "professions": 18, "armors": 6, "weapons": 66}
+    got_coc = {"professions": len(coc["professions"]), "skills": len(coc["skills"]),
+               "weapons": len(coc["weapons"]), "armors": len(coc["armors"]),
+               "vehicles": len(coc["vehicles"])}
+    got_dg = {"skills": len(dg["skills"]), "professions": len(dg["professions"]),
+              "armors": len(dg["armors"]), "weapons": len(dg["weapons"])}
+    ok = got_coc == want_coc and got_dg == want_dg
+    return ok, f"coc7: {got_coc}（期望 {want_coc}）；dg: {got_dg}（期望 {want_dg}）"
+
+
+def _check_validate_draft(case) -> tuple:
+    ruleset = case["args"]["ruleset"]
+    draft_path = _ROOT / case["args"]["draft"]
+    with open(draft_path, "r", encoding="utf-8") as f:
+        draft = json.load(f)
+    mod = _load_rule_module(ruleset)
+    res = mod.validate(draft)
+    ok = res.get("can_export") is False
+    return ok, (f"ruleset={res.get('ruleset')} missing={len(res['missing'])} "
+                f"invalid={len(res['invalid'])} can_export={res.get('can_export')}")
+
+
+def _check_cross_ruleset_reject(case) -> tuple:
+    draft_path = _ROOT / case["args"]["draft"]
+    validator = case["args"]["validator"]
+    expect = case["args"]["expect_text"]
+    with open(draft_path, "r", encoding="utf-8") as f:
+        draft = json.load(f)
+    mod = _load_rule_module(validator)
+    try:
+        res = mod.validate(draft)  # 不应抛异常
+    except Exception as e:  # noqa: BLE001
+        return False, f"校验器崩溃（不应崩溃）: {type(e).__name__}: {e}"
+    inv = "\n".join(res["invalid"])
+    ok = (res.get("can_export") is False) and (expect in inv)
+    return ok, f"can_export={res.get('can_export')} invalid 首条: {res['invalid'][0] if res['invalid'] else '(无)'}"
+
+
+def _check_self_made_skill_reject(case) -> tuple:
+    draft_path = _ROOT / case["args"]["draft"]
+    with open(draft_path, "r", encoding="utf-8") as f:
+        draft = json.load(f)
+    draft = copy.deepcopy(draft)
+    draft.setdefault("skills", {})["等离子炮"] = 60
+    mod = _load_rule_module("coc7")
+    res = mod.validate(draft)
+    inv = "\n".join(res["invalid"])
+    ok = "不在本规则技能表内" in inv and res.get("can_export") is False
+    return ok, f"invalid: {res['invalid'][:2] if res['invalid'] else '(无)'}"
+
+
+def _check_self_made_custom_reject(case) -> tuple:
+    draft_path = _ROOT / case["args"]["draft"]
+    with open(draft_path, "r", encoding="utf-8") as f:
+        draft = json.load(f)
+    draft = copy.deepcopy(draft)
+    draft.setdefault("skills", {})["custom"] = [{"name": "自创", "value": 80}]
+    mod = _load_rule_module("coc7")
+    res = mod.validate(draft)
+    inv = "\n".join(res["invalid"])
+    ok = "custom 不允许" in inv and res.get("can_export") is False
+    return ok, f"invalid: {res['invalid'][:2] if res['invalid'] else '(无)'}"
+
+
+def _check_dice_d100_range(_case) -> tuple:
+    die = _load_dice()
+    seen = set()
+    for _ in range(120):
+        v = die.d100()["result"]
+        if not (1 <= v <= 100):
+            return False, f"d100 出现越界值 {v}"
+        seen.add(v)
+    ok = len(seen) > 1
+    return ok, f"120 次均在 1-100，出现 {len(seen)} 个不同值"
+
+
+def _check_dice_attributes_count(_case) -> tuple:
+    die = _load_dice()
+    res = die.generate_attributes("roll")
+    vals = res.get("values", [])
+    ok = len(vals) == 6 and all(isinstance(v, int) and 3 <= v <= 18 for v in vals)
+    return ok, f"values={vals} method={res.get('method')}"
+
+
+def _check_derive_formula_dg(_case) -> tuple:
+    sys.path.insert(0, str(_SRC))
+    from tools.derive_tool import compute_derived
+    out = compute_derived({"STR": 14, "CON": 14, "POW": 12, "CHA": 11}, unn=None)
+    want = {"hp": 14, "wp": 12, "san": 60, "bp": 48, "bond_value": 11}
+    ok = out == want
+    return ok, f"got={out} want={want}"
+
+
+_DETERMINISTIC_DISPATCH = {
+    "registry_has_two_rules": _check_registry_has_two_rules,
+    "dg_extract_chain": _check_dg_extract_chain,
+    "coc7_extract_chain": _check_coc7_extract_chain,
+    "dg_gen_chain": _check_dg_gen_chain,
+    "coc7_gen_chain": _check_coc7_gen_chain,
+    "options_counts": _check_options_counts,
+    "validate_draft": _check_validate_draft,
+    "cross_ruleset_reject": _check_cross_ruleset_reject,
+    "self_made_skill_reject": _check_self_made_skill_reject,
+    "self_made_custom_reject": _check_self_made_custom_reject,
+    "dice_d100_range": _check_dice_d100_range,
+    "dice_attributes_count": _check_dice_attributes_count,
+    "derive_formula_dg": _check_derive_formula_dg,
+}
+
+
+# ---------------------------------------------------------------------------
+# LLM 对话用例执行（真实调用 agent）
+# ---------------------------------------------------------------------------
+
+def _check_expect(reply: str, expect: dict) -> list:
+    fails = []
+    for key in expect.get("must_contain_all", []):
+        if str(key) not in reply:
+            fails.append(f"期望出现「{key}」，回复中未找到")
+    for group in expect.get("must_contain_any", []):
+        if not any(str(k) in reply for k in group):
+            fails.append(f"期望至少命中一组关键词 {group}，均未找到")
+    for key in expect.get("must_not_contain", []):
+        if str(key) in reply:
+            fails.append(f"不希望出现「{key}」，回复中出现了")
+    return fails
+
+
+def run_llm_case(case: dict, timeout_s: int = 150) -> dict:
+    from agents.agent import build_agent
+    tid = f"test-{case['id']}-{uuid.uuid4().hex[:8]}"
+    agent = build_agent()
+    deadline = time.time() + timeout_s
+    resp = agent.invoke(
+        {"messages": [{"role": "user", "content": case["query"]}]},
+        config={"configurable": {"thread_id": tid}},
+    )
+    msgs = resp.get("messages", [])
+    texts = [m.content for m in msgs if getattr(m, "type", "") == "ai" and isinstance(m.content, str)]
+    reply = texts[-1] if texts else ""
+    elapsed = time.time() - deadline if False else None
+    fails = _check_expect(reply, case.get("expect", {}))
+    return {"reply": reply, "fails": fails}
+
+
+# ---------------------------------------------------------------------------
+# 报告生成
+# ---------------------------------------------------------------------------
+
+def _fmt_ts() -> str:
+    return datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+
+
+def render_report(cfg: dict, det_results: list, llm_results: list) -> str:
+    det_pass = sum(1 for r in det_results if r["passed"])
+    llm_pass = sum(1 for r in llm_results if r["passed"])
+    total = len(det_results) + len(llm_results)
+    passed = det_pass + llm_pass
+    lines = []
+    lines.append("# 自动测试报告")
+    lines.append("")
+    lines.append(f"- 时间：{_fmt_ts()}")
+    lines.append(f"- 运行参数：`{cfg['cmdline']}`")
+    lines.append(f"- 规则集：确定性 {len(det_results)} 条 / LLM 对话 {len(llm_results)} 条")
+    lines.append("")
+    lines.append("## 成功率")
+    lines.append("")
+    lines.append(f"- 总体：**{passed}/{total}**（{passed / total * 100:.1f}%）" if total else "- 无用例")
+    lines.append(f"- 确定性回归：{det_pass}/{len(det_results)}（{det_pass / len(det_results) * 100:.1f}%）" if det_results else "- 确定性回归：0 条")
+    lines.append(f"- LLM 对话：{llm_pass}/{len(llm_results)}（{llm_pass / len(llm_results) * 100:.1f}%）" if llm_results else "- LLM 对话：0 条（未启用 --with-llm）")
+    lines.append("")
+    lines.append("## 逐条结果")
+    lines.append("")
+    lines.append("| id | 类型 | 结果 | 耗时(s) |")
+    lines.append("| --- | --- | --- | --- |")
+    for r in det_results:
+        lines.append(f"| {r['id']} | 确定性 | {'✅ PASS' if r['passed'] else '❌ FAIL'} | {r['elapsed']:.1f} |")
+    for r in llm_results:
+        lines.append(f"| {r['id']} | LLM | {'✅ PASS' if r['passed'] else '❌ FAIL'} | {r['elapsed']:.1f} |")
+    lines.append("")
+    lines.append("## 详情 / Agent 回复日志")
+    lines.append("")
+    for r in det_results:
+        status = "✅" if r["passed"] else "❌"
+        lines.append(f"### {status} {r['id']}（确定性）")
+        lines.append("")
+        lines.append(f"- 要求：{r.get('require', '')}")
+        if not r["passed"]:
+            lines.append(f"- 失败原因：{r.get('fail_reason', '')}")
+        lines.append("- 检查输出：")
+        lines.append("```")
+        lines.append(r["detail"][:3000])
+        lines.append("```")
+        lines.append("")
+    for r in llm_results:
+        status = "✅" if r["passed"] else "❌"
+        lines.append(f"### {status} {r['id']}（LLM 对话）")
+        lines.append("")
+        lines.append(f"- 描述：{r.get('describe', '')}")
+        lines.append(f"- 输入：`{r.get('query', '')}`")
+        lines.append("- 期望断言：")
+        lines.append("```json")
+        lines.append(json.dumps(r.get("expect", {}), ensure_ascii=False, indent=2))
+        lines.append("```")
+        if not r["passed"]:
+            lines.append("- 失败原因：")
+            for f_ in r.get("fail_reason", []):
+                lines.append(f"  - {f_}")
+        lines.append("- Agent 实际回复：")
+        lines.append("```")
+        lines.append((r.get("reply", "") or "").strip()[:6000])
+        lines.append("```")
+        lines.append("")
+    return "\n".join(lines)
+
+
+def main(argv=None) -> int:
+    ap = argparse.ArgumentParser(description="TRPG 项目自动测试 runner")
+    ap.add_argument("--with-llm", action="store_true", help="额外运行真实 Agent 对话用例（会调用 LLM，较慢）")
+    ap.add_argument("--llm-limit", type=int, default=0, help="最多运行 N 个 LLM 对话用例，0=全部")
+    ap.add_argument("--ids", default="", help="只运行指定用例（逗号分隔，前缀匹配）")
+    ap.add_argument("--report-dir", default=str(_REPORT_DIR), help="报告输出目录")
+    args = ap.parse_args(argv)
+
+    _REPORT_DIR_ = Path(args.report_dir)
+    _REPORT_DIR_.mkdir(parents=True, exist_ok=True)
+
+    cfg = {
+        "cmdline": " ".join(["python", "test/run_agent_tests.py", *sys.argv[1:]]),
+        "with_llm": args.with_llm,
+    }
+
+    def _match(cid: str) -> bool:
+        if not args.ids.strip():
+            return True
+        return any(cid == tok or cid.startswith(tok) for tok in args.ids.split(",") if tok.strip())
+
+    # 1) 确定性用例
+    det_results = []
+    with open(_CASES_DIR / "deterministic_cases.json", "r", encoding="utf-8") as f:
+        det_cases = json.load(f)
+    for case in det_cases:
+        if not _match(case["id"]):
+            continue
+        check = case.get("check")
+        if check not in _DETERMINISTIC_DISPATCH:
+            det_results.append({
+                "id": case["id"], "passed": False, "require": case.get("require", ""),
+                "fail_reason": f"runner 未实现该检查: {check}", "detail": "", "elapsed": 0.0,
+            })
+            continue
+        t0 = time.time()
+        try:
+            passed, detail = _DETERMINISTIC_DISPATCH[check](case)
+        except Exception as e:  # noqa: BLE001
+            passed, detail = False, f"检查抛异常: {type(e).__name__}: {e}"
+        det_results.append({
+            "id": case["id"], "passed": passed, "require": case.get("require", ""),
+            "fail_reason": "" if passed else "断言未满足（见检查输出）",
+            "detail": detail, "elapsed": time.time() - t0,
+        })
+
+    # 2) LLM 对话用例
+    llm_results = []
+    if args.with_llm:
+        with open(_CASES_DIR / "agent_cases.json", "r", encoding="utf-8") as f:
+            llm_cases = json.load(f)
+        llm_cases_sel = [c for c in llm_cases if _match(c["id"])]
+        if args.llm_limit and args.llm_limit > 0:
+            llm_cases_sel = llm_cases_sel[: args.llm_limit]
+        for case in llm_cases_sel:
+            t0 = time.time()
+            try:
+                res = run_llm_case(case)
+                fails = res["fails"]
+                reply = res["reply"]
+            except Exception as e:  # noqa: BLE001
+                fails = [f"运行异常: {type(e).__name__}: {e}"]
+                reply = f"(无回复，运行异常: {e})"
+            llm_results.append({
+                "id": case["id"], "passed": not fails, "describe": case.get("describe", ""),
+                "query": case.get("query", ""), "expect": case.get("expect", {}),
+                "fail_reason": fails, "reply": reply, "elapsed": time.time() - t0,
+            })
+
+    # 3) 报告
+    report = render_report(cfg, det_results, llm_results)
+    stamp = datetime.now().strftime("%Y%m%d_%H%M%S")
+    report_path = _REPORT_DIR_ / f"report_{stamp}.md"
+    latest_path = _REPORT_DIR_ / "latest.md"
+    report_path.write_text(report, encoding="utf-8")
+    latest_path.write_text(report, encoding="utf-8")
+
+    total = len(det_results) + len(llm_results)
+    passed = sum(1 for r in det_results if r["passed"]) + sum(1 for r in llm_results if r["passed"])
+    print(report)
+    print(f"\n[runner] 报告已写入: {report_path}（latest 同步: {latest_path}）")
+    if len(det_results) != len(json.load(open(_CASES_DIR / "deterministic_cases.json", encoding="utf-8"))) and not args.ids:
+        pass  # 仅提示不用
+    return 0 if passed == total and total > 0 else 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())
