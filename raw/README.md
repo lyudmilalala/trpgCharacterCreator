@@ -11,7 +11,9 @@
 
 ---
 
-## coc/
+## coc7/
+
+对应规则：克苏鲁的呼唤 第七版（Call of Cthulhu 7e）——规则 id：`coc7`（目录名与 `rules/coc7/` 保持一致）
 
 | 文件 | 大小 | 作用 |
 |---|---|---|
@@ -24,7 +26,7 @@
 
 ```bash
 python3 tools/extract/coc7/extract_coc7.py \
-  --xlsx raw/coc/COC7空白卡CY23.2Plus.xlsx \
+  --xlsx raw/coc7/COC7空白卡CY23.2Plus.xlsx \
   --out rules/coc7/options.json \
   --compare rules/coc7/options.json
 ```

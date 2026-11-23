@@ -2,7 +2,7 @@
 # -*- coding: utf-8 -*-
 """从 CoC 7e 空白卡 xlsx 提取规则数据 → rules/coc7/options.json
 
-数据源（唯一）：raw/coc/COC7空白卡CY23.2Plus.xlsx
+数据源（唯一）：raw/coc7/COC7空白卡CY23.2Plus.xlsx
 不使用任何硬编码的规则数值：属性骰型、年龄调整、衍生公式、DB/体格表、
 技能基础成功率、职业表、武器表、防护物/载具、生活水平，全部从工作表解析。
 
