@@ -33,6 +33,9 @@ REGISTERED_TOOLS = [
     export_sheet,
 ]
 
+# 名字 → 工具的映射，供 config/agent_llm_config.json 的 `tools` 字段驱动注册。
+_TOOL_BY_NAME = {t.name: t for t in REGISTERED_TOOLS}
+
 LLM_CONFIG = "config/agent_llm_config.json"
 
 def _load_memory_window() -> int:
@@ -96,10 +99,22 @@ def build_agent(ctx=None):
         default_headers=default_headers(ctx) if ctx else {},
     )
 
+    # 工具注册：config/tools 字段现在成为真实入口。
+    # - 空数组 [] 或未提供 → 启用全部已知工具（向后兼容/默认全开）。
+    # - 非空列表 → 仅启用列出的工具；未知名字立即报错，防止配置漂移。
+    tool_names = cfg.get("tools")
+    if not tool_names:
+        tools = list(REGISTERED_TOOLS)
+    else:
+        unknown = [n for n in tool_names if n not in _TOOL_BY_NAME]
+        if unknown:
+            raise ValueError(f"config/agent_llm_config.json 的 tools 字段包含未知工具：{unknown}；可用工具：{sorted(_TOOL_BY_NAME)}")
+        tools = [_TOOL_BY_NAME[n] for n in tool_names]
+
     return create_agent(
         model=llm,
         system_prompt=persona,
-        tools=REGISTERED_TOOLS,
+        tools=tools,
         checkpointer=get_memory_saver(),
         state_schema=AgentState,
         store=get_draft_store(),  # 草稿硬状态（per-thread BaseStore，唯一权威源）

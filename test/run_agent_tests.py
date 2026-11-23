@@ -369,10 +369,11 @@ def _check_draft_light_validate(_case) -> tuple:
 
 
 def _check_config_tools_match_runtime(_case) -> tuple:
-    """config/agent_llm_config.json 的 tools 字段必须与 agent.py 实际注册工具名一致。
+    """config/agent_llm_config.json 的 tools 字段现在是 create_agent 的真实入口。
 
-    之前发生过 config 里 tools 是旧列表但程序仍能跑的情况，因为 create_agent 的注册
-    列表来自 agent.py 硬编码。这个测试保证配置描述与运行时真相不脱节。
+    - 空数组 [] 或未提供 → 程序启用全部已知工具（默认全开）。
+    - 非空列表 → 程序仅启用列出的工具；未知名字会在 build_agent 时抛错。
+    本测试保证：非空时配置与运行时一致；空时运行时等于全部白名单。
     """
     sys.path.insert(0, str(_SRC))
     import json as _json
@@ -381,12 +382,17 @@ def _check_config_tools_match_runtime(_case) -> tuple:
     config_path = _ROOT / "config" / "agent_llm_config.json"
     with open(config_path, "r", encoding="utf-8") as f:
         cfg = _json.load(f)
-    declared = set(cfg.get("tools") or [])
+    declared = cfg.get("tools")
     runtime = {getattr(t, "name", str(t)) for t in REGISTERED_TOOLS}
-    only_in_config = declared - runtime
-    only_in_runtime = runtime - declared
-    if only_in_config or only_in_runtime:
-        return False, f"配置 tools 与运行时注册不一致：config 多出 {only_in_config}，runtime 多出 {only_in_runtime}"
+    if not declared:
+        return True, f"config/tools 为空，默认启用全部 {len(runtime)} 个工具：{sorted(runtime)}"
+    declared_set = set(declared)
+    unknown = declared_set - runtime
+    if unknown:
+        return False, f"config/tools 包含未知工具：{sorted(unknown)}；可用工具：{sorted(runtime)}"
+    missing = runtime - declared_set
+    if missing:
+        return False, f"config/tools 未声明以下工具，导致运行时被禁用：{sorted(missing)}；当前 config 声明：{sorted(declared_set)}"
     return True, f"config/tools 与运行时注册一致：{sorted(runtime)}"
 
 

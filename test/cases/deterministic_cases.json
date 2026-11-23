@@ -103,6 +103,6 @@
   {
     "id": "config_tools_match_runtime",
     "check": "config_tools_match_runtime",
-    "require": "config/agent_llm_config.json 的 tools 字段必须与 agent.py 实际注册的工具名完全一致"
+    "require": "config/agent_llm_config.json 的 tools 字段现在是 create_agent 的真实入口：非空时必须与全部已知工具一致；空数组 [] 视为默认启用全部"
   }
 ]
