@@ -16,7 +16,7 @@ from langchain.tools import tool
 from langchain_core.runnables import RunnableConfig
 
 from tools.authoritative import load_validator
-from tools.draft_tool import get_thread_draft
+from tools.draft_tool import get_draft_store, read_draft
 
 _DEFAULT = "delta-green"
 
@@ -43,7 +43,7 @@ def validate_sheet(draft_json: str = "", config: RunnableConfig = None) -> str:
     """
     if not draft_json or not str(draft_json).strip():
         tid = ((config.get("configurable") or {}).get("thread_id") if config else None)
-        stored = get_thread_draft(tid)
+        stored = read_draft(get_draft_store(), tid or "default")
         if not stored:
             return _payload(None, missing=["草稿为空：尚未通过 update_draft 保存任何草稿，请先固化事实后重试。"])
         draft_json = json.dumps(stored, ensure_ascii=False)

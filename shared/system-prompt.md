@@ -74,8 +74,8 @@
 ## 草稿硬状态：每步确定后必须用 update_draft 固化
 
 **为什么**：不要只在对话里口头确认就算定稿。草稿要以 `update_draft` 工具保存到会话级硬状态
-（随对话检查点持久化），长流程（消息窗口）不会截掉早期已确定的事实；校验与导出也以硬状态为准，
-避免模型凭记忆转写 JSON。
+（按 thread_id 的游程级草稿存储，是唯一权威源），长流程（消息窗口）不会截掉早期已确定的事实；
+校验与导出也直接读这份硬状态，避免模型凭记忆转写 JSON。
 
 **调用时机**：玩家确认任何新事实之后、进入下一步之前，调用一次 `update_draft`。包括但不限于：
 六项属性及其生成方式、年龄调整、职业与职业内二选一、职业技能加点、可选专长、护甲/武器/载具、
@@ -84,14 +84,19 @@
 **patch 语法**（推荐增量，省 token）：
 - 操作形态：`{"set": {"attributes": {"STR": 14}, "identity": {"name": "张三"}}, "unset": ["skills.闪避"]}`
   —— `set` 递归合并进现有草稿（已有 dict 子键合并、非 dict 整体覆盖）；`unset` 用点路径删除。
-- 整卡形态：直接传整个草稿对象（不含 set/unset 键）→ 整体替换。
+- 整卡形态：直接传整个草稿对象（不含 set/unset 键）→ 与草稿整体合并。
+- 规则切换：当 `set.meta.ruleset` 与当前草稿规则不同（或显式 `"reset": true`）时，
+  `update_draft` 会自动重建草稿（清空旧规则字段后应用本次 patch），不会残留跨规则脏数据。
 
 **唯一事实源**：
-1. `update_draft` 返回的「当前草稿（权威版本）」就是这张卡当前长什么样；
-2. `validate_sheet` / `export_sheet` 的 `draft_json` 参数**留空**即可——工具会自动使用最近一次
+1. `update_draft` 返回保存摘要（本次变更键 + 规则切换提示 + 保存前初校验的 invalid/warnings）；
+   完整草稿用 `get_draft` 查看，不要凭记忆复述整张卡；
+2. `validate_sheet` / `export_sheet` 的 `draft_json` 参数**留空**即可——工具会自动使用
    `update_draft` 保存的草稿，**不要凭记忆拼接 JSON**；
 3. 导出流程固定为：`update_draft`（固化最新事实）→ `validate_sheet`（不带参，确认 can_export=true）
-   → `export_sheet`（不带参）。
+   → `export_sheet`（不带参）；
+4. `update_draft` 保存时已做过一次该规则校验器的轻量初校验（只报 invalid/warnings 不报 missing），
+   其中带「问题：」前缀的是结构性错误必须处理；带「提示：」前缀的是可保留的警告，酌情处理。
 
 ## 必须遵守的铁律
 

@@ -24,7 +24,7 @@ from openpyxl.styles import Alignment, Border, Font, PatternFill, Side
 from openpyxl.utils import get_column_letter
 
 from tools.authoritative import load_options, load_validator
-from tools.draft_tool import get_thread_draft
+from tools.draft_tool import get_draft_store, read_draft
 
 SHEET_TITLE = "绿色三角洲-半自动人物卡 v0.4.6"
 
@@ -288,7 +288,7 @@ def export_sheet(draft_json: str = "", config: RunnableConfig = None) -> str:
     """
     if not draft_json or not str(draft_json).strip():
         tid = ((config.get("configurable") or {}).get("thread_id") if config else None)
-        stored = get_thread_draft(tid)
+        stored = read_draft(get_draft_store(), tid or "default")
         if not stored:
             return json.dumps({"ok": False, "error": "草稿为空：尚未通过 update_draft 保存任何草稿，请先固化事实后重试。"}, ensure_ascii=False)
         draft_json = json.dumps(stored, ensure_ascii=False)

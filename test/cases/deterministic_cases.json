@@ -89,5 +89,15 @@
     "id": "draft_store_flow",
     "check": "draft_store_flow",
     "require": "update_draft 按 thread_id 落库并回显；validate/export 留空时自动读该草稿"
+  },
+  {
+    "id": "draft_ruleset_switch",
+    "check": "draft_ruleset_switch",
+    "require": "规则切换/显式 reset 时自动重建草稿，旧规则字段清空，不残留跨规则脏数据"
+  },
+  {
+    "id": "draft_light_validate",
+    "check": "draft_light_validate",
+    "require": "保存前初校验：自创技能给问题提示；未知规则不阻断保存"
   }
 ]

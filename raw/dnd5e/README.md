@@ -1,1 +1,1 @@
-Get the process of cra
+Get the process of creating a card from the latest players' rulebook (玩家手册 2024) at https://5echm.kagangtuya.top/index.htm.

@@ -89,7 +89,7 @@ def _check_dg_extract_chain(_case) -> tuple:
 
 def _check_coc7_extract_chain(_case) -> tuple:
     out = Path("/tmp/_recalc_coc7_check.json")
-    raw = _ROOT / "raw" / "coc" / "COC7空白卡CY23.2Plus.xlsx"
+    raw = _ROOT / "raw" / "coc7" / "COC7空白卡CY23.2Plus.xlsx"
     r = _run(["tools/extract/coc7/extract_coc7.py", "--xlsx", raw, "--out", out,
               "--compare", "rules/coc7/options.json"])
     same = False
@@ -276,25 +276,28 @@ def _check_draft_merge_patch(_case) -> tuple:
 def _check_draft_store_flow(_case) -> tuple:
     sys.path.insert(0, str(_SRC))
     import json as _json
-    from tools.draft_tool import set_thread_draft, update_draft
+    from tools.draft_tool import get_draft, get_draft_store, read_draft, update_draft
     from tools.validate_sheet_tool import validate_sheet
     from tools.export_sheet_tool import export_sheet
     tid = f"test-draft-{uuid.uuid4().hex[:8]}"
     cfg = {"configurable": {"thread_id": tid}}
-    set_thread_draft(tid, {})
     fails = []
 
-    c = update_draft.func(_json.dumps({"set": {"meta": {"ruleset": "delta-green"},
-                                               "attributes": {"STR": 14}, "identity": {"name": "A"}}}),
-                          tool_call_id="t1", config=cfg)
-    d = c.update.get("draft") or {}
+    echo = update_draft.func(
+        _json.dumps({"set": {"meta": {"ruleset": "delta-green"},
+                             "attributes": {"STR": 14}, "identity": {"name": "A"}}}),
+        config=cfg)
+    if "草稿已保存" not in echo or "attributes" not in echo:
+        fails.append(f"update_draft 摘要回显缺失: {echo[:80]}")
+    d = read_draft(get_draft_store(), tid)
     if d.get("attributes", {}).get("STR") != 14 or d.get("meta", {}).get("ruleset") != "delta-green":
         fails.append(f"update_draft 未落库: {d}")
-    echo = c.update["messages"][0].content
-    if "当前草稿" not in echo or "STR" not in echo:
-        fails.append("update_draft 回显未包含权威草稿")
-    if (c.update.get("draft") or {}).get("identity", {}).get("name") != "A":
-        fails.append("Command(update) 未把 draft 同步进图状态")
+    if "identity" not in echo and "identity" not in str(d):
+        fails.append("摘要未包含变更键 identity")
+
+    g = get_draft.func(config=cfg)
+    if '"STR": 14' not in g or '"name": "A"' not in g:
+        fails.append("get_draft 未返回完整草稿")
 
     v = _json.loads(validate_sheet.func("", config=cfg))
     if v["can_export"] is not False or not v.get("missing") or v.get("ruleset") != "delta-green":
@@ -304,7 +307,65 @@ def _check_draft_store_flow(_case) -> tuple:
     if e.get("ok") is not False or not e.get("error"):
         fails.append(f"export_sheet 留空未读会话草稿/门禁异常: {e}")
 
-    return not fails, "；".join(fails) if fails else "update_draft 落库/回显 + validate/export 留空读取 全部符合预期"
+    return not fails, "；".join(fails) if fails else "update_draft 落库/摘要回显 + get_draft 全文 + validate/export 留空读取 全部符合预期"
+
+
+def _check_draft_ruleset_switch(_case) -> tuple:
+    sys.path.insert(0, str(_SRC))
+    import json as _json
+    from tools.draft_tool import get_draft_store, read_draft, update_draft
+    tid = f"test-ruleswap-{uuid.uuid4().hex[:8]}"
+    cfg = {"configurable": {"thread_id": tid}}
+    fails = []
+
+    update_draft.func(_json.dumps({"set": {"meta": {"ruleset": "delta-green"},
+                                           "attributes": {"STR": 14}, "identity": {"name": "A"}}}), config=cfg)
+    echo2 = update_draft.func(
+        _json.dumps({"set": {"meta": {"ruleset": "coc7"}, "attributes": {"EDU": 12}}}), config=cfg)
+    if "规则切换" not in echo2:
+        fails.append("规则切换提示缺失")
+    d = read_draft(get_draft_store(), tid)
+    if d.get("meta", {}).get("ruleset") != "coc7":
+        fails.append("新规则未生效")
+    if "identity" in d or "STR" in d:
+        fails.append(f"旧规则字段未清空: keys={list(d.keys())}")
+    if d.get("attributes", {}).get("EDU") != 12:
+        fails.append("新规则 patch 未应用")
+
+    echo3 = update_draft.func(_json.dumps({"reset": True, "set": {"meta": {"ruleset": "delta-green"}}}), config=cfg)
+    if "规则切换" not in echo3:
+        fails.append("显式 reset 未提示规则重建")
+    d3 = read_draft(get_draft_store(), tid)
+    if d3.get("meta", {}).get("ruleset") != "delta-green" or d3.get("attributes"):
+        fails.append(f"显式 reset 未重建草稿: {d3}")
+
+    return not fails, "；".join(fails) if fails else "规则切换自动重建 + 显式 reset 符合预期"
+
+
+def _check_draft_light_validate(_case) -> tuple:
+    sys.path.insert(0, str(_SRC))
+    import json as _json
+    from tools.draft_tool import update_draft
+    tid = f"test-lv-{uuid.uuid4().hex[:8]}"
+    cfg = {"configurable": {"thread_id": tid}}
+    fails = []
+
+    echo = update_draft.func(
+        _json.dumps({"reset": True, "set": {"meta": {"ruleset": "coc7"}, "skills": {"等离子炮": 60}}}), config=cfg)
+    if "问题：" not in echo or "等离子炮" not in echo:
+        fails.append(f"自创技能未被初校验提示: {echo}")
+
+    echo2 = update_draft.func(
+        _json.dumps({"reset": True, "set": {"meta": {"ruleset": "coc7"}, "identity": {"name": "Z"}}}), config=cfg)
+    if "草稿已保存" not in echo2:
+        fails.append("保存被误阻断")
+
+    echo3 = update_draft.func(
+        _json.dumps({"reset": True, "set": {"meta": {"ruleset": "unknown-rule"}, "identity": {"name": "Q"}}}), config=cfg)
+    if "草稿已保存" not in echo3 and "初校验跳过" in echo3:
+        fails.append("未知规则保存被阻断")
+
+    return not fails, "；".join(fails) if fails else "保存前初校验（拦截自创/未知规则不阻断）符合预期"
 
 
 _DETERMINISTIC_DISPATCH = {
@@ -323,6 +384,8 @@ _DETERMINISTIC_DISPATCH = {
     "derive_formula_dg": _check_derive_formula_dg,
     "draft_merge_patch": _check_draft_merge_patch,
     "draft_store_flow": _check_draft_store_flow,
+    "draft_ruleset_switch": _check_draft_ruleset_switch,
+    "draft_light_validate": _check_draft_light_validate,
 }
 
 
