@@ -11,6 +11,7 @@
     "sp": "（回退提示）系统人设全文以 shared/system-prompt.md 为准；若该文件缺失或为空，请勿编造规则细节，请联系维护者。",
     "tools": [
         "roll",
+        "roll_attributes",
         "list_options",
         "resolve_choice",
         "init_skills",

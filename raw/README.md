@@ -109,6 +109,62 @@ python3 tools/extract/delta-green/extract_delta_green.py --compare   # 只比对
 
 ---
 
+## mothership/
+
+对应规则：Mothership（母舰）——规则 id：`mothership`
+
+| 文件 | 大小 | 作用 |
+|---|---|---|
+| `母舰自动角色档案v1.2.xlsx` | 2.4 MB | 官方角色卡模板兼结构化数据源。`角色档案` sheet 是空白卡与技能表；`职类表` sheet 含 4 个职类（陆战队员 / 仿生人 / 科学家 / 技工）、属性调整、豁免调整、创伤反应与 D10 行装；`武器表` / `护甲表` / `装备表` 提供装备数据；`惊恐表` / `损伤表` / `宠物表` / `饰品&贴章` 提供参考表。 |
+
+**提取命令**
+
+```bash
+python3 tools/extract/mothership/extract_mothership.py \
+  --xlsx raw/mothership/母舰自动角色档案v1.2.xlsx \
+  --out rules/mothership/options.json \
+  --compare rules/mothership/options.json
+```
+
+**填充命令**
+
+```bash
+python3 tools/fill/mothership/fill_mothership.py \
+  --draft <your-draft>.json \
+  --out /tmp/mothership_filled.xlsx
+```
+
+---
+
+## dnd5e/
+
+对应规则：龙与地下城 第五版（Dungeons & Dragons 5e）——规则 id：`dnd5e`
+
+| 文件 | 大小 | 作用 |
+|---|---|---|
+| `Dnd5E半自动人物卡1.0.2 -by 雲木蘇.xlsx` | 6.5 MB | 第三方中文半自动人物卡模板。`主要` sheet 是空白卡；`种族数据` / `职业数据` / `背景数据` / `专长数据` / `法术数据` / `装备数据` / `赠礼数据` 提供结构化选项；`综合数据` sheet 控制各资料书（PHB/XGE/TCOE 等）开关。 |
+
+**注意**：该 xlsx 原生带有 Excel data validation 扩展，openpyxl 直接读取会抛异常。项目使用 `shared/xlsx_fix.py` 对其进行一次性修复（剥离非法 XML）后再读取；修复是内存中完成，不会改写 `raw/dnd5e/` 原文件。
+
+**提取命令**
+
+```bash
+python3 tools/extract/dnd5e/extract_dnd5e.py \
+  --xlsx "raw/dnd5e/Dnd5E半自动人物卡1.0.2 -by 雲木蘇.xlsx" \
+  --out rules/dnd5e/options.json \
+  --compare rules/dnd5e/options.json
+```
+
+**填充命令**
+
+```bash
+python3 tools/fill/dnd5e/fill_dnd5e.py \
+  --draft <your-draft>.json \
+  --out /tmp/dnd5e_filled.xlsx
+```
+
+---
+
 ## toc/
 
 | 文件 | 大小 | 作用 |

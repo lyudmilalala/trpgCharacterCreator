@@ -1,0 +1,73 @@
+{
+  "meta": {
+    "ruleset": "dnd5e",
+    "game": "龙与地下城 5e"
+  },
+  "identity": {
+    "name": "",
+    "player": "",
+    "race": "",
+    "subrace": "",
+    "class": "",
+    "subclass": "",
+    "multiclass": "",
+    "background": "",
+    "feat": "",
+    "gift": "",
+    "gender": "",
+    "age": "",
+    "height": "",
+    "weight": "",
+    "alignment": "",
+    "xp": ""
+  },
+  "attributes": {
+    "力量": 10,
+    "敏捷": 10,
+    "体质": 10,
+    "智力": 10,
+    "感知": 10,
+    "魅力": 10
+  },
+  "derived": {
+    "hp": 0,
+    "hp_max": 0,
+    "ac": 10,
+    "initiative": 0,
+    "proficiency": 2,
+    "speed": 30,
+    "hd": "",
+    "spell_save_dc": 0,
+    "spell_attack": 0,
+    "passive_perception": 10
+  },
+  "proficiencies": {
+    "strength_save": false,
+    "dexterity_save": false,
+    "constitution_save": false,
+    "intelligence_save": false,
+    "wisdom_save": false,
+    "charisma_save": false,
+    "skills": []
+  },
+  "equipment": {
+    "armor": "",
+    "shield": false,
+    "weapons": [],
+    "gear": [],
+    "currency": {"cp": 0, "sp": 0, "ep": 0, "gp": 0, "pp": 0}
+  },
+  "spells": {
+    "spellcasting_class": "",
+    "spellcasting_ability": "",
+    "cantrips": [],
+    "prepared": []
+  },
+  "features": {
+    "racial": [],
+    "class": [],
+    "background": [],
+    "feats": []
+  },
+  "notes": ""
+}

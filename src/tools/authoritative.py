@@ -131,6 +131,51 @@ def read_card_html(ruleset_id: str = _DEFAULT_RULESET) -> str:
         return f.read()
 
 
+def get_template_path(ruleset_id: str = _DEFAULT_RULESET) -> str:
+    """返回 raw/<ruleset>/ 下的空白人物卡模板文件绝对路径（xlsx/ods）。"""
+    entry = _registry_entry(ruleset_id)
+    rel = _str(entry, "template_file")
+    if not rel:
+        raise ValueError(f"规则「{ruleset_id}」未在注册表配置 template_file")
+    return os.path.join(_ROOT, rel)
+
+
+def load_filler(ruleset_id: str = _DEFAULT_RULESET) -> Any:
+    """加载对应规则的填卡脚本 tools/fill/<ruleset>/fill_<ruleset>.py。"""
+    key = _module_key("filler", ruleset_id)
+    if key not in _MODULE_CACHE:
+        entry = _registry_entry(ruleset_id)
+        rel = _str(entry, "filler")
+        if not rel:
+            raise ValueError(f"规则「{ruleset_id}」未在注册表配置 filler")
+        path = os.path.join(_ROOT, rel)
+        if not os.path.exists(path):
+            raise FileNotFoundError(f"规则「{ruleset_id}」的填卡脚本不存在：{path}")
+        _MODULE_CACHE[key] = _load_module(path, f"auth_fill_{ruleset_id.replace('-', '_')}")
+    return _MODULE_CACHE[key]
+
+
+def list_option_keys(ruleset_id: str = _DEFAULT_RULESET) -> list:
+    """返回该规则 options.json 建议的可查询顶层键名列表（来自注册表 option_keys）。"""
+    entry = _registry_entry(ruleset_id)
+    keys = entry.get("option_keys") or []
+    return list(keys)
+
+
+def get_option_key_info(ruleset_id: str = _DEFAULT_RULESET) -> dict:
+    """返回该规则 options.json 的顶层键名及其条目数摘要，供 list_options 使用。"""
+    opt = load_options(ruleset_id)
+    info = {}
+    for k, v in opt.items():
+        if isinstance(v, list):
+            info[k] = {"type": "list", "count": len(v)}
+        elif isinstance(v, dict):
+            info[k] = {"type": "dict", "keys": list(v.keys())[:8]}
+        else:
+            info[k] = {"type": type(v).__name__}
+    return info
+
+
 def read_system_prompt() -> str:
     """全局智能体人设（shared/system-prompt.md 全文）。"""
     reg = load_registry()

@@ -1,0 +1,57 @@
+{
+  "meta": {
+    "draft_version": 1,
+    "ruleset": "mothership",
+    "game": "Mothership",
+    "note": "空草稿模板。字段与 fields.md 一一对应。",
+    "updated_at": null
+  },
+  "identity": {
+    "name": null,
+    "player": null,
+    "pronouns": null,
+    "age": null,
+    "class": null,
+    "rank_title": null
+  },
+  "attributes": {
+    "method": null,
+    "力量": null,
+    "速度": null,
+    "智力": null,
+    "战斗": null,
+    "damage_limit_bonus": null
+  },
+  "saves": {
+    "理智": null,
+    "恐惧": null,
+    "身体": null,
+    "护甲": null
+  },
+  "derived": {
+    "hp": null,
+    "stress": null,
+    "wounds": null,
+    "credits": null
+  },
+  "skills": {
+    "trained": [],
+    "expert": [],
+    "master": [],
+    "custom": []
+  },
+  "equipment": {
+    "armor": null,
+    "weapons": [],
+    "gear": [],
+    "starting_roll": null
+  },
+  "background": {
+    "appearance": null,
+    "personal_notes": null
+  },
+  "dynamic": {
+    "panic": null,
+    "injury": null
+  }
+}

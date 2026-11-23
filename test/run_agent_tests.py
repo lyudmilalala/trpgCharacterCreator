@@ -72,11 +72,11 @@ def _run(argv: list) -> str:
     return r
 
 
-def _check_registry_has_two_rules(_case) -> tuple:
+def _check_registry_has_four_rules(_case) -> tuple:
     from tools.authoritative import list_rulesets
     rs = list_rulesets()
     ids = [r["id"] for r in rs]
-    ok = len(rs) == 2 and all(r.get("status") == "available" for r in rs)
+    ok = len(rs) == 4 and all(r.get("status") == "available" for r in rs)
     return ok, f"已接入规则: {ids}"
 
 
@@ -112,6 +112,53 @@ def _check_coc7_extract_chain(_case) -> tuple:
     return ok, f"rc={r.returncode} 逐字节一致={same} {stats}"
 
 
+def _check_mothership_extract_chain(_case) -> tuple:
+    out = Path("/tmp/_recalc_mothership_check.json")
+    raw = _ROOT / "raw" / "mothership" / "母舰自动角色档案v1.2.xlsx"
+    r = _run(["tools/extract/mothership/extract_mothership.py", "--xlsx", raw, "--out", out,
+              "--compare", "rules/mothership/options.json"])
+    same = False
+    if out.exists():
+        with open(out, "rb") as f1, open(_ROOT / "rules" / "mothership" / "options.json", "rb") as f2:
+            same = f1.read() == f2.read()
+    # --compare 分支可能不写 out，直接从仓库 options.json 统计
+    stats = ""
+    try:
+        target = _ROOT / "rules" / "mothership" / "options.json"
+        data = json.loads(target.read_text(encoding="utf-8"))
+        stats = (f"classes={len(data.get('classes', []))} "
+                 f"weapons={len(data.get('weapons', []))} "
+                 f"armors={len(data.get('armors', []))} "
+                 f"equipment={len(data.get('equipment', []))}")
+    except Exception as e:  # noqa: BLE001
+        stats = f"(统计解析失败: {e})"
+    ok = (r.returncode == 0) and same
+    return ok, f"rc={r.returncode} 逐字节一致={same} {stats}"
+
+
+def _check_dnd5e_extract_chain(_case) -> tuple:
+    out = Path("/tmp/_recalc_dnd5e_check.json")
+    raw = _ROOT / "raw" / "dnd5e" / "Dnd5E半自动人物卡1.0.2 -by 雲木蘇.xlsx"
+    r = _run(["tools/extract/dnd5e/extract_dnd5e.py", "--xlsx", raw, "--out", out,
+              "--compare", "rules/dnd5e/options.json"])
+    same = False
+    if out.exists():
+        with open(out, "rb") as f1, open(_ROOT / "rules" / "dnd5e" / "options.json", "rb") as f2:
+            same = f1.read() == f2.read()
+    stats = ""
+    try:
+        target = _ROOT / "rules" / "dnd5e" / "options.json"
+        data = json.loads(target.read_text(encoding="utf-8"))
+        stats = (f"classes={len(data.get('classes', []))} "
+                 f"races={len(data.get('races', []))} "
+                 f"backgrounds={len(data.get('backgrounds', []))} "
+                 f"spells={len(data.get('spells', []))}")
+    except Exception as e:  # noqa: BLE001
+        stats = f"(统计解析失败: {e})"
+    ok = (r.returncode == 0) and same
+    return ok, f"rc={r.returncode} 逐字节一致={same} {stats}"
+
+
 def _check_gen_chain(script: str) -> tuple:
     r = _run([script, "--check"])
     ok = (r.returncode == 0) and ("差异 0 处" in r.stdout)
@@ -141,21 +188,114 @@ def _check_coc7_gen_chain(_case) -> tuple:
     return ok, f"rc={r.returncode} md5 未变={same}（before={before[:12]} after={after[:12]}）\n{tail}"
 
 
+def _check_fill_chain(ruleset: str, script: str, sample_draft: dict) -> tuple:
+    import json as _json
+    draft_path = Path(f"/tmp/_fill_draft_{ruleset}.json")
+    out_path = Path(f"/tmp/_fill_out_{ruleset}.xlsx")
+    draft_path.write_text(_json.dumps(sample_draft, ensure_ascii=False, indent=2), encoding="utf-8")
+    r = _run([script, "--draft", draft_path, "--out", out_path, "--check"])
+    ok = (r.returncode == 0) and out_path.exists()
+    sheets = []
+    if ok:
+        try:
+            from openpyxl import load_workbook
+            wb = load_workbook(out_path, data_only=True)
+            sheets = wb.sheetnames
+            ok = len(sheets) >= 1
+        except Exception as e:  # noqa: BLE001
+            ok = False
+            return ok, f"rc={r.returncode} 但输出文件无法打开: {e}"
+    tail = "\n".join((r.stdout + r.stderr).strip().splitlines()[-5:])
+    return ok, f"rc={r.returncode} sheets={sheets}\n{tail}"
+
+
+def _check_dg_fill_chain(_case) -> tuple:
+    draft = {
+        "meta": {"ruleset": "delta-green"},
+        "identity": {"agent_name": "测试特工", "player": "测试玩家"},
+        "attributes": {"STR": 14, "CON": 14, "DEX": 12, "INT": 13, "POW": 12, "CHA": 11},
+        "derived": {"hp": 14, "wp": 12, "san": 60, "bp": 48},
+        "skills": {"警觉": 25, "specializations": {"艺术：演艺": 30}},
+    }
+    return _check_fill_chain("delta-green", "tools/fill/delta-green/fill_delta_green.py", draft)
+
+
+def _check_coc7_fill_chain(_case) -> tuple:
+    draft = {
+        "meta": {"ruleset": "coc7"},
+        "identity": {"name": "调查员", "profession": "医生"},
+        "attributes": {"STR": 50, "CON": 60, "DEX": 70, "APP": 65, "POW": 80, "EDU": 70, "SIZ": 75, "INT": 85, "LUCK": 55},
+        "derived": {"hp": 13, "san": 80, "mp": 16, "mov": 7},
+        "skills": {"医学": 60, "specializations": {"格斗：斗殴": 50}},
+    }
+    return _check_fill_chain("coc7", "tools/fill/coc7/fill_coc7.py", draft)
+
+
+def _check_mothership_fill_chain(_case) -> tuple:
+    draft = {
+        "meta": {"ruleset": "mothership"},
+        "identity": {"name": "艾达", "class": "科学家"},
+        "attributes": {"力量": 25, "速度": 30, "智力": 45, "战斗": 20},
+        "saves": {"理智": 30, "恐惧": 0, "身体": 0, "护甲": 0},
+        "derived": {"hp": 19, "stress": 0, "wounds": 0, "credits": 500},
+        "skills": {"trained": ["语言学", "计算机"], "expert": ["病理学"], "master": []},
+    }
+    return _check_fill_chain("mothership", "tools/fill/mothership/fill_mothership.py", draft)
+
+
+def _check_dnd5e_fill_chain(_case) -> tuple:
+    draft = {
+        "meta": {"ruleset": "dnd5e"},
+        "identity": {"name": "艾尔文", "race": "精灵", "class": "法师", "background": "智者"},
+        "attributes": {"力量": 8, "敏捷": 14, "体质": 12, "智力": 16, "感知": 13, "魅力": 10},
+        "derived": {"hp": 8, "hp_max": 8, "ac": 12, "initiative": 2, "proficiency": 2,
+                    "speed": 30, "hd": "d6", "spell_save_dc": 13, "spell_attack": 5, "passive_perception": 11},
+        "proficiencies": {"saves": ["智力", "感知"], "skills": ["奥秘", "历史", "洞悉", "察觉"]},
+    }
+    return _check_fill_chain("dnd5e", "tools/fill/dnd5e/fill_dnd5e.py", draft)
+
+
 def _check_options_counts(_case) -> tuple:
     def load(p):
         with open(_ROOT / p, "r", encoding="utf-8") as f:
             return json.load(f)
     coc = load("rules/coc7/options.json")
     dg = load("rules/delta-green/options.json")
+    ms = load("rules/mothership/options.json")
+    dnd = load("rules/dnd5e/options.json")
     want_coc = {"professions": 224, "skills": 54, "weapons": 104, "armors": 11, "vehicles": 22}
     want_dg = {"skills": 43, "professions": 18, "armors": 6, "weapons": 66}
+    want_ms = {
+        "classes": 4,
+        "weapons": 22,
+        "armors": 5,
+        "equipment": 44,
+        "trinkets": 100,
+        "patches": 100,
+    }
     got_coc = {"professions": len(coc["professions"]), "skills": len(coc["skills"]),
                "weapons": len(coc["weapons"]), "armors": len(coc["armors"]),
                "vehicles": len(coc["vehicles"])}
     got_dg = {"skills": len(dg["skills"]), "professions": len(dg["professions"]),
               "armors": len(dg["armors"]), "weapons": len(dg["weapons"])}
-    ok = got_coc == want_coc and got_dg == want_dg
-    return ok, f"coc7: {got_coc}（期望 {want_coc}）；dg: {got_dg}（期望 {want_dg}）"
+    got_ms = {
+        "classes": len(ms["classes"]),
+        "weapons": len(ms["weapons"]),
+        "armors": len(ms["armors"]),
+        "equipment": len(ms["equipment"]),
+        "trinkets": len(ms["trinkets"]),
+        "patches": len(ms["patches"]),
+    }
+    got_dnd = {
+        "classes": len(dnd["classes"]),
+        "races": len(dnd["races"]),
+        "backgrounds": len(dnd["backgrounds"]),
+        "spells": len(dnd["spells"]),
+    }
+    ok = (got_coc == want_coc and got_dg == want_dg and got_ms == want_ms and
+          got_dnd["classes"] >= 10 and got_dnd["races"] >= 10 and got_dnd["spells"] >= 100)
+    return ok, (f"coc7: {got_coc}（期望 {want_coc}）；dg: {got_dg}（期望 {want_dg}）；"
+                f"mothership: {got_ms}（期望 {want_ms}）；dnd5e: {got_dnd}")
 
 
 def _check_validate_draft(case) -> tuple:
@@ -239,6 +379,17 @@ def _check_derive_formula_dg(_case) -> tuple:
     want = {"hp": 14, "wp": 12, "san": 60, "bp": 48, "bond_value": 11}
     ok = out == want
     return ok, f"got={out} want={want}"
+
+
+def _check_derive_formula_coc7(_case) -> tuple:
+    sys.path.insert(0, str(_SRC))
+    import json as _json
+    from tools.derive_tool import derive_stats
+    raw = derive_stats.func("coc7", {"STR": 50, "CON": 60, "DEX": 70, "APP": 65, "POW": 80, "EDU": 70, "SIZ": 75, "INT": 85})
+    out = _json.loads(raw)
+    want = {"hp": 13, "san": 80, "mp": 16, "mov": 8}
+    ok = out.get("ok") is True and out.get("derived", {}).get("hp") == 13
+    return ok, f"got={out.get('derived')} want_core={want} ok={out.get('ok')}"
 
 
 def _check_draft_merge_patch(_case) -> tuple:
@@ -397,9 +548,15 @@ def _check_config_tools_match_runtime(_case) -> tuple:
 
 
 _DETERMINISTIC_DISPATCH = {
-    "registry_has_two_rules": _check_registry_has_two_rules,
+    "registry_has_four_rules": _check_registry_has_four_rules,
     "dg_extract_chain": _check_dg_extract_chain,
     "coc7_extract_chain": _check_coc7_extract_chain,
+    "mothership_extract_chain": _check_mothership_extract_chain,
+    "dnd5e_extract_chain": _check_dnd5e_extract_chain,
+    "dg_fill_chain": _check_dg_fill_chain,
+    "coc7_fill_chain": _check_coc7_fill_chain,
+    "mothership_fill_chain": _check_mothership_fill_chain,
+    "dnd5e_fill_chain": _check_dnd5e_fill_chain,
     "dg_gen_chain": _check_dg_gen_chain,
     "coc7_gen_chain": _check_coc7_gen_chain,
     "options_counts": _check_options_counts,
@@ -410,6 +567,7 @@ _DETERMINISTIC_DISPATCH = {
     "dice_d100_range": _check_dice_d100_range,
     "dice_attributes_count": _check_dice_attributes_count,
     "derive_formula_dg": _check_derive_formula_dg,
+    "derive_formula_coc7": _check_derive_formula_coc7,
     "draft_merge_patch": _check_draft_merge_patch,
     "draft_store_flow": _check_draft_store_flow,
     "draft_ruleset_switch": _check_draft_ruleset_switch,

@@ -1,40 +1,249 @@
-"""权威可选项读取与模糊匹配工具。
+"""权威可选项读取与模糊匹配工具（多规则通用版）。
 
-- list_options : 以《可选项清单.json》为唯一事实来源，向智能体暴露精确可选项。
-    - 组合职业（如「飞行员或水手」）会拆分为 飞行员 / 水手 两个分项展示，
-      二者共享同一组技能点 / 重要关系数（canonical 仍指向原组合名）。
-    - 武器携带精确统计（skill/range/damage/lethality/radius/ammo/AP/cost 等）。
-- resolve_choice: 把玩家不精确的描述 / 俗名 / 昵称，模糊匹配回归到权威清单中的精确名称，
-   并返回该精确项的完整参数（职业含其专业技能点分配规则），供智能体据此推荐与落卡。
+- list_options : 读取当前规则 options.json 中任意顶层键对应的可选项列表。
+  传入具体 options_type（如 professions/weapons/classes/races/spells）时返回该列表；
+  未传入时返回所有顶层选项的摘要。
+- resolve_choice: 把玩家不精确的描述 / 俗名，模糊匹配回归到权威清单中的精确名称，
+  并返回该精确项的完整参数。
+- init_skills: 仅对支持「职业+固定/可选技能铺底」结构的规则（如 delta-green）生效，
+  其它规则会返回提示。
+
+Delta Green 历史专用逻辑（组合职业拆分、武器别名关键词等）保留在兼容路径中，
+仅在 ruleset_id='delta-green' 且调用旧参数时触发。
 """
 from __future__ import annotations
 
+import difflib
 import json
 import re
-import difflib
 
 from langchain.tools import tool
-from tools.authoritative import load_options, load_validator
+from tools.authoritative import get_option_key_info, list_option_keys, load_options
 
 _DEFAULT = "delta-green"
-
-
-def _derive(options) -> dict:
-    return load_validator().derive(options)
 
 
 def _norm(s: str) -> str:
     return re.sub(r"\s+", "", (s or "").strip())
 
 
+# ---------------------------------------------------------------------------
+# 通用可选项查询
+# ---------------------------------------------------------------------------
+
+def _summarize_item(item):
+    """把 options 列表项摘要成可展示对象（保留 name 字段，其它做节选）。"""
+    if isinstance(item, str):
+        return item
+    if isinstance(item, dict):
+        out = {"name": item.get("name", "(未命名)")}
+        # 保留少量常用字段供 LLM 参考
+        for k in ("key", "value", "base", "cost", "range", "damage", "skill", "bonds",
+                  "credit_range", "occupational_skills", "optional_skills"):
+            if k in item:
+                v = item[k]
+                if isinstance(v, (list, dict)) and len(v) > 5:
+                    out[k] = f"<{type(v).__name__} len={len(v)}>"
+                else:
+                    out[k] = v
+        return out
+    return repr(item)
+
+
+@tool
+def list_options(ruleset_id: str = _DEFAULT, options_type: str = "") -> str:
+    """读取当前规则下的权威可选项清单。
+
+    Args:
+        ruleset_id: 规则标识（如 delta-green / coc7 / mothership / dnd5e）。
+        options_type: 要查询的 options.json 顶层键名。
+            为空时返回所有顶层键摘要；
+            为具体键名（如 professions / weapons / classes / races / spells）时返回该列表。
+
+    返回:
+        JSON：ok=true 时含 options_type / count / items（前 50 条）或顶层键摘要。
+    """
+    try:
+        opt = load_options(ruleset_id)
+    except Exception as e:  # noqa: BLE001
+        return json.dumps({"ok": False, "error": f"加载规则数据失败：{e}"}, ensure_ascii=False)
+
+    # 兼容旧行为：delta-green 未指定类型时返回格式化摘要
+    if not options_type and ruleset_id == "delta-green":
+        return _legacy_list_options_delta_green(opt)
+
+    if not options_type:
+        return json.dumps({
+            "ok": True,
+            "ruleset_id": ruleset_id,
+            "options_type": None,
+            "available_keys": list_option_keys(ruleset_id),
+            "top_level_summary": get_option_key_info(ruleset_id),
+            "hint": "使用 list_options(ruleset_id, options_type='具体键名') 查询某类可选项。",
+        }, ensure_ascii=False)
+
+    if options_type not in opt:
+        return json.dumps({
+            "ok": False, "ruleset_id": ruleset_id, "options_type": options_type,
+            "error": f"options.json 中不存在键「{options_type}」。可用键：{list(opt.keys())}",
+        }, ensure_ascii=False)
+
+    data = opt[options_type]
+    if isinstance(data, list):
+        items = [_summarize_item(x) for x in data[:50]]
+        return json.dumps({
+            "ok": True, "ruleset_id": ruleset_id, "options_type": options_type,
+            "count": len(data), "returned": len(items), "items": items,
+        }, ensure_ascii=False)
+
+    if isinstance(data, dict):
+        return json.dumps({
+            "ok": True, "ruleset_id": ruleset_id, "options_type": options_type,
+            "type": "dict", "keys": list(data.keys())[:50], "count": len(data),
+        }, ensure_ascii=False)
+
+    return json.dumps({
+        "ok": True, "ruleset_id": ruleset_id, "options_type": options_type,
+        "type": type(data).__name__, "value": str(data)[:500],
+    }, ensure_ascii=False)
+
+
+# ---------------------------------------------------------------------------
+# 通用模糊匹配
+# ---------------------------------------------------------------------------
+
+def _item_name(item):
+    if isinstance(item, str):
+        return item
+    if isinstance(item, dict):
+        return item.get("name") or item.get("key") or ""
+    return ""
+
+
+@tool
+def resolve_choice(free_text: str, category: str = "occupation",
+                   ruleset_id: str = _DEFAULT) -> str:
+    """根据玩家对某类可选项的非精确描述，返回权威清单中的最接近精确项。
+
+    Args:
+        free_text: 玩家描述，如“热爱天空”“我要一把剑”。
+        category: 类别标识。对 delta-green 保留旧别名：
+            occupation(职业) / weapon(武器) / armor(护甲)。
+            对新规则直接传 options.json 顶层键名，如 classes / races / spells / equipment。
+        ruleset_id: 规则标识。
+
+    返回:
+        JSON：ok=true 时含 matched 列表（最多 5 项，每项含完整数据）。
+    """
+    # 兼容旧行为：delta-green 的职业/武器/护甲匹配保持原逻辑
+    legacy_categories = {
+        "occupation", "职业", "profession",
+        "weapon", "武器",
+        "armor", "护甲",
+    }
+    if ruleset_id == "delta-green" and category in legacy_categories:
+        return _legacy_resolve_choice_delta_green(free_text, category)
+
+    try:
+        opt = load_options(ruleset_id)
+    except Exception as e:  # noqa: BLE001
+        return json.dumps({"ok": False, "error": f"加载规则数据失败：{e}"}, ensure_ascii=False)
+
+    options_type = category
+    if options_type not in opt:
+        return json.dumps({
+            "ok": False, "ruleset_id": ruleset_id, "category": category,
+            "error": f"options.json 中不存在键「{options_type}」。可用键：{list(opt.keys())}",
+        }, ensure_ascii=False)
+
+    data = opt[options_type]
+    if not isinstance(data, list):
+        return json.dumps({
+            "ok": False, "ruleset_id": ruleset_id, "category": category,
+            "error": f"「{options_type}」不是列表，无法做模糊匹配。",
+        }, ensure_ascii=False)
+
+    q = _norm(free_text)
+    if not q:
+        return json.dumps({"ok": False, "error": "匹配文本为空"}, ensure_ascii=False)
+
+    names = [_item_name(x) for x in data]
+    matches = difflib.get_close_matches(q, [_norm(n) for n in names if n], n=5, cutoff=0.3)
+    # 建立 规范化名 -> 原始下标 映射
+    norm_to_idx = {}
+    for i, n in enumerate(names):
+        if n:
+            norm_to_idx.setdefault(_norm(n), i)
+
+    choices = []
+    seen = set()
+    for m in matches:
+        idx = norm_to_idx.get(m)
+        if idx is None:
+            continue
+        if idx in seen:
+            continue
+        seen.add(idx)
+        item = data[idx]
+        choices.append({
+            "matched_term": f"「{free_text}」→ {_item_name(item)}",
+            "item": item,
+        })
+
+    # 兜底关键词包含
+    if not choices:
+        for i, n in enumerate(names):
+            if not n:
+                continue
+            if q in _norm(n) or _norm(n) in q:
+                if i not in seen:
+                    seen.add(i)
+                    choices.append({
+                        "matched_term": f"「{free_text}」→ {_item_name(data[i])}",
+                        "item": data[i],
+                    })
+                    if len(choices) >= 5:
+                        break
+
+    if not choices:
+        return json.dumps({
+            "ok": False, "ruleset_id": ruleset_id, "category": category,
+            "matched": [], "error": f"未在权威清单中找到与「{free_text}」相近的「{category}」",
+        }, ensure_ascii=False)
+
+    return json.dumps({
+        "ok": True, "ruleset_id": ruleset_id, "category": category,
+        "matched": choices,
+    }, ensure_ascii=False)
+
+
+@tool
+def init_skills(ruleset_id: str = _DEFAULT, profession: str = "") -> str:
+    """铺底全部技能的初始值（仅对 delta-green 等「职业+固定/可选技能」结构生效）。
+
+    其它规则返回提示，由模型按该规则 options.json 的 skills/classes 等自行计算。
+    """
+    if ruleset_id != "delta-green":
+        return json.dumps({
+            "ok": False,
+            "error": f"init_skills 当前仅支持 delta-green 的职业技能铺底；规则「{ruleset_id}」请直接用 list_options 查询 skills/classes 后按规则分配。",
+        }, ensure_ascii=False)
+    return _legacy_init_skills_delta_green(profession)
+
+
+# ---------------------------------------------------------------------------
+# Delta Green 兼容逻辑（保持原有行为，避免破坏现有测试与对话）
+# ---------------------------------------------------------------------------
+
+
 def _split_combo(name: str):
     return [x.strip() for x in name.split("或") if x.strip()]
 
 
-def _prof_groups(options) -> dict:
+def _prof_groups(opt) -> dict:
     """canonical 组合名 -> 该职业的技能点/参数集合"""
     groups = {}
-    for p in options.get("professions", []):
+    for p in opt.get("professions", []):
         occ = []
         for f in p.get("occupational_fixed", []):
             occ.append(f"{f.get('skill', '')} {f.get('value', '')}".strip())
@@ -50,17 +259,16 @@ def _prof_groups(options) -> dict:
     return groups
 
 
-def _split_index(options) -> dict:
+def _split_index(opt) -> dict:
     """分项(飞行员) -> 组合名(飞行员或水手)"""
     idx = {}
-    for p in options.get("professions", []):
+    for p in opt.get("professions", []):
         for part in _split_combo(p["name"]):
             idx[part] = p["name"]
     return idx
 
 
 def _weapon_rows(options) -> list:
-    from tools.authoritative import _DEFAULT_RULESET  # 仅为兼容占位，不使用
     rows = []
     for w in options.get("weapons", []):
         rows.append({
@@ -80,28 +288,20 @@ def _weapon_rows(options) -> list:
     return rows
 
 
-def _guard_dg(ruleset_id: str):
-    """DG 专属辅助工具守卫：仅对 delta-green 结构生效，防跨规则误用。"""
-    if ruleset_id != "delta-green":
-        return json.dumps({
-            "ok": False,
-            "error": f"该辅助能力基于 delta-green 数据结构；规则「{ruleset_id}」请按 shared/rules-registry.json 的 coc7 步骤引导。",
-        }, ensure_ascii=False)
-    return None
+def _derive_for_dg(options) -> dict:
+    """DG 校验器风格的派生枚举（保持与旧 list_options 一致）。"""
+    return {
+        "ATTRS": [a["key"] for a in options["attributes"]["list"]],
+        "ATTR_CN": {a["key"]: a["name"] for a in options["attributes"]["list"]},
+        "SKILLS": [s["name"] for s in options["skills"]],
+        "ARMORS": [a["name"] for a in options["armors"]],
+        "TRAUMAS": [t["name"] for t in options["traumas"]],
+        "PROFESSIONS": [p["name"] for p in options["professions"]],
+    }
 
 
-@tool
-def list_options(ruleset_id: str = _DEFAULT) -> str:
-    """读取当前规则下权威可选项：职业（含组合拆分）、技能、护甲、武器（含统计）、创伤、属性生成方式等。
-
-    所有职业/技能/护甲/武器/创伤必须严格取自本工具返回结果中的精确名称；组合职业已拆分展示，
-    例如「飞行员或水手」会同时给出 飞行员、水手 两个分项，二者使用同一套技能点与重要关系数。
-    """
-    guard = _guard_dg(ruleset_id)
-    if guard:
-        return guard
-    opt = load_options(ruleset_id)
-    O = _derive(opt)
+def _legacy_list_options_delta_green(opt) -> str:
+    O = _derive_for_dg(opt)
     groups = _prof_groups(opt)
     split_idx = _split_index(opt)
 
@@ -115,8 +315,8 @@ def list_options(ruleset_id: str = _DEFAULT) -> str:
                 continue
             seen.add(part)
             profs.append({
-                "name": part,                       # 给玩家看到/选择的分项名
-                "canonical": canonical,             # 规则书精确定名（组）
+                "name": part,
+                "canonical": canonical,
                 "is_split": len(parts) > 1,
                 "bonds": g.get("bonds"),
                 "occupational_skills": g.get("occupational_skills") or [],
@@ -124,12 +324,12 @@ def list_options(ruleset_id: str = _DEFAULT) -> str:
             })
 
     attr_methods = []
-    for m in opt["attributes"]["generation_methods"]:
-        attr_methods.append({k: m.get(k) for k in ("key", "name", "total")})
+    for m in opt["attributes"].get("generation_methods", []):
+        attr_methods.append({k: m.get(k) for k in ("key", "name", "total") if k in m})
 
     payload = {
         "ok": True,
-        "ruleset_id": ruleset_id,
+        "ruleset_id": "delta-green",
         "attribute_min": opt["attributes"].get("min"),
         "attribute_max": opt["attributes"].get("max"),
         "attribute_generation_methods": attr_methods,
@@ -144,7 +344,6 @@ def list_options(ruleset_id: str = _DEFAULT) -> str:
     return json.dumps(payload, ensure_ascii=False)
 
 
-# 语义关键词 → 权威精确项（仅使用清单中真实存在的名称；用于把描述性/俗名请求映射回精确项）
 OCCUPATION_KEYWORDS = {
     "天空": ["飞行员或水手"], "飞行": ["飞行员或水手"], "驾驶": ["飞行员或水手"],
     "航空": ["飞行员或水手"], "机师": ["飞行员或水手"],
@@ -208,12 +407,9 @@ def _keyword_hits(query: str, kw_map: dict, max_n: int) -> list:
     return hits[:max_n]
 
 
-def _resolve_choice_impl(free_text: str, category: str, ruleset_id: str) -> str:
-    guard = _guard_dg(ruleset_id)
-    if guard:
-        return guard
-    opt = load_options(ruleset_id)
-    O = _derive(opt)
+def _legacy_resolve_choice_delta_green(free_text: str, category: str) -> str:
+    opt = load_options("delta-green")
+    O = _derive_for_dg(opt)
     q = _norm(free_text)
     if not q:
         return json.dumps({"ok": False, "error": "匹配文本为空"}, ensure_ascii=False)
@@ -225,7 +421,6 @@ def _resolve_choice_impl(free_text: str, category: str, ruleset_id: str) -> str:
         groups = _prof_groups(opt)
         hit_canon = _keyword_hits(q, OCCUPATION_KEYWORDS, 4)
         chosen = hit_canon
-        # 关键词未命中时兜底：把 query 与「分项名+组合名」做 difflib
         if not chosen:
             cands = list(split_idx.keys()) + list(groups.keys())
             chosen = [split_idx.get(m, m) for m in difflib.get_close_matches(q, cands, n=4, cutoff=0.3)]
@@ -247,9 +442,11 @@ def _resolve_choice_impl(free_text: str, category: str, ruleset_id: str) -> str:
         if not chosen:
             cands, alias_of = [], {}
             for r in rows:
-                cands.append(r["name"]); alias_of[r["name"]] = r
-                for a in r["aliases"]:
-                    cands.append(a); alias_of[a] = r
+                cands.append(r["name"])
+                alias_of[r["name"]] = r
+                for a in r.get("aliases", []):
+                    cands.append(a)
+                    alias_of[a] = r
             for m in difflib.get_close_matches(q, cands, n=6, cutoff=0.3):
                 r = alias_of.get(m)
                 if r and r["name"] not in chosen:
@@ -278,52 +475,15 @@ def _resolve_choice_impl(free_text: str, category: str, ruleset_id: str) -> str:
     return json.dumps({"ok": True, "category": category, "matched": choices}, ensure_ascii=False)
 
 
-@tool
-def resolve_choice(free_text: str, category: str = "occupation",
-                   ruleset_id: str = _DEFAULT) -> str:
-    """根据玩家对职业/武器的非精确描述或俗名，返回权威清单中的最接近精确项及其完整参数。
-    category 取值：occupation(职业) / weapon(武器) / armor(护甲)。
-    例：描述“热爱天空”→ 职业返回 飞行员（canonical=飞行员或水手，含其专业技能点分配）；
-        说“我要一根双截棍”→ 武器返回 伸缩警棍 等最接近精确定名，并把玩家称谓记为匹配词。
-    """
-    return _resolve_choice_impl(free_text, category, ruleset_id)
-
-
-@tool
-def init_skills(ruleset_id: str = _DEFAULT, profession: str = "") -> str:
-    """铺底全部技能的初始值（含非职业技能的基础值），供后续分配额外技能点。
-
-    Delta Green 规则：无论技能是否本职，每个技能都有其**基础值**（base，如闪避=30、
-    会计学=10、警觉=20）；本职技能再被职业覆盖为指定等级。返回：
-    - base_map：所有 43 项技能的基础值（来自权威可选项清单）；
-    - default_initial：已计入本职固定技能的初始铺底表（direct 取值优先，重复技能记为 highest；
-      待玩家在「二选一/多选一」中选定后才定格的用 pending 标注）；
-    - pending_choices：需要玩家选定的本职「或」选项；
-    - optional_session：可选技能池（玩家再从中挑选若干项加值）。
-
-    Args:
-        ruleset_id: 规则标识（默认 delta-green）。
-        profession: 玩家选定/拆分出的职业（如“飞行员”“人类学家或历史学家”）。
-
-    Returns:
-        JSON：每技能的 基础值/初始铺底值 与待定选择；无该职业时返回清晰错误。
-    """
-    guard = _guard_dg(ruleset_id)
-    if guard:
-        return guard
-    try:
-        opt = load_options(ruleset_id)
-    except Exception as e:  # noqa: BLE001
-        return json.dumps({"ok": False, "error": f"加载可选项清单失败：{e}"}, ensure_ascii=False)
+def _legacy_init_skills_delta_green(profession: str) -> str:
+    opt = load_options("delta-green")
     if not isinstance(opt, dict) or "skills" not in opt:
         return json.dumps({"ok": False, "error": "可选项清单缺少 skills 数据"}, ensure_ascii=False)
 
-    # 1) 基础值（所有规则技能，非本职也保有）
     base_map = {}
     for s in opt["skills"]:
         base_map[s["name"]] = s.get("base", 0)
 
-    # 2) 找职业（支持组合名拆分出的分项）
     prof = (profession or "").strip()
     combo = None
     for p in opt.get("professions", []):
@@ -341,13 +501,11 @@ def init_skills(ruleset_id: str = _DEFAULT, profession: str = "") -> str:
 
     initial = dict(base_map)
     pending = []
-    # fixed：固定本职技能直接覆盖为指定等级；同一技能多项时记最高，供玩家再定
     for f in combo.get("occupational_fixed", []):
         sk = f.get("skill", "")
         val = f.get("value") or 0
         if sk in initial and initial[sk] < val:
             initial[sk] = val
-    # choices：二选一/多选一，先标 pending，由玩家选定后定格
     for c in combo.get("occupational_choices", []):
         opts = [{**o, "desc": f"{o.get('skill')} {o.get('value')}"} for o in c.get("options", [])]
         pending.append({"pick": c.get("pick", 1), "options": opts})

@@ -10,7 +10,7 @@ from langgraph.graph import MessagesState
 from langgraph.graph.message import add_messages
 
 from storage.memory.memory_saver import get_memory_saver
-from tools.dice_tool import roll
+from tools.dice_tool import roll, roll_attributes
 from tools.draft_tool import get_draft, get_draft_store, update_draft
 from tools.export_sheet_tool import export_sheet
 from tools.validate_sheet_tool import validate_sheet
@@ -22,6 +22,7 @@ from tools.derive_tool import derive_stats
 # config/agent_llm_config.json 的 `tools` 字段应与此列表保持一致（由测试自动校验）。
 REGISTERED_TOOLS = [
     roll,
+    roll_attributes,
     list_options,
     resolve_choice,
     init_skills,

@@ -1,8 +1,10 @@
 {
-  "version": 2,
+  "version": 3,
   "structure": {
     "shared": "共用资源：骰子工具、本注册表、系统提示词。任何规则都可调用，但不得在此放规则专属数据。",
-    "rules": "规则专属目录 rules/<ruleset>/：规则文档、可选项清单、字段清单、草稿模板、校验器、角色卡 HTML 全部隔离在各规则目录内，互不引用。"
+    "raw": "规则原始资源目录 raw/<ruleset>/：每套规则一个文件夹，存放规则书 PDF、空白人物卡模板（xlsx/ods）以及可能被 extract 脚本解析的数据表。模板是最终导出的填充源。",
+    "rules": "规则专属目录 rules/<ruleset>/：规则文档、可选项清单、字段清单、草稿模板、校验器、角色卡 HTML 全部隔离在各规则目录内，互不引用。",
+    "tools": "工具脚本目录 tools/：extract/ 从 raw 提取结构化数据到 rules/<ruleset>/options.json；fill/ 读取 raw 中的空白卡模板，把 draft 填充为可下载的 output。"
   },
   "shared": {
     "dice": "shared/dice.py",
@@ -20,6 +22,10 @@
       "draft_template": "draft-template.json",
       "validator": "validate_sheet.py",
       "sheet_html": "character-sheet.html",
+      "template_file": "raw/delta-green/绿色三角洲-半自动人物卡 v0.4.6.xlsx",
+      "filler": "tools/fill/delta-green/fill_delta_green.py",
+      "option_keys": ["attributes", "professions", "skills", "armors", "weapons", "traumas", "extra_skill_packages", "cost_categories"],
+      "capabilities": ["attributes", "professions", "skills", "armors", "weapons", "bonds", "traumas", "derived", "equipment", "avatar"],
       "attribute_count": 6,
       "generation_steps": [
         "确认规则与版本",
@@ -45,6 +51,10 @@
       "draft_template": "draft-template.json",
       "validator": "validate_sheet.py",
       "sheet_html": "character-sheet.html",
+      "template_file": "raw/coc7/COC7空白卡CY23.2Plus.xlsx",
+      "filler": "tools/fill/coc7/fill_coc7.py",
+      "option_keys": ["attributes", "professions", "skills", "weapons", "armors", "vehicles", "living_standards"],
+      "capabilities": ["attributes", "professions", "skills", "armors", "weapons", "vehicles", "derived", "spells", "credit_rating", "avatar"],
       "attribute_count": 8,
       "generation_steps": [
         "确认规则与版本",
@@ -58,6 +68,63 @@
         "校验完成度并导出"
       ],
       "dice_usage": "共用 shared/dice.py：3D6×5、(2D6+6)×5、1D100 增强检定、1D10、D100"
+    },
+    {
+      "id": "mothership",
+      "name": "Mothership（母舰）",
+      "status": "available",
+      "dir": "rules/mothership",
+      "rules_doc": "rules.md",
+      "options": "options.json",
+      "fields": "fields.md",
+      "draft_template": "draft-template.json",
+      "validator": "validate_sheet.py",
+      "sheet_html": "character-sheet.html",
+      "template_file": "raw/mothership/母舰自动角色档案v1.2.xlsx",
+      "filler": "tools/fill/mothership/fill_mothership.py",
+      "option_keys": ["attributes", "classes", "skills", "weapons", "armors", "equipment", "trinkets", "patches", "stress", "injuries"],
+      "capabilities": ["attributes", "classes", "skills", "weapons", "armors", "equipment", "stress", "injuries", "credits", "avatar"],
+      "attribute_count": 4,
+      "generation_steps": [
+        "确认规则与版本",
+        "选择职类（Class）",
+        "掷属性（力量/速度/智力/战斗）并应用职类调整",
+        "确定恐惧/身体/理智豁免与压力/生命值",
+        "选择受训/专家/大师技能",
+        "掷行装（D10）或手动选择起始装备",
+        "补充饰品、贴章、宠物等可选细节",
+        "校验完成度并导出"
+      ],
+      "dice_usage": "共用 shared/dice.py：属性按规则掷骰、伤害骰 NdM、压力与惊恐表 d100/d10"
+    },
+    {
+      "id": "dnd5e",
+      "name": "龙与地下城 第五版（D&D 5e）",
+      "status": "available",
+      "dir": "rules/dnd5e",
+      "rules_doc": "rules.md",
+      "options": "options.json",
+      "fields": "fields.md",
+      "draft_template": "draft-template.json",
+      "validator": "validate_sheet.py",
+      "sheet_html": "character-sheet.html",
+      "template_file": "raw/dnd5e/Dnd5E半自动人物卡1.0.2 -by 雲木蘇.xlsx",
+      "filler": "tools/fill/dnd5e/fill_dnd5e.py",
+      "option_keys": ["attributes", "races", "subraces", "classes", "subclasses", "backgrounds", "feats", "spells", "equipment", "skills"],
+      "capabilities": ["attributes", "races", "subraces", "classes", "subclasses", "backgrounds", "feats", "spells", "skills", "equipment", "avatar"],
+      "attribute_count": 6,
+      "generation_steps": [
+        "确认规则与版本",
+        "选择种族与子种族",
+        "选择职业与子职业",
+        "选择背景",
+        "决定属性生成方式（购点/掷骰/标准阵列）并分配属性",
+        "计算 HP、AC、熟练加值、豁免、技能与法术",
+        "选择专长（若有人类变体/职业特性）",
+        "选择装备、武器、护甲与法术",
+        "校验完成度并导出"
+      ],
+      "dice_usage": "共用 shared/dice.py：属性购点/掷骰、1d20 检定、生命骰 NdM、法术位与伤害骰"
     }
   ]
 }
