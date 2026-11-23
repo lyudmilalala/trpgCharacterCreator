@@ -99,5 +99,10 @@
     "id": "draft_light_validate",
     "check": "draft_light_validate",
     "require": "保存前初校验：自创技能给问题提示；未知规则不阻断保存"
+  },
+  {
+    "id": "config_tools_match_runtime",
+    "check": "config_tools_match_runtime",
+    "require": "config/agent_llm_config.json 的 tools 字段必须与 agent.py 实际注册的工具名完全一致"
   }
 ]

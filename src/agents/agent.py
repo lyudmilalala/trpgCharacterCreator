@@ -18,6 +18,21 @@ from tools.options_tool import list_options, resolve_choice, init_skills
 from tools.avatar_tool import set_avatar
 from tools.derive_tool import derive_stats
 
+# 运行时真正注册给 create_agent 的工具清单。
+# config/agent_llm_config.json 的 `tools` 字段应与此列表保持一致（由测试自动校验）。
+REGISTERED_TOOLS = [
+    roll,
+    list_options,
+    resolve_choice,
+    init_skills,
+    derive_stats,
+    set_avatar,
+    update_draft,
+    get_draft,
+    validate_sheet,
+    export_sheet,
+]
+
 LLM_CONFIG = "config/agent_llm_config.json"
 
 def _load_memory_window() -> int:
@@ -84,8 +99,7 @@ def build_agent(ctx=None):
     return create_agent(
         model=llm,
         system_prompt=persona,
-        tools=[roll, list_options, resolve_choice, init_skills, derive_stats, set_avatar,
-               update_draft, get_draft, validate_sheet, export_sheet],
+        tools=REGISTERED_TOOLS,
         checkpointer=get_memory_saver(),
         state_schema=AgentState,
         store=get_draft_store(),  # 草稿硬状态（per-thread BaseStore，唯一权威源）

@@ -368,6 +368,28 @@ def _check_draft_light_validate(_case) -> tuple:
     return not fails, "；".join(fails) if fails else "保存前初校验（拦截自创/未知规则不阻断）符合预期"
 
 
+def _check_config_tools_match_runtime(_case) -> tuple:
+    """config/agent_llm_config.json 的 tools 字段必须与 agent.py 实际注册工具名一致。
+
+    之前发生过 config 里 tools 是旧列表但程序仍能跑的情况，因为 create_agent 的注册
+    列表来自 agent.py 硬编码。这个测试保证配置描述与运行时真相不脱节。
+    """
+    sys.path.insert(0, str(_SRC))
+    import json as _json
+    from agents.agent import REGISTERED_TOOLS
+
+    config_path = _ROOT / "config" / "agent_llm_config.json"
+    with open(config_path, "r", encoding="utf-8") as f:
+        cfg = _json.load(f)
+    declared = set(cfg.get("tools") or [])
+    runtime = {getattr(t, "name", str(t)) for t in REGISTERED_TOOLS}
+    only_in_config = declared - runtime
+    only_in_runtime = runtime - declared
+    if only_in_config or only_in_runtime:
+        return False, f"配置 tools 与运行时注册不一致：config 多出 {only_in_config}，runtime 多出 {only_in_runtime}"
+    return True, f"config/tools 与运行时注册一致：{sorted(runtime)}"
+
+
 _DETERMINISTIC_DISPATCH = {
     "registry_has_two_rules": _check_registry_has_two_rules,
     "dg_extract_chain": _check_dg_extract_chain,
@@ -386,6 +408,7 @@ _DETERMINISTIC_DISPATCH = {
     "draft_store_flow": _check_draft_store_flow,
     "draft_ruleset_switch": _check_draft_ruleset_switch,
     "draft_light_validate": _check_draft_light_validate,
+    "config_tools_match_runtime": _check_config_tools_match_runtime,
 }
 
 
