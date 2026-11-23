@@ -75,5 +75,17 @@
       "must_contain_all": ["EDU"],
       "must_not_contain": []
     }
+  },
+  {
+    "id": "dg_draft_save_flow",
+    "describe": "DG 建卡中途用 update_draft 固化草稿；validate/export 留空自动读会话草稿（硬状态主链路）",
+    "query": "用绿色三角洲建卡，我已确定六项属性 STR 14、CON 14、DEX 12、INT 13、POW 12、CHA 11，职业选考古学家。请先把这些事实用草稿工具固化保存，再走一遍校验流程。",
+    "expect": {
+      "must_contain_any": [
+        ["update_draft", "已保存", "草稿已保存", "固化"]
+      ],
+      "must_contain_all": [],
+      "must_not_contain": []
+    }
   }
 ]

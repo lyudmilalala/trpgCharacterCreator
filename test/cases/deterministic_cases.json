@@ -79,5 +79,15 @@
     "id": "derive_formula_dg",
     "check": "derive_formula_dg",
     "require": "STR14 CON14 POW12 CHA11 → HP=14 WP=12 SAN=60 BP=48 Bond=11"
+  },
+  {
+    "id": "draft_merge_patch",
+    "check": "draft_merge_patch",
+    "require": "apply_draft_patch/merge_draft：set 深合并保留旧值、覆盖、unset 删除、整卡替换、非法输入安全"
+  },
+  {
+    "id": "draft_store_flow",
+    "check": "draft_store_flow",
+    "require": "update_draft 按 thread_id 落库并回显；validate/export 留空时自动读该草稿"
   }
 ]

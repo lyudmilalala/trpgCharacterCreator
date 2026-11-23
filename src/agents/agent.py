@@ -1,6 +1,6 @@
 import json
 import os
-from typing import Annotated
+from typing import Annotated, NotRequired
 
 from coze_coding_utils.runtime_ctx.context import default_headers
 from langchain.agents import create_agent
@@ -11,6 +11,7 @@ from langgraph.graph.message import add_messages
 
 from storage.memory.memory_saver import get_memory_saver
 from tools.dice_tool import roll
+from tools.draft_tool import get_draft, merge_draft, update_draft
 from tools.export_sheet_tool import export_sheet
 from tools.validate_sheet_tool import validate_sheet
 from tools.options_tool import list_options, resolve_choice, init_skills
@@ -42,6 +43,8 @@ def _load_persona(workspace_path: str) -> str:
 
 class AgentState(MessagesState):
     messages: Annotated[list[AnyMessage], _windowed_messages]
+    # 角色卡草稿硬状态：update_draft 工具写入、随检查点持久化（reducer 由 draft_tool.merge_draft 提供）
+    draft: NotRequired[Annotated[dict, merge_draft]]
 
 
 def build_agent(ctx=None):
@@ -70,7 +73,8 @@ def build_agent(ctx=None):
     return create_agent(
         model=llm,
         system_prompt=persona,
-        tools=[roll, list_options, resolve_choice, init_skills, set_avatar, derive_stats, validate_sheet, export_sheet],
+        tools=[roll, list_options, resolve_choice, init_skills, derive_stats, set_avatar,
+               update_draft, get_draft, validate_sheet, export_sheet],
         checkpointer=get_memory_saver(),
         state_schema=AgentState,
     )

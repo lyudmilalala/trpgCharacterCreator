@@ -241,6 +241,72 @@ def _check_derive_formula_dg(_case) -> tuple:
     return ok, f"got={out} want={want}"
 
 
+def _check_draft_merge_patch(_case) -> tuple:
+    sys.path.insert(0, str(_SRC))
+    from tools.draft_tool import apply_draft_patch, merge_draft
+    fails = []
+
+    d1 = apply_draft_patch({}, {"set": {"attributes": {"STR": 14}, "identity": {"name": "X"}}})
+    if d1.get("attributes", {}).get("STR") != 14 or d1.get("identity", {}).get("name") != "X":
+        fails.append(f"首次 set 未生效: {d1}")
+
+    d2 = apply_draft_patch(d1, {"set": {"attributes": {"CON": 14}, "identity": {"name": "Y"}}})
+    if d2["attributes"].get("STR") != 14 or d2["attributes"].get("CON") != 14:
+        fails.append(f"set 深合并丢失旧值: {d2}")
+    if d2["identity"].get("name") != "Y":
+        fails.append(f"set 覆盖失效: {d2}")
+
+    d3 = apply_draft_patch(d2, {"unset": ["attributes.STR"]})
+    if "STR" in d3.get("attributes", {}):
+        fails.append(f"unset 删除失效: {d3}")
+
+    d4 = apply_draft_patch(d3, {"meta": {"ruleset": "delta-green"}, "attributes": {"DEX": 12}})
+    if d4.get("attributes", {}).get("DEX") != 12 or "identity" in d4:
+        fails.append(f"整卡替换失效: {d4}")
+
+    if apply_draft_patch(d4, None) != d4 or apply_draft_patch(d4, "bad") != d4:
+        fails.append("非法 patch 应原样返回")
+
+    m1 = merge_draft({"attributes": {"STR": 14}}, {"set": {"attributes": {"CON": 14}}})
+    if m1["attributes"].get("STR") != 14 or m1["attributes"].get("CON") != 14:
+        fails.append(f"merge_draft reducer 语义错误: {m1}")
+    return not fails, "；".join(fails) if fails else "set 合并/覆盖/unset/整卡替换/非法输入 全部符合预期"
+
+
+def _check_draft_store_flow(_case) -> tuple:
+    sys.path.insert(0, str(_SRC))
+    import json as _json
+    from tools.draft_tool import set_thread_draft, update_draft
+    from tools.validate_sheet_tool import validate_sheet
+    from tools.export_sheet_tool import export_sheet
+    tid = f"test-draft-{uuid.uuid4().hex[:8]}"
+    cfg = {"configurable": {"thread_id": tid}}
+    set_thread_draft(tid, {})
+    fails = []
+
+    c = update_draft.func(_json.dumps({"set": {"meta": {"ruleset": "delta-green"},
+                                               "attributes": {"STR": 14}, "identity": {"name": "A"}}}),
+                          tool_call_id="t1", config=cfg)
+    d = c.update.get("draft") or {}
+    if d.get("attributes", {}).get("STR") != 14 or d.get("meta", {}).get("ruleset") != "delta-green":
+        fails.append(f"update_draft 未落库: {d}")
+    echo = c.update["messages"][0].content
+    if "当前草稿" not in echo or "STR" not in echo:
+        fails.append("update_draft 回显未包含权威草稿")
+    if (c.update.get("draft") or {}).get("identity", {}).get("name") != "A":
+        fails.append("Command(update) 未把 draft 同步进图状态")
+
+    v = _json.loads(validate_sheet.func("", config=cfg))
+    if v["can_export"] is not False or not v.get("missing") or v.get("ruleset") != "delta-green":
+        fails.append(f"validate_sheet 留空未读会话草稿: {v}")
+
+    e = _json.loads(export_sheet.func("", config=cfg))
+    if e.get("ok") is not False or not e.get("error"):
+        fails.append(f"export_sheet 留空未读会话草稿/门禁异常: {e}")
+
+    return not fails, "；".join(fails) if fails else "update_draft 落库/回显 + validate/export 留空读取 全部符合预期"
+
+
 _DETERMINISTIC_DISPATCH = {
     "registry_has_two_rules": _check_registry_has_two_rules,
     "dg_extract_chain": _check_dg_extract_chain,
@@ -255,6 +321,8 @@ _DETERMINISTIC_DISPATCH = {
     "dice_d100_range": _check_dice_d100_range,
     "dice_attributes_count": _check_dice_attributes_count,
     "derive_formula_dg": _check_derive_formula_dg,
+    "draft_merge_patch": _check_draft_merge_patch,
+    "draft_store_flow": _check_draft_store_flow,
 }
 
 

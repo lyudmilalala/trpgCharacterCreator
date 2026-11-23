@@ -18,11 +18,13 @@ import re
 import tempfile
 
 from langchain.tools import tool
+from langchain_core.runnables import RunnableConfig
 from openpyxl import Workbook
 from openpyxl.styles import Alignment, Border, Font, PatternFill, Side
 from openpyxl.utils import get_column_letter
 
 from tools.authoritative import load_options, load_validator
+from tools.draft_tool import get_thread_draft
 
 SHEET_TITLE = "绿色三角洲-半自动人物卡 v0.4.6"
 
@@ -269,7 +271,7 @@ def _build_workbook_bytes(draft: dict, options: dict) -> bytes:
 
 
 @tool
-def export_sheet(draft_json: str) -> str:
+def export_sheet(draft_json: str = "", config: RunnableConfig = None) -> str:
     """导出角色卡（导出门禁：权威校验 can_export=false 时一律拒绝，绝不导出）。
 
     校验通过后，生成「绿色三角洲-半自动人物卡 v0.4.6.xlsx」（单 sheet「人物卡」，
@@ -277,11 +279,20 @@ def export_sheet(draft_json: str) -> str:
     写入临时文件并上传对象存储，返回可下载的签名 URL。
 
     Args:
-        draft_json: 通过 validate_sheet 校验（can_export=true）的角色卡草稿 JSON 字符串。
+        draft_json: 角色卡草稿 JSON 字符串（建议留空，自动使用最近一次 update_draft
+            保存的会话级草稿硬状态，避免模型凭记忆转写）。导出前请先确认 update_draft
+            已固化最新事实且 validate_sheet 返回 can_export=true。
 
     Returns:
         JSON 字符串：ok=true 时含 url；被门禁拒绝或失败时含明确错误信息（不生成文件）。
     """
+    if not draft_json or not str(draft_json).strip():
+        tid = ((config.get("configurable") or {}).get("thread_id") if config else None)
+        stored = get_thread_draft(tid)
+        if not stored:
+            return json.dumps({"ok": False, "error": "草稿为空：尚未通过 update_draft 保存任何草稿，请先固化事实后重试。"}, ensure_ascii=False)
+        draft_json = json.dumps(stored, ensure_ascii=False)
+
     try:
         draft = json.loads(draft_json)
     except Exception as e:  # noqa: BLE001
