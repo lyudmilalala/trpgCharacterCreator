@@ -20,8 +20,21 @@ from tools.derive_tool import derive_stats
 
 LLM_CONFIG = "config/agent_llm_config.json"
 
-# 短期记忆：默认保留最近 20 轮对话（40 条消息）
-MAX_MESSAGES = 40
+def _load_memory_window() -> int:
+    """从 config/agent_llm_config.json 读取记忆窗口大小；缺省 40 条消息。"""
+    workspace_path = os.getenv("COZE_WORKSPACE_PATH", "/workspace/projects")
+    config_path = os.path.join(workspace_path, LLM_CONFIG)
+    try:
+        with open(config_path, "r", encoding="utf-8") as f:
+            cfg = json.load(f)
+        val = cfg.get("config", {}).get("memory_window", 40)
+        return max(2, int(val))
+    except Exception:
+        return 40
+
+
+# 短期记忆：保留最近 memory_window 条消息（默认 40）
+MAX_MESSAGES = _load_memory_window()
 
 
 def _windowed_messages(old, new):

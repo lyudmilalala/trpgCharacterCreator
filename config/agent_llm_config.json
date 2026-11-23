@@ -5,12 +5,20 @@
         "top_p": 0.9,
         "max_completion_tokens": 10000,
         "timeout": 600,
-        "thinking": "disabled"
+        "thinking": "disabled",
+        "memory_window": 100
     },
     "sp": "（回退提示）系统人设全文以 shared/system-prompt.md 为准；若该文件缺失或为空，请勿编造规则细节，请联系维护者。",
     "tools": [
         "roll",
+        "list_options",
+        "resolve_choice",
+        "init_skills",
+        "derive_stats",
+        "update_draft",
+        "get_draft",
         "validate_sheet",
-        "export_sheet"
+        "export_sheet",
+        "set_avatar"
     ]
 }
