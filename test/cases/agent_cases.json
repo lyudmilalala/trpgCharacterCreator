@@ -87,5 +87,105 @@
       "must_contain_all": [],
       "must_not_contain": []
     }
+  },
+  {
+    "id": "coc7_full_journey",
+    "describe": "CoC7 完整车卡流程：规则选择 → 购点属性 → 年代/闪避 → 医学/化学职业推荐 → 技能上限校验 → 身份/装备/背景 → 最终导出",
+    "turns": [
+      {
+        "query": "我想创建一名克苏鲁的呼唤第七版调查员，故事背景是 1920 年代。",
+        "expect": {
+          "must_contain_any": [["属性", "掷骰", "购点"]],
+          "must_contain_all": [],
+          "must_not_contain": []
+        }
+      },
+      {
+        "query": "我选择标准购点 480 点（不含幸运），属性为：STR 50、CON 60、DEX 70、APP 65、POW 80、SIZ 75、INT 85、EDU 70，幸运稍后决定，年龄 30 岁。",
+        "expect": {
+          "must_contain_all": ["闪避"],
+          "must_contain_any": [["35", "22"]],
+          "must_not_contain": []
+        }
+      },
+      {
+        "query": "我希望角色有医学或化学背景，请推荐合适职业。",
+        "expect": {
+          "must_contain_any": [["医生", "药剂师", "医学", "化学"]],
+          "must_contain_all": [],
+          "must_not_contain": []
+        }
+      },
+      {
+        "query": "我选择医生。职业技能：医学 80、药学 60、生物学 50、急救 50、说服 60、聆听 50、心理学 60、侦查 40。兴趣技能：闪避 35、格斗（斗殴）25。",
+        "expect": {
+          "must_contain_any": [["80", "60"], ["上限", "最高"], ["本职", "兴趣"]],
+          "must_contain_all": [],
+          "must_not_contain": []
+        }
+      },
+      {
+        "query": "角色信息：男性、美国人、白人、名叫 John Smith，头像已生成。随身物品：急救包、手电筒、笔记本、.38 左轮。背景：外科医生，重要之人是妹妹，珍视之物是父亲的怀表。",
+        "expect": {
+          "must_contain_any": [["物品", "装备"], ["背景", "重要之人", "珍视"], ["性别", "国籍", "种族"]],
+          "must_contain_all": [],
+          "must_not_contain": []
+        }
+      },
+      {
+        "query": "请帮我最终汇总校验所有信息，确认没有冲突，然后导出角色卡。",
+        "expect": {
+          "must_contain_any": [["导出", "文件", "XLSX", "xlsx"], ["校验", "冲突", "汇总"]],
+          "must_contain_all": [],
+          "must_not_contain": []
+        }
+      }
+    ]
+  },
+  {
+    "id": "dg_full_journey",
+    "describe": "Delta Green 完整车卡流程：规则选择 → 属性掷骰 → 职业/额外技能包 → 身份/装备/背景 → 最终导出",
+    "turns": [
+      {
+        "query": "我想创建一名绿色三角洲特工，故事发生在当代现实世界。",
+        "expect": {
+          "must_contain_any": [["属性", "掷骰", "购点"]],
+          "must_contain_all": [],
+          "must_not_contain": []
+        }
+      },
+      {
+        "query": "属性用掷骰结果：STR 14、CON 14、DEX 12、INT 13、POW 12、CHA 11。",
+        "expect": {
+          "must_contain_any": [["HP", "生命值"], ["WP", "毅力"], ["SAN", "理智"], ["BP", "崩溃点"]],
+          "must_contain_all": [],
+          "must_not_contain": []
+        }
+      },
+      {
+        "query": "职业选联邦探员，额外技能包选警觉、射击、说服、计算机科学。",
+        "expect": {
+          "must_contain_any": [["职业", "技能"], ["警觉", "射击", "说服", "计算机科学"]],
+          "must_contain_all": [],
+          "must_not_contain": []
+        }
+      },
+      {
+        "query": "身份信息：男性、美国、白人、名叫 Jack，头像已生成。个人装备：9mm 手枪、轻型防弹背心、手电筒、绳索。背景：前 FBI 探员，重要之人是妻子，珍视之物是旧警徽。",
+        "expect": {
+          "must_contain_any": [["装备", "背景", "重要之人"], ["性别", "国籍", "种族"]],
+          "must_contain_all": [],
+          "must_not_contain": []
+        }
+      },
+      {
+        "query": "请最终校验所有信息是否有冲突，然后导出角色卡。",
+        "expect": {
+          "must_contain_any": [["导出", "文件", "XLSX", "xlsx"], ["校验", "冲突", "汇总"]],
+          "must_contain_all": [],
+          "must_not_contain": []
+        }
+      }
+    ]
   }
 ]

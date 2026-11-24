@@ -202,6 +202,7 @@ def extract():
         "equipment": _extract_equipment(wb["装备数据"]),
         "spells": _extract_spells(wb["法术数据"]),
         "gifts": _extract_gifts(wb["赠礼数据"]),
+        "recommended_skills": ["察觉", "洞悉", "游说", "隐匿", "杂技", "运动", "调查"],
         "derived": {
             "hp": {"formula": "class_hit_die + CON_modifier", "hint": "职业生命骰 + 体质调整值"},
             "ac": {"formula": "armor + DEX_modifier + shield", "hint": "护甲 + 敏捷调整值（中甲上限2） + 盾牌"},

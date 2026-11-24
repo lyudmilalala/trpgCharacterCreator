@@ -219,6 +219,7 @@ def extract(xlsx_path: str) -> dict:
         },
         "classes": classes,
         "skills": skills,
+        "recommended_skills": ["心理学", "运动", "军事训练", "工程学", "外星生物学"],
         "weapons": weapons,
         "armors": armors,
         "equipment": equipment,

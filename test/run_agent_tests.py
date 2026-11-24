@@ -599,16 +599,31 @@ def run_llm_case(case: dict, timeout_s: int = 150) -> dict:
     tid = f"test-{case['id']}-{uuid.uuid4().hex[:8]}"
     agent = build_agent()
     deadline = time.time() + timeout_s
-    resp = agent.invoke(
-        {"messages": [{"role": "user", "content": case["query"]}]},
-        config={"configurable": {"thread_id": tid}},
-    )
-    msgs = resp.get("messages", [])
-    texts = [m.content for m in msgs if getattr(m, "type", "") == "ai" and isinstance(m.content, str)]
-    reply = texts[-1] if texts else ""
+
+    turns = case.get("turns")
+    if not turns:
+        turns = [{"query": case["query"], "expect": case.get("expect", {})}]
+
+    messages = []
+    reply = ""
+    all_fails = []
+    for i, turn in enumerate(turns):
+        messages.append({"role": "user", "content": turn["query"]})
+        resp = agent.invoke(
+            {"messages": messages},
+            config={"configurable": {"thread_id": tid}},
+        )
+        msgs = resp.get("messages", [])
+        texts = [m.content for m in msgs if getattr(m, "type", "") == "ai" and isinstance(m.content, str)]
+        reply = texts[-1] if texts else ""
+        messages.append({"role": "assistant", "content": reply})
+        fails = _check_expect(reply, turn.get("expect", {}))
+        if fails:
+            all_fails.extend([f"turn {i + 1}: {f}" for f in fails])
+            break
+
     elapsed = time.time() - deadline if False else None
-    fails = _check_expect(reply, case.get("expect", {}))
-    return {"reply": reply, "fails": fails}
+    return {"reply": reply, "fails": all_fails}
 
 
 # ---------------------------------------------------------------------------
@@ -745,9 +760,15 @@ def main(argv=None) -> int:
             except Exception as e:  # noqa: BLE001
                 fails = [f"运行异常: {type(e).__name__}: {e}"]
                 reply = f"(无回复，运行异常: {e})"
+            if "turns" in case:
+                query_summary = "\n".join(
+                    f"T{i + 1}: {t['query'][:160]}" for i, t in enumerate(case["turns"])
+                )
+            else:
+                query_summary = case.get("query", "")
             llm_results.append({
                 "id": case["id"], "passed": not fails, "describe": case.get("describe", ""),
-                "query": case.get("query", ""), "expect": case.get("expect", {}),
+                "query": query_summary, "expect": case.get("expect", {}) if "turns" not in case else {"multi_turn": True},
                 "fail_reason": fails, "reply": reply, "elapsed": time.time() - t0,
             })
 

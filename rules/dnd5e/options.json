@@ -5166,6 +5166,15 @@
       "name": "虔信值50\n你的智力或感知增加2，你所选择那项属性的上限也增加2"
     }
   ],
+  "recommended_skills": [
+    "察觉",
+    "洞悉",
+    "游说",
+    "隐匿",
+    "杂技",
+    "运动",
+    "调查"
+  ],
   "derived": {
     "hp": {
       "formula": "class_hit_die + CON_modifier",
