@@ -6,6 +6,12 @@
     "note": "空草稿模板。字段与「角色卡字段清单.md」一一对应。生成助手对话中逐步填充本文件，再用 validate_sheet.py 检查完成度。",
     "updated_at": null
   },
+  "era": {
+    "real_world": true,
+    "era": null,
+    "confirmed": false,
+    "note": null
+  },
   "identity": {
     "name": null,
     "alias": null,
@@ -13,10 +19,12 @@
     "rank": null,
     "employer": null,
     "nationality": null,
+    "race": null,
     "gender": null,
     "age": null,
     "birthday": null,
     "education": null,
+    "avatar": null,
     "case_officer": null,
     "agent_signature": null
   },
@@ -95,6 +103,7 @@
     "trauma": null
   },
   "equipment": {
+    "asked": false,
     "armor": null,
     "weapons": [],
     "gear_other": null
@@ -103,11 +112,19 @@
     "personal_notes": null,
     "appearance": null,
     "family_impact": null,
+    "significant_person": null,
+    "treasured_item": null,
     "special_training": null,
     "recruitment": null
   },
   "dynamic": {
     "wounds": null,
     "mental_disorder": null
+  },
+  "flags": {
+    "identity_asked": false,
+    "era_asked": false,
+    "equipment_asked": false,
+    "final_summary_shown": false
   }
 }

@@ -4,20 +4,33 @@
 
 只操作「人物卡」sheet 的可见输入/显示单元格，保留其他 sheets（职业列表、附表等）
 不动。填充后公式可能部分被最终数值覆盖，但打开即可见完整人物卡。
+
+本次更新：
+- 技能同时写入「职业」列与「额外」列，若草稿提供加点明细。
+- 新增「背景故事」sheet，写入背景、重要之人、装备与个人物品等。
 """
 
+import argparse
+import json
 import os
-import shutil
 import sys
-import tempfile
 
 # 让脚本既能在项目根目录直接运行，也能被 tools/ 导入时找到 shared
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", ".."))
 if ROOT not in sys.path:
     sys.path.insert(0, ROOT)
 
-from openpyxl import load_workbook
 from shared.xlsx_fix import load_workbook_repaired
+
+
+LEFT_COLS = {
+    "name": "D", "sub": "J", "total": "P",
+    "base": "S", "occupational": "V", "extra": "Y", "growth": "AB",
+}
+RIGHT_COLS = {
+    "name": "AG", "sub": "AM", "total": "AS",
+    "base": "AV", "occupational": "AY", "extra": "BB", "growth": "BE",
+}
 
 
 def _norm_skill_key(name: str, sub: str | None) -> str:
@@ -44,6 +57,22 @@ def _find_skill_value(draft: dict, name: str, sub: str | None) -> int | None:
     return None
 
 
+def _find_skill_breakdown(draft: dict, name: str, sub: str | None) -> dict:
+    """返回 {occupational, extra, growth} 等加点明细；优先 skill_points.allocations。"""
+    key = _norm_skill_key(name, sub)
+    allocations = draft.get("skill_points", {}).get("allocations") or {}
+    if key in allocations:
+        return allocations[key]
+    if name in allocations:
+        return allocations[name]
+    breakdown = (draft.get("skills") or {}).get("breakdown") or {}
+    if key in breakdown:
+        return breakdown[key]
+    if name in breakdown:
+        return breakdown[name]
+    return {}
+
+
 def _write_identity(ws, draft: dict) -> None:
     idn = draft.get("identity") or {}
     mapping = {
@@ -53,6 +82,7 @@ def _write_identity(ws, draft: dict) -> None:
         "B6": idn.get("gender"),         # 性别
         "J6": idn.get("age"),            # 年龄
         "R6": idn.get("nationality"),    # 国籍
+        "R5": (draft.get("era") or {}).get("era"),       # 年代
         "B7": idn.get("employer"),       # 雇主
         "B8": idn.get("rank") or idn.get("position"),  # 职位
     }
@@ -86,31 +116,56 @@ def _write_derived(ws, draft: dict) -> None:
             ws[cell] = value
 
 
+def _write_skill_area(ws, draft: dict, cols: dict, start: int, end: int) -> None:
+    for r in range(start, end + 1):
+        name = ws[f"{cols['name']}{r}"].value
+        if not isinstance(name, str) or not name.strip():
+            continue
+        sub = ws[f"{cols['sub']}{r}"].value
+        value = _find_skill_value(draft, name, sub)
+        if value is not None:
+            ws[f"{cols['total']}{r}"] = value
+        # 加点明细
+        breakdown = _find_skill_breakdown(draft, name, sub)
+        if breakdown.get("occupational"):
+            ws[f"{cols['occupational']}{r}"] = breakdown["occupational"]
+        if breakdown.get("extra"):
+            ws[f"{cols['extra']}{r}"] = breakdown["extra"]
+        if breakdown.get("growth"):
+            ws[f"{cols['growth']}{r}"] = breakdown["growth"]
+
+
 def _write_skills(ws, draft: dict) -> None:
-    # 左区
-    for r in range(14, 44):
-        name_cell = f"D{r}"
-        sub_cell = f"J{r}"
-        total_cell = f"P{r}"
-        name = ws[name_cell].value
-        if not isinstance(name, str) or not name.strip():
-            continue
-        sub = ws[sub_cell].value
-        value = _find_skill_value(draft, name, sub)
-        if value is not None:
-            ws[total_cell] = value
-    # 右区
-    for r in range(14, 40):
-        name_cell = f"AG{r}"
-        sub_cell = f"AM{r}"
-        total_cell = f"AS{r}"
-        name = ws[name_cell].value
-        if not isinstance(name, str) or not name.strip():
-            continue
-        sub = ws[sub_cell].value
-        value = _find_skill_value(draft, name, sub)
-        if value is not None:
-            ws[total_cell] = value
+    _write_skill_area(ws, draft, LEFT_COLS, 14, 43)
+    _write_skill_area(ws, draft, RIGHT_COLS, 14, 40)
+
+
+def _write_background(wb, draft: dict) -> None:
+    bg = draft.get("background") or {}
+    equip = draft.get("equipment") or {}
+    if "背景故事" in wb.sheetnames:
+        ws = wb["背景故事"]
+    else:
+        ws = wb.create_sheet("背景故事")
+    rows = [
+        ("外貌", bg.get("appearance")),
+        ("个人笔记", bg.get("personal_notes")),
+        ("家庭影响", bg.get("family_impact")),
+        ("重要之人", bg.get("significant_person")),
+        ("珍贵之物", bg.get("treasured_item")),
+        ("特殊训练", bg.get("special_training")),
+        ("招募经历", bg.get("recruitment")),
+        ("护甲", equip.get("armor")),
+        ("武器", ", ".join(str(w) for w in equip.get("weapons") or []) if equip.get("weapons") else None),
+        ("随身物品/装备", equip.get("gear_other")),
+    ]
+    ws["A1"] = "背景项目"
+    ws["B1"] = "内容"
+    for i, (label, value) in enumerate(rows, start=2):
+        ws[f"A{i}"] = label
+        ws[f"B{i}"] = value or ""
+    ws.column_dimensions["A"].width = 18
+    ws.column_dimensions["B"].width = 80
 
 
 def fill_sheet(template_path: str, draft: dict, output_path: str) -> None:
@@ -126,6 +181,7 @@ def fill_sheet(template_path: str, draft: dict, output_path: str) -> None:
         _write_attributes(ws, draft)
         _write_derived(ws, draft)
         _write_skills(ws, draft)
+        _write_background(wb, draft)
         os.makedirs(os.path.dirname(output_path) or ".", exist_ok=True)
         wb.save(output_path)
     finally:
@@ -137,7 +193,6 @@ def fill_sheet(template_path: str, draft: dict, output_path: str) -> None:
 
 
 def main():
-    import json
     parser = argparse.ArgumentParser(description="填充 Delta Green 人物卡模板")
     parser.add_argument("--template", default=os.path.join(ROOT, "raw", "delta-green", "绿色三角洲-半自动人物卡 v0.4.6.xlsx"))
     parser.add_argument("--draft", required=True, help="草稿 JSON 文件路径")
@@ -159,5 +214,4 @@ def main():
 
 
 if __name__ == "__main__":
-    import argparse
     main()

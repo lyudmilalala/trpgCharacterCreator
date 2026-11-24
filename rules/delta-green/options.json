@@ -3437,5 +3437,30 @@
       "range": "$36000+",
       "desc": "仅富豪或黑色预算"
     }
+  ],
+  "era": {
+    "default": "当代",
+    "require_confirmation": true,
+    "real_world_eras": [
+      "当代",
+      "1920s",
+      "冷战",
+      "1990s"
+    ],
+    "note": "默认当代。若模组背景为现实世界年代，必须确认年代；非现实/自定义世界可忽略时代限制。"
+  },
+  "limits": {
+    "occupational_skill_max": 80,
+    "personal_interest_skill_max": 60,
+    "note": "创建特工时，职业技能（含职业固定/任选）最高 80，个人兴趣/额外技能包等最高 60；掌局者可放宽。"
+  },
+  "recommended_skills": [
+    "警觉",
+    "搜寻",
+    "潜藏",
+    "闪避",
+    "射击",
+    "近战武器",
+    "说服"
   ]
 }

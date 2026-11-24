@@ -1,6 +1,6 @@
 {
   "meta": {
-    "draft_version": 1,
+    "draft_version": 2,
     "ruleset": "coc7",
     "game": "克苏鲁的呼唤 第七版",
     "note": "空草稿模板。字段与「fields.md」一一对应。生成助手在对话中逐步填充本文件，再用 validate_sheet.py 检查完成度。",
@@ -10,11 +10,17 @@
     "name": null,
     "age": null,
     "gender": null,
+    "nationality": null,
+    "race": null,
     "occupation": null,
     "residence": null,
     "birthplace": null,
     "era": null,
-    "player": null
+    "era_real_world": true,
+    "era_confirmed": false,
+    "player": null,
+    "appearance": null,
+    "avatar": null
   },
   "attributes": {
     "method": null,
@@ -65,7 +71,8 @@
     "occupational_total": null,
     "occupational_spent": null,
     "interest_total": null,
-    "interest_spent": null
+    "interest_spent": null,
+    "allocations": {}
   },
   "skills": {
     "会计": null,
@@ -150,5 +157,11 @@
     "insanity": null,
     "mythos_tomes": null,
     "encounters": null
+  },
+  "flags": {
+    "asked_equipment": false,
+    "asked_items": false,
+    "confirmed_final_review": false,
+    "conflict_notes": []
   }
 }

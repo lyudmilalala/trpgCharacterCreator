@@ -2,7 +2,9 @@
 # -*- coding: utf-8 -*-
 """把 CoC 7e 草稿填充进 raw/coc7/COC7空白卡CY23.2Plus.xlsx。
 
-只操作「人物卡」sheet 的可见输入/显示单元格，保留其他 sheets 不动。
+操作内容：
+- 「人物卡」sheet：身份信息、属性、衍生、技能（总成功率 + 本职/兴趣加点 + 本职标记）、武器/资产/随身物品。
+- 新增「背景故事」sheet：个人描述、重要之人、意义非凡之地、宝贵之物、特质、思想与信念。
 """
 
 import os
@@ -36,16 +38,33 @@ def _find_skill_value(draft: dict, name: str, sub: str | None) -> int | None:
     return None
 
 
+def _is_occupational(name: str, sub: str | None, draft: dict) -> bool:
+    """判断技能是否为本职：依据 profession.occupational_skills 文本匹配。"""
+    prof = draft.get("profession") or {}
+    text = prof.get("occupational_skills") or ""
+    if not text:
+        return False
+    base = name.rstrip("：").rstrip(":")
+    if base in text:
+        return True
+    if sub and f"{base}（" in text:
+        return True
+    for parent in ["技艺", "格斗", "射击", "外语", "驾驶", "科学", "生存", "学识"]:
+        if base == parent or base.startswith(parent):
+            if parent in text:
+                return True
+    return False
+
+
 def _write_identity(ws, draft: dict) -> None:
     idn = draft.get("identity") or {}
     mapping = {
         "B3": idn.get("name"),
         "B4": idn.get("player"),
-        "B5": idn.get("profession"),
+        "B5": idn.get("profession") or draft.get("profession", {}).get("name"),
         "B6": idn.get("age"),
         "B7": idn.get("residence"),
         "J4": idn.get("era"),
-        "J5": idn.get("profession_number"),
         "J6": idn.get("gender"),
         "J7": idn.get("birthplace"),
     }
@@ -82,24 +101,80 @@ def _write_derived(ws, draft: dict) -> None:
 
 
 def _write_skills(ws, draft: dict) -> None:
-    # 左区
-    for r in range(16, 50):
-        name = ws[f"F{r}"].value
-        if not isinstance(name, str) or not name.strip():
-            continue
-        sub = ws[f"H{r}"].value
-        value = _find_skill_value(draft, name, sub)
-        if value is not None:
-            ws[f"R{r}"] = value
-    # 右区
-    for r in range(16, 50):
-        name = ws[f"AB{r}"].value
-        if not isinstance(name, str) or not name.strip():
-            continue
-        sub = ws[f"AD{r}"].value
-        value = _find_skill_value(draft, name, sub)
-        if value is not None:
-            ws[f"AN{r}"] = value
+    skills = draft.get("skills") or {}
+    specs = skills.get("specializations") or {}
+    allocations = draft.get("skill_points", {}).get("allocations") or {}
+
+    def fill_area(start_row: int, end_row: int, name_col: str, sub_col: str,
+                  occ_col: str, int_col: str, total_col: str, mark_col: str):
+        for r in range(start_row, end_row + 1):
+            name = ws[f"{name_col}{r}"].value
+            if not isinstance(name, str) or not name.strip():
+                continue
+            sub = ws[f"{sub_col}{r}"].value
+            value = _find_skill_value(draft, name, sub)
+            if value is not None:
+                ws[f"{total_col}{r}"] = value
+            # 本职标记
+            is_occ = _is_occupational(name, sub, draft)
+            if is_occ:
+                ws[f"{mark_col}{r}"] = "★"
+            # 加点明细
+            key = _norm_skill_key(name, sub)
+            alloc = allocations.get(key) or allocations.get(name)
+            if alloc:
+                if alloc.get("occupational"):
+                    ws[f"{occ_col}{r}"] = alloc["occupational"]
+                if alloc.get("interest"):
+                    ws[f"{int_col}{r}"] = alloc["interest"]
+            # 专攻技能如果 specials 中有该子项，也写兴趣/职业加点
+            if sub and specs.get(key):
+                pass
+
+    # 左区：F 名称，H 子技能，N 职业，P 兴趣，R 总计，D 本职标记
+    fill_area(16, 49, "F", "H", "N", "P", "R", "D")
+    # 右区：AB 名称，AD 子技能，AJ 职业，AL 兴趣，AN 总计，Z 本职标记
+    fill_area(16, 49, "AB", "AD", "AJ", "AL", "AN", "Z")
+
+
+def _write_equipment(ws, draft: dict) -> None:
+    equip = draft.get("equipment") or {}
+    # 武器表 B53 起
+    for idx, w in enumerate(equip.get("weapons") or []):
+        r = 53 + idx
+        name = w.get("name") if isinstance(w, dict) else str(w)
+        if name:
+            ws[f"B{r}"] = name
+    # 资产 / 随身物品
+    if equip.get("cash") is not None:
+        ws["O62"] = equip["cash"]
+    if equip.get("gear_other"):
+        ws["F78"] = equip["gear_other"]
+
+
+def _write_background(wb, draft: dict) -> None:
+    bg = draft.get("background") or {}
+    if "背景故事" in wb.sheetnames:
+        ws = wb["背景故事"]
+    else:
+        ws = wb.create_sheet("背景故事")
+    rows = [
+        ("个人描述", bg.get("personal_description")),
+        ("思想与信念", bg.get("ideology_beliefs")),
+        ("重要之人", bg.get("significant_people")),
+        ("意义非凡之地", bg.get("meaningful_locations")),
+        ("宝贵之物", bg.get("treasured_possessions")),
+        ("特质", bg.get("traits")),
+        ("伤口与疤痕", bg.get("wounds_scars")),
+        ("恐惧症与躁狂症", bg.get("phobias_manias")),
+    ]
+    ws["A1"] = "背景项目"
+    ws["B1"] = "内容"
+    for i, (label, value) in enumerate(rows, start=2):
+        ws[f"A{i}"] = label
+        ws[f"B{i}"] = value or ""
+    ws.column_dimensions["A"].width = 18
+    ws.column_dimensions["B"].width = 80
 
 
 def fill_sheet(template_path: str, draft: dict, output_path: str) -> None:
@@ -113,6 +188,8 @@ def fill_sheet(template_path: str, draft: dict, output_path: str) -> None:
         _write_attributes(ws, draft)
         _write_derived(ws, draft)
         _write_skills(ws, draft)
+        _write_equipment(ws, draft)
+        _write_background(wb, draft)
         os.makedirs(os.path.dirname(output_path) or ".", exist_ok=True)
         wb.save(output_path)
     finally:
@@ -142,6 +219,8 @@ def main():
         wb = load_workbook(args.out, data_only=True)
         ws = wb["人物卡"]
         print(f"验证通过：人物卡 sheet {ws.max_row} x {ws.max_column}")
+        if "背景故事" in wb.sheetnames:
+            print("背景故事 sheet 已创建")
 
 
 if __name__ == "__main__":

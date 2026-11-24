@@ -65,7 +65,11 @@ def _generate_avatar(description: str):
     prompt = (
         f"半身人物头像照，证件照风格，写实，正面、中性背景；角色外貌：{description}。"
     )
-    resp = client.generate(prompt=prompt, size="2K")
+    resp = client.generate(
+        model="doubao-seedream-5-0-flash-260915",
+        prompt=prompt,
+        size="2K",
+    )
     if not resp.success:
         raise RuntimeError("；".join(resp.error_messages or ["头像生成失败"]))
     urls = client.extract_urls(resp)

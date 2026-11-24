@@ -77,6 +77,17 @@ def _roll_attributes_for_ruleset(ruleset_id: str, method_key: str):
     if ruleset_id == "coc7":
         opt = load_options("coc7")
         attrs = opt.get("attributes", {})
+        if method_key == "point_buy":
+            total = 480
+            for m in attrs.get("generation_methods", []):
+                if m.get("key") == "point_buy" and "total" in m:
+                    total = m["total"]
+                    break
+            return {
+                "method": "point_buy",
+                "total": total,
+                "note": f"购点法：在八项属性中自由分配 {total} 点（幸运独立，不占购点池）。本工具不代做分配，请玩家手动分配。",
+            }
         if method_key == "luck":
             luck = attrs.get("luck", {})
             parsed = _parse_attr_roll(luck.get("roll", "3d6x5"))

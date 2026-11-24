@@ -583,11 +583,21 @@ def build(xlsx_path):
         "attributes": {
             "list": attrs,
             "luck": luck,
-            "generation_methods": [{
-                "key": "roll", "name": "掷骰生成",
-                "desc": "按属性各自骰型掷骰：STR/CON/DEX/APP/POW 掷 3D6×5，SIZ/INT/EDU 掷 (2D6+6)×5；"
-                        "幸运单独掷 3D6×5。掷出的数值由玩家决定分配到哪一项属性（同一骰型内可自由分配）。",
-            }],
+            "generation_methods": [
+                {
+                    "key": "roll", "name": "掷骰生成",
+                    "desc": "按属性各自骰型掷骰：STR/CON/DEX/APP/POW 掷 3D6×5，SIZ/INT/EDU 掷 (2D6+6)×5；"
+                            "幸运单独掷 3D6×5。掷出的数值由玩家决定分配到哪一项属性（同一骰型内可自由分配）。",
+                    "engine": "roll_coc7_attributes",
+                },
+                {
+                    "key": "point_buy", "name": "购点法",
+                    "desc": "在八项属性（力量、体质、体型、敏捷、外貌、智力、意志、教育）中自由分配 480 点。"
+                            "幸运独立生成，不占购点池。",
+                    "engine": "point_buy_480",
+                    "total": 480,
+                },
+            ],
             "age_adjustments": ages,
             "age_note": "EDU 增强检定：掷 1D100，若大于当前 EDU 则 EDU+1D10（不超过 99）；"
                         "年龄减值由玩家决定如何在 STR/CON/DEX 之间分配（合计等于表中数值），MOV 减值自动生效。",
@@ -599,6 +609,18 @@ def build(xlsx_path):
             "credit_rule": "信用评级必须用本职技能点加至该职业的信用范围之内（低于下限不可，高于上限需掌局者同意）",
             "cap": "技能值上限 99；创建时超过 90 需掌局者允许（可选规则）",
             "specialty_rule": "带专攻的技能每个专攻方向分别计算，需在草稿中写明专攻名称",
+            "recommended": ["心理学", "闪避", "侦查", "聆听", "斗殴", "图书馆使用", "急救", "信用评级"],
+        },
+        "limits": {
+            "occupation_skill_max": 80,
+            "interest_skill_max": 60,
+            "note": "创建调查员时，本职技能最高 80，兴趣技能最高 60；掌局者可放宽。",
+        },
+        "era": {
+            "default": "1920s",
+            "require_confirmation": True,
+            "real_world_eras": ["1890s", "1920s", "现代", "Pulp", "1990s"],
+            "note": "默认 1920s。若模组背景为现实世界年代，必须确认年代；非现实/自定义世界可忽略时代限制。",
         },
         "skills": skills,
         "professions": profs,

@@ -5,9 +5,6 @@
 用法:
     python3 rules/coc7/validate_sheet.py <草稿.json>
 
-只服务 coc7 一套规则，不与其他规则共享校验逻辑。规则数据（职业/技能/武器/防护物/
-衍生公式）全部来自本规则目录下的 options.json，本文件不硬编码任何枚举值。
-
 输出:
   - missing   硬门禁缺失项（存在即不可导出）
   - invalid   硬门禁不合规项（存在即不可导出）
@@ -21,8 +18,7 @@ import re
 import sys
 
 _DIR = os.path.dirname(os.path.abspath(__file__))
-_ROOT = os.path.dirname(os.path.dirname(_DIR))          # .../multi-ruleset
-_REGISTRY_PATH = os.path.join(_ROOT, "shared", "rules-registry.json")
+_ROOT = os.path.dirname(os.path.dirname(_DIR))
 _OPTIONS_PATH = os.path.join(_DIR, "options.json")
 
 CN2KEY = {
@@ -61,6 +57,9 @@ def derive(options):
         "ARMORS": {norm_name(a["name"]) for a in options["armors"]},
         "VEHICLES": {norm_name(v["name"]) for v in options["vehicles"]},
         "DB_TABLE": options["derived"]["DB_build"]["table"],
+        "LIMITS": options.get("limits", {}),
+        "ERA": options.get("era", {}),
+        "RECOMMENDED": options.get("skill_points", {}).get("recommended", []),
     }
     return d
 
@@ -99,6 +98,44 @@ def age_row(age, table):
     return None
 
 
+def _is_skill_occupational(name, specs, prof_skills_text):
+    """粗略判断技能是否属于本职：依赖 profession.occupational_skills 文本。"""
+    if not prof_skills_text:
+        return False
+    text = prof_skills_text
+    norm = norm_name(name)
+    # 专攻技能匹配父技能
+    for parent in ["技艺", "格斗", "射击", "外语", "驾驶", "科学", "生存", "学识"]:
+        if norm.startswith(parent):
+            if parent in text:
+                return True
+    return name in text or norm in text
+
+
+def detect_conflicts(d):
+    """检测背景信息中的逻辑冲突。返回冲突说明列表。"""
+    conflicts = []
+    bg = d.get("background") or {}
+    ident = d.get("identity") or {}
+    text = " ".join([
+        str(bg.get("personal_description") or ""),
+        str(bg.get("significant_people") or ""),
+        str(bg.get("meaningful_locations") or ""),
+        str(bg.get("treasured_possessions") or ""),
+        str(bg.get("traits") or ""),
+        str(bg.get("ideology_beliefs") or ""),
+    ])
+    low = text.lower()
+    if "孤儿" in text and ("父亲" in text or "母亲" in text or "兄弟姐妹" in text):
+        conflicts.append("背景描述为孤儿，但又出现父母/兄弟姐妹信息，存在冲突")
+    if ident.get("era") in ["1920s", "1890s", "1990s"]:
+        if "电脑" in text or "手机" in text or "互联网" in text or "笔记本电脑" in text:
+            conflicts.append(f"年代设定为 {ident['era']}，但背景中出现现代电子产品，存在冲突")
+        if ident.get("nationality") in ["中国", "亚洲"] and ("汽车" in text or "轿车" in text):
+            conflicts.append(f"1920s 亚洲地区汽车普及率极低，背景中提及汽车需谨慎")
+    return conflicts
+
+
 def validate(d):
     missing, invalid, warn = [], [], []
 
@@ -128,20 +165,38 @@ def validate(d):
     sp = d.get("skill_points") or {}
     skills = d.get("skills") or {}
     equip = d.get("equipment") or {}
+    flags = d.get("flags") or {}
 
     # ---------- 身份 ----------
     if not (ident.get("name") or "").strip():
         missing.append("姓名（identity.name）")
     if ident.get("age") is None:
         missing.append("年龄（identity.age）—— 年龄决定属性减值与 EDU 增强检定次数")
+    if not (ident.get("gender") or "").strip():
+        missing.append("性别（identity.gender）")
+    if not (ident.get("nationality") or "").strip():
+        missing.append("国籍（identity.nationality）")
+    if not (ident.get("race") or "").strip():
+        missing.append("种族/族裔（identity.race），如白人、黄种人、东亚人、拉美裔等")
     if not (ident.get("occupation") or prof.get("name") or "").strip():
         missing.append("职业（identity.occupation / profession.name）")
+    if ident.get("avatar") is None and not (ident.get("appearance") or "").strip():
+        missing.append("人物头像/外貌描述（identity.avatar 或 identity.appearance）—— 必须生成或上传头像")
+
+    # ---------- 年代确认 ----------
+    era = ident.get("era")
+    era_real = ident.get("era_real_world", True)
+    if not era:
+        missing.append("年代（identity.era），如 1920s / 现代 / 自定义世界")
+    elif era_real and not ident.get("era_confirmed"):
+        warn.append(f"已设定年代为「{era}」，但尚未向用户确认该年代；若非现实/自定义世界请设 era_real_world=false")
 
     # ---------- 属性 ----------
-    if not (attr.get("method") or "").strip():
-        missing.append("属性生成方式（attributes.method），本规则只有 roll")
-    elif attr["method"] != "roll":
-        invalid.append("属性生成方式只能是 roll（本规则包无购点法）")
+    method = (attr.get("method") or "").strip()
+    if not method:
+        missing.append("属性生成方式（attributes.method），可选 roll / point_buy")
+    elif method not in {"roll", "point_buy"}:
+        invalid.append("属性生成方式只能是 roll 或 point_buy")
 
     for key in O["ATTRS"]:
         v = attr.get(key)
@@ -151,12 +206,16 @@ def validate(d):
         if not isinstance(v, int):
             invalid.append(f"属性 {key} 必须是整数，当前为 {v!r}")
             continue
-        roll = O["ATTR_ROLL"][key]
-        lo, hi = DICE_RANGE[roll]
-        if not (lo <= v <= hi):
-            invalid.append(f"属性 {key}={v} 超出 {roll} 的可能范围 {lo}-{hi}")
-        if v % 5 != 0:
-            warn.append(f"属性 {key}={v} 不是 5 的倍数，{roll} 的结果应为 5 的倍数")
+        if method == "roll":
+            roll = O["ATTR_ROLL"][key]
+            lo, hi = DICE_RANGE[roll]
+            if not (lo <= v <= hi):
+                invalid.append(f"属性 {key}={v} 超出 {roll} 的可能范围 {lo}-{hi}")
+            if v % 5 != 0:
+                warn.append(f"属性 {key}={v} 不是 5 的倍数，{roll} 的结果应为 5 的倍数")
+        else:
+            if not (5 <= v <= 90):
+                warn.append(f"属性 {key}={v} 超出常规 5-90 范围，请确认")
 
     luck = attr.get("LUCK")
     if luck is None:
@@ -202,6 +261,9 @@ def validate(d):
                     warn.append(
                         f"年龄档「{row['range']}」需进行 {row['edu_checks']} 次 EDU 增强检定，"
                         f"当前记录 {len(checks)} 次")
+                # 20-39 岁强制最多 1 次 EDU 增强（规则原文）
+                if row["range"] == "20-39" and len(checks) > 1:
+                    invalid.append("20-39 岁只能进行 1 次 EDU 增强检定")
 
     # ---------- 衍生属性 ----------
     CON, SIZ, POW, DEX, STR = (attr.get(k) for k in ("CON", "SIZ", "POW", "DEX", "STR"))
@@ -232,8 +294,8 @@ def validate(d):
 
     if isinstance(DEX, int):
         dodge = DEX // 2
-        if der.get("dodge") is not None and der["dodge"] < dodge:
-            invalid.append(f"闪避不应低于 DEX/2 = {dodge}，当前 {der['dodge']}")
+        if der.get("dodge") is not None and der["dodge"] != dodge:
+            invalid.append(f"闪避应为 DEX/2 向下取整 = {dodge}，当前 {der['dodge']}")
         if skills.get("闪避") is not None and skills["闪避"] < dodge:
             invalid.append(f"技能「闪避」不应低于 DEX/2 = {dodge}，当前 {skills['闪避']}")
 
@@ -314,6 +376,11 @@ def validate(d):
 
     # ---------- 技能 ----------
     filled = 0
+    occ_max = O["LIMITS"].get("occupation_skill_max", 80)
+    int_max = O["LIMITS"].get("interest_skill_max", 60)
+    prof_skills_text = (p.get("occupational_skills") or "") if p else ""
+    allocations = sp.get("allocations") or {}
+
     for name, meta in O["SKILLS"].items():
         v = skills.get(name)
         if v is None:
@@ -324,8 +391,6 @@ def validate(d):
             continue
         if v > 99:
             invalid.append(f"技能「{name}」={v} 超过上限 99")
-        if v > 90:
-            warn.append(f"技能「{name}」={v} 超过 90，创建阶段需掌局者允许")
         base = meta.get("base")
         if name == "闪避" and isinstance(DEX, int):
             base = DEX // 2
@@ -333,9 +398,17 @@ def validate(d):
             base = attr["EDU"]
         if base is not None and v < base:
             invalid.append(f"技能「{name}」={v} 低于基础成功率 {base}")
-    # 反向检查：草稿里出现的技能名必须来自本规则技能表。
-    # 只遍历规则表无法发现「玩家/模型自己编了一个技能」的情况。
-    # specializations / custom 是草稿结构键，不是技能名。
+
+        # 本职/兴趣上限校验
+        occ_added = allocations.get(name, {}).get("occupational", 0)
+        int_added = allocations.get(name, {}).get("interest", 0)
+        is_occ = _is_skill_occupational(name, skills.get("specializations") or {}, prof_skills_text)
+        if is_occ and base is not None and occ_added > 0 and v > occ_max:
+            invalid.append(f"本职技能「{name}」={v} 超过创建上限 {occ_max}（不含掌局者放宽）")
+        if not is_occ and base is not None and int_added > 0 and v > int_max:
+            invalid.append(f"兴趣技能「{name}」={v} 超过创建上限 {int_max}（不含掌局者放宽）")
+
+    # 反向检查
     for name in skills:
         if name in ("specializations", "custom"):
             continue
@@ -381,9 +454,25 @@ def validate(d):
         if not (bg.get(key) or "").strip():
             warn.append(f"背景「{label}」尚未填写（background.{key}）")
 
+    # ---------- 物品/武器/护甲询问 ----------
+    if not flags.get("asked_equipment"):
+        warn.append("尚未询问用户希望携带什么武器/护甲/装备（flags.asked_equipment=false）")
+    if not flags.get("asked_items"):
+        warn.append("尚未询问用户希望携带什么个人物品（flags.asked_items=false）")
+
+    # ---------- 冲突检测 ----------
+    conflicts = detect_conflicts(d)
+    for c in conflicts:
+        invalid.append(f"背景冲突：{c}")
+
+    # ---------- 最终汇总 ----------
+    if not flags.get("confirmed_final_review"):
+        warn.append("尚未进行最终汇总校验（flags.confirmed_final_review=false）；完成前请再次逐项确认")
+
     can_export = (len(missing) == 0 and len(invalid) == 0)
     return {"ruleset": ruleset_id, "missing": missing, "invalid": invalid,
-            "warnings": warn, "can_export": can_export}
+            "warnings": warn, "can_export": can_export,
+            "conflicts": conflicts, "recommended_skills": O["RECOMMENDED"]}
 
 
 def main():
