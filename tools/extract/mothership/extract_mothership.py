@@ -170,6 +170,105 @@ def _extract_pets(ws):
     return []
 
 
+def _build_skill_tree(skills: dict) -> dict:
+    """构建 Mothership 技能前置/后置映射（手动维护版本，供用户核验）。"""
+    # 受训 -> 专家 的解锁关系
+    trained_to_expert = {
+        "临时拼凑": ["机械修理", "工业装备"],
+        "人工智能": ["人工智能"],
+        "军事训练": ["枪械", "近身搏斗", "爆炸物", "指挥"],
+        "动物学": ["外星生物学", "生态学"],
+        "化学": ["药理学", "爆炸物", "外星生物学"],
+        "地质学": ["外星生物学", "工程学", "小行星采矿"],
+        "外星生物学": ["外星生物学"],
+        "外环门道": ["异种密教", "超空间"],
+        "小行星采矿": ["小行星采矿"],
+        "工业装备": ["工程学", "机械修理"],
+        "工程学": ["工程学"],
+        "异种密教": ["异种密教"],
+        "心理学": ["知性学", "神秘主义"],
+        "战地医疗": ["手术", "病理学", "药理学"],
+        "手术": ["手术"],
+        "指挥": ["指挥"],
+        "数学": ["人工智能", "超空间", "计算机"],
+        "机器人学": ["机器人学"],
+        "机械修理": ["工程学", "机器人学", "枪械"],
+        "枪械": ["枪械"],
+        "植物学": ["外星生物学", "生态学"],
+        "爆炸物": ["爆炸物"],
+        "物理学": ["机器人学", "超空间", "知性学"],
+        "知性学": ["知性学"],
+        "神学": ["神秘主义", "异种密教"],
+        "神秘主义": ["神秘主义"],
+        "考古": ["神秘主义", "异种密教", "外星生物学"],
+        "艺术": ["考古", "心理学"],
+        "荒野生存": ["荒野生存"],
+        "药理学": ["药理学"],
+        "计算机": ["人工智能", "骇客", "机器人学"],
+        "语言学": ["考古", "知性学"],
+        "超空间": ["超空间"],
+        "运动": ["近身搏斗", "荒野生存"],
+        "近身搏斗": ["近身搏斗"],
+        "零重力": ["驾机"],
+        "驾机": ["驾机"],
+        "骇客": ["骇客"],
+    }
+    # 专家 -> 大师 的解锁关系
+    expert_to_master = {
+        "人工智能": ["人工智能"],
+        "外星生物学": ["外星生物学"],
+        "工程学": ["工程学"],
+        "异种密教": ["异种密教"],
+        "手术": ["手术"],
+        "指挥": ["指挥"],
+        "机器人学": ["机器人学"],
+        "知性学": ["知性学"],
+        "神经机械学": ["神经机械学"],
+        "行星学": ["行星学"],
+        "超空间": ["超空间"],
+        "生态学": ["外星生物学"],
+        "病理学": ["手术"],
+        "药理学": ["手术"],
+    }
+
+    trained_set = set(skills.get("受训", []))
+    expert_set = set(skills.get("专家", []))
+    master_set = set(skills.get("大师", []))
+
+    # 反向计算前置
+    expert_prereqs = {e: [] for e in expert_set}
+    for t, experts in trained_to_expert.items():
+        if t not in trained_set:
+            continue
+        for e in experts:
+            if e in expert_prereqs:
+                expert_prereqs[e].append(t)
+
+    master_prereqs = {m: [] for m in master_set}
+    for e, masters in expert_to_master.items():
+        if e not in expert_set:
+            continue
+        for m in masters:
+            if m in master_prereqs:
+                master_prereqs[m].append(e)
+
+    tree = {}
+    for name in sorted(trained_set | expert_set | master_set):
+        levels = {}
+        if name in trained_set:
+            post = [f"专家:{e}" for e in trained_to_expert.get(name, []) if e in expert_set]
+            levels["受训"] = {"prerequisites": [], "postrequisites": post}
+        if name in expert_set:
+            pre = [f"受训:{t}" for t in expert_prereqs.get(name, []) if t in trained_set]
+            post = [f"大师:{m}" for m in expert_to_master.get(name, []) if m in master_set]
+            levels["专家"] = {"prerequisites": pre, "postrequisites": post}
+        if name in master_set:
+            pre = [f"专家:{e}" for e in master_prereqs.get(name, []) if e in expert_set]
+            levels["大师"] = {"prerequisites": pre, "postrequisites": []}
+        tree[name] = levels
+    return tree
+
+
 def extract(xlsx_path: str) -> dict:
     wb = load_workbook(xlsx_path, data_only=False)
     ws_classes = wb["职类表"]
@@ -219,6 +318,7 @@ def extract(xlsx_path: str) -> dict:
         },
         "classes": classes,
         "skills": skills,
+        "skill_tree": _build_skill_tree(skills),
         "recommended_skills": ["心理学", "运动", "军事训练", "工程学", "外星生物学"],
         "weapons": weapons,
         "armors": armors,
