@@ -20,6 +20,7 @@ ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", "..")
 if ROOT not in sys.path:
     sys.path.insert(0, ROOT)
 
+from openpyxl.styles import Alignment
 from shared.xlsx_fix import load_workbook_repaired
 
 
@@ -58,18 +59,18 @@ def _find_skill_value(draft: dict, name: str, sub: str | None) -> int | None:
 
 
 def _find_skill_breakdown(draft: dict, name: str, sub: str | None) -> dict:
-    """返回 {occupational, extra, growth} 等加点明细；优先 skill_points.allocations。"""
+    """返回 {occupational, extra, growth} 等加点明细；优先 skill_points.allocations，再查顶层 skill_breakdown。"""
     key = _norm_skill_key(name, sub)
     allocations = draft.get("skill_points", {}).get("allocations") or {}
     if key in allocations:
         return allocations[key]
     if name in allocations:
         return allocations[name]
-    breakdown = (draft.get("skills") or {}).get("breakdown") or {}
-    if key in breakdown:
-        return breakdown[key]
-    if name in breakdown:
-        return breakdown[name]
+    for src in [draft.get("skill_breakdown") or {}, (draft.get("skills") or {}).get("breakdown") or {}]:
+        if key in src:
+            return src[key]
+        if name in src:
+            return src[name]
     return {}
 
 
@@ -81,14 +82,25 @@ def _write_identity(ws, draft: dict) -> None:
         "B5": idn.get("alias"),          # 代号
         "B6": idn.get("gender"),         # 性别
         "J6": idn.get("age"),            # 年龄
-        "R6": idn.get("nationality"),    # 国籍
-        "R5": (draft.get("era") or {}).get("era"),       # 年代
+        "U6": idn.get("nationality"),    # 国籍（标签在 R6，值在 U6）
+        "U5": (draft.get("era") or {}).get("era"),       # 年代（标签在 R5，值在 U5）
         "B7": idn.get("employer"),       # 雇主
         "B8": idn.get("rank") or idn.get("position"),  # 职位
     }
     for cell, value in mapping.items():
         if value is not None:
             ws[cell] = value
+    # 外貌/种族写入人物卡空白区
+    appearance = (draft.get("background") or {}).get("appearance") or idn.get("appearance")
+    race = idn.get("race")
+    if appearance or race:
+        parts = []
+        if race:
+            parts.append(f"种族：{race}")
+        if appearance:
+            parts.append(f"外貌：{appearance}")
+        ws["B9"] = " | ".join(parts)
+        ws["B9"].alignment = Alignment(wrap_text=True)
 
 
 def _write_attributes(ws, draft: dict) -> None:
@@ -142,13 +154,18 @@ def _write_skills(ws, draft: dict) -> None:
 
 def _write_background(wb, draft: dict) -> None:
     bg = draft.get("background") or {}
+    idn = draft.get("identity") or {}
     equip = draft.get("equipment") or {}
+    era = draft.get("era") or {}
     if "背景故事" in wb.sheetnames:
         ws = wb["背景故事"]
     else:
         ws = wb.create_sheet("背景故事")
     rows = [
-        ("外貌", bg.get("appearance")),
+        ("时代", era.get("era")),
+        ("国籍", idn.get("nationality")),
+        ("种族", idn.get("race")),
+        ("外貌", bg.get("appearance") or idn.get("appearance")),
         ("个人笔记", bg.get("personal_notes")),
         ("家庭影响", bg.get("family_impact")),
         ("重要之人", bg.get("significant_person")),

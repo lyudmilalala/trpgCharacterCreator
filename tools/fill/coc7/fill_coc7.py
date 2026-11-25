@@ -104,6 +104,7 @@ def _write_skills(ws, draft: dict) -> None:
     skills = draft.get("skills") or {}
     specs = skills.get("specializations") or {}
     allocations = draft.get("skill_points", {}).get("allocations") or {}
+    credit = (draft.get("profession") or {}).get("credit_rating")
 
     def fill_area(start_row: int, end_row: int, name_col: str, sub_col: str,
                   occ_col: str, int_col: str, total_col: str, mark_col: str):
@@ -115,6 +116,11 @@ def _write_skills(ws, draft: dict) -> None:
             value = _find_skill_value(draft, name, sub)
             if value is not None:
                 ws[f"{total_col}{r}"] = value
+            # 信用评级写入 R26（总资产区引用该值）
+            if "信用评级" in name:
+                if credit is not None:
+                    ws[f"{total_col}{r}"] = credit
+                continue
             # 本职标记
             is_occ = _is_occupational(name, sub, draft)
             if is_occ:
@@ -154,19 +160,30 @@ def _write_equipment(ws, draft: dict) -> None:
 
 def _write_background(wb, draft: dict) -> None:
     bg = draft.get("background") or {}
+    idn = draft.get("identity") or {}
     if "背景故事" in wb.sheetnames:
         ws = wb["背景故事"]
     else:
         ws = wb.create_sheet("背景故事")
+
+    def pick(*keys):
+        for k in keys:
+            if k in bg and bg[k]:
+                return bg[k]
+            if k in idn and idn[k]:
+                return idn[k]
+        return ""
+
     rows = [
-        ("个人描述", bg.get("personal_description")),
-        ("思想与信念", bg.get("ideology_beliefs")),
-        ("重要之人", bg.get("significant_people")),
-        ("意义非凡之地", bg.get("meaningful_locations")),
-        ("宝贵之物", bg.get("treasured_possessions")),
-        ("特质", bg.get("traits")),
-        ("伤口与疤痕", bg.get("wounds_scars")),
-        ("恐惧症与躁狂症", bg.get("phobias_manias")),
+        ("外貌/个人描述", pick("personal_description", "appearance", "personal_story")),
+        ("思想与信念", pick("ideology_beliefs", "ideology_belief")),
+        ("重要之人", pick("significant_people", "significant_person")),
+        ("意义非凡之地", pick("meaningful_locations")),
+        ("宝贵之物", pick("treasured_possessions", "treasured_item")),
+        ("特质", pick("traits")),
+        ("伤口与疤痕", pick("wounds_scars")),
+        ("恐惧症与躁狂症", pick("phobias_manias")),
+        ("人物小传", pick("backstory", "reason")),
     ]
     ws["A1"] = "背景项目"
     ws["B1"] = "内容"
