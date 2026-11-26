@@ -359,22 +359,279 @@
     ]
   },
   "skill_tree": {
-    "临时拼凑": {
-      "受训": {
+    "受训": {
+      "临时拼凑": {
         "prerequisites": [],
         "postrequisites": [
           "专家:机械修理"
         ]
-      }
-    },
-    "人工智能": {
-      "受训": {
+      },
+      "人工智能": {
         "prerequisites": [],
         "postrequisites": [
           "专家:人工智能"
         ]
       },
-      "专家": {
+      "军事训练": {
+        "prerequisites": [],
+        "postrequisites": [
+          "专家:枪械",
+          "专家:近身搏斗",
+          "专家:爆炸物",
+          "专家:指挥"
+        ]
+      },
+      "动物学": {
+        "prerequisites": [],
+        "postrequisites": [
+          "专家:外星生物学",
+          "专家:生态学"
+        ]
+      },
+      "化学": {
+        "prerequisites": [],
+        "postrequisites": [
+          "专家:药理学",
+          "专家:爆炸物",
+          "专家:外星生物学"
+        ]
+      },
+      "地质学": {
+        "prerequisites": [],
+        "postrequisites": [
+          "专家:外星生物学",
+          "专家:工程学",
+          "专家:小行星采矿"
+        ]
+      },
+      "外星生物学": {
+        "prerequisites": [],
+        "postrequisites": [
+          "专家:外星生物学"
+        ]
+      },
+      "外环门道": {
+        "prerequisites": [],
+        "postrequisites": [
+          "专家:异种密教",
+          "专家:超空间"
+        ]
+      },
+      "小行星采矿": {
+        "prerequisites": [],
+        "postrequisites": [
+          "专家:小行星采矿"
+        ]
+      },
+      "工业装备": {
+        "prerequisites": [],
+        "postrequisites": [
+          "专家:工程学",
+          "专家:机械修理"
+        ]
+      },
+      "工程学": {
+        "prerequisites": [],
+        "postrequisites": [
+          "专家:工程学"
+        ]
+      },
+      "异种密教": {
+        "prerequisites": [],
+        "postrequisites": [
+          "专家:异种密教"
+        ]
+      },
+      "心理学": {
+        "prerequisites": [],
+        "postrequisites": [
+          "专家:知性学",
+          "专家:神秘主义"
+        ]
+      },
+      "战地医疗": {
+        "prerequisites": [],
+        "postrequisites": [
+          "专家:手术",
+          "专家:病理学",
+          "专家:药理学"
+        ]
+      },
+      "手术": {
+        "prerequisites": [],
+        "postrequisites": [
+          "专家:手术"
+        ]
+      },
+      "指挥": {
+        "prerequisites": [],
+        "postrequisites": [
+          "专家:指挥"
+        ]
+      },
+      "数学": {
+        "prerequisites": [],
+        "postrequisites": [
+          "专家:人工智能",
+          "专家:超空间"
+        ]
+      },
+      "机器人学": {
+        "prerequisites": [],
+        "postrequisites": [
+          "专家:机器人学"
+        ]
+      },
+      "机械修理": {
+        "prerequisites": [],
+        "postrequisites": [
+          "专家:工程学",
+          "专家:机器人学",
+          "专家:枪械"
+        ]
+      },
+      "枪械": {
+        "prerequisites": [],
+        "postrequisites": [
+          "专家:枪械"
+        ]
+      },
+      "植物学": {
+        "prerequisites": [],
+        "postrequisites": [
+          "专家:外星生物学",
+          "专家:生态学"
+        ]
+      },
+      "爆炸物": {
+        "prerequisites": [],
+        "postrequisites": [
+          "专家:爆炸物"
+        ]
+      },
+      "物理学": {
+        "prerequisites": [],
+        "postrequisites": [
+          "专家:机器人学",
+          "专家:超空间",
+          "专家:知性学"
+        ]
+      },
+      "生态学": {
+        "prerequisites": [],
+        "postrequisites": []
+      },
+      "病理学": {
+        "prerequisites": [],
+        "postrequisites": []
+      },
+      "知性学": {
+        "prerequisites": [],
+        "postrequisites": [
+          "专家:知性学"
+        ]
+      },
+      "神学": {
+        "prerequisites": [],
+        "postrequisites": [
+          "专家:神秘主义",
+          "专家:异种密教"
+        ]
+      },
+      "神秘主义": {
+        "prerequisites": [],
+        "postrequisites": [
+          "专家:神秘主义"
+        ]
+      },
+      "神经机械学": {
+        "prerequisites": [],
+        "postrequisites": []
+      },
+      "考古": {
+        "prerequisites": [],
+        "postrequisites": [
+          "专家:神秘主义",
+          "专家:异种密教",
+          "专家:外星生物学"
+        ]
+      },
+      "艺术": {
+        "prerequisites": [],
+        "postrequisites": [
+          "专家:心理学"
+        ]
+      },
+      "荒野生存": {
+        "prerequisites": [],
+        "postrequisites": [
+          "专家:荒野生存"
+        ]
+      },
+      "药理学": {
+        "prerequisites": [],
+        "postrequisites": [
+          "专家:药理学"
+        ]
+      },
+      "行星学": {
+        "prerequisites": [],
+        "postrequisites": []
+      },
+      "计算机": {
+        "prerequisites": [],
+        "postrequisites": [
+          "专家:人工智能",
+          "专家:骇客",
+          "专家:机器人学"
+        ]
+      },
+      "语言学": {
+        "prerequisites": [],
+        "postrequisites": [
+          "专家:知性学"
+        ]
+      },
+      "超空间": {
+        "prerequisites": [],
+        "postrequisites": [
+          "专家:超空间"
+        ]
+      },
+      "运动": {
+        "prerequisites": [],
+        "postrequisites": [
+          "专家:近身搏斗",
+          "专家:荒野生存"
+        ]
+      },
+      "近身搏斗": {
+        "prerequisites": [],
+        "postrequisites": [
+          "专家:近身搏斗"
+        ]
+      },
+      "零重力": {
+        "prerequisites": [],
+        "postrequisites": [
+          "专家:驾机"
+        ]
+      },
+      "驾机": {
+        "prerequisites": [],
+        "postrequisites": [
+          "专家:驾机"
+        ]
+      },
+      "骇客": {
+        "prerequisites": [],
+        "postrequisites": [
+          "专家:骇客"
+        ]
+      }
+    },
+    "专家": {
+      "人工智能": {
         "prerequisites": [
           "受训:人工智能",
           "受训:数学",
@@ -384,61 +641,7 @@
           "大师:人工智能"
         ]
       },
-      "大师": {
-        "prerequisites": [
-          "专家:人工智能"
-        ],
-        "postrequisites": []
-      }
-    },
-    "军事训练": {
-      "受训": {
-        "prerequisites": [],
-        "postrequisites": [
-          "专家:枪械",
-          "专家:近身搏斗",
-          "专家:爆炸物",
-          "专家:指挥"
-        ]
-      }
-    },
-    "动物学": {
-      "受训": {
-        "prerequisites": [],
-        "postrequisites": [
-          "专家:外星生物学",
-          "专家:生态学"
-        ]
-      }
-    },
-    "化学": {
-      "受训": {
-        "prerequisites": [],
-        "postrequisites": [
-          "专家:药理学",
-          "专家:爆炸物",
-          "专家:外星生物学"
-        ]
-      }
-    },
-    "地质学": {
-      "受训": {
-        "prerequisites": [],
-        "postrequisites": [
-          "专家:外星生物学",
-          "专家:工程学",
-          "专家:小行星采矿"
-        ]
-      }
-    },
-    "外星生物学": {
-      "受训": {
-        "prerequisites": [],
-        "postrequisites": [
-          "专家:外星生物学"
-        ]
-      },
-      "专家": {
+      "外星生物学": {
         "prerequisites": [
           "受训:动物学",
           "受训:化学",
@@ -451,55 +654,14 @@
           "大师:外星生物学"
         ]
       },
-      "大师": {
-        "prerequisites": [
-          "专家:外星生物学",
-          "专家:生态学"
-        ],
-        "postrequisites": []
-      }
-    },
-    "外环门道": {
-      "受训": {
-        "prerequisites": [],
-        "postrequisites": [
-          "专家:异种密教",
-          "专家:超空间"
-        ]
-      }
-    },
-    "小行星采矿": {
-      "受训": {
-        "prerequisites": [],
-        "postrequisites": [
-          "专家:小行星采矿"
-        ]
-      },
-      "专家": {
+      "小行星采矿": {
         "prerequisites": [
           "受训:地质学",
           "受训:小行星采矿"
         ],
         "postrequisites": []
-      }
-    },
-    "工业装备": {
-      "受训": {
-        "prerequisites": [],
-        "postrequisites": [
-          "专家:工程学",
-          "专家:机械修理"
-        ]
-      }
-    },
-    "工程学": {
-      "受训": {
-        "prerequisites": [],
-        "postrequisites": [
-          "专家:工程学"
-        ]
       },
-      "专家": {
+      "工程学": {
         "prerequisites": [
           "受训:地质学",
           "受训:工业装备",
@@ -510,21 +672,7 @@
           "大师:工程学"
         ]
       },
-      "大师": {
-        "prerequisites": [
-          "专家:工程学"
-        ],
-        "postrequisites": []
-      }
-    },
-    "异种密教": {
-      "受训": {
-        "prerequisites": [],
-        "postrequisites": [
-          "专家:异种密教"
-        ]
-      },
-      "专家": {
+      "异种密教": {
         "prerequisites": [
           "受训:外环门道",
           "受训:异种密教",
@@ -535,50 +683,17 @@
           "大师:异种密教"
         ]
       },
-      "大师": {
-        "prerequisites": [
-          "专家:异种密教"
-        ],
-        "postrequisites": []
-      }
-    },
-    "心理学": {
-      "受训": {
-        "prerequisites": [],
-        "postrequisites": [
-          "专家:知性学",
-          "专家:神秘主义"
-        ]
-      },
-      "专家": {
+      "心理学": {
         "prerequisites": [
           "受训:艺术"
         ],
         "postrequisites": []
-      }
-    },
-    "战地医疗": {
-      "受训": {
-        "prerequisites": [],
-        "postrequisites": [
-          "专家:手术",
-          "专家:病理学",
-          "专家:药理学"
-        ]
       },
-      "专家": {
+      "战地医疗": {
         "prerequisites": [],
         "postrequisites": []
-      }
-    },
-    "手术": {
-      "受训": {
-        "prerequisites": [],
-        "postrequisites": [
-          "专家:手术"
-        ]
       },
-      "专家": {
+      "手术": {
         "prerequisites": [
           "受训:战地医疗",
           "受训:手术"
@@ -587,23 +702,7 @@
           "大师:手术"
         ]
       },
-      "大师": {
-        "prerequisites": [
-          "专家:手术",
-          "专家:病理学",
-          "专家:药理学"
-        ],
-        "postrequisites": []
-      }
-    },
-    "指挥": {
-      "受训": {
-        "prerequisites": [],
-        "postrequisites": [
-          "专家:指挥"
-        ]
-      },
-      "专家": {
+      "指挥": {
         "prerequisites": [
           "受训:军事训练",
           "受训:指挥"
@@ -612,30 +711,7 @@
           "大师:指挥"
         ]
       },
-      "大师": {
-        "prerequisites": [
-          "专家:指挥"
-        ],
-        "postrequisites": []
-      }
-    },
-    "数学": {
-      "受训": {
-        "prerequisites": [],
-        "postrequisites": [
-          "专家:人工智能",
-          "专家:超空间"
-        ]
-      }
-    },
-    "机器人学": {
-      "受训": {
-        "prerequisites": [],
-        "postrequisites": [
-          "专家:机器人学"
-        ]
-      },
-      "专家": {
+      "机器人学": {
         "prerequisites": [
           "受训:机器人学",
           "受训:机械修理",
@@ -646,91 +722,34 @@
           "大师:机器人学"
         ]
       },
-      "大师": {
-        "prerequisites": [
-          "专家:机器人学"
-        ],
-        "postrequisites": []
-      }
-    },
-    "机械修理": {
-      "受训": {
-        "prerequisites": [],
-        "postrequisites": [
-          "专家:工程学",
-          "专家:机器人学",
-          "专家:枪械"
-        ]
-      },
-      "专家": {
+      "机械修理": {
         "prerequisites": [
           "受训:临时拼凑",
           "受训:工业装备"
         ],
         "postrequisites": []
-      }
-    },
-    "枪械": {
-      "受训": {
-        "prerequisites": [],
-        "postrequisites": [
-          "专家:枪械"
-        ]
       },
-      "专家": {
+      "枪械": {
         "prerequisites": [
           "受训:军事训练",
           "受训:机械修理",
           "受训:枪械"
         ],
         "postrequisites": []
-      }
-    },
-    "植物学": {
-      "受训": {
-        "prerequisites": [],
-        "postrequisites": [
-          "专家:外星生物学",
-          "专家:生态学"
-        ]
-      }
-    },
-    "爆炸物": {
-      "受训": {
-        "prerequisites": [],
-        "postrequisites": [
-          "专家:爆炸物"
-        ]
       },
-      "专家": {
+      "爆炸物": {
         "prerequisites": [
           "受训:军事训练",
           "受训:化学",
           "受训:爆炸物"
         ],
         "postrequisites": []
-      }
-    },
-    "物理学": {
-      "受训": {
-        "prerequisites": [],
-        "postrequisites": [
-          "专家:机器人学",
-          "专家:超空间",
-          "专家:知性学"
-        ]
       },
-      "专家": {
-        "prerequisites": [],
-        "postrequisites": []
-      }
-    },
-    "生态学": {
-      "受训": {
+      "物理学": {
         "prerequisites": [],
         "postrequisites": []
       },
-      "专家": {
+      "生态学": {
         "prerequisites": [
           "受训:动物学",
           "受训:植物学"
@@ -738,30 +757,16 @@
         "postrequisites": [
           "大师:外星生物学"
         ]
-      }
-    },
-    "病理学": {
-      "受训": {
-        "prerequisites": [],
-        "postrequisites": []
       },
-      "专家": {
+      "病理学": {
         "prerequisites": [
           "受训:战地医疗"
         ],
         "postrequisites": [
           "大师:手术"
         ]
-      }
-    },
-    "知性学": {
-      "受训": {
-        "prerequisites": [],
-        "postrequisites": [
-          "专家:知性学"
-        ]
       },
-      "专家": {
+      "知性学": {
         "prerequisites": [
           "受训:心理学",
           "受训:物理学",
@@ -772,30 +777,7 @@
           "大师:知性学"
         ]
       },
-      "大师": {
-        "prerequisites": [
-          "专家:知性学"
-        ],
-        "postrequisites": []
-      }
-    },
-    "神学": {
-      "受训": {
-        "prerequisites": [],
-        "postrequisites": [
-          "专家:神秘主义",
-          "专家:异种密教"
-        ]
-      }
-    },
-    "神秘主义": {
-      "受训": {
-        "prerequisites": [],
-        "postrequisites": [
-          "专家:神秘主义"
-        ]
-      },
-      "专家": {
+      "神秘主义": {
         "prerequisites": [
           "受训:心理学",
           "受训:神学",
@@ -803,67 +785,21 @@
           "受训:考古"
         ],
         "postrequisites": []
-      }
-    },
-    "神经机械学": {
-      "受训": {
-        "prerequisites": [],
-        "postrequisites": []
       },
-      "专家": {
+      "神经机械学": {
         "prerequisites": [],
         "postrequisites": [
           "大师:神经机械学"
         ]
       },
-      "大师": {
-        "prerequisites": [
-          "专家:神经机械学"
-        ],
-        "postrequisites": []
-      }
-    },
-    "考古": {
-      "受训": {
-        "prerequisites": [],
-        "postrequisites": [
-          "专家:神秘主义",
-          "专家:异种密教",
-          "专家:外星生物学"
-        ]
-      }
-    },
-    "艺术": {
-      "受训": {
-        "prerequisites": [],
-        "postrequisites": [
-          "专家:心理学"
-        ]
-      }
-    },
-    "荒野生存": {
-      "受训": {
-        "prerequisites": [],
-        "postrequisites": [
-          "专家:荒野生存"
-        ]
-      },
-      "专家": {
+      "荒野生存": {
         "prerequisites": [
           "受训:荒野生存",
           "受训:运动"
         ],
         "postrequisites": []
-      }
-    },
-    "药理学": {
-      "受训": {
-        "prerequisites": [],
-        "postrequisites": [
-          "专家:药理学"
-        ]
       },
-      "专家": {
+      "药理学": {
         "prerequisites": [
           "受训:化学",
           "受训:战地医疗",
@@ -872,52 +808,14 @@
         "postrequisites": [
           "大师:手术"
         ]
-      }
-    },
-    "行星学": {
-      "受训": {
-        "prerequisites": [],
-        "postrequisites": []
       },
-      "专家": {
+      "行星学": {
         "prerequisites": [],
         "postrequisites": [
           "大师:行星学"
         ]
       },
-      "大师": {
-        "prerequisites": [
-          "专家:行星学"
-        ],
-        "postrequisites": []
-      }
-    },
-    "计算机": {
-      "受训": {
-        "prerequisites": [],
-        "postrequisites": [
-          "专家:人工智能",
-          "专家:骇客",
-          "专家:机器人学"
-        ]
-      }
-    },
-    "语言学": {
-      "受训": {
-        "prerequisites": [],
-        "postrequisites": [
-          "专家:知性学"
-        ]
-      }
-    },
-    "超空间": {
-      "受训": {
-        "prerequisites": [],
-        "postrequisites": [
-          "专家:超空间"
-        ]
-      },
-      "专家": {
+      "超空间": {
         "prerequisites": [
           "受训:外环门道",
           "受训:数学",
@@ -928,72 +826,96 @@
           "大师:超空间"
         ]
       },
-      "大师": {
-        "prerequisites": [
-          "专家:超空间"
-        ],
-        "postrequisites": []
-      }
-    },
-    "运动": {
-      "受训": {
-        "prerequisites": [],
-        "postrequisites": [
-          "专家:近身搏斗",
-          "专家:荒野生存"
-        ]
-      }
-    },
-    "近身搏斗": {
-      "受训": {
-        "prerequisites": [],
-        "postrequisites": [
-          "专家:近身搏斗"
-        ]
-      },
-      "专家": {
+      "近身搏斗": {
         "prerequisites": [
           "受训:军事训练",
           "受训:运动",
           "受训:近身搏斗"
         ],
         "postrequisites": []
-      }
-    },
-    "零重力": {
-      "受训": {
-        "prerequisites": [],
-        "postrequisites": [
-          "专家:驾机"
-        ]
-      }
-    },
-    "驾机": {
-      "受训": {
-        "prerequisites": [],
-        "postrequisites": [
-          "专家:驾机"
-        ]
       },
-      "专家": {
+      "驾机": {
         "prerequisites": [
           "受训:零重力",
           "受训:驾机"
         ],
         "postrequisites": []
-      }
-    },
-    "骇客": {
-      "受训": {
-        "prerequisites": [],
-        "postrequisites": [
-          "专家:骇客"
-        ]
       },
-      "专家": {
+      "骇客": {
         "prerequisites": [
           "受训:计算机",
           "受训:骇客"
+        ],
+        "postrequisites": []
+      }
+    },
+    "大师": {
+      "人工智能": {
+        "prerequisites": [
+          "专家:人工智能"
+        ],
+        "postrequisites": []
+      },
+      "外星生物学": {
+        "prerequisites": [
+          "专家:外星生物学",
+          "专家:生态学"
+        ],
+        "postrequisites": []
+      },
+      "工程学": {
+        "prerequisites": [
+          "专家:工程学"
+        ],
+        "postrequisites": []
+      },
+      "异种密教": {
+        "prerequisites": [
+          "专家:异种密教"
+        ],
+        "postrequisites": []
+      },
+      "手术": {
+        "prerequisites": [
+          "专家:手术",
+          "专家:病理学",
+          "专家:药理学"
+        ],
+        "postrequisites": []
+      },
+      "指挥": {
+        "prerequisites": [
+          "专家:指挥"
+        ],
+        "postrequisites": []
+      },
+      "机器人学": {
+        "prerequisites": [
+          "专家:机器人学"
+        ],
+        "postrequisites": []
+      },
+      "知性学": {
+        "prerequisites": [
+          "专家:知性学"
+        ],
+        "postrequisites": []
+      },
+      "神经机械学": {
+        "prerequisites": [
+          "专家:神经机械学"
+        ],
+        "postrequisites": []
+      },
+      "行星学": {
+        "prerequisites": [
+          "专家:行星学"
+        ],
+        "postrequisites": []
+      },
+      "超空间": {
+        "prerequisites": [
+          "专家:超空间"
         ],
         "postrequisites": []
       }

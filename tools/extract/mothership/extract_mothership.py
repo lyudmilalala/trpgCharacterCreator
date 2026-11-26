@@ -266,7 +266,13 @@ def _build_skill_tree(skills: dict) -> dict:
             pre = [f"专家:{e}" for e in master_prereqs.get(name, []) if e in expert_set]
             levels["大师"] = {"prerequisites": pre, "postrequisites": []}
         tree[name] = levels
-    return tree
+
+    # 转换为用户期望的分层结构：{受训: {技能名: {...}}, 专家: {...}, 大师: {...}}
+    layered_tree = {"受训": {}, "专家": {}, "大师": {}}
+    for name, levels in tree.items():
+        for level, data in levels.items():
+            layered_tree[level][name] = data
+    return layered_tree
 
 
 def extract(xlsx_path: str) -> dict:
