@@ -42,8 +42,28 @@ def _norm_skill_key(name: str, sub: str | None) -> str:
     return name
 
 
+# 模板技能行用词 -> 草稿/规则用词 的同义词映射（用于把模板行映射回草稿键名）
+_SKILL_SYNONYMS = {
+    "徒手搏斗": "格斗（斗殴）",
+    "搜寻": "侦察",
+    "机动车驾驶": "驾车",
+}
+
+
+def _sync_skill_key(name: str, sub: str | None, draft_skills: dict) -> str:
+    """将模板技能行名映射回草稿里的键名（考虑同义词）。"""
+    raw_key = _norm_skill_key(name, sub)
+    lookup = {_norm_skill_key(k, None): k for k in draft_skills if isinstance(k, str)}
+    if raw_key in lookup:
+        return lookup[raw_key]
+    for template_name, draft_name in _SKILL_SYNONYMS.items():
+        if name and _norm_skill_key(name, None) == _norm_skill_key(template_name, None):
+            return draft_name
+    return raw_key
+
+
 def _find_skill_value(draft: dict, name: str, sub: str | None) -> int | None:
-    key = _norm_skill_key(name, sub)
+    key = _sync_skill_key(name, sub, draft.get("skills") or {})
     skills = draft.get("skills") or {}
     # 1) 精确匹配 specializations
     specs = skills.get("specializations") or {}
@@ -53,54 +73,52 @@ def _find_skill_value(draft: dict, name: str, sub: str | None) -> int | None:
     if key in skills:
         return skills[key]
     # 3) 仅大类名 fallback
-    if name in skills:
-        return skills[name]
+    base = key.split("：")[0] if "：" in key else key
+    if base in skills:
+        return skills[base]
     return None
 
 
 def _find_skill_breakdown(draft: dict, name: str, sub: str | None) -> dict:
     """返回 {occupational, extra, growth} 等加点明细；优先 skill_points.allocations，再查顶层 skill_breakdown。"""
-    key = _norm_skill_key(name, sub)
     allocations = draft.get("skill_points", {}).get("allocations") or {}
+    breakdown_top = draft.get("skill_breakdown") or {}
+    breakdown_in_skills = (draft.get("skills") or {}).get("breakdown") or {}
+    key = _sync_skill_key(name, sub, {**allocations, **breakdown_top, **breakdown_in_skills})
     if key in allocations:
         return allocations[key]
-    if name in allocations:
-        return allocations[name]
-    for src in [draft.get("skill_breakdown") or {}, (draft.get("skills") or {}).get("breakdown") or {}]:
+    base = key.split("：")[0] if "：" in key else key
+    if base in allocations:
+        return allocations[base]
+    for src in [breakdown_top, breakdown_in_skills]:
         if key in src:
             return src[key]
-        if name in src:
-            return src[name]
+        if base in src:
+            return src[base]
     return {}
 
 
 def _write_identity(ws, draft: dict) -> None:
     idn = draft.get("identity") or {}
+    # 兼容顶层 profession 字符串写法，回填到 identity.profession 展示用
+    top_prof = draft.get("profession")
+    prof_value = idn.get("profession")
+    if prof_value is None and isinstance(top_prof, str):
+        prof_value = top_prof
     mapping = {
-        "B3": idn.get("name"),           # 玩家
-        "B4": idn.get("agent_name") or idn.get("name"),  # 特工
-        "B5": idn.get("alias"),          # 代号
-        "B6": idn.get("gender"),         # 性别
-        "J6": idn.get("age"),            # 年龄
-        "U6": idn.get("nationality"),    # 国籍（标签在 R6，值在 U6）
-        "U5": (draft.get("era") or {}).get("era"),       # 年代（标签在 R5，值在 U5）
-        "B7": idn.get("employer"),       # 雇主
-        "B8": idn.get("rank") or idn.get("position"),  # 职位
+        "E3": idn.get("name"),                    # 玩家/特工姓名（标签 B3）
+        "E4": prof_value,                         # 特工/职业类型（标签 B4，含职业下拉框）
+        "E5": idn.get("alias") or idn.get("codename"),  # 代号（标签 B5）
+        "E6": idn.get("gender"),                  # 性别（标签 B6）
+        "M6": idn.get("age"),                     # 年龄（标签 J6）
+        "U6": idn.get("nationality"),             # 国籍（标签 R6）
+        "U5": (draft.get("era") or {}).get("era"),  # 年代（标签 R5）
+        "E7": idn.get("employer"),                # 雇主（标签 B7）
+        "E8": idn.get("rank") or idn.get("position"),  # 职位（标签 B8）
     }
     for cell, value in mapping.items():
         if value is not None:
             ws[cell] = value
-    # 外貌/种族写入人物卡空白区
-    appearance = (draft.get("background") or {}).get("appearance") or idn.get("appearance")
-    race = idn.get("race")
-    if appearance or race:
-        parts = []
-        if race:
-            parts.append(f"种族：{race}")
-        if appearance:
-            parts.append(f"外貌：{appearance}")
-        ws["B9"] = " | ".join(parts)
-        ws["B9"].alignment = Alignment(wrap_text=True)
 
 
 def _write_attributes(ws, draft: dict) -> None:
@@ -134,10 +152,8 @@ def _write_skill_area(ws, draft: dict, cols: dict, start: int, end: int) -> None
         if not isinstance(name, str) or not name.strip():
             continue
         sub = ws[f"{cols['sub']}{r}"].value
-        value = _find_skill_value(draft, name, sub)
-        if value is not None:
-            ws[f"{cols['total']}{r}"] = value
-        # 加点明细
+        # 加点明细：只写职业/额外/成长列，让模板 total 公式自动求和
+        # （total 公式 = IF(ISBLANK(职业),初始,职业)+额外+成长）
         breakdown = _find_skill_breakdown(draft, name, sub)
         if breakdown.get("occupational"):
             ws[f"{cols['occupational']}{r}"] = breakdown["occupational"]
@@ -145,6 +161,11 @@ def _write_skill_area(ws, draft: dict, cols: dict, start: int, end: int) -> None
             ws[f"{cols['extra']}{r}"] = breakdown["extra"]
         if breakdown.get("growth"):
             ws[f"{cols['growth']}{r}"] = breakdown["growth"]
+        # 兼容：有些 draft 只给总技能值，无 breakdown；此时直接回填 total，便于查看
+        if not breakdown:
+            value = _find_skill_value(draft, name, sub)
+            if value is not None:
+                ws[f"{cols['total']}{r}"] = value
 
 
 def _write_skills(ws, draft: dict) -> None:

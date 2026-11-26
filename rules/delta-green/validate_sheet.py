@@ -137,7 +137,8 @@ def validate(d):
     attr = d.get("attributes") or {}
     der = d.get("derived") or {}
     skills = d.get("skills") or {}
-    prof_block = d.get("profession") or {}
+    prof_raw = d.get("profession") or {}
+    prof_block = {"name": prof_raw} if isinstance(prof_raw, str) else prof_raw
     equip = d.get("equipment") or {}
     flags = d.get("flags") or {}
     era_block = d.get("era") or {}

@@ -161,7 +161,9 @@ def validate(d):
     attr = d.get("attributes") or {}
     adj = d.get("age_adjustment") or {}
     der = d.get("derived") or {}
-    prof = d.get("profession") or {}
+    # profession 归一化：兼容字符串与对象两种草稿形态（str → {"name": str}）
+    prof_raw = d.get("profession") or {}
+    prof = {"name": prof_raw} if isinstance(prof_raw, str) else prof_raw
     sp = d.get("skill_points") or {}
     skills = d.get("skills") or {}
     equip = d.get("equipment") or {}
@@ -240,23 +242,28 @@ def validate(d):
                 if adj.get("str_con_dex_total", 0) != row["str_con_dex_total"]:
                     invalid.append(
                         f"年龄档「{row['range']}」的 STR+CON+DEX 合计减值应为 {row['str_con_dex_total']}，"
-                        f"当前 {adj.get('str_con_dex_total')}")
+                        f"当前 {adj.get('str_con_dex_total')}（请在 age_adjustment.str_con_dex_total 填写该合计）")
                 if adj.get("app_penalty", 0) != row["app"]:
                     invalid.append(
-                        f"年龄档「{row['range']}」的 APP 减值应为 {row['app']}，当前 {adj.get('app_penalty')}")
+                        f"年龄档「{row['range']}」的 APP 减值应为 {row['app']}，当前 {adj.get('app_penalty')}"
+                        f"（请在 age_adjustment.app_penalty 填写）")
                 if adj.get("mov_penalty", 0) != row["mov"]:
                     invalid.append(
-                        f"年龄档「{row['range']}」的 MOV 减值应为 {row['mov']}，当前 {adj.get('mov_penalty')}")
+                        f"年龄档「{row['range']}」的 MOV 减值应为 {row['mov']}，当前 {adj.get('mov_penalty')}"
+                        f"（请在 age_adjustment.mov_penalty 填写）")
                 split = adj.get("str_con_dex_split") or {}
                 s = sum(split.get(k, 0) for k in ("STR", "CON", "DEX"))
                 if row["str_con_dex_total"] != 0 and s != row["str_con_dex_total"]:
                     invalid.append(
-                        f"STR/CON/DEX 减值分配合计应为 {row['str_con_dex_total']}，当前为 {s}")
+                        f"STR/CON/DEX 减值分配合计应为 {row['str_con_dex_total']}，当前为 {s}"
+                        f"（请在 age_adjustment.str_con_dex_split={{STR,CON,DEX}} 填写各项分配）")
                 if row["str_siz_total"] != 0 and adj.get("str_siz_total", 0) != row["str_siz_total"]:
                     invalid.append(
                         f"年龄档「{row['range']}」的 STR+SIZ 合计减值应为 {row['str_siz_total']}，"
                         f"当前 {adj.get('str_siz_total')}")
                 checks = adj.get("edu_checks") or []
+                if isinstance(checks, int):  # 兼容直接把次数写成整数的草稿形态
+                    checks = [None] * checks
                 if len(checks) < row["edu_checks"]:
                     warn.append(
                         f"年龄档「{row['range']}」需进行 {row['edu_checks']} 次 EDU 增强检定，"
@@ -331,6 +338,8 @@ def validate(d):
     if p:
         rng = (p.get("credit_range") or "").strip()
         cr = prof.get("credit_rating")
+        if cr is None:
+            cr = d.get("credit_rating")  # 兼容顶层 credit_rating 写法
         if cr is None:
             missing.append("信用评级（profession.credit_rating）")
         elif rng:

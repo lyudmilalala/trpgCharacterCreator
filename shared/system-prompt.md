@@ -82,6 +82,12 @@
 - 规则切换：当 `set.meta.ruleset` 与当前草稿规则不同（或显式 `"reset": true`）时，
   `update_draft` 会自动重建草稿（清空旧规则字段后应用本次 patch），不会残留跨规则脏数据。
 
+**字段形态（重要，避免保存后被校验/填卡脚本拒绝）**：
+- `profession` 必须保存为**对象**：`{"set": {"profession": {"name": "私家侦探", "credit_rating": 15, "occupational_skills": "…"}}}`
+  —— 严禁保存为裸字符串 `"profession": "私家侦探"`（会触发部分脚本兼容逻辑、丢失职业详情）。
+- `identity.occupation` 可另存职业名；`identity.era`、`identity.avatar` 等按规则校验器要求补齐。
+- 信用评级请写在 `profession.credit_rating`（或顶层 `credit_rating` 兼容位）。
+
 **唯一事实源**：
 1. `update_draft` 返回保存摘要（本次变更键 + 规则切换提示 + 保存前初校验的 invalid/warnings）；
    完整草稿用 `get_draft` 查看，不要凭记忆复述整张卡；
@@ -194,7 +200,9 @@
 - 20–39 岁只能执行 **1 次 EDU 增强检定**。
 - MOV 基础 8，STR 与 DEX 均 > SIZ 则 +1，均 ≤ SIZ 则 −1，再叠加年龄减值。
 - DB / 体格由 STR+SIZ 查表。
-- 年龄档决定 EDU 增强检定次数与各项减值，减值分配合计必须等于表值。
+- 年龄档决定 EDU 增强检定次数与各项减值；写入草稿时必须使用规范字段（参照模板 `age_adjustment`）：
+  `{"applied": true, "str_con_dex_total": -5, "str_con_dex_split": {"STR": -5, "CON": 0, "DEX": 0}, "app_penalty": -5, "mov_penalty": -1, "str_siz_total": 0, "edu_checks": [], "edu_gain": 0}`（40–49 档 STR+CON+DEX 合计 −5、APP −5、MOV −1，50–59 档另有 STR+SIZ 减值；edu_checks 为列表，记录每次提升的明细）。
+- 技能表固定 54 项（含 8 类专攻），**不得自创技能名**：武器不构成技能，战斗专精一律写在 `skills.射击`（含 `skills.specializations.射击="专精名"` 如手枪、步枪）+ `skills.格斗`，不要新增「手枪」「步枪」这类键；若误加了不存在的技能键，用 `unset: ["skills.手枪"]` 删除。
 - 信用评级必须落在职业范围内，且用本职技能点加到此值；本职技能点按职业公式（如 教育×4）由属性算出。
 - **信用评级非 0 提醒**：建卡过程中明确提示用户，信用评级 0 代表身无分文、声名狼藉，绝大多数调查员场景不应为 0，请尽量分配到职业信用区间的中间或下限以上。最终校验时若发现信用评级为 0，必须再次提醒用户确认这是否是有意为之。
 - **技能上限**：本职技能最高 80，兴趣技能最高 60（可在 `options.limits` 调整）；技能值 ≥ 基础成功率，≤ 99；>90 需掌局者允许。

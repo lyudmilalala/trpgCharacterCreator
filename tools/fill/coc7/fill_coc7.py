@@ -38,9 +38,17 @@ def _find_skill_value(draft: dict, name: str, sub: str | None) -> int | None:
     return None
 
 
+def _prof_block(draft: dict) -> dict:
+    """归一化 profession：兼容字符串与对象两种草稿形态（str → {"name": str}）。"""
+    raw = draft.get("profession") or {}
+    if isinstance(raw, str):
+        return {"name": raw}
+    return raw
+
+
 def _is_occupational(name: str, sub: str | None, draft: dict) -> bool:
     """判断技能是否为本职：依据 profession.occupational_skills 文本匹配。"""
-    prof = draft.get("profession") or {}
+    prof = _prof_block(draft)
     text = prof.get("occupational_skills") or ""
     if not text:
         return False
@@ -58,10 +66,11 @@ def _is_occupational(name: str, sub: str | None, draft: dict) -> bool:
 
 def _write_identity(ws, draft: dict) -> None:
     idn = draft.get("identity") or {}
+    prof = _prof_block(draft)
     mapping = {
         "B3": idn.get("name"),
         "B4": idn.get("player"),
-        "B5": idn.get("profession") or draft.get("profession", {}).get("name"),
+        "B5": idn.get("profession") or prof.get("name"),
         "B6": idn.get("age"),
         "B7": idn.get("residence"),
         "J4": idn.get("era"),
@@ -100,11 +109,29 @@ def _write_derived(ws, draft: dict) -> None:
             ws[cell] = value
 
 
+# CoC7 基础技能值（用于额外技能行兜底）
+_EXTRA_BASE = {
+    "图书馆使用": 20, "侦查": 25, "聆听": 20, "说服": 10, "心理学": 10,
+    "法律": 5, "医学": 1, "科学": 1, "历史": 5, "母语": 80, "乔装": 5,
+}
+
+
+def _extra_base(name: str) -> int:
+    for k, v in _EXTRA_BASE.items():
+        if k in name:
+            return v
+    return 0
+
+
 def _write_skills(ws, draft: dict) -> None:
     skills = draft.get("skills") or {}
     specs = skills.get("specializations") or {}
     allocations = draft.get("skill_points", {}).get("allocations") or {}
-    credit = (draft.get("profession") or {}).get("credit_rating")
+    credit = _prof_block(draft).get("credit_rating")
+    if credit is None:
+        credit = draft.get("credit_rating")  # 兼容顶层 credit_rating
+
+    matched_keys = set()
 
     def fill_area(start_row: int, end_row: int, name_col: str, sub_col: str,
                   occ_col: str, int_col: str, total_col: str, mark_col: str):
@@ -114,33 +141,63 @@ def _write_skills(ws, draft: dict) -> None:
                 continue
             sub = ws[f"{sub_col}{r}"].value
             value = _find_skill_value(draft, name, sub)
-            if value is not None:
-                ws[f"{total_col}{r}"] = value
-            # 信用评级写入 R26（总资产区引用该值）
+            key = _norm_skill_key(name, sub)
+            matched_keys.add(key)
+            alloc = allocations.get(key) or allocations.get(name)
+
+            # 信用评级：单一总值，直接写入 total 列
             if "信用评级" in name:
                 if credit is not None:
                     ws[f"{total_col}{r}"] = credit
                 continue
+
             # 本职标记
             is_occ = _is_occupational(name, sub, draft)
             if is_occ:
                 ws[f"{mark_col}{r}"] = "★"
-            # 加点明细
-            key = _norm_skill_key(name, sub)
-            alloc = allocations.get(key) or allocations.get(name)
+
+            # 如果有 occ/int 分解，只写入明细列，让 total 公式自动求和
             if alloc:
                 if alloc.get("occupational"):
                     ws[f"{occ_col}{r}"] = alloc["occupational"]
                 if alloc.get("interest"):
                     ws[f"{int_col}{r}"] = alloc["interest"]
-            # 专攻技能如果 specials 中有该子项，也写兴趣/职业加点
-            if sub and specs.get(key):
-                pass
+                # 没有分解的 value 时，将总值回填到 total 列兜底
+                if value is not None and not alloc.get("occupational") and not alloc.get("interest"):
+                    ws[f"{total_col}{r}"] = value
+            elif value is not None:
+                # 没有加点分解的技能（如母语），直接写入 total
+                ws[f"{total_col}{r}"] = value
 
     # 左区：F 名称，H 子技能，N 职业，P 兴趣，R 总计，D 本职标记
     fill_area(16, 49, "F", "H", "N", "P", "R", "D")
     # 右区：AB 名称，AD 子技能，AJ 职业，AL 兴趣，AN 总计，Z 本职标记
     fill_area(16, 49, "AB", "AD", "AJ", "AL", "AN", "Z")
+
+    # 额外技能兜底：模板中不存在的技能写入预留空行（52 行起）
+    # 用例：职业技能同时分配了职业点与兴趣点，用于验证相加
+    extra_row = 52
+    for name, alloc in allocations.items():
+        if name in matched_keys:
+            continue
+        # 跳过带特殊化标记的 key（如 格斗（斗殴）），其父技能已在模板行
+        if "（" in name and "）" in name and name.split("（")[0] in matched_keys:
+            continue
+        if extra_row > 65:
+            break
+        occ = alloc.get("occupational") or 0
+        int_ = alloc.get("interest") or 0
+        base = _extra_base(name)
+        ws[f"F{extra_row}"] = name
+        ws[f"J{extra_row}"] = base
+        if occ:
+            ws[f"N{extra_row}"] = occ
+        if int_:
+            ws[f"P{extra_row}"] = int_
+        if _is_occupational(name, None, draft):
+            ws[f"D{extra_row}"] = "★"
+        ws[f"R{extra_row}"] = f"=J{extra_row}+N{extra_row}+P{extra_row}"
+        extra_row += 1
 
 
 def _write_equipment(ws, draft: dict) -> None:
