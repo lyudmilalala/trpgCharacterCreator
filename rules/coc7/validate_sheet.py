@@ -395,26 +395,54 @@ def validate(d):
         if v is None:
             continue
         filled += 1
-        if not isinstance(v, int):
-            invalid.append(f"技能「{name}」的值必须是整数，当前 {v!r}")
-            continue
-        if v > 99:
-            invalid.append(f"技能「{name}」={v} 超过上限 99")
         base = meta.get("base")
         if name == "闪避" and isinstance(DEX, int):
             base = DEX // 2
         elif name == "母语" and isinstance(attr.get("EDU"), int):
             base = attr["EDU"]
+
+        # 技能值支持两种形态：
+        #   整数 total（老形态）；对象 {base?, occupational?, interest?, total?}（分解形态，便于验证相加）
+        if isinstance(v, dict):
+            occ_added = v.get("occupational") or 0
+            int_added = v.get("interest") or 0
+            if not isinstance(occ_added, int) or not isinstance(int_added, int):
+                invalid.append(f"技能「{name}」的 occupational/interest 必须是整数，当前 {v!r}")
+                continue
+            comp_occ = bool(v.get("occupational"))
+            comp_int = bool(v.get("interest"))
+            total = v.get("total")
+            if total is not None:
+                if not isinstance(total, int):
+                    invalid.append(f"技能「{name}」的 total 必须是整数，当前 {total!r}")
+                    continue
+                # 若同时给了 base 与分解项，允许 total = base+occ+int 或显式 total
+                if base is not None and comp_occ and comp_int and total < (base + occ_added + int_added):
+                    invalid.append(
+                        f"技能「{name}」total={total} 低于 base+职业+兴趣 = "
+                        f"{base}+{occ_added}+{int_added}={base + occ_added + int_added}"
+                    )
+            else:
+                total = (base or 0) + occ_added + int_added
+            v = total
+        else:
+            comp_occ = False
+            comp_int = False
+            occ_added = allocations.get(name, {}).get("occupational", 0)
+            int_added = allocations.get(name, {}).get("interest", 0)
+        if not isinstance(v, int):
+            invalid.append(f"技能「{name}」的值必须是整数，当前 {v!r}")
+            continue
+        if v > 99:
+            invalid.append(f"技能「{name}」={v} 超过上限 99")
         if base is not None and v < base:
             invalid.append(f"技能「{name}」={v} 低于基础成功率 {base}")
 
         # 本职/兴趣上限校验
-        occ_added = allocations.get(name, {}).get("occupational", 0)
-        int_added = allocations.get(name, {}).get("interest", 0)
         is_occ = _is_skill_occupational(name, skills.get("specializations") or {}, prof_skills_text)
-        if is_occ and base is not None and occ_added > 0 and v > occ_max:
+        if is_occ and base is not None and comp_occ and v > occ_max:
             invalid.append(f"本职技能「{name}」={v} 超过创建上限 {occ_max}（不含掌局者放宽）")
-        if not is_occ and base is not None and int_added > 0 and v > int_max:
+        if not is_occ and base is not None and comp_int and v > int_max:
             invalid.append(f"兴趣技能「{name}」={v} 超过创建上限 {int_max}（不含掌局者放宽）")
 
     # 反向检查

@@ -25,7 +25,7 @@ def _norm_skill_key(name: str, sub: str | None) -> str:
     return name
 
 
-def _find_skill_value(draft: dict, name: str, sub: str | None) -> int | None:
+def _find_skill_value(draft: dict, name: str, sub: str | None) -> int | dict | None:
     key = _norm_skill_key(name, sub)
     skills = draft.get("skills") or {}
     specs = skills.get("specializations") or {}
@@ -144,11 +144,20 @@ def _write_skills(ws, draft: dict) -> None:
             key = _norm_skill_key(name, sub)
             matched_keys.add(key)
             alloc = allocations.get(key) or allocations.get(name)
+            # 技能本身可以是分解对象 {"occupational": .., "interest": ..}
+            if isinstance(value, dict):
+                alloc = value if (value.get("occupational") or value.get("interest")) else alloc
+                value = value.get("total") or (value.get("occupational") or 0) + (value.get("interest") or 0) or None
 
             # 信用评级：单一总值，直接写入 total 列
             if "信用评级" in name:
-                if credit is not None:
-                    ws[f"{total_col}{r}"] = credit
+                credit_val = credit
+                if credit_val is None and isinstance(alloc, dict):
+                    credit_val = alloc.get("total")
+                if value is not None and credit is None:
+                    credit_val = value
+                if credit_val is not None:
+                    ws[f"{total_col}{r}"] = credit_val
                 continue
 
             # 本职标记
@@ -174,29 +183,37 @@ def _write_skills(ws, draft: dict) -> None:
     # 右区：AB 名称，AD 子技能，AJ 职业，AL 兴趣，AN 总计，Z 本职标记
     fill_area(16, 49, "AB", "AD", "AJ", "AL", "AN", "Z")
 
-    # 额外技能兜底：模板中不存在的技能写入预留空行（52 行起）
+    # 额外技能兜底：模板中不存在的技能写入右区预留空行（49 行起）
     # 用例：职业技能同时分配了职业点与兴趣点，用于验证相加
-    extra_row = 52
+    from openpyxl.cell.cell import MergedCell
+    extra_row = 49
     for name, alloc in allocations.items():
         if name in matched_keys:
             continue
         # 跳过带特殊化标记的 key（如 格斗（斗殴）），其父技能已在模板行
         if "（" in name and "）" in name and name.split("（")[0] in matched_keys:
             continue
-        if extra_row > 65:
+        while extra_row <= 70 and (
+            isinstance(ws[f"AB{extra_row}"], MergedCell)
+            or isinstance(ws[f"AF{extra_row}"], MergedCell)
+            or isinstance(ws[f"AN{extra_row}"], MergedCell)
+        ):
+            extra_row += 1
+        if extra_row > 70:
             break
         occ = alloc.get("occupational") or 0
         int_ = alloc.get("interest") or 0
         base = _extra_base(name)
-        ws[f"F{extra_row}"] = name
-        ws[f"J{extra_row}"] = base
+        ws[f"AB{extra_row}"] = name
+        if base:
+            ws[f"AF{extra_row}"] = base
         if occ:
-            ws[f"N{extra_row}"] = occ
+            ws[f"AJ{extra_row}"] = occ
         if int_:
-            ws[f"P{extra_row}"] = int_
+            ws[f"AL{extra_row}"] = int_
         if _is_occupational(name, None, draft):
-            ws[f"D{extra_row}"] = "★"
-        ws[f"R{extra_row}"] = f"=J{extra_row}+N{extra_row}+P{extra_row}"
+            ws[f"Z{extra_row}"] = "★"
+        ws[f"AN{extra_row}"] = f"=SUM(AF{extra_row}:AL{extra_row})"
         extra_row += 1
 
 
@@ -208,11 +225,18 @@ def _write_equipment(ws, draft: dict) -> None:
         name = w.get("name") if isinstance(w, dict) else str(w)
         if name:
             ws[f"B{r}"] = name
-    # 资产 / 随身物品
+    # 资产 / 随身物品（支持列表与字符串两种形态）
     if equip.get("cash") is not None:
         ws["O62"] = equip["cash"]
-    if equip.get("gear_other"):
-        ws["F78"] = equip["gear_other"]
+    gear = equip.get("gear_other")
+    if not gear:
+        items = equip.get("personal_items") or equip.get("gear") or []
+        if isinstance(items, list):
+            gear = "；".join(str(i) for i in items if i)
+        elif isinstance(items, str):
+            gear = items
+    if gear:
+        ws["F78"] = gear
 
 
 def _write_background(wb, draft: dict) -> None:
@@ -242,6 +266,24 @@ def _write_background(wb, draft: dict) -> None:
         ("恐惧症与躁狂症", pick("phobias_manias")),
         ("人物小传", pick("backstory", "reason")),
     ]
+    # 装备信息（武器/护甲/个人物品）也写入背景页，便于直接查看
+    equip = draft.get("equipment") or {}
+    weapons = equip.get("weapons") or []
+    weapons_text = "；".join((w.get("name") if isinstance(w, dict) else str(w)) for w in weapons if w)
+    armor = equip.get("armor") or []
+    armor_text = "；".join((a.get("name") if isinstance(a, dict) else str(a)) for a in armor if a)
+    gear = equip.get("gear_other")
+    if not gear:
+        items = equip.get("personal_items") or equip.get("gear") or []
+        gear = "；".join(str(i) for i in items if i) if isinstance(items, list) else (
+            str(items) if items else "")
+    eq_rows = [
+        ("武器", weapons_text or None),
+        ("护甲", armor_text or None),
+        ("个人物品/装备", gear or None),
+        ("现金与资产", equip.get("cash")),
+    ]
+    rows.extend(eq_rows)
     ws["A1"] = "背景项目"
     ws["B1"] = "内容"
     for i, (label, value) in enumerate(rows, start=2):

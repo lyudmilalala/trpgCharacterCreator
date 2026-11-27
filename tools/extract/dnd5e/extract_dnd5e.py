@@ -66,63 +66,105 @@ def _is_valid_name(text: str) -> bool:
 
 
 def _extract_classes(ws):
+    # 2024 玩家手册（PHB 2024）官方 12 个职业；模板其它扩展职业（如奇械师）不进入默认清单。
+    PHB_CLASSES = [
+        "野蛮人", "吟游诗人", "牧师", "德鲁伊", "战士", "武僧",
+        "圣武士", "游侠", "游荡者", "术士", "邪术师", "法师",
+    ]
+    hit_die_map = {
+        "野蛮人": "d12", "战士": "d10", "圣武士": "d10", "游侠": "d10",
+        "武僧": "d8", "游荡者": "d8", "吟游诗人": "d8", "牧师": "d8",
+        "德鲁伊": "d8", "术士": "d6", "邪术师": "d8", "法师": "d6",
+    }
     classes = []
     for r in range(2, ws.max_row + 1):
         class_name = _resolve_cell(ws.cell(r, 1).value)
-        if not _is_valid_name(class_name):
+        if class_name not in PHB_CLASSES:
+            # 仅接受干净的官方职业名；公式 / 垃圾行一律忽略
             continue
         subclasses = []
-        for c in range(2, ws.max_column + 1):
+        # 子职业只取 2-9 列（PHB 官方子职）；col10+ 是扩展书公式，跳过。
+        for c in range(2, 10):
             v = _resolve_cell(ws.cell(r, c).value)
-            if v and v != class_name and _is_valid_name(v) and v not in subclasses:
+            if (v and v != class_name and _is_valid_name(v)
+                    and not v.startswith("=") and v not in subclasses):
                 subclasses.append(v)
-        # Derive hit die from class name heuristics if possible.
-        hit_die_map = {
-            "野蛮人": "d12",
-            "战士": "d10",
-            "圣武士": "d10",
-            "游侠": "d10",
-            "武僧": "d8",
-            "游荡者": "d8",
-            "吟游诗人": "d8",
-            "牧师": "d8",
-            "德鲁伊": "d8",
-            "术士": "d6",
-            "邪术师": "d8",
-            "法师": "d6",
-            "炼金师": "d8",
-        }
-        hit_die = hit_die_map.get(class_name, "d8")
         classes.append({
             "name": class_name,
-            "subclasses": subclasses,
-            "hit_die": hit_die,
+            "subclasses": subclasses[:30],
+            "hit_die": hit_die_map.get(class_name, "d8"),
+            "source": "PHB 2024",
         })
     return classes
 
 
 def _extract_races(ws):
+    # 2024 玩家手册（PHB 2024）官方 10 个物种（半精灵 / 半兽人不再是独立物种）。
+    PHB_RACES = [
+        "阿斯莫", "龙裔", "矮人", "精灵", "侏儒",
+        "哥利亚", "半身人", "人类", "兽人", "提夫林",
+    ]
+    ALIASES = {"阿斯莫": "阿斯莫", "龙裔": "龙裔", "矮人": "矮人", "精灵": "精灵",
+               "侏儒": "侏儒", "哥利亚": "哥利亚", "半身人": "半身人", "人类": "人类",
+               "兽人": "兽人", "提夫林": "提夫林"}
     races_by_name = {}
     for r in range(2, ws.max_row + 1):
         race_name = _resolve_cell(ws.cell(r, 1).value)
-        if not _is_valid_name(race_name):
+        canonical = ALIASES.get(race_name)
+        if canonical is None:
             continue
-        existing = races_by_name.setdefault(race_name, {"name": race_name, "subraces": []})
-        for c in range(2, ws.max_column + 1):
+        existing = races_by_name.setdefault(canonical, {"name": canonical, "subraces": [], "source": "PHB 2024"})
+        for c in (2, 3):  # 亚种列 + PHB 亚种列，跳过公式垃圾
             v = _resolve_cell(ws.cell(r, c).value)
-            if v and v != race_name and _is_valid_name(v) and v not in existing["subraces"]:
+            if (v and v != canonical and _is_valid_name(v)
+                    and not v.startswith("=") and v not in existing["subraces"]):
                 existing["subraces"].append(v)
-    return list(races_by_name.values())
+        # 移除误入子类的种族特性词（如黑暗视觉、矮人体魄等），仅保留真正亚种。
+        existing["subraces"] = _filter_subraces(existing["subraces"], canonical)
+    # 模板中「哥利亚」因公式未出现在第 1 列，这里按 PHB 2024 官方顺序补齐。
+    _CANON_ORDER = ["阿斯莫", "龙裔", "矮人", "精灵", "哥利亚",
+                    "侏儒", "半身人", "人类", "兽人", "提夫林"]
+    result = list(races_by_name.values())
+    by_name = {r["name"]: r for r in result}
+    if "哥利亚" not in by_name:
+        by_name["哥利亚"] = {"name": "哥利亚", "subraces": [x for x in ["云巨人", "火巨人", "丘巨人", "石巨人", "风暴巨人"] if x in _filter_subraces(["云巨人", "火巨人", "丘巨人", "石巨人", "风暴巨人"], "哥利亚")], "source": "PHB 2024"}
+    return [by_name[n] for n in _CANON_ORDER if n in by_name]
+
+
+# 2024 玩家手册（PHB 2024）官方 16 个背景；其中包含向导 Guide、农民 Farmer，
+# 不含 2014 规则的化外之民 Outlander。项目默认只开放玩家手册 PHB。
+PHB2024_BACKGROUNDS = [
+    "侍僧", "工匠", "骗子", "罪犯", "艺人", "农民", "守卫", "向导",
+    "隐士", "商人", "贵族", "智者", "水手", "文书", "士兵", "旅人",
+]
+
+
+# 从模板提取时，亚种列会混入种族特性词（黑暗视觉/矮人体魄/吐息武器等）。
+# 这里使用 PHB 2024 官方亚种（Heritage）白名单，保证只输出最新版规则书内容。
+_HERITAGE_BY_RACE = {
+    "阿斯莫": [],
+    "龙裔": [],
+    "矮人": ["丘陵矮人", "山地矮人"],
+    "精灵": ["高等精灵", "木精灵", "黑暗精灵"],
+    "侏儒": ["森林侏儒", "岩侏儒"],
+    "哥利亚": ["云巨人", "火巨人", "丘巨人", "石巨人", "风暴巨人"],
+    "半身人": ["轻足半身人", "敦实半身人"],
+    "人类": [],
+    "兽人": [],
+    "提夫林": [],
+}
+
+
+def _filter_subraces(subraces, race_name):
+    allowed = _HERITAGE_BY_RACE.get(race_name, [])
+    # 优先输出白名单中确实见于模板的子类；若白名单为空则返回空列表，
+    # 避免把特性词当亚种输出。
+    return [s for s in subraces if s in allowed]
 
 
 def _extract_backgrounds(ws):
-    # Background names are in column K starting at row 2.
-    items = []
-    for r in range(2, ws.max_row + 1):
-        v = _resolve_cell(ws.cell(r, 11).value)
-        if _is_valid_name(v) and v not in items:
-            items.append(v)
-    return [{"name": n} for n in items]
+    # 背景以最新版规则书（2024 玩家手册）官方清单为准，不再使用旧模板 K 列的过时背景。
+    return [{"name": n, "source": "PHB 2024"} for n in PHB2024_BACKGROUNDS]
 
 
 def _extract_feats(ws):
@@ -160,13 +202,20 @@ def _extract_spells(ws):
         if not _is_valid_name(name):
             continue
         school = _resolve_cell(ws.cell(r, 5).value)
-        level = _resolve_cell(ws.cell(r, 1).value)
-        # level is like "1.0", "0.0".
+        # 环阶位于第 16 列（0=戏法, 1-9=对应环阶）；注意不要用第 1 列序号。
+        ring = _resolve_cell(ws.cell(r, 16).value)
         try:
-            level_num = int(float(level))
-        except Exception:
+            level_num = int(float(ring)) if ring not in ("", None) else None
+        except Exception:  # noqa: BLE001
             level_num = None
-        spells.append({"name": name, "school": school, "level": level_num})
+        # 出处位于第 17 列（PHB / 扩展书），用于「默认只开放 PHB」的规则书过滤。
+        src = _resolve_cell(ws.cell(r, 17).value)
+        source = ""
+        if src and src in ("PHB", "SAS"):
+            source = "PHB 2024" if src == "PHB" else src
+        else:
+            source = "扩展"
+        spells.append({"name": name, "school": school, "level": level_num, "source": source})
     return spells
 
 

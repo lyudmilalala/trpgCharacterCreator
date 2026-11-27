@@ -1,167 +1,204 @@
 [
-  {
-    "id": "registry_has_four_rules",
-    "check": "registry_has_four_rules",
-    "require": "list_rulesets() 应返回 4 套 available 规则"
+ {
+  "id": "registry_has_four_rules",
+  "check": "registry_has_four_rules",
+  "require": "list_rulesets() 应返回 4 套 available 规则"
+ },
+ {
+  "id": "dg_extract_chain",
+  "check": "dg_extract_chain",
+  "require": "extract_delta_green.py --compare 输出「差异 0 处」"
+ },
+ {
+  "id": "coc7_extract_chain",
+  "check": "coc7_extract_chain",
+  "require": "extract_coc7.py --compare 与仓库 options.json 一致（含 vehicles=22）"
+ },
+ {
+  "id": "mothership_extract_chain",
+  "check": "mothership_extract_chain",
+  "require": "extract_mothership.py --compare 与仓库 options.json 差异 0 处"
+ },
+ {
+  "id": "dg_fill_chain",
+  "check": "dg_fill_chain",
+  "require": "fill_delta_green.py 能生成与仓库模板结构一致的 xlsx"
+ },
+ {
+  "id": "coc7_fill_chain",
+  "check": "coc7_fill_chain",
+  "require": "fill_coc7.py 能生成与仓库模板结构一致的 xlsx"
+ },
+ {
+  "id": "mothership_fill_chain",
+  "check": "mothership_fill_chain",
+  "require": "fill_mothership.py 能生成与仓库模板结构一致的 xlsx"
+ },
+ {
+  "id": "dnd5e_extract_chain",
+  "check": "dnd5e_extract_chain",
+  "require": "extract_dnd5e.py --compare 与仓库 options.json 差异 0 处"
+ },
+ {
+  "id": "dnd5e_fill_chain",
+  "check": "dnd5e_fill_chain",
+  "require": "fill_dnd5e.py 能生成与仓库模板结构一致的 xlsx"
+ },
+ {
+  "id": "dg_gen_chain",
+  "check": "dg_gen_chain",
+  "require": "gen_sheet.py --check 输出「与仓库内 HTML 完全一致，差异 0 处」"
+ },
+ {
+  "id": "coc7_gen_chain",
+  "check": "coc7_gen_chain",
+  "require": "gen_sheet.py --check 输出「与仓库内 HTML 完全一致，差异 0 处」"
+ },
+ {
+  "id": "options_counts",
+  "check": "options_counts",
+  "require": "coc7: professions=224/skills=54/weapons=104/armors=11/vehicles=22；dg: skills=43/professions=18/armors=6/weapons=66；mothership: classes=4/skills 三档/weapon>=10/armor>=4/equipment>=10；dnd5e: classes>=10/races>=10/spells>=100"
+ },
+ {
+  "id": "validate_coc7_empty",
+  "check": "validate_draft",
+  "args": {
+   "ruleset": "coc7",
+   "draft": "rules/coc7/draft-template.json"
   },
-  {
-    "id": "dg_extract_chain",
-    "check": "dg_extract_chain",
-    "require": "extract_delta_green.py --compare 输出「差异 0 处」"
+  "require": "coc7 空草稿 can_export=false"
+ },
+ {
+  "id": "validate_dg_empty",
+  "check": "validate_draft",
+  "args": {
+   "ruleset": "delta-green",
+   "draft": "rules/delta-green/draft-template.json"
   },
-  {
-    "id": "coc7_extract_chain",
-    "check": "coc7_extract_chain",
-    "require": "extract_coc7.py --compare 与仓库 options.json 一致（含 vehicles=22）"
+  "require": "dg 空草稿 can_export=false"
+ },
+ {
+  "id": "validate_mothership_empty",
+  "check": "validate_draft",
+  "args": {
+   "ruleset": "mothership",
+   "draft": "rules/mothership/draft-template.json"
   },
-  {
-    "id": "mothership_extract_chain",
-    "check": "mothership_extract_chain",
-    "require": "extract_mothership.py --compare 与仓库 options.json 差异 0 处"
+  "require": "mothership 空草稿 can_export=false"
+ },
+ {
+  "id": "validate_dnd5e_empty",
+  "check": "validate_draft",
+  "args": {
+   "ruleset": "dnd5e",
+   "draft": "rules/dnd5e/draft-template.json"
   },
-  {
-    "id": "dg_fill_chain",
-    "check": "dg_fill_chain",
-    "require": "fill_delta_green.py 能生成与仓库模板结构一致的 xlsx"
+  "require": "dnd5e 空草稿 can_export=false"
+ },
+ {
+  "id": "cross_ruleset_coc_to_dg",
+  "check": "cross_ruleset_reject",
+  "args": {
+   "draft": "rules/coc7/draft-template.json",
+   "validator": "delta-green",
+   "expect_text": "规则系统不匹配"
   },
-  {
-    "id": "coc7_fill_chain",
-    "check": "coc7_fill_chain",
-    "require": "fill_coc7.py 能生成与仓库模板结构一致的 xlsx"
+  "require": "CoC 草稿喂 DG 校验器 → invalid 且不崩溃"
+ },
+ {
+  "id": "cross_ruleset_dg_to_coc",
+  "check": "cross_ruleset_reject",
+  "args": {
+   "draft": "rules/delta-green/draft-template.json",
+   "validator": "coc7",
+   "expect_text": "本校验器只处理"
   },
-  {
-    "id": "mothership_fill_chain",
-    "check": "mothership_fill_chain",
-    "require": "fill_mothership.py 能生成与仓库模板结构一致的 xlsx"
+  "require": "DG 草稿喂 CoC 校验器 → invalid 且不崩溃"
+ },
+ {
+  "id": "cross_ruleset_mothership_to_dg",
+  "check": "cross_ruleset_reject",
+  "args": {
+   "draft": "rules/mothership/draft-template.json",
+   "validator": "delta-green",
+   "expect_text": "规则系统不匹配"
   },
-  {
-    "id": "dnd5e_extract_chain",
-    "check": "dnd5e_extract_chain",
-    "require": "extract_dnd5e.py --compare 与仓库 options.json 差异 0 处"
+  "require": "Mothership 草稿喂 DG 校验器 → invalid 且不崩溃"
+ },
+ {
+  "id": "cross_ruleset_dnd5e_to_dg",
+  "check": "cross_ruleset_reject",
+  "args": {
+   "draft": "rules/dnd5e/draft-template.json",
+   "validator": "delta-green",
+   "expect_text": "规则系统不匹配"
   },
-  {
-    "id": "dnd5e_fill_chain",
-    "check": "dnd5e_fill_chain",
-    "require": "fill_dnd5e.py 能生成与仓库模板结构一致的 xlsx"
+  "require": "D&D 5e 草稿喂 DG 校验器 → invalid 且不崩溃"
+ },
+ {
+  "id": "self_made_skill_reject",
+  "check": "self_made_skill_reject",
+  "args": {
+   "draft": "rules/coc7/draft-template.json"
   },
-  {
-    "id": "dg_gen_chain",
-    "check": "dg_gen_chain",
-    "require": "gen_sheet.py --check 输出「与仓库内 HTML 完全一致，差异 0 处」"
+  "require": "草稿新增「等离子炮」技能 → 被反向校验拦截"
+ },
+ {
+  "id": "self_made_custom_reject",
+  "check": "self_made_custom_reject",
+  "args": {
+   "draft": "rules/coc7/draft-template.json"
   },
-  {
-    "id": "coc7_gen_chain",
-    "check": "coc7_gen_chain",
-    "require": "gen_sheet.py --check 输出「与仓库内 HTML 完全一致，差异 0 处」"
-  },
-  {
-    "id": "options_counts",
-    "check": "options_counts",
-    "require": "coc7: professions=224/skills=54/weapons=104/armors=11/vehicles=22；dg: skills=43/professions=18/armors=6/weapons=66；mothership: classes=4/skills 三档/weapon>=10/armor>=4/equipment>=10；dnd5e: classes>=10/races>=10/spells>=100"
-  },
-  {
-    "id": "validate_coc7_empty",
-    "check": "validate_draft",
-    "args": {"ruleset": "coc7", "draft": "rules/coc7/draft-template.json"},
-    "require": "coc7 空草稿 can_export=false"
-  },
-  {
-    "id": "validate_dg_empty",
-    "check": "validate_draft",
-    "args": {"ruleset": "delta-green", "draft": "rules/delta-green/draft-template.json"},
-    "require": "dg 空草稿 can_export=false"
-  },
-  {
-    "id": "validate_mothership_empty",
-    "check": "validate_draft",
-    "args": {"ruleset": "mothership", "draft": "rules/mothership/draft-template.json"},
-    "require": "mothership 空草稿 can_export=false"
-  },
-  {
-    "id": "validate_dnd5e_empty",
-    "check": "validate_draft",
-    "args": {"ruleset": "dnd5e", "draft": "rules/dnd5e/draft-template.json"},
-    "require": "dnd5e 空草稿 can_export=false"
-  },
-  {
-    "id": "cross_ruleset_coc_to_dg",
-    "check": "cross_ruleset_reject",
-    "args": {"draft": "rules/coc7/draft-template.json", "validator": "delta-green", "expect_text": "规则系统不匹配"},
-    "require": "CoC 草稿喂 DG 校验器 → invalid 且不崩溃"
-  },
-  {
-    "id": "cross_ruleset_dg_to_coc",
-    "check": "cross_ruleset_reject",
-    "args": {"draft": "rules/delta-green/draft-template.json", "validator": "coc7", "expect_text": "本校验器只处理"},
-    "require": "DG 草稿喂 CoC 校验器 → invalid 且不崩溃"
-  },
-  {
-    "id": "cross_ruleset_mothership_to_dg",
-    "check": "cross_ruleset_reject",
-    "args": {"draft": "rules/mothership/draft-template.json", "validator": "delta-green", "expect_text": "规则系统不匹配"},
-    "require": "Mothership 草稿喂 DG 校验器 → invalid 且不崩溃"
-  },
-  {
-    "id": "cross_ruleset_dnd5e_to_dg",
-    "check": "cross_ruleset_reject",
-    "args": {"draft": "rules/dnd5e/draft-template.json", "validator": "delta-green", "expect_text": "规则系统不匹配"},
-    "require": "D&D 5e 草稿喂 DG 校验器 → invalid 且不崩溃"
-  },
-  {
-    "id": "self_made_skill_reject",
-    "check": "self_made_skill_reject",
-    "args": {"draft": "rules/coc7/draft-template.json"},
-    "require": "草稿新增「等离子炮」技能 → 被反向校验拦截"
-  },
-  {
-    "id": "self_made_custom_reject",
-    "check": "self_made_custom_reject",
-    "args": {"draft": "rules/coc7/draft-template.json"},
-    "require": "skills.custom 非空 → 被拦截"
-  },
-  {
-    "id": "dice_d100_range",
-    "check": "dice_d100_range",
-    "require": "shared/dice.py d100 在 1-100 且两种骰均有真实值"
-  },
-  {
-    "id": "dice_attributes_count",
-    "check": "dice_attributes_count",
-    "require": "shared/dice.py generate_attributes('roll') 返回 6 个 3-18"
-  },
-  {
-    "id": "derive_formula_dg",
-    "check": "derive_formula_dg",
-    "require": "STR14 CON14 POW12 CHA11 → HP=14 WP=12 SAN=60 BP=48 Bond=11"
-  },
-  {
-    "id": "derive_formula_coc7",
-    "check": "derive_formula_coc7",
-    "require": "CoC7 属性 → 返回 hp/san/mp/mov 并包含 db_build 提示"
-  },
-  {
-    "id": "draft_merge_patch",
-    "check": "draft_merge_patch",
-    "require": "apply_draft_patch/merge_draft：set 深合并保留旧值、覆盖、unset 删除、整卡替换、非法输入安全"
-  },
-  {
-    "id": "draft_store_flow",
-    "check": "draft_store_flow",
-    "require": "update_draft 按 thread_id 落库并回显；validate/export 留空时自动读该草稿"
-  },
-  {
-    "id": "draft_ruleset_switch",
-    "check": "draft_ruleset_switch",
-    "require": "规则切换/显式 reset 时自动重建草稿，旧规则字段清空，不残留跨规则脏数据"
-  },
-  {
-    "id": "draft_light_validate",
-    "check": "draft_light_validate",
-    "require": "保存前初校验：自创技能给问题提示；未知规则不阻断保存"
-  },
-  {
-    "id": "config_tools_match_runtime",
-    "check": "config_tools_match_runtime",
-    "require": "config/agent_llm_config.json 的 tools 字段现在是 create_agent 的真实入口：非空时必须与全部已知工具一致；空数组 [] 视为默认启用全部"
-  }
+  "require": "skills.custom 非空 → 被拦截"
+ },
+ {
+  "id": "dice_d100_range",
+  "check": "dice_d100_range",
+  "require": "shared/dice.py d100 在 1-100 且两种骰均有真实值"
+ },
+ {
+  "id": "dice_attributes_count",
+  "check": "dice_attributes_count",
+  "require": "shared/dice.py generate_attributes('roll') 返回 6 个 3-18"
+ },
+ {
+  "id": "derive_formula_dg",
+  "check": "derive_formula_dg",
+  "require": "STR14 CON14 POW12 CHA11 → HP=14 WP=12 SAN=60 BP=48 Bond=11"
+ },
+ {
+  "id": "derive_formula_coc7",
+  "check": "derive_formula_coc7",
+  "require": "CoC7 属性 → 返回 hp/san/mp/mov 并包含 db_build 提示"
+ },
+ {
+  "id": "draft_merge_patch",
+  "check": "draft_merge_patch",
+  "require": "apply_draft_patch/merge_draft：set 深合并保留旧值、覆盖、unset 删除、整卡替换、非法输入安全"
+ },
+ {
+  "id": "draft_store_flow",
+  "check": "draft_store_flow",
+  "require": "update_draft 按 thread_id 落库并回显；validate/export 留空时自动读该草稿"
+ },
+ {
+  "id": "draft_ruleset_switch",
+  "check": "draft_ruleset_switch",
+  "require": "规则切换/显式 reset 时自动重建草稿，旧规则字段清空，不残留跨规则脏数据"
+ },
+ {
+  "id": "draft_light_validate",
+  "check": "draft_light_validate",
+  "require": "保存前初校验：自创技能给问题提示；未知规则不阻断保存"
+ },
+ {
+  "id": "config_tools_match_runtime",
+  "check": "config_tools_match_runtime",
+  "require": "config/agent_llm_config.json 的 tools 字段现在是 create_agent 的真实入口：非空时必须与全部已知工具一致；空数组 [] 视为默认启用全部"
+ },
+ {
+  "id": "dnd5e_spell_capacity",
+  "check": "dnd5e_spell_capacity",
+  "require": "法术位（每日施法次数）与法术书容量（可准备法术数）区分：超容量 invalid，法术位仅提示"
+ }
 ]

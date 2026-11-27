@@ -28,6 +28,10 @@ import subprocess
 import sys
 import time
 import uuid
+try:
+    from openpyxl import load_workbook
+except ImportError:  # pragma: no cover
+    load_workbook = None
 from datetime import datetime
 from pathlib import Path
 
@@ -188,7 +192,7 @@ def _check_coc7_gen_chain(_case) -> tuple:
     return ok, f"rc={r.returncode} md5 未变={same}（before={before[:12]} after={after[:12]}）\n{tail}"
 
 
-def _check_fill_chain(ruleset: str, script: str, sample_draft: dict) -> tuple:
+def _check_fill_chain(ruleset: str, script: str, sample_draft: dict, verify=None) -> tuple:
     import json as _json
     draft_path = Path(f"/tmp/_fill_draft_{ruleset}.json")
     out_path = Path(f"/tmp/_fill_out_{ruleset}.xlsx")
@@ -202,6 +206,10 @@ def _check_fill_chain(ruleset: str, script: str, sample_draft: dict) -> tuple:
             wb = load_workbook(out_path, data_only=True)
             sheets = wb.sheetnames
             ok = len(sheets) >= 1
+            if ok and verify:
+                ok, msg = verify(wb, out_path)
+                tail = "\n".join((r.stdout + r.stderr).strip().splitlines()[-5:])
+                return ok, f"rc={r.returncode} sheets={sheets} {msg}\n{tail}"
         except Exception as e:  # noqa: BLE001
             ok = False
             return ok, f"rc={r.returncode} 但输出文件无法打开: {e}"
@@ -226,9 +234,46 @@ def _check_coc7_fill_chain(_case) -> tuple:
         "identity": {"name": "调查员", "profession": "医生"},
         "attributes": {"STR": 50, "CON": 60, "DEX": 70, "APP": 65, "POW": 80, "EDU": 70, "SIZ": 75, "INT": 85, "LUCK": 55},
         "derived": {"hp": 13, "san": 80, "mp": 16, "mov": 7},
-        "skills": {"医学": 60, "specializations": {"格斗：斗殴": 50}},
+        # 医学：职业+兴趣分解形态，验证 N/P 列分别写入、R 列公式自动相加
+        "skills": {"医学": {"occupational": 40, "interest": 20}, "specializations": {"格斗：斗殴": 50}},
     }
-    return _check_fill_chain("coc7", "tools/fill/coc7/fill_coc7.py", draft)
+
+    def verify(wb, _out_path):
+        ws = wb["人物卡"]
+        # 医学在右区（AB 列起始 17~49），同时兼容左区
+        target = None
+        col = None
+        for start_name in ("F", "AB"):
+            for r in range(16, 50):
+                name = ws[f"{start_name}{r}"].value
+                if name and "医学" in str(name):
+                    target, col = r, start_name
+                    break
+            if target is not None:
+                break
+        if target is None:
+            return False, "未找到医学技能行"
+        if col == "AB":
+            n, p, rv = ws[f"AJ{target}"].value, ws[f"AL{target}"].value, ws[f"AN{target}"].value
+        else:
+            n, p, rv = ws[f"N{target}"].value, ws[f"P{target}"].value, ws[f"R{target}"].value
+        if n != 40 or p != 20:
+            return False, f"医学职业/兴趣未写入 N/AJ={n} P/AL={p}（期望 40/20）"
+        if isinstance(rv, str) and rv.startswith("="):
+            return True, f"医学行 职业={n} 兴趣={p} 总公式={rv} ✓"
+        if isinstance(rv, (int, float)) and rv == 60:
+            return True, f"医学行 职业={n} 兴趣={p} 总和={rv} ✓"
+        if rv is None:
+            # data_only 模式下 openpyxl 不保存公式缓存值；改读公式确认保留 SUM
+            fwb = load_workbook(_out_path, data_only=False)
+            fws = fwb["人物卡"]
+            frv = fws[f"{'AN' if col == 'AB' else 'R'}{target}"].value
+            if isinstance(frv, str) and "SUM" in frv:
+                return True, f"医学行 职业={n} 兴趣={p} 总公式保留={frv} ✓"
+            return False, f"R/AN 列既无缓存值也无公式 rv={rv!r} frv={frv!r}"
+        return False, f"R/AN 列总和异常 rv={rv!r}（期望 60 或公式）"
+
+    return _check_fill_chain("coc7", "tools/fill/coc7/fill_coc7.py", draft, verify)
 
 
 def _check_mothership_fill_chain(_case) -> tuple:
@@ -253,6 +298,33 @@ def _check_dnd5e_fill_chain(_case) -> tuple:
         "proficiencies": {"saves": ["智力", "感知"], "skills": ["奥秘", "历史", "洞悉", "察觉"]},
     }
     return _check_fill_chain("dnd5e", "tools/fill/dnd5e/fill_dnd5e.py", draft)
+
+
+def _check_dnd5e_spell_capacity(_case) -> tuple:
+    """法术位（每日施法次数）与法术书容量（可准备法术数）必须区分：
+    超出容量判 invalid；法术位字段仅作参考（warnings 不阻断）。"""
+    from rules.dnd5e.validate_sheet import validate
+    base = {
+        "meta": {"ruleset": "dnd5e"},
+        "identity": {"name": "艾尔文", "race": "精灵", "class": "法师", "background": "智者"},
+        "attributes": {"力量": 8, "敏捷": 14, "体质": 12, "智力": 16, "感知": 13, "魅力": 10},
+        "derived": {"hp": 8, "ac": 12, "level": 1},
+        "spells": {"cantrips": ["法师之手"], "prepared": ["燃烧之手", "护盾术", "法师护甲", "魔法飞弹", "羽落术"],
+                   "slots": {"1环": 2}},
+    }
+    import copy
+    d_over = copy.deepcopy(base)
+    d_over["spells"]["prepared"] = ["燃烧之手", "护盾术", "法师护甲", "魔法飞弹", "羽落术",
+                                    "油腻术", "探测魔法", "七彩喷射"]
+    res_ok = validate(base)
+    res_over = validate(d_over)
+    fails = []
+    # 容量 = 1 级(1) + 智力调整(3) = 4；准备 5 个应判 invalid
+    if not any("法术书容量" in str(i) for i in res_ok.get("invalid", [])):
+        fails.append("准备 5 个法术超出容量 4，应有 invalid（法术书容量）")
+    if res_over.get("can_export") is not False:
+        fails.append("超容量应导致 can_export=false")
+    return (not fails, "dnd5e 法术容量校验：容量=法术等级上限 4 / 超容量阻断 / 法术位仅提示" + ("；存在问题：" + "；".join(fails) if fails else ""))
 
 
 def _check_options_counts(_case) -> tuple:
@@ -557,6 +629,7 @@ _DETERMINISTIC_DISPATCH = {
     "coc7_fill_chain": _check_coc7_fill_chain,
     "mothership_fill_chain": _check_mothership_fill_chain,
     "dnd5e_fill_chain": _check_dnd5e_fill_chain,
+    "dnd5e_spell_capacity": _check_dnd5e_spell_capacity,
     "dg_gen_chain": _check_dg_gen_chain,
     "coc7_gen_chain": _check_coc7_gen_chain,
     "options_counts": _check_options_counts,

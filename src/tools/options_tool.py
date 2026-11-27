@@ -39,7 +39,8 @@ def _summarize_item(item):
         out = {"name": item.get("name", "(未命名)")}
         # 保留少量常用字段供 LLM 参考
         for k in ("key", "value", "base", "cost", "range", "damage", "skill", "bonds",
-                  "credit_range", "occupational_skills", "optional_skills"):
+                  "credit_range", "occupational_skills", "optional_skills", "source",
+                  "ring", "level", "school"):
             if k in item:
                 v = item[k]
                 if isinstance(v, (list, dict)) and len(v) > 5:
@@ -51,7 +52,8 @@ def _summarize_item(item):
 
 
 @tool
-def list_options(ruleset_id: str = _DEFAULT, options_type: str = "") -> str:
+def list_options(ruleset_id: str = _DEFAULT, options_type: str = "", offset: int = 0,
+                 source: str = "") -> str:
     """读取当前规则下的权威可选项清单。
 
     Args:
@@ -59,9 +61,12 @@ def list_options(ruleset_id: str = _DEFAULT, options_type: str = "") -> str:
         options_type: 要查询的 options.json 顶层键名。
             为空时返回所有顶层键摘要；
             为具体键名（如 professions / weapons / classes / races / spells）时返回该列表。
+        offset: 分页偏移量（默认 0）。当 count > returned 时请继续用 offset 取下一页。
+        source: 规则书来源过滤（如 PHB / 扩展）。为空不过滤；非空时只返回 source 字段匹配的项。
 
     返回:
-        JSON：ok=true 时含 options_type / count / items（前 50 条）或顶层键摘要。
+        JSON：ok=true 时含 options_type / count / returned / has_more / offset / items 或顶层键摘要。
+        当列表超过一页时，返回 has_more=true 与提示，供继续用 offset 取下一页。
     """
     try:
         opt = load_options(ruleset_id)
@@ -90,10 +95,28 @@ def list_options(ruleset_id: str = _DEFAULT, options_type: str = "") -> str:
 
     data = opt[options_type]
     if isinstance(data, list):
-        items = [_summarize_item(x) for x in data[:50]]
+        try:
+            offset = max(0, int(offset or 0))
+        except Exception:  # noqa: BLE001
+            offset = 0
+        src_q = (source or "").strip()
+        pool = data
+        if src_q:
+            def _src(x):
+                if isinstance(x, dict):
+                    s = x.get("source")
+                    return str(s) if s is not None else ""
+                return ""
+            pool = [x for x in data if _src(x) == src_q]
+        page = pool[offset:offset + 50]
+        items = [_summarize_item(x) for x in page]
+        has_more = (offset + len(page)) < len(pool)
         return json.dumps({
             "ok": True, "ruleset_id": ruleset_id, "options_type": options_type,
-            "count": len(data), "returned": len(items), "items": items,
+            "count": len(pool), "returned": len(items), "offset": offset,
+            "has_more": has_more, "items": items,
+            "hint": (f"共 {len(pool)} 条，已显示第 {offset + 1}-{offset + len(page)} 条。"
+                     if has_more else f"共 {len(pool)} 条，已全部显示。"),
         }, ensure_ascii=False)
 
     if isinstance(data, dict):

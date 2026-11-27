@@ -33,6 +33,51 @@ def _safe_filename(name: str) -> str:
     return f"character_{stem[:48]}"
 
 
+# 各规则头像嵌入锚点（主体 sheet 的空余区域）
+_AVATAR_ANCHORS = {
+    "coc7": "AL3",
+    "delta-green": "Q2",
+    "mothership": "O3",
+    "dnd5e": "S3",
+}
+_MAIN_SHEET_NAME = {
+    "coc7": "人物卡",
+    "delta-green": "人物卡",
+    "mothership": "SHEET0",
+    "dnd5e": "主要",
+}
+_AVATAR_SIZE = 190
+
+
+def _embed_avatar(filled_path: str, ruleset: str, draft: dict) -> None:
+    """若草稿含头像 data URI，将其嵌入模板对应锚点（静默失败，不阻塞导出）。"""
+    try:
+        avatar = ((draft.get("identity") or {}).get("avatar") or "").strip()
+        if not avatar:
+            return
+        anchor = _AVATAR_ANCHORS.get(ruleset)
+        sheet = _MAIN_SHEET_NAME.get(ruleset)
+        if not anchor or not sheet or not avatar.startswith("data:image"):
+            return
+        import base64 as _b64
+        from openpyxl import load_workbook
+        from openpyxl.drawing.image import Image as XLImage
+        b64 = avatar.split(",", 1)[1]
+        raw = _b64.b64decode(b64)
+        wb = load_workbook(filled_path)
+        if sheet not in wb.sheetnames:
+            return
+        ws = wb[sheet]
+        img = XLImage(io.BytesIO(raw))
+        img.width = _AVATAR_SIZE
+        img.height = _AVATAR_SIZE
+        ws.add_image(img, anchor)
+        wb.save(filled_path)
+    except Exception:  # noqa: BLE001
+        # 头像异常不应阻塞导出主流程
+        pass
+
+
 # ---------- 通用键值对展平回退样式 ----------
 _TITLE_FILL = PatternFill("solid", fgColor="1F3864")
 _WHITE_F = Font(color="FFFFFF", bold=True, size=11)
@@ -185,6 +230,7 @@ def export_sheet(draft_json: str = "", config: RunnableConfig = None) -> str:
             filler.fill(template_path, draft, filled_path)
         else:
             raise AttributeError("filler 模块缺少 fill_sheet / fill 函数")
+        _embed_avatar(filled_path, ruleset, draft)
         with open(filled_path, "rb") as f:
             xlsx_bytes = f.read()
         display_name = os.path.basename(template_path)

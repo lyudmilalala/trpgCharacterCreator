@@ -12,19 +12,33 @@ def _load_options():
         return json.load(f)
 
 
+# 施法职业 → 施法属性（用于计算法师等职业的法术书容量）
+_SPELL_ABILITY = {
+    "法师": "智力", "术士": "魅力", "邪术师": "魅力", "吟游诗人": "魅力",
+    "牧师": "感知", "德鲁伊": "感知", "圣武士": "魅力", "游侠": "感知",
+}
+
+
+def _spell_capacity(level: int, ability_mod: int) -> int:
+    """法术书容量：法师可准备法术数 = 职业等级 + 施法属性调整值（下限 1）。"""
+    return max(1, level + ability_mod)
+
+
 def validate(draft: dict) -> dict:
     missing = []
     invalid = []
+    warnings = []
     options = _load_options()
 
     meta = draft.get("meta") or {}
     if meta.get("ruleset") != "dnd5e":
         invalid.append(f"本校验器只处理 dnd5e，收到「{meta.get('ruleset')}」；请改用对应规则的校验器")
-        return {"can_export": False, "missing": missing, "invalid": invalid}
+        return {"can_export": False, "missing": missing, "invalid": invalid, "warnings": warnings}
 
     identity = draft.get("identity", {})
     attributes = draft.get("attributes", {})
     derived = draft.get("derived", {})
+    spells = draft.get("spells") or {}
 
     required_identity = ["name", "race", "class"]
     for key in required_identity:
@@ -61,8 +75,49 @@ def validate(draft: dict) -> dict:
     if derived.get("ac", 10) < 0:
         invalid.append("AC 不能为负数")
 
+    # ---- 法术：环阶合法性 + 法术位/法术书容量概念校验 ----
+    valid_spells = {(s.get("name"), int(s.get("level") or -1)) for s in options.get("spells", [])}
+    valid_spell_names = {s.get("name") for s in options.get("spells", [])}
+    cantrips = spells.get("cantrips") or []
+    prepared = spells.get("prepared") or []
+    slots = spells.get("slots") or {}
+    for name in list(cantrips) + list(prepared):
+        if not isinstance(name, str):
+            invalid.append(f"法术名称必须是字符串，收到 {name!r}")
+            continue
+        if name not in valid_spell_names:
+            # 允许「名称（环阶）」写法，但仍需基础名称存在
+            base = name.split("（")[0].strip()
+            if base not in valid_spell_names:
+                invalid.append(f"法术 '{name}' 不在可用法术列表中；请从 options.spells 中选择")
+
+    if not isinstance(slots, dict):
+        invalid.append("spells.slots 必须是对象（如 {\"1环\": 2}），用于记录每日法术位，仅作补充信息")
+    else:
+        # 法术位字段名允许 数字环 或 "1环" 形式，仅作参考，不做上限硬校验
+        ring_keys = [k for k in slots.keys() if str(k).endswith("环") or str(k).isdigit()]
+        if slots and not ring_keys:
+            warnings.append("spells.slots 建议使用如 {\"1环\": 2} 的环数键")
+
+    # 施法职业才检查法术书容量
+    if cls and cls in _SPELL_ABILITY and (cantrips or prepared):
+        lvl = int(derived.get("level", 1) or 1)
+        abil = _SPELL_ABILITY[cls]
+        mod = ((int(attributes.get(abil, 10) or 10) - 10) // 2)
+        cap = _spell_capacity(lvl, mod)
+        if len(prepared) > cap:
+            invalid.append(
+                f"职业 {cls} 在 {lvl} 级的法术书容量（可准备法术数）为 {cap} "
+                f"（等级 {lvl} + 施法属性 {abil} 调整值 {mod}），当前准备了 {len(prepared)} 个法术，超出容量"
+            )
+        elif cantrips or prepared:
+            warnings.append(
+                f"法术与法术位是不同概念：法术位（如 {cls} 每日 2 个 1 环）只作补充信息；"
+                f"当前法术书容量 {cap}，已准备 {len(prepared)} 个，还可准备 {cap - len(prepared)} 个"
+            )
+
     can_export = len(missing) == 0 and len(invalid) == 0
-    return {"can_export": can_export, "missing": missing, "invalid": invalid}
+    return {"can_export": can_export, "missing": missing, "invalid": invalid, "warnings": warnings}
 
 
 def derive(attributes: dict, **kw) -> dict:
