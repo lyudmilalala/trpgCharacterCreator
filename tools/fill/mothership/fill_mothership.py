@@ -4,6 +4,7 @@
 
 import os
 import sys
+import json
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", ".."))
 if ROOT not in sys.path:
@@ -90,6 +91,10 @@ def _write_derived(ws, draft):
 
 
 def _write_skills(ws, draft, skill_map):
+    """Write selected skills into template checkboxes. Updated 2026-12-09.
+
+    Inputs: worksheet, draft dict, and skill-to-cell map; output: None.
+    """
     skills = draft.get("skills") or {}
     # 先清空所有 checkbox（写入空字符串）
     for lvl_map in skill_map.values():
@@ -98,12 +103,15 @@ def _write_skills(ws, draft, skill_map):
     # 再勾选已训练技能：模板用 "☑" 或 "x" 都可以，这里用 "☑"
     for lvl in ["trained", "expert", "master"]:
         for sk in skills.get(lvl) or []:
-            cell = skill_map[lvl].get(sk)
+            # The source workbook calls the canonical skill 骇入 by its older name.
+            template_name = "骇客" if lvl == "expert" and sk == "骇入" else sk
+            cell = skill_map[lvl].get(template_name)
             if cell:
                 ws[cell] = "☑"
 
 
 def fill_sheet(template_path: str, draft: dict, output_path: str) -> None:
+    """Fill Mothership template. Updated 2026-12-03. Inputs: paths and draft dict; output: None."""
     if not os.path.exists(template_path):
         raise FileNotFoundError(f"模板不存在：{template_path}")
 
@@ -116,6 +124,25 @@ def fill_sheet(template_path: str, draft: dict, output_path: str) -> None:
         _write_saves(ws, draft)
         _write_derived(ws, draft)
         _write_skills(ws, draft, skill_map)
+        equipment = draft.get("equipment") or {}
+        for cell, weapon in zip(("B31", "B33", "B35", "B37"), equipment.get("weapons") or []):
+            ws[cell] = weapon.get("name") if isinstance(weapon, dict) else weapon
+        if equipment.get("armor"):
+            ws["B41"] = equipment["armor"]
+        for cell, item in zip(("K47", "K49", "K51", "K53", "K55"), equipment.get("gear") or []):
+            ws[cell] = item.get("name") if isinstance(item, dict) else item
+        background = draft.get("background") or {}
+        appearance = background.get("appearance") or (draft.get("identity") or {}).get("appearance")
+        description = [str(value) for value in (appearance, background.get("personal_notes")) if value]
+        if description:
+            ws["B46"] = "\n".join(description)
+        # Retain details and overflow that do not have dedicated template cells.
+        supplement = wb.create_sheet("角色补充信息")
+        supplement.append(["字段", "内容"])
+        for label, value in (("身份详情", draft.get("identity")), ("装备详情", equipment),
+                             ("背景", draft.get("background")), ("状态", draft.get("dynamic"))):
+            if value:
+                supplement.append([label, json.dumps(value, ensure_ascii=False)])
         os.makedirs(os.path.dirname(output_path) or ".", exist_ok=True)
         wb.save(output_path)
     finally:

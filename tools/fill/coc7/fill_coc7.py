@@ -124,6 +124,10 @@ def _extra_base(name: str) -> int:
 
 
 def _write_skills(ws, draft: dict) -> None:
+    """Write skill totals and allocations into template rows. Updated 2026-12-02.
+
+    Inputs: worksheet and draft dict; output: None.
+    """
     skills = draft.get("skills") or {}
     specs = skills.get("specializations") or {}
     allocations = draft.get("skill_points", {}).get("allocations") or {}
@@ -135,14 +139,25 @@ def _write_skills(ws, draft: dict) -> None:
 
     def fill_area(start_row: int, end_row: int, name_col: str, sub_col: str,
                   occ_col: str, int_col: str, total_col: str, mark_col: str):
+        """Fill a skill region. Updated 2026-12-02. Inputs: row bounds and column names; output: None."""
         for r in range(start_row, end_row + 1):
             name = ws[f"{name_col}{r}"].value
             if not isinstance(name, str) or not name.strip():
                 continue
             sub = ws[f"{sub_col}{r}"].value
+            # Indexed template slots such as 科学① represent one specialized skill.
+            base_name = name.rstrip("①②③④⑤⑥⑦⑧⑨").rstrip("：:")
+            if base_name != name and base_name in skills and isinstance(specs.get(base_name), str):
+                if base_name in matched_keys:
+                    continue
+                name = base_name
+                if not sub:
+                    sub = specs[base_name]
+                    ws[f"{sub_col}{r}"] = sub
             value = _find_skill_value(draft, name, sub)
             key = _norm_skill_key(name, sub)
             matched_keys.add(key)
+            matched_keys.add(name)
             alloc = allocations.get(key) or allocations.get(name)
             # 技能本身可以是分解对象 {"occupational": .., "interest": ..}
             if isinstance(value, dict):
@@ -218,13 +233,27 @@ def _write_skills(ws, draft: dict) -> None:
 
 
 def _write_equipment(ws, draft: dict) -> None:
+    """Fill weapon inputs from the template catalogue. Updated 2026-12-02.
+
+    Inputs: worksheet and draft dictionary. Output: None.
+    """
     equip = draft.get("equipment") or {}
     # 武器表 B53 起
-    for idx, w in enumerate(equip.get("weapons") or []):
+    catalogue = ws.parent["武器列表 战斗"]
+    for idx, w in enumerate((equip.get("weapons") or [])[:4]):
         r = 53 + idx
         name = w.get("name") if isinstance(w, dict) else str(w)
         if name:
             ws[f"B{r}"] = name
+            source = next((row for row in catalogue.iter_rows(min_row=2, values_only=True) if row[1] == name), None)
+            if source:
+                # The template's first row contains default unarmed values; replace them with this weapon's data.
+                ws[f"G{r}"] = name
+                for column, value in zip(("M", "W", "AA", "AC", "AE", "AG", "AJ"), source[2:9]):
+                    ws[f"{column}{r}"] = value
+                skill = source[2]
+                match = next((row for row in range(16, 50) if ws[f"H{row}"].value == skill), None)
+                ws[f"Q{r}"] = f"=R{match}" if match else None
     # 资产 / 随身物品（支持列表与字符串两种形态）
     if equip.get("cash") is not None:
         ws["O62"] = equip["cash"]
@@ -240,6 +269,10 @@ def _write_equipment(ws, draft: dict) -> None:
 
 
 def _write_background(wb, draft: dict) -> None:
+    """Fill the narrative sheet and main-card background. Updated 2026-12-02.
+
+    Inputs: workbook and draft dictionary. Output: None.
+    """
     bg = draft.get("background") or {}
     idn = draft.get("identity") or {}
     if "背景故事" in wb.sheetnames:
@@ -284,6 +317,14 @@ def _write_background(wb, draft: dict) -> None:
         ("现金与资产", equip.get("cash")),
     ]
     rows.extend(eq_rows)
+    main = wb["人物卡"]
+    for cell, value in zip(("AA61", "AA63", "AA65", "AA67", "AA69", "AA71", "AA73", "AA75"),
+                           (value for _, value in rows[:8])):
+        if value:
+            main[cell] = value
+    story = pick("backstory", "reason") or "\n".join(f"{label}：{value}" for label, value in rows[:6] if value)
+    if story:
+        main["W77"] = story
     ws["A1"] = "背景项目"
     ws["B1"] = "内容"
     for i, (label, value) in enumerate(rows, start=2):
@@ -294,11 +335,45 @@ def _write_background(wb, draft: dict) -> None:
 
 
 def fill_sheet(template_path: str, draft: dict, output_path: str) -> None:
+    """Fill the CoC workbook and repair its local profession selector.
+
+    Updated: 2026-12-02. Inputs: template_path and output_path (str), draft (dict).
+    Output: None; writes the completed XLSX to output_path.
+    """
     if not os.path.exists(template_path):
         raise FileNotFoundError(f"模板不存在：{template_path}")
 
     wb, repaired = load_workbook_repaired(template_path, data_only=False)
     try:
+        # The legacy external validation is discarded by openpyxl; the local
+        # profession index is the intended input for all related formulas.
+        from openpyxl.worksheet.datavalidation import DataValidation
+        setup = wb["建卡"]
+        selector = DataValidation(type="whole", operator="between", formula1="0", formula2="230", allow_blank=False)
+        selector.showErrorMessage = True
+        selector.errorTitle = "职业序号无效"
+        selector.error = "请输入职业列表中的序号（0–230）。"
+        setup.add_data_validation(selector)
+        selector.add("E38")
+        profession = _prof_block(draft).get("name") or (draft.get("identity") or {}).get("occupation") or (draft.get("identity") or {}).get("profession")
+        if profession:
+            profession_index = next((row[0] for row in wb["职业列表"].iter_rows(min_row=2, values_only=True)
+                                     if row[1] == profession and isinstance(row[0], (int, float))), None)
+            if profession_index is None:
+                raise ValueError(f"职业「{profession}」未在 CoC 模板职业列表中找到")
+            setup["E38"] = profession_index
+        formula = setup["B42"].value
+        if isinstance(formula, str) and "职业列表!A2:A116" in formula:
+            setup["B42"] = formula.replace("职业列表!A2:A116", "职业列表!A2:A232")
+        # The only external reference in the source template was the removed
+        # validation extension, so the stale workbook link is no longer needed.
+        if os.path.samefile(template_path, os.path.join(ROOT, "raw", "coc7", "COC7空白卡CY23.2Plus.xlsx")):
+            # Localize legacy scoped names before removing their workbook link.
+            for sheet in wb:
+                for defined_name in sheet.defined_names.values():
+                    if defined_name.attr_text:
+                        defined_name.attr_text = defined_name.attr_text.replace("'[1]人物卡'!", "'人物卡'!")
+            wb._external_links = []
         ws = wb["人物卡"]
         _write_identity(ws, draft)
         _write_attributes(ws, draft)

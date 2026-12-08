@@ -1,0 +1,317 @@
+{
+  "trained": {
+    "语言学": {
+      "prerequisites": [],
+      "postrequisites": [
+        "心理学"
+      ]
+    },
+    "动物学": {
+      "prerequisites": [],
+      "postrequisites": [
+        "心理学",
+        "病理学",
+        "战地医疗"
+      ]
+    },
+    "植物学": {
+      "prerequisites": [],
+      "postrequisites": [
+        "病理学",
+        "生态学",
+        "荒野生存"
+      ]
+    },
+    "地质学": {
+      "prerequisites": [],
+      "postrequisites": [
+        "生态学",
+        "小行星采矿"
+      ]
+    },
+    "工业装备": {
+      "prerequisites": [],
+      "postrequisites": [
+        "小行星采矿",
+        "机械修理"
+      ]
+    },
+    "临时拼凑": {
+      "prerequisites": [],
+      "postrequisites": [
+        "机械修理",
+        "爆炸物"
+      ]
+    },
+    "化学": {
+      "prerequisites": [],
+      "postrequisites": [
+        "爆炸物",
+        "药理学"
+      ]
+    },
+    "计算机": {
+      "prerequisites": [],
+      "postrequisites": [
+        "骇入"
+      ]
+    },
+    "零重力": {
+      "prerequisites": [],
+      "postrequisites": [
+        "驾机"
+      ]
+    },
+    "数学": {
+      "prerequisites": [],
+      "postrequisites": [
+        "物理学"
+      ]
+    },
+    "艺术": {
+      "prerequisites": [],
+      "postrequisites": [
+        "神秘主义"
+      ]
+    },
+    "考古": {
+      "prerequisites": [],
+      "postrequisites": [
+        "神秘主义"
+      ]
+    },
+    "神学": {
+      "prerequisites": [],
+      "postrequisites": [
+        "神秘主义"
+      ]
+    },
+    "军事训练": {
+      "prerequisites": [],
+      "postrequisites": [
+        "爆炸物",
+        "荒野生存",
+        "枪械",
+        "近身搏斗"
+      ]
+    },
+    "外环门道": {
+      "prerequisites": [],
+      "postrequisites": [
+        "枪械",
+        "近身搏斗"
+      ]
+    },
+    "运动": {
+      "prerequisites": [],
+      "postrequisites": [
+        "近身搏斗"
+      ]
+    }
+  },
+  "expert": {
+    "心理学": {
+      "prerequisites": [
+        "语言学",
+        "动物学"
+      ],
+      "postrequisites": [
+        "知性学"
+      ]
+    },
+    "病理学": {
+      "prerequisites": [
+        "动物学",
+        "植物学"
+      ],
+      "postrequisites": [
+        "外星生物学",
+        "手术"
+      ]
+    },
+    "战地医疗": {
+      "prerequisites": [
+        "动物学"
+      ],
+      "postrequisites": [
+        "手术"
+      ]
+    },
+    "生态学": {
+      "prerequisites": [
+        "地质学",
+        "植物学"
+      ],
+      "postrequisites": [
+        "行星学"
+      ]
+    },
+    "小行星采矿": {
+      "prerequisites": [
+        "地质学",
+        "工业装备"
+      ],
+      "postrequisites": [
+        "行星学"
+      ]
+    },
+    "机械修理": {
+      "prerequisites": [
+        "临时拼凑",
+        "工业装备"
+      ],
+      "postrequisites": [
+        "机器人学",
+        "工程学",
+        "神经机械学"
+      ]
+    },
+    "爆炸物": {
+      "prerequisites": [
+        "军事训练",
+        "化学",
+        "临时拼凑"
+      ],
+      "postrequisites": []
+    },
+    "药理学": {
+      "prerequisites": [
+        "化学"
+      ],
+      "postrequisites": []
+    },
+    "骇入": {
+      "prerequisites": [
+        "计算机"
+      ],
+      "postrequisites": [
+        "人工智能"
+      ]
+    },
+    "驾机": {
+      "prerequisites": [
+        "零重力"
+      ],
+      "postrequisites": [
+        "超空间",
+        "指挥"
+      ]
+    },
+    "物理学": {
+      "prerequisites": [
+        "数学"
+      ],
+      "postrequisites": [
+        "超空间"
+      ]
+    },
+    "神秘主义": {
+      "prerequisites": [
+        "艺术",
+        "考古",
+        "神学"
+      ],
+      "postrequisites": [
+        "超空间",
+        "异种密教"
+      ]
+    },
+    "荒野生存": {
+      "prerequisites": [
+        "植物学",
+        "军事训练"
+      ],
+      "postrequisites": []
+    },
+    "枪械": {
+      "prerequisites": [
+        "军事训练",
+        "外环门道"
+      ],
+      "postrequisites": [
+        "指挥"
+      ]
+    },
+    "近身搏斗": {
+      "prerequisites": [
+        "军事训练",
+        "运动",
+        "外环门道"
+      ],
+      "postrequisites": []
+    }
+  },
+  "master": {
+    "知性学": {
+      "prerequisites": [
+        "心理学"
+      ],
+      "postrequisites": []
+    },
+    "外星生物学": {
+      "prerequisites": [
+        "病理学"
+      ],
+      "postrequisites": []
+    },
+    "手术": {
+      "prerequisites": [
+        "病理学",
+        "战地医疗"
+      ],
+      "postrequisites": []
+    },
+    "行星学": {
+      "prerequisites": [
+        "生态学",
+        "小行星采矿"
+      ],
+      "postrequisites": []
+    },
+    "机器人学": {
+      "prerequisites": [
+        "机械修理"
+      ],
+      "postrequisites": []
+    },
+    "工程学": {
+      "prerequisites": [
+        "机械修理"
+      ],
+      "postrequisites": []
+    },
+    "神经机械学": {
+      "prerequisites": [
+        "机械修理"
+      ],
+      "postrequisites": []
+    },
+    "人工智能": {
+      "prerequisites": [
+        "骇入"
+      ],
+      "postrequisites": []
+    },
+    "超空间": {
+      "prerequisites": [
+        "驾机",
+        "物理学",
+        "神秘主义"
+      ],
+      "postrequisites": []
+    },
+    "异种密教": {
+      "prerequisites": [
+        "神秘主义"
+      ],
+      "postrequisites": []
+    },
+    "指挥": {
+      "prerequisites": [
+        "驾机",
+        "枪械"
+      ],
+      "postrequisites": []
+    }
+  }
+}

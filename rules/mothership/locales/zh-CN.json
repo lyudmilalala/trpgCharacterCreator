@@ -1,0 +1,8 @@
+{
+  "range_bands": {
+    "adjacent": "邻接",
+    "close": "临近",
+    "long": "远距",
+    "extreme": "极远距"
+  }
+}

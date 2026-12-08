@@ -14,6 +14,10 @@ test/
 └── run_agent_tests.py            runner
 ```
 
+`test/fixtures/` 中每套规则的 JSON 保存用于填卡回归的示例草稿。CoC 和 D&D 参考 `test/uat_history/`，并包含为测试补充或修正的数据；Delta Green 和 Mothership 为模拟角色。端到端测试会通过 Agent 的草稿存取、现有校验器及正式填卡流程；云端上传单独模拟。现有校验器未覆盖全部规则，门禁通过不等于全面规则审核。更改导出逻辑时应检查身份、属性、技能、背景、装备及相关公式，而不只是检查文件能否打开。
+
+生成本地示例可运行 `python test/generate_examples.py <新输出目录> --avatar-dir test/fixtures/assets`；它使用相同的草稿及导出门禁，仅把上传替换为写入本地文件，且不会覆盖已有同名文件。`--avatar-dir` 为四种规则提供各自的测试头像；也可用 `--avatar-file` 单独指定 CoC 的 PNG/JPEG 头像。测试工具会将图片编码为草稿 `identity.avatar` 的 data URI，并保留草稿中已有的头像；用户上传图片也可通过 `set_avatar` 的 `image_data` 或 `image_url` 暂存并确认后使用。
+
 ## 怎么运行
 
 ```bash

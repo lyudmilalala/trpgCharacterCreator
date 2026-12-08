@@ -82,7 +82,7 @@
       "sheet_html": "character-sheet.html",
       "template_file": "raw/mothership/母舰自动角色档案v1.2.xlsx",
       "filler": "tools/fill/mothership/fill_mothership.py",
-      "option_keys": ["attributes", "classes", "skills", "weapons", "armors", "equipment", "trinkets", "patches", "stress", "injuries"],
+      "option_keys": ["attributes", "classes", "skills", "skill_tree", "character_rules", "range_bands", "weapons", "armors", "equipment", "trinkets", "patches", "stress", "injuries"],
       "capabilities": ["attributes", "classes", "skills", "weapons", "armors", "equipment", "stress", "injuries", "credits", "avatar"],
       "attribute_count": 4,
       "generation_steps": [

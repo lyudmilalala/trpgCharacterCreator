@@ -99,11 +99,25 @@ def age_row(age, table):
 
 
 def _is_skill_occupational(name, specs, prof_skills_text):
-    """粗略判断技能是否属于本职：依赖 profession.occupational_skills 文本。"""
+    """Check a skill against profession options. Updated 2026-12-02.
+
+    Inputs: name (str), specializations (dict), profession text (str); output: bool.
+    """
+    if name == "信用评级":
+        return True
     if not prof_skills_text:
         return False
     text = prof_skills_text
     norm = norm_name(name)
+    if name == "图书馆使用" and "图书馆" in text:
+        return True
+    # Explicitly enumerated specializations constrain occupational points.
+    specialty = (specs or {}).get(name) if isinstance(specs, dict) else None
+    match = re.search(re.escape(name) + r"[（(]([^）)]+)[）)]", text)
+    if isinstance(specialty, str) and specialty and match:
+        choices = re.split(r"[，、,/或]", match.group(1))
+        if choices and not any(token in match.group(1) for token in ("任意", "任选", "自选")):
+            return specialty in [choice.strip() for choice in choices]
     # 专攻技能匹配父技能
     for parent in ["技艺", "格斗", "射击", "外语", "驾驶", "科学", "生存", "学识"]:
         if norm.startswith(parent):
@@ -137,6 +151,7 @@ def detect_conflicts(d):
 
 
 def validate(d):
+    """Validate a CoC draft. Updated 2026-12-03. Input: draft dict; output: validation result dict."""
     missing, invalid, warn = [], [], []
 
     # ---------- 第 0 关：规则系统 ----------
@@ -172,6 +187,11 @@ def validate(d):
     # ---------- 身份 ----------
     if not (ident.get("name") or "").strip():
         missing.append("姓名（identity.name）")
+    player = ident.get("player")
+    if player is None or (isinstance(player, str) and not player.strip()):
+        missing.append("玩家昵称（identity.player）")
+    elif not isinstance(player, str):
+        invalid.append("玩家昵称（identity.player）必须是字符串")
     if ident.get("age") is None:
         missing.append("年龄（identity.age）—— 年龄决定属性减值与 EDU 增强检定次数")
     if not (ident.get("gender") or "").strip():
@@ -303,8 +323,11 @@ def validate(d):
         dodge = DEX // 2
         if der.get("dodge") is not None and der["dodge"] != dodge:
             invalid.append(f"闪避应为 DEX/2 向下取整 = {dodge}，当前 {der['dodge']}")
-        if skills.get("闪避") is not None and skills["闪避"] < dodge:
-            invalid.append(f"技能「闪避」不应低于 DEX/2 = {dodge}，当前 {skills['闪避']}")
+        dodge_skill = skills.get("闪避")
+        if isinstance(dodge_skill, dict):
+            dodge_skill = dodge_skill.get("total", dodge + (dodge_skill.get("occupational") or 0) + (dodge_skill.get("interest") or 0))
+        if isinstance(dodge_skill, int) and dodge_skill < dodge:
+            invalid.append(f"技能「闪避」不应低于 DEX/2 = {dodge}，当前 {dodge_skill}")
 
     if isinstance(STR, int) and isinstance(SIZ, int):
         db, build = db_lookup(STR + SIZ, O["DB_TABLE"])
@@ -361,8 +384,12 @@ def validate(d):
         elif sp["interest_total"] != interest_total:
             invalid.append(f"兴趣技能点应为 INT×2 = {interest_total}，当前 {sp['interest_total']}")
 
-    formula = prof.get("skill_points_formula") or (p or {}).get("skill_points")
+    formula = (p or {}).get("skill_points") or prof.get("skill_points_formula")
     occ_total = parse_skill_formula(formula, attr)
+    declared_formula = prof.get("skill_points_formula")
+    declared_total = parse_skill_formula(declared_formula, attr)
+    if p and declared_formula and declared_total is not None and occ_total is not None and declared_total != occ_total:
+        invalid.append(f"草稿职业技能点公式「{declared_formula}」与职业规则「{formula}」不一致")
     if formula and occ_total is None:
         warn.append(f"无法解析技能点公式「{formula}」，请人工核对本职技能点总额")
     elif occ_total is not None:
@@ -389,6 +416,45 @@ def validate(d):
     int_max = O["LIMITS"].get("interest_skill_max", 60)
     prof_skills_text = (p.get("occupational_skills") or "") if p else ""
     allocations = sp.get("allocations") or {}
+
+    # A recorded budget cannot be verified without its individual allocations.
+    if not allocations and (sp.get("occupational_total") or sp.get("interest_total")):
+        missing.append("技能点分配明细（skill_points.allocations）")
+    # Validate the detailed budget against the authoritative profession and scores.
+    if allocations:
+        if not isinstance(allocations, dict):
+            invalid.append("skill_points.allocations 必须是对象")
+            allocations = {}
+        spent = {"occupational": 0, "interest": 0}
+        for name, detail in allocations.items():
+            if name not in O["SKILLS"] or not isinstance(detail, dict):
+                invalid.append(f"技能分配「{name}」不是有效技能或分配对象")
+                continue
+            for kind in spent:
+                points = detail.get(kind, 0)
+                if isinstance(points, bool) or not isinstance(points, int) or points < 0:
+                    invalid.append(f"技能「{name}」的 {kind} 必须是非负整数")
+                    continue
+                spent[kind] += points
+                if kind == "occupational" and points and p and not _is_skill_occupational(name, skills.get("specializations") or {}, prof_skills_text):
+                    invalid.append(f"技能「{name}」不是职业「{pname}」的本职技能，不能分配职业技能点")
+            value = skills.get(name)
+            base = O["SKILLS"][name].get("base")
+            if name == "闪避" and isinstance(DEX, int):
+                base = DEX // 2
+            elif name == "母语" and isinstance(attr.get("EDU"), int):
+                base = attr["EDU"]
+            if isinstance(value, int) and isinstance(base, int) and all(isinstance(detail.get(k, 0), int) and not isinstance(detail.get(k, 0), bool) for k in spent):
+                expected = base + detail.get("occupational", 0) + detail.get("interest", 0)
+                if value != expected:
+                    invalid.append(f"技能「{name}」终值应为 {expected}，当前 {value}")
+        for kind in spent:
+            budget = sp.get(f"{kind}_total")
+            if isinstance(budget, int) and spent[kind] != budget:
+                invalid.append(f"{kind} 技能点分配合计为 {spent[kind]}，应为 {budget}")
+            claimed = sp.get(f"{kind}_spent")
+            if claimed is not None and claimed != spent[kind]:
+                invalid.append(f"{kind} 已用点数记录为 {claimed}，实际分配为 {spent[kind]}")
 
     for name, meta in O["SKILLS"].items():
         v = skills.get(name)

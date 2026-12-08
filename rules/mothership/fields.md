@@ -10,7 +10,8 @@
 | 字段 | 类型 | 说明 |
 | --- | --- | --- |
 | name | string | 角色姓名 |
-| player | string | 玩家 |
+| avatar | string/null | 已确认的 PNG/JPEG data URI；可在初始输入中提供 |
+| player | string | 玩家昵称，必填且不可只含空白，与角色名分别记录 |
 | pronouns | string | 代词（可选） |
 | age | int/string | 年龄 |
 | class | string | 职类：陆战队员/仿生人/科学家/技工 |

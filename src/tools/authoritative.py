@@ -104,6 +104,35 @@ def load_options(ruleset_id: str = _DEFAULT_RULESET) -> Dict[str, Any]:
     return _load_json_from_rule(ruleset_id, _str(entry, "options"))
 
 
+def load_character_rules(ruleset_id: str) -> Dict[str, Any]:
+    """Load character restrictions. Updated 2026-12-09.
+
+    Input: registered ruleset ID (str); output: character rules (dict).
+    """
+    return _load_json_from_rule(ruleset_id, "character-rules.json")
+
+
+def load_skill_tree(ruleset_id: str) -> Dict[str, Any]:
+    """Load the referenced skill tree. Updated 2026-12-09.
+
+    Input: registered ruleset ID (str); output: skill tree (dict).
+    """
+    name = load_character_rules(ruleset_id)["skill_tree_file"]
+    if os.path.basename(name) != name:
+        raise ValueError("skill_tree_file must be a local filename")
+    return _load_json_from_rule(ruleset_id, name)
+
+
+def load_range_labels(ruleset_id: str, locale: str = "zh-CN") -> Dict[str, str]:
+    """Load localized range labels. Updated 2026-12-09.
+
+    Inputs: registered ruleset ID and locale strings; output: range label dict.
+    """
+    if locale not in ("zh-CN", "en"):
+        raise ValueError(f"unsupported locale: {locale}")
+    return _load_json_from_rule(ruleset_id, os.path.join("locales", f"{locale}.json"))["range_bands"]
+
+
 def load_draft_template(ruleset_id: str = _DEFAULT_RULESET) -> Dict[str, Any]:
     """草稿模板，取自 rules/<ruleset>/。"""
     entry = _registry_entry(ruleset_id)

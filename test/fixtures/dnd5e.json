@@ -1,0 +1,12 @@
+{
+  "meta": {"ruleset": "dnd5e", "game": "龙与地下城 5e", "allowed_sources": ["PHB 2024", "PHB（模板未注明版本）"], "note": "测试角色参考历史对话；购点、法术名称等经人工补正，模板基础 PHB 子职业未标注版本，需人工确认版本兼容。"},
+  "identity": {"name": "梅拉", "player": "测试玩家", "race": "精灵", "subrace": "高等精灵", "class": "法师", "subclass": "塑能学派", "background": "向导", "gender": "女", "age": "相当于人类20岁", "height": "娇小", "alignment": "中立", "feat": "幸运"},
+  "attribute_generation": {"method": "point_buy", "base": {"力量": 8, "敏捷": 14, "体质": 12, "智力": 15, "感知": 13, "魅力": 10}, "adjustments": {"力量": 0, "敏捷": 2, "体质": 0, "智力": 1, "感知": 0, "魅力": 0}},
+  "attributes": {"力量": 8, "敏捷": 16, "体质": 12, "智力": 16, "感知": 13, "魅力": 10},
+  "derived": {"level": 5, "hp": 27, "hp_max": 27, "ac": 13, "initiative": 3, "proficiency": 3, "speed": 30, "hd": "d6", "spell_save_dc": 14, "spell_attack": 6, "passive_perception": 11},
+  "proficiencies": {"saves": ["智力", "感知"], "skills": ["奥秘", "求生"]},
+  "equipment": {"armor": "", "shield": false, "weapons": ["长弓", "匕首×2", "针×10"], "tools": ["导航工具", "法师材料包", "法术书", "十字绣针线包"], "items": ["50尺绳索", "防水背包", "口粮", "水袋", "望远镜", "防水油布", "绣线和绣布"], "currency": {"gp": 50}},
+  "spells": {"cantrips": ["光亮术", "法师之手", "火焰箭", "冷冻射线"], "prepared": ["魔法飞弹", "护盾术", "法师护甲", "火球术", "飞行术"], "slots": {"1环": 4, "2环": 3, "3环": 2}},
+  "features": {"racial": ["黑暗视觉"], "class": ["塑能学派"], "background": ["向导"], "feats": ["幸运"]},
+  "notes": "来自森林的年轻精灵学生，喜爱十字绣与独自旅行；为了见识大海，接受商船护卫工作。金色麻花辫，身穿普通冒险者斗篷。"
+}

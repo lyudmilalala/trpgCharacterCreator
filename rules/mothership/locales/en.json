@@ -1,0 +1,8 @@
+{
+  "range_bands": {
+    "adjacent": "Adjacent",
+    "close": "Close Range",
+    "long": "Long Range",
+    "extreme": "Extreme Range"
+  }
+}

@@ -51,7 +51,7 @@ COZE_WORKSPACE_PATH（项目根，本地即 /workspace/projects）
     ├── run_agent_tests.py    runner：执行用例并生成报告
     └── reports/              报告输出（report_<时间戳>.md + latest.md）
 ```
-
+              b'b'b'b'b'b'b
 ## 目录职责速览
 
 | 目录 | 职责 | 谁读/谁写 |
@@ -127,3 +127,19 @@ python test/run_agent_tests.py --with-llm      # 加跑真实 Agent 对话用例
 - 流式运行：`bash scripts/local_run.sh -m flow`
 - 运行节点：`bash scripts/local_run.sh -m node -n node_name`
 - 启动 HTTP 服务：`bash scripts/http_run.sh -m http -p 5000`
+
+### Windows 本地确定性测试
+
+本地测试不需要调用 Coze 模型，但完整 Agent 仍使用 Coze 的模型网关、对象存储和头像服务；以下步骤不是脱离 Coze 的部署方案。项目要求 Python 3.12 或更高版本。可用现有 Conda 环境创建隔离环境，例如：
+
+```powershell
+cd D:\projects\trpgCharacterCreator
+& 'D:\tools\miniconda3\envs\ai\python.exe' -m venv .venv
+.\.venv\Scripts\python.exe -m pip install 'openpyxl>=3.1,<4' 'Pillow>=10.3,<11' pytest 'reportlab<5' 'langchain==1.0.3' 'langchain-openai==1.0.1' 'langgraph==1.0.2' 'langgraph-checkpoint==3.0.0' 'langgraph-prebuilt==1.0.2' 'langgraph-sdk==0.2.9' 'langsmith==0.4.39' 'coze-coding-utils>=0.2.8' 'coze-workload-identity>=0.1.4,<1' 'coze-coding-dev-sdk>=0.5.27' 'cozeloop>=0.1.25,<1' 'boto3>=1.40,<2' 'fastapi>=0.121,<1' 'python-dotenv>=1.2,<2' 'psycopg[binary]>=3.3,<4' 'psycopg-pool>=3.3,<4' 'langgraph-checkpoint-postgres>=3.0,<4'
+$env:COZE_WORKSPACE_PATH = 'D:\projects\trpgCharacterCreator'
+$env:PYTHONUTF8 = '1'
+.\.venv\Scripts\python.exe test/run_agent_tests.py
+.\.venv\Scripts\python.exe -m pytest -q test/test_attribute_generation.py test/test_dnd_export_content.py test/test_dnd_validation_additional.py test/test_export_safety.py test/test_legacy_export_content.py
+```
+
+请按实际项目路径调整命令。确定性测试会生成 `test/reports/` 报告并覆盖 `latest.md`；`--with-llm` 会调用真实模型，需要有效的 Coze 配置和凭据。这里仅安装测试所需依赖，完整服务仍以 Coze 项目环境和 `pyproject.toml` 为准。D&D 模板中的 WMF 图像目前会被 openpyxl 丢弃，导出后应检查卡面图像。

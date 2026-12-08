@@ -35,13 +35,14 @@
 | key | 名称 | 类型 | 必填 | 限制 |
 |---|---|---|---|---|
 | name | 姓名 | text | 必填 | 非空，≤100 字 |
+| avatar | 已确认头像 | text | 选填 | PNG/JPEG data URI；可在初始输入中提供 |
 | age | 年龄 | integer | 必填 | 15–89（决定年龄调整档位） |
 | gender | 性别 | text | 选填 | — |
 | occupation | 职业 | enum | 必填 | ∈ `options.json` → `professions` 224 项职业名 |
 | residence | 居住地 | text | 选填 | — |
 | birthplace | 出生地 | text | 选填 | — |
 | era | 时代 | enum | 选填 | 如 1920s、现代、维多利亚时代 |
-| player | 玩家名 | text | 选填 | — |
+| player | 玩家昵称 | text | 必填 | 非空字符串，不得以角色名代替 |
 
 ---
 

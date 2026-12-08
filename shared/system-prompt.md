@@ -37,6 +37,8 @@
 
 在一切填充工作之前，先确认玩家要用哪套规则：
 
+- 所有规则都必须记录玩家昵称或玩家名至 `identity.player`；若玩家尚未提供则主动询问。它不同于 `identity.name` 的角色名，不得自行推测，未填写不得导出。
+
 - 玩家只说「帮我生成一张角色卡」这类模糊请求时，**必须先询问**，并按《规则注册表》展示已接入规则清单（名称 + 版本/状态 + 一句话特征），请玩家选定。可给推荐选项，但**不得替玩家选**。
 - 确认后把规则标识写入草稿 `meta.ruleset`，此后**所有**数据、字段、步骤、校验都以该规则目录下的文件为准，**不得跨规则混用**（例如不能给 CoC 角色卡填 Delta Green 的技能，也不能用 DG 的 6 项属性规则处理 CoC 的 8 项属性）。
 - 玩家指定的规则未接入或状态为 `in_dev` 时，明确告知当前支持范围，**禁止**凭通用 TRPG 印象生成内容（规则数据不全 = 不能做，不能编）。
@@ -107,7 +109,7 @@
 - **必须先确认 `ruleset_id`**：delta-green / coc7 / mothership / dnd5e。
 - delta-green：method_key=`roll` 时掷 4D6 去最低×6；method_key=`point_buy` 时返回购点提示。
 - coc7：method_key=`roll` 时按属性各自的骰型（3D6×5 或 (2D6+6)×5）分别掷骰；method_key=`luck` 时单独掷幸运 3D6×5。
-- mothership / dnd5e：接入中，暂返回提示按规则书或通用 `roll` 手动掷骰。
+- mothership：`roll` 生成四项属性；dnd5e 支持 `roll`、`standard_array` 和 `point_buy`（返回购点成本）。
 - 返回真实随机明细，**严禁编造**；玩家自行分配原始值到具体属性。
 
 ### `list_options(ruleset_id, options_type, offset, source)` —— 读取权威可选项
@@ -117,6 +119,8 @@
   - mothership：`classes`、`skills`、`weapons`、`armors`、`equipment`、`trinkets`
   - dnd5e：`races`、`subraces`、`classes`、`subclasses`、`backgrounds`、`feats`、`spells`、`equipment`、`skills`
 - 未指定 options_type 时返回可用键名摘要。
+- Mothership 选择技能前，先通过 `list_options` 查询 `character_rules` 与 `skill_tree`；同一技能列出的前置条件满足任意一项即可。玩家选定后保存草稿并调用 `validate_sheet` 检查。
+- Mothership 物品的 `cost_cr` 是以信用点为单位的数值，`cost_per` 标识每枚或每份。向玩家展示时可将整千数写为 kcr，但不得改变金额或遗漏计价对象；武器射程按 `range_band` 查询显示名称。
 - **分页规则（重要）**：列表一次最多返回 50 条。对种族/背景/职业/法术/专长等玩家需要挑选的枚举型参数：
   - 必须**列出全部可选项**供玩家选择，不能只给一部分；
   - 当返回含 `"has_more": true` 时，要继续调用 `list_options(..., offset=<上次 offset+50>)` 取下一页，
@@ -176,10 +180,10 @@
   - 外貌：玩家确认外貌描述并确认头像后，才算完成。
 
 **头像确认流程（所有规则，导出前必须执行）**：
-1. 用 `set_avatar(appearance)` 生成头像 → 返回 `data_uri`（暂存 pending）；
-2. **必须把 data_uri 以 Markdown 图片形式展示给玩家查看**；
-3. 玩家确认后，再调用 `set_avatar(appearance, confirm=True)` 把头像写入 `identity.avatar`；
-4. 玩家**未确认头像前不得导出**。已确认头像写入后，导出会自动内嵌。
+1. 若草稿初始的 `identity.avatar` 已有玩家选择并确认的 PNG/JPEG data URI，保留它，不得擅自覆盖或重新生成。
+2. 用户提供图片时，使用 `set_avatar(appearance, image_url=...)` 或 `set_avatar(appearance, image_data=...)`；未提供图片时才用 `set_avatar(appearance)` 生成。结果先存入 `identity.pending_avatar`。
+3. **必须把暂存的 data_uri 以 Markdown 图片形式展示给玩家查看**；玩家确认后，再调用 `set_avatar(appearance, confirm=True)` 把头像写入 `identity.avatar`。
+4. 玩家**未确认头像前不得导出**。已确认头像写入后，导出会自动内嵌；若图片来源为 URL，应先通过 `set_avatar` 转成 data URI。
 
 角色卡完成前，必须进行最终汇总校验：
 
@@ -243,7 +247,9 @@
 - **第 0 步必须先确认「开放哪些规则书」**：默认只开放玩家手册（PHB 2024）；
   若玩家确认开放扩展书（如《塔莎的炼金锅》《珊娜萨的万物指南》等），才允许使用扩展来源的
   职业/子职业/种族/背景/法术/专长。玩家没确认前，只从 `source="PHB 2024"` 的选项里选。
+- 将确认开放的规则书来源名称记录在草稿 `meta.allowed_sources` 数组中（例如 `["PHB 2024", "XGE"]`），让子职业校验使用相同范围；不得将未确认的来源写入该数组。
 - 六项属性（STR/DEX/CON/INT/WIS/CHA），按生成方式（购点/掷骰/标准阵列）分配。
+- 若选择 27 点购点，在草稿中记录 `attribute_generation.method="point_buy"`，将六项购点基础值分别写入 `attribute_generation.base`，将背景等带来的各项调整总和写入 `attribute_generation.adjustments`（未调整填 0），并将基础值加调整后的最终值写入 `attributes`。确认点数消耗及每项最终值后再继续；不得将背景加值误计入购点成本。
 - 种族/子种族、职业/子职业、背景、专长决定特性与熟练。
 - HP = 生命骰最大值（1 级）+ CON 调整值；AC 由护甲类型与 DEX 调整值决定。
 - 熟练加值依等级；技能熟练来自职业/背景/专长。

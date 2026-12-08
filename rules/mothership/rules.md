@@ -35,7 +35,7 @@
 调用 `derive_stats(mothership, attributes)` 获取建议值。
 
 ## 5. 选择技能
-调用 `list_options(mothership, skills)` 展示技能列表。按职类描述获得初始技能，再由玩家分配奖励：
+调用 `list_options(mothership, skills)` 展示技能列表，再查询 `character_rules` 和 `skill_tree`。前置列表满足任意一项即可。按职类配置获得初始技能，再由玩家分配奖励：
 - 陆战队员：军事训练、运动；奖励 1 专家 或 2 受训。
 - 仿生人：语言学、计算机、数学；奖励 1 专家 或 2 受训。
 - 科学家：1 大师 + 对应 1 专家 + 1 受训；奖励 1 受训。

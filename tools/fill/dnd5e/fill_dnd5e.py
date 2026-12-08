@@ -4,6 +4,7 @@
 
 import argparse
 import json
+import re
 import shutil
 import sys
 from pathlib import Path
@@ -31,7 +32,6 @@ IDENTITY_CELLS = {
     "xp": "P3",
     "class": "P4",
     "multiclass": "P6",
-    "proficiency": "S9",
 }
 
 # Attribute totals go to the "初始值" column to preserve formulas in F/R.
@@ -90,7 +90,7 @@ SKILL_CELLS = {
 
 
 def _real_cell(ws, cell):
-    """Return the writable top-left cell if ``cell`` belongs to a merged range."""
+    """Resolve merged cells. Updated 2026-12-01. Inputs: worksheet, cell address; output: address string."""
     from openpyxl.utils import get_column_letter
     target = ws[cell]
     if target.__class__.__name__ != "MergedCell":
@@ -104,13 +104,18 @@ def _real_cell(ws, cell):
 
 
 def _set(ws, cell, value):
-    if value is not None and value != "":
-        ws[_real_cell(ws, cell)] = value
+    """Write a nonempty value without replacing formulas. Updated 2026-12-01. Inputs: worksheet, address, value; output: None."""
+    target = ws[_real_cell(ws, cell)]
+    if value is not None and value != "" and target.data_type != "f":
+        target.value = value
 
 
 def fill_sheet(template_path: str, draft: dict, output_path: str):
+    """Fill a workbook from a draft. Updated 2026-12-03. Inputs: template path, draft dict, output path; output: None."""
     wb, _ = load_workbook_repaired(template_path, data_only=False)
     ws = wb["主要"]
+    # Show the character sheet first instead of the template's background worksheet.
+    wb.active = wb.sheetnames.index("主要")
 
     identity = draft.get("identity", {})
     attributes = draft.get("attributes", {})
@@ -133,13 +138,10 @@ def fill_sheet(template_path: str, draft: dict, output_path: str):
             ws[cell] = "★"
 
     # Derived
-    _set(ws, DERIVED_CELLS["initiative"], derived.get("initiative"))
     _set(ws, DERIVED_CELLS["hp"], derived.get("hp"))
     _set(ws, DERIVED_CELLS["hp_max"], derived.get("hp_max"))
-    _set(ws, DERIVED_CELLS["ac"], derived.get("ac"))
     _set(ws, DERIVED_CELLS["hd_current"], derived.get("hd"))
     _set(ws, DERIVED_CELLS["hd_total"], derived.get("hd"))
-    _set(ws, DERIVED_CELLS["spell_save_dc"], derived.get("spell_save_dc"))
     _set(ws, DERIVED_CELLS["speed"], derived.get("speed"))
     _set(ws, DERIVED_CELLS["passive_perception"], derived.get("passive_perception"))
 
@@ -150,19 +152,105 @@ def fill_sheet(template_path: str, draft: dict, output_path: str):
         # Optionally write total if provided in draft.proficiencies.skill_totals
         totals = proficiencies.get("skill_totals", {})
         if skill_name in totals:
-            ws[total_cell] = totals[skill_name]
+            _set(ws, total_cell, totals[skill_name])
 
     # Equipment (armor / shield / weapons)
     _set(ws, "L39", equipment.get("armor", ""))
     if equipment.get("shield"):
         ws["O28"] = "★"
-    # Equipment detail table is on the 背包 sheet which contains many merged cells.
-    # We avoid overwriting merged cells; detailed equipment is left for manual editing.
+    # Preserve the template's unarmed attack and put recognized weapons in its selectable slots.
+    weapon_names = {cell.value for cell in wb["装备数据"]["B"] if isinstance(cell.value, str) and not cell.value.startswith("=")}
+    selected_weapons = []
+    for item in equipment.get("weapons") or []:
+        name = item.get("name") if isinstance(item, dict) else item
+        if isinstance(name, str):
+            name = re.sub(r"\s*[×xX]\s*\d+\s*$", "", name).strip()
+            if name in weapon_names:
+                selected_weapons.append(name)
+    for row, name in zip(range(42, 46), selected_weapons):
+        _set(ws, f"L{row}", name)
+    # Populate template input cells while keeping its lookup formulas intact.
+    background_sheet = wb["背景"]
+    _set(background_sheet, "E5", identity.get("background"))
+    # Repair the stock template's links to the top-left cells of merged identity fields.
+    for row, anchor in ((3, _real_cell(ws, IDENTITY_CELLS["name"])), (4, _real_cell(ws, IDENTITY_CELLS["player"]))):
+        cell = background_sheet[f"E{row}"]
+        if cell.value == f'=IF(主要!D{row}="","",主要!D{row})':
+            cell.value = f'=IF(主要!{anchor}="","",主要!{anchor})'
+    background_data = draft.get("background") if isinstance(draft.get("background"), dict) else {}
+    description = identity.get("appearance") or background_data.get("appearance") or draft.get("notes")
+    _set(background_sheet, "E14", description)
+    story = background_data.get("backstory") or draft.get("notes")
+    _set(background_sheet, "V25", story)
+    spell_data = draft.get("spells", {})
+    spell_names = spell_data.get("cantrips", []) + spell_data.get("prepared", [])
+    positions = [f"{column}{row}" for column in ("V", "AB", "AH") for row in range(8, 45)]
+    if len(spell_names) > len(positions):
+        raise ValueError("Too many spells for the character-sheet template")
+    # Prefer an exact template name; only remove the validator's optional suffix when needed.
+    template_spells = {cell.value for cell in wb["法术数据"]["B"] if isinstance(cell.value, str)}
+    for cell, spell in zip(positions, spell_names):
+        name = spell.get("name") if isinstance(spell, dict) else spell
+        if isinstance(name, str) and name not in template_spells:
+            base = name.split("（", 1)[0].strip()
+            if base in template_spells:
+                name = base
+        _set(wb["法术书"], cell, name)
+
+    # Accept both the current draft schema and the tool/item fields in recorded sessions.
+    items = (equipment.get("weapons") or []) + (equipment.get("gear") or []) + (equipment.get("tools") or []) + (equipment.get("items") or [])
+    positions = [f"B{row}" for row in list(range(5, 15)) + list(range(16, 26))]
+    for cell, item in zip(positions, items):
+        _set(wb["背包"], cell, item.get("name") if isinstance(item, dict) else item)
+
+    # Preserve structured fields and overflow in an explicit supplement, rather than silently dropping them.
+    supplement = wb.create_sheet("角色补充信息")
+    supplement.append(["字段", "内容"])
+    # Preserve the template's hit-die calculation when no explicit maximum exists.
+    supplement.append(["最大生命值（草稿）", derived.get("hp_max")])
+    hp_formula = ws["Q23"].value
+    if isinstance(hp_formula, str) and hp_formula.startswith("="):
+        ws["Q23"] = "=IF(ISNUMBER('角色补充信息'!B2),'角色补充信息'!B2," + hp_formula[1:] + ")"
+    # Explicit perception takes precedence while the original calculation remains the fallback.
+    supplement.append(["被动察觉（草稿）", derived.get("passive_perception")])
+    perception_formula = ws["F34"].value
+    if isinstance(perception_formula, str) and perception_formula.startswith("="):
+        ws["F34"] = "=IF(ISNUMBER('角色补充信息'!B3),'角色补充信息'!B3," + perception_formula[1:] + ")"
+    # U9 is the actual proficiency bonus; S9 is its text label.
+    supplement.append(["熟练加值（草稿）", derived.get("proficiency")])
+    proficiency_formula = ws["U9"].value
+    if isinstance(proficiency_formula, str) and proficiency_formula.startswith("="):
+        ws["U9"] = "=IF(ISNUMBER('角色补充信息'!B4),'角色补充信息'!B4," + proficiency_formula[1:] + ")"
+    # Final totals belong in the display formulas, not their additive modifier cells.
+    for row, label, field, cell in ((5, "先攻（草稿）", "initiative", "D23"),
+                                     (6, "护甲等级（草稿）", "ac", "D26"),
+                                     (7, "法术豁免 DC（草稿）", "spell_save_dc", "D29")):
+        supplement.append([label, derived.get(field)])
+        formula = ws[cell].value
+        if isinstance(formula, str) and formula.startswith("="):
+            ref = f"'角色补充信息'!B{row}"
+            ws[cell] = f"=IF(ISNUMBER({ref}),{ref},{formula[1:]})"
+    # Draft attributes are final scores, so avoid adding template ancestry bonuses twice.
+    for index, attr in enumerate(ATTR_CELLS, start=8):
+        supplement.append([f"{attr}最终值（草稿）", attributes.get(attr)])
+        cell = f"F{index + 6}"
+        formula = ws[cell].value
+        if isinstance(formula, str) and formula.startswith("="):
+            ref = f"'角色补充信息'!B{index}"
+            ws[cell] = f"=IF(ISNUMBER({ref}),{ref},{formula[1:]})"
+    for label, value in (("子职业", identity.get("subclass")), ("专长", identity.get("feat")),
+                         ("特性", draft.get("features")), ("装备详情", equipment),
+                         ("衍生属性", derived),
+                         ("法术位", spell_data.get("slots", draft.get("slots"))),
+                         ("备注", draft.get("notes"))):
+        if value:
+            supplement.append([label, json.dumps(value, ensure_ascii=False) if isinstance(value, (dict, list)) else str(value)])
 
     wb.save(output_path)
 
 
 def main():
+    """Run the CLI. Updated 2026-12-01. Inputs: command-line arguments; output: None."""
     parser = argparse.ArgumentParser(description="Fill D&D 5e character sheet template.")
     parser.add_argument("--draft", required=True, help="Path to draft JSON")
     parser.add_argument("--out", required=True, help="Output xlsx path")

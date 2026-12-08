@@ -1,0 +1,11 @@
+{
+  "meta": {"ruleset": "mothership", "game": "Mothership"},
+  "identity": {"name": "艾达·陈", "player": "示例玩家", "pronouns": "她", "age": 32, "class": "科学家", "rank_title": "研究员"},
+  "attributes": {"method": "roll", "力量": 25, "速度": 30, "智力": 45, "战斗": 20, "damage_limit_bonus": 0},
+  "saves": {"理智": 30, "恐惧": 25, "身体": 30, "护甲": 20},
+  "derived": {"hp": 19, "stress": 2, "wounds": 0, "credits": 500},
+  "skills": {"trained": ["语言学", "动物学"], "expert": ["病理学"], "master": ["手术"], "custom": []},
+  "equipment": {"armor": "真空服\n旨在用于外太空作业", "weapons": ["跳帮斧"], "gear": ["各种工具", "电池（高能）"], "starting_roll": 4},
+  "background": {"appearance": "短发，身穿旧实验服。", "personal_notes": "一名研究失踪船员的科学家，随身携带记录本。"},
+  "dynamic": {"panic": "无", "injury": "无"}
+}

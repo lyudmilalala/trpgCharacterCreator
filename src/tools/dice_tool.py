@@ -58,7 +58,11 @@ def _roll_attr_one(count: int, sides: int, add: int, multiplier: int):
 
 
 def _roll_attributes_for_ruleset(ruleset_id: str, method_key: str):
-    """按规则生成属性原始值；返回 dict。"""
+    """Generate unassigned scores or allocation guidance.
+
+    Updated: 2026-12-01. Inputs: ruleset_id and method_key are strings.
+    Output: dict containing scores and details, or allocation guidance.
+    """
     if ruleset_id == "delta-green":
         if method_key == "point_buy":
             return {
@@ -119,13 +123,28 @@ def _roll_attributes_for_ruleset(ruleset_id: str, method_key: str):
     # 其它规则暂由通用 engine 解析（未来在 options.json 的 generation_methods[].engine 中声明）
     opt = load_options(ruleset_id)
     methods = opt.get("attributes", {}).get("generation_methods", [])
-    method = next((m for m in methods if m.get("key") == method_key), methods[0] if methods else None)
+    method = next((m for m in methods if m.get("key") == method_key), None)
     if not method:
         raise ValueError(f"规则「{ruleset_id}」未声明属性生成方式")
     engine = method.get("engine")
     if not engine:
         raise ValueError(f"规则「{ruleset_id}」的生成方式「{method.get('key')}」尚未配置 engine，无法自动掷骰")
-    # TODO: 通用 engine 解析（4d6dl / 3d6x5 / 2d6+6x5 / point_buy 等）
+    if engine == "4d6dl":
+        detail = _dice.generate_attributes("roll")
+        return {"method": method_key, "engine": engine, "values": detail["values"],
+                "details": detail["details"], "note": "六个结果由玩家分配到属性。"}
+    if engine == "standard_array":
+        return {"method": method_key, "engine": engine, "values": [15, 14, 13, 12, 10, 8],
+                "note": "将六个值各分配给一项属性。"}
+    if engine == "point_buy_27":
+        return {"method": method_key, "engine": engine, "total": 27,
+                "costs": {"8": 0, "9": 1, "10": 2, "11": 3, "12": 4, "13": 5, "14": 7, "15": 9},
+                "note": "六项属性各选 8–15，成本合计不得超过 27；由玩家决定分配。"}
+    if engine == "2d10+20x4":
+        # Here x4 denotes four independent scores, not a multiplier on one roll.
+        details = [_roll_attr_one(2, 10, 20, 1) for _ in range(4)]
+        return {"method": method_key, "engine": engine, "values": [d["value"] for d in details],
+                "details": details, "note": "四个结果由玩家分配到力量、速度、智力和战斗。"}
     raise ValueError(f"规则「{ruleset_id}」的 engine「{engine}」暂不支持自动掷骰，请用通用 roll 工具手动掷骰")
 
 
@@ -174,15 +193,16 @@ def roll(expr: str) -> str:
 
 @tool
 def roll_attributes(ruleset_id: str, method_key: str = "roll") -> str:
-    """按当前规则生成属性原始值（未分配）。
+    """Generate unassigned attribute scores or player allocation guidance.
 
-    各规则生成方式不同：
-    - delta-green: method_key='roll' → 4D6 去最低 ×6；method_key='point_buy' → 返回购点提示。
-    - coc7: method_key='roll' → 按属性各自的骰型（3D6×5 / (2D6+6)×5）分别掷骰；
-            method_key='luck' → 单独掷幸运 3D6×5。
-    - mothership / dnd5e: 规则接入中，暂返回提示。
+    Delta Green supports roll and point_buy; CoC supports roll, point_buy,
+    and luck; D&D supports roll, point_buy and standard_array. Mothership
+    supports roll; custom scores require agreement with the referee.
+    Random results include dice details for player verification.
 
-    结果包含每次掷骰明细，严禁编造。玩家需要自行把原始值分配到具体属性。
+    Updated 2026-12-01: added D&D and Mothership generation methods.
+    Inputs: ruleset_id (str), method_key (str, defaults to roll).
+    Output: str containing JSON scores, allocation guidance, or an error.
     """
     try:
         res = _roll_attributes_for_ruleset(ruleset_id, method_key)

@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Mothership skill prerequisites",
+  "description": "Each listed predecessor is an alternative from the immediately preceding level.",
+  "type": "object",
+  "required": ["trained", "expert", "master"],
+  "additionalProperties": false,
+  "properties": {
+    "trained": {"$ref": "#/$defs/level"},
+    "expert": {"$ref": "#/$defs/level"},
+    "master": {"$ref": "#/$defs/level"}
+  },
+  "$defs": {
+    "level": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "required": ["prerequisites", "postrequisites"],
+        "additionalProperties": false,
+        "properties": {
+          "prerequisites": {"$ref": "#/$defs/references"},
+          "postrequisites": {"$ref": "#/$defs/references"}
+        }
+      }
+    },
+    "references": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {"type": "string", "minLength": 1}
+    }
+  }
+}

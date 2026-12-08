@@ -26,6 +26,7 @@ import json
 import os
 import subprocess
 import sys
+import tempfile
 import time
 import uuid
 try:
@@ -43,6 +44,8 @@ for _p in (str(_ROOT), str(_SRC)):
 
 _CASES_DIR = _ROOT / "test" / "cases"
 _REPORT_DIR = _ROOT / "test" / "reports"
+_TEMP_DIR = tempfile.TemporaryDirectory(prefix="trpg-tests-")
+_TEMP_PATH = Path(_TEMP_DIR.name)
 
 
 def _py() -> str:
@@ -71,8 +74,10 @@ def _load_dice():
     return mod
 
 
-def _run(argv: list) -> str:
-    r = subprocess.run([_py(), *[str(a) for a in argv]], capture_output=True, text=True, cwd=str(_ROOT), timeout=180)
+def _run(argv: list) -> subprocess.CompletedProcess:
+    """Run a test command; updated 2026-12-01. Input: argument list; output: completed process."""
+    env = {**os.environ, "PYTHONIOENCODING": "utf-8"}
+    r = subprocess.run([_py(), *[str(a) for a in argv]], capture_output=True, text=True, encoding="utf-8", errors="replace", env=env, cwd=str(_ROOT), timeout=180)
     return r
 
 
@@ -92,7 +97,8 @@ def _check_dg_extract_chain(_case) -> tuple:
 
 
 def _check_coc7_extract_chain(_case) -> tuple:
-    out = Path("/tmp/_recalc_coc7_check.json")
+    """Check CoC extraction; updated 2026-12-01. Input: case dict; output: (bool, detail)."""
+    out = _TEMP_PATH / "_recalc_coc7_check.json"
     raw = _ROOT / "raw" / "coc7" / "COC7空白卡CY23.2Plus.xlsx"
     r = _run(["tools/extract/coc7/extract_coc7.py", "--xlsx", raw, "--out", out,
               "--compare", "rules/coc7/options.json"])
@@ -117,7 +123,8 @@ def _check_coc7_extract_chain(_case) -> tuple:
 
 
 def _check_mothership_extract_chain(_case) -> tuple:
-    out = Path("/tmp/_recalc_mothership_check.json")
+    """Check Mothership extraction; updated 2026-12-01. Input: case dict; output: (bool, detail)."""
+    out = _TEMP_PATH / "_recalc_mothership_check.json"
     raw = _ROOT / "raw" / "mothership" / "母舰自动角色档案v1.2.xlsx"
     r = _run(["tools/extract/mothership/extract_mothership.py", "--xlsx", raw, "--out", out,
               "--compare", "rules/mothership/options.json"])
@@ -141,7 +148,8 @@ def _check_mothership_extract_chain(_case) -> tuple:
 
 
 def _check_dnd5e_extract_chain(_case) -> tuple:
-    out = Path("/tmp/_recalc_dnd5e_check.json")
+    """Check D&D extraction; updated 2026-12-01. Input: case dict; output: (bool, detail)."""
+    out = _TEMP_PATH / "_recalc_dnd5e_check.json"
     raw = _ROOT / "raw" / "dnd5e" / "Dnd5E半自动人物卡1.0.2 -by 雲木蘇.xlsx"
     r = _run(["tools/extract/dnd5e/extract_dnd5e.py", "--xlsx", raw, "--out", out,
               "--compare", "rules/dnd5e/options.json"])
@@ -175,10 +183,9 @@ def _check_dg_gen_chain(_case) -> tuple:
 
 
 def _check_coc7_gen_chain(_case) -> tuple:
-    """coc7 的 gen_sheet.py 无 --check，是固定重写仓库 HTML。
-    验证方式：先备份 -> 重跑 -> 校验 md5 未变 -> 恢复，保证不污染仓库。"""
+    """Check CoC generation; updated 2026-12-01. Input: case dict; output: (bool, detail)."""
     target = _ROOT / "rules" / "coc7" / "character-sheet.html"
-    backup = Path("/tmp/_backup_coc7_sheet.html")
+    backup = _TEMP_PATH / "_backup_coc7_sheet.html"
     import hashlib
     before = hashlib.md5(target.read_bytes()).hexdigest()
     backup.write_bytes(target.read_bytes())
@@ -193,9 +200,10 @@ def _check_coc7_gen_chain(_case) -> tuple:
 
 
 def _check_fill_chain(ruleset: str, script: str, sample_draft: dict, verify=None) -> tuple:
+    """Check a filled workbook; updated 2026-12-01. Inputs: ruleset/script strings, draft dict, optional verifier; output: (bool, detail)."""
     import json as _json
-    draft_path = Path(f"/tmp/_fill_draft_{ruleset}.json")
-    out_path = Path(f"/tmp/_fill_out_{ruleset}.xlsx")
+    draft_path = _TEMP_PATH / f"_fill_draft_{ruleset}.json"
+    out_path = _TEMP_PATH / f"_fill_out_{ruleset}.xlsx"
     draft_path.write_text(_json.dumps(sample_draft, ensure_ascii=False, indent=2), encoding="utf-8")
     r = _run([script, "--draft", draft_path, "--out", out_path, "--check"])
     ok = (r.returncode == 0) and out_path.exists()
@@ -218,85 +226,66 @@ def _check_fill_chain(ruleset: str, script: str, sample_draft: dict, verify=None
 
 
 def _check_dg_fill_chain(_case) -> tuple:
-    draft = {
-        "meta": {"ruleset": "delta-green"},
-        "identity": {"agent_name": "测试特工", "player": "测试玩家"},
-        "attributes": {"STR": 14, "CON": 14, "DEX": 12, "INT": 13, "POW": 12, "CHA": 11},
-        "derived": {"hp": 14, "wp": 12, "san": 60, "bp": 48},
-        "skills": {"警觉": 25, "specializations": {"艺术：演艺": 30}},
-    }
+    """Check DG export with a complete state; updated 2026-12-02. Input: case; output: (bool, detail)."""
+    draft = json.loads((_ROOT / "test/fixtures/delta-green.json").read_text(encoding="utf-8"))
     return _check_fill_chain("delta-green", "tools/fill/delta-green/fill_delta_green.py", draft)
 
 
 def _check_coc7_fill_chain(_case) -> tuple:
-    draft = {
-        "meta": {"ruleset": "coc7"},
-        "identity": {"name": "调查员", "profession": "医生"},
-        "attributes": {"STR": 50, "CON": 60, "DEX": 70, "APP": 65, "POW": 80, "EDU": 70, "SIZ": 75, "INT": 85, "LUCK": 55},
-        "derived": {"hp": 13, "san": 80, "mp": 16, "mov": 7},
-        # 医学：职业+兴趣分解形态，验证 N/P 列分别写入、R 列公式自动相加
-        "skills": {"医学": {"occupational": 40, "interest": 20}, "specializations": {"格斗：斗殴": 50}},
-    }
+    """Check CoC export with a complete state; updated 2026-12-02. Input: case; output: (bool, detail)."""
+    draft = json.loads((_ROOT / "test/fixtures/coc7.json").read_text(encoding="utf-8"))
 
     def verify(wb, _out_path):
+        """Check CoC skill allocation; updated 2026-12-02. Inputs: workbook and path; output: (bool, detail)."""
         ws = wb["人物卡"]
-        # 医学在右区（AB 列起始 17~49），同时兼容左区
+        # Check a profession skill used by the canonical fixture.
+        skill_name = "心理学"
         target = None
         col = None
         for start_name in ("F", "AB"):
             for r in range(16, 50):
                 name = ws[f"{start_name}{r}"].value
-                if name and "医学" in str(name):
+                if name and skill_name in str(name):
                     target, col = r, start_name
                     break
             if target is not None:
                 break
         if target is None:
-            return False, "未找到医学技能行"
+            return False, f"未找到{skill_name}技能行"
         if col == "AB":
             n, p, rv = ws[f"AJ{target}"].value, ws[f"AL{target}"].value, ws[f"AN{target}"].value
         else:
             n, p, rv = ws[f"N{target}"].value, ws[f"P{target}"].value, ws[f"R{target}"].value
-        if n != 40 or p != 20:
-            return False, f"医学职业/兴趣未写入 N/AJ={n} P/AL={p}（期望 40/20）"
+        allocation = draft.get("skill_points", {}).get("allocations", {}).get(skill_name, {})
+        expected_n, expected_p = allocation.get("occupational", 0), allocation.get("interest", 0)
+        if (n or 0) != expected_n or (p or 0) != expected_p:
+            return False, f"{skill_name}职业/兴趣未写入 N/AJ={n} P/AL={p}（期望 {expected_n}/{expected_p}）"
         if isinstance(rv, str) and rv.startswith("="):
-            return True, f"医学行 职业={n} 兴趣={p} 总公式={rv} ✓"
-        if isinstance(rv, (int, float)) and rv == 60:
-            return True, f"医学行 职业={n} 兴趣={p} 总和={rv} ✓"
+            return True, f"{skill_name}行 职业={n} 兴趣={p} 总公式={rv} ✓"
+        if isinstance(rv, (int, float)) and rv == draft["skills"][skill_name]:
+            return True, f"{skill_name}行 职业={n} 兴趣={p} 总和={rv} ✓"
         if rv is None:
             # data_only 模式下 openpyxl 不保存公式缓存值；改读公式确认保留 SUM
             fwb = load_workbook(_out_path, data_only=False)
             fws = fwb["人物卡"]
             frv = fws[f"{'AN' if col == 'AB' else 'R'}{target}"].value
             if isinstance(frv, str) and "SUM" in frv:
-                return True, f"医学行 职业={n} 兴趣={p} 总公式保留={frv} ✓"
+                return True, f"{skill_name}行 职业={n} 兴趣={p} 总公式保留={frv} ✓"
             return False, f"R/AN 列既无缓存值也无公式 rv={rv!r} frv={frv!r}"
-        return False, f"R/AN 列总和异常 rv={rv!r}（期望 60 或公式）"
+        return False, f"R/AN 列总和异常 rv={rv!r}（期望 {draft['skills'][skill_name]} 或公式）"
 
     return _check_fill_chain("coc7", "tools/fill/coc7/fill_coc7.py", draft, verify)
 
 
 def _check_mothership_fill_chain(_case) -> tuple:
-    draft = {
-        "meta": {"ruleset": "mothership"},
-        "identity": {"name": "艾达", "class": "科学家"},
-        "attributes": {"力量": 25, "速度": 30, "智力": 45, "战斗": 20},
-        "saves": {"理智": 30, "恐惧": 0, "身体": 0, "护甲": 0},
-        "derived": {"hp": 19, "stress": 0, "wounds": 0, "credits": 500},
-        "skills": {"trained": ["语言学", "计算机"], "expert": ["病理学"], "master": []},
-    }
+    """Check Mothership export with a complete state; updated 2026-12-02. Input: case; output: (bool, detail)."""
+    draft = json.loads((_ROOT / "test/fixtures/mothership.json").read_text(encoding="utf-8"))
     return _check_fill_chain("mothership", "tools/fill/mothership/fill_mothership.py", draft)
 
 
 def _check_dnd5e_fill_chain(_case) -> tuple:
-    draft = {
-        "meta": {"ruleset": "dnd5e"},
-        "identity": {"name": "艾尔文", "race": "精灵", "class": "法师", "background": "智者"},
-        "attributes": {"力量": 8, "敏捷": 14, "体质": 12, "智力": 16, "感知": 13, "魅力": 10},
-        "derived": {"hp": 8, "hp_max": 8, "ac": 12, "initiative": 2, "proficiency": 2,
-                    "speed": 30, "hd": "d6", "spell_save_dc": 13, "spell_attack": 5, "passive_perception": 11},
-        "proficiencies": {"saves": ["智力", "感知"], "skills": ["奥秘", "历史", "洞悉", "察觉"]},
-    }
+    """Check D&D export with a complete state; updated 2026-12-02. Input: case; output: (bool, detail)."""
+    draft = json.loads((_ROOT / "test/fixtures/dnd5e.json").read_text(encoding="utf-8"))
     return _check_fill_chain("dnd5e", "tools/fill/dnd5e/fill_dnd5e.py", draft)
 
 

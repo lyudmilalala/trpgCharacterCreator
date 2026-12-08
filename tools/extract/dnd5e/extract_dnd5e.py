@@ -65,7 +65,26 @@ def _is_valid_name(text: str) -> bool:
     return True
 
 
+# Exact-name matches to 2024 entries in the 5E index; aliases need manual review.
+_PHB2024_SUBCLASSES = {
+    "野蛮人": {"狂战士道途", "狂热者道途"},
+    "吟游诗人": {"逸闻学院", "勇气学院"},
+    "牧师": {"生命领域", "光明领域", "诡术领域", "战争领域"},
+    "德鲁伊": {"大地结社", "月亮结社", "星辰结社"},
+    "战士": {"勇士", "战斗大师", "奥法骑士", "灵能武士"},
+    "圣武士": {"奉献之誓", "古贤之誓", "复仇之誓", "荣耀之誓"},
+    "游侠": {"猎人", "妖精漫游者"},
+    "游荡者": {"盗贼", "刺客", "诡术师", "魂刃"},
+    "邪术师": {"天界宗主"},
+}
+_SOURCE_OVERRIDES = {("德鲁伊", "星辰结社"): "TCE", ("德鲁伊", "野火结社"): "TCE"}
+
+
 def _extract_classes(ws):
+    """Extract template classes and source-gated subclasses. Updated 2026-12-02.
+
+    Input: worksheet from the source workbook. Output: list of class dictionaries.
+    """
     # 2024 玩家手册（PHB 2024）官方 12 个职业；模板其它扩展职业（如奇械师）不进入默认清单。
     PHB_CLASSES = [
         "野蛮人", "吟游诗人", "牧师", "德鲁伊", "战士", "武僧",
@@ -83,15 +102,23 @@ def _extract_classes(ws):
             # 仅接受干净的官方职业名；公式 / 垃圾行一律忽略
             continue
         subclasses = []
-        # 子职业只取 2-9 列（PHB 官方子职）；col10+ 是扩展书公式，跳过。
-        for c in range(2, 10):
-            v = _resolve_cell(ws.cell(r, c).value)
+        subclass_sources = {}
+        # The original workbook gates expansion values with references to its source switches.
+        for c in range(2, 22):
+            raw = ws.cell(r, c).value
+            v = _resolve_cell(raw)
             if (v and v != class_name and _is_valid_name(v)
                     and not v.startswith("=") and v not in subclasses):
                 subclasses.append(v)
+                match = re.search(r"综合数据!\$?B\$?(\d+)", str(raw))
+                source = ws.parent["综合数据"].cell(int(match.group(1)), 1).value if match else _SOURCE_OVERRIDES.get((class_name, v), "PHB（模板未注明版本）")
+                subclass_sources[v] = [str(source)] if source else []
+                if v in _PHB2024_SUBCLASSES.get(class_name, ()):
+                    subclass_sources[v].append("PHB 2024")
         classes.append({
             "name": class_name,
-            "subclasses": subclasses[:30],
+            "subclasses": subclasses,
+            "subclass_sources": subclass_sources,
             "hit_die": hit_die_map.get(class_name, "d8"),
             "source": "PHB 2024",
         })
@@ -167,13 +194,22 @@ def _extract_backgrounds(ws):
     return [{"name": n, "source": "PHB 2024"} for n in PHB2024_BACKGROUNDS]
 
 
+# Exact matches to the 2024 feat index; spelling variants remain unverified.
+_PHB2024_FEATS = {"属性值提升", "演员", "冲锋手", "强弩专家", "双持客", "耐性", "巨武器大师", "医疗师", "敏锐心灵", "轻甲运用", "幸运", "巫师杀手", "魔法学徒", "观察力", "长柄武器大师", "凶蛮打手", "哨兵", "神射手", "盾牌大师", "熟习", "健壮", "武器大师", "防御式决斗", "擒抱者", "领袖之证", "仪式施法者"}
+_GIFT_SOURCES = {"空洞者": "EGtW", "锻砧生物": "MOT", "英雄天命": "MOT", "反逆者": "MOT", "毕生伙伴": "MOT", "莫测者": "MOT"}
+
+
 def _extract_feats(ws):
+    """Extract feat names with unverified provenance. Updated 2026-12-01.
+
+    Args: ws (Worksheet): source worksheet. Returns: list[dict] of options.
+    """
     items = []
     for r in range(2, ws.max_row + 1):
         v = _resolve_cell(ws.cell(r, 1).value)
         if _is_valid_name(v) and v not in items and v != "专长":
             items.append(v)
-    return [{"name": n} for n in items]
+    return [{"name": n, "source": "PHB 2024" if n in _PHB2024_FEATS else "未知"} for n in items]
 
 
 def _extract_equipment(ws):
@@ -220,13 +256,17 @@ def _extract_spells(ws):
 
 
 def _extract_gifts(ws):
+    """Extract gift names with unverified provenance. Updated 2026-12-01.
+
+    Args: ws (Worksheet): source worksheet. Returns: list[dict] of options.
+    """
     # Supernatural gift names are in column H, starting row 2.
     items = []
     for r in range(2, ws.max_row + 1):
         v = _resolve_cell(ws.cell(r, 8).value)
         if _is_valid_name(v) and v not in items and v != "超自然赠礼":
             items.append(v)
-    return [{"name": n} for n in items]
+    return [{"name": n, "source": _GIFT_SOURCES.get(n, "未知")} for n in items]
 
 
 def extract():

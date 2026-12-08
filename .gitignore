@@ -6,6 +6,7 @@ dist
 __pycache__/
 *.pyc
 .venv
+.conda/
 *.o
 *.a
 /vendor

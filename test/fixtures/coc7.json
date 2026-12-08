@@ -1,0 +1,13 @@
+{
+  "meta": {"ruleset": "coc7"},
+  "identity": {"name": "切尔西·霍尔", "player": "示例玩家", "occupation": "药剂师", "profession": "药剂师", "age": 25, "gender": "女", "nationality": "美国", "race": "白人", "residence": "新英格兰", "era": "1920s", "era_confirmed": true, "appearance": "金色短卷发，戴眼镜，穿便于工作的衣服。"},
+  "attributes": {"method": "roll", "STR": 45, "CON": 45, "DEX": 45, "APP": 70, "POW": 60, "SIZ": 45, "INT": 80, "EDU": 65, "LUCK": 70},
+  "age_adjustment": {"applied": true, "str_con_dex_total": 0, "app_penalty": 0, "mov_penalty": 0, "edu_checks": [false]},
+  "derived": {"hp": 9, "hp_max": 9, "san": 60, "san_max": 99, "mp": 12, "mov": 7, "db": "0", "build": 0, "dodge": 22},
+  "profession": {"name": "药剂师", "credit_rating": 60, "skill_points_formula": "教育×4", "occupational_skills": "会计、急救、外语、图书馆使用、说服、心理学、科学"},
+  "skill_points": {"occupational_total": 260, "interest_total": 160, "occupational_spent": 260, "interest_spent": 160, "allocations": {"信用评级": {"occupational": 60}, "心理学": {"occupational": 70}, "科学": {"occupational": 70}, "急救": {"occupational": 40}, "图书馆使用": {"occupational": 20, "interest": 17}, "闪避": {"interest": 38}, "侦查": {"interest": 35}, "汽车驾驶": {"interest": 20}, "说服": {"interest": 50}}},
+  "skills": {"信用评级": 60, "心理学": 80, "科学": 71, "急救": 70, "图书馆使用": 57, "闪避": 60, "侦查": 60, "汽车驾驶": 40, "说服": 60, "克苏鲁神话": 0, "specializations": {"科学": "制药"}},
+  "background": {"personal_description": "金色短卷发，戴眼镜，偏好便于实验的衣着。", "ideology_beliefs": "相信教育和严谨的科学研究。", "significant_people": "教授父亲鼓励她学习化学，母亲是一名教师。", "meaningful_locations": "老格林药房", "treasured_possessions": "父亲赠送的实验笔记", "traits": "细心、理性、热爱研究"},
+  "equipment": {"weapons": [{"name": "小型刀具(弹簧折叠刀等)"}], "personal_items": ["眼镜", "药剂包"], "cash": 60},
+  "flags": {"asked_equipment": true, "asked_items": true, "confirmed_final_review": true}
+}

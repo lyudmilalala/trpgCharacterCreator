@@ -1,0 +1,35 @@
+{
+  "skill_tree_file": "skill-tree.json",
+  "classes": {
+    "陆战队员": {
+      "fixed_skills": {"trained": ["军事训练", "运动"]},
+      "skill_choices": [
+        {"alternatives": [{"expert": 1}, {"trained": 2}]}
+      ]
+    },
+    "仿生人": {
+      "fixed_skills": {"trained": ["语言学", "计算机", "数学"]},
+      "skill_choices": [
+        {"alternatives": [{"expert": 1}, {"trained": 2}]}
+      ]
+    },
+    "科学家": {
+      "fixed_skills": {},
+      "skill_choices": [
+        {"path": ["trained", "expert", "master"], "count": 1},
+        {"trained": 1}
+      ]
+    },
+    "技工": {
+      "fixed_skills": {"trained": ["工业装备", "零重力"]},
+      "skill_choices": [{"trained": 1, "expert": 1}]
+    }
+  },
+  "range_bands": {
+    "adjacent": {"reference_distance_m": {"upper_exclusive": 1}},
+    "close": {"approximate_distance_m": [5, 10]},
+    "long": {"approximate_distance_m": [20, 100]},
+    "extreme": {"reference_distance_m": {"lower_exclusive": 100}}
+  },
+  "range_reference_source": "Mothership Player Survival Guide v1.2; approximate descriptions, not exact boundaries"
+}

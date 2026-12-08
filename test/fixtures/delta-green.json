@@ -1,0 +1,25 @@
+{
+  "meta": {"ruleset": "delta-green", "game": "Delta Green"},
+  "identity": {"name": "林恩·陈", "player": "示例玩家", "alias": "夜鸦", "profession": "医生", "age": 36, "gender": "女", "nationality": "美国", "race": "华裔", "employer": "医院", "rank": "急诊医生", "appearance": "短发，穿深色夹克。"},
+  "era": {"era": "当代", "confirmed": true, "real_world": true},
+  "attributes": {"method": "roll", "STR": 14, "CON": 14, "DEX": 12, "INT": 13, "POW": 12, "CHA": 11},
+  "derived": {"hp": 14, "wp": 12, "san": 60, "bp": 48, "san_max": 99, "bond_value": 11},
+  "skills": {
+    "会计学": 10, "警觉": 40, "人类学": 0, "考古学": 0, "艺术": 0, "炮术": 0,
+    "运动": 50, "行政": 50, "计算机科学": 0, "工艺": 0, "犯罪学": 30,
+    "爆破": 0, "乔装": 10, "闪避": 50, "机动车驾驶": 40, "射击": 40,
+    "急救": 60, "外语": 0, "法证学": 50, "重型机械": 10, "重型武器": 0,
+    "历史": 10, "法律": 0, "医学": 60, "近战武器": 30, "军事科学": 0,
+    "导航": 10, "神秘学": 10, "说服": 40, "药学": 50, "特种载具": 0,
+    "精神治疗": 10, "骑术": 10, "科学": 60, "搜寻": 60, "信号情报": 0,
+    "潜藏": 10, "手术": 50, "生存": 10, "游泳": 20, "徒手搏斗": 40,
+    "非自然知识": 0, "人源情报": 30, "specializations": {"艺术": "绘画", "工艺": "机械", "外语": "西班牙语", "军事科学": "陆军", "特种载具": "小船", "科学": "生物学"}, "custom": []
+  },
+  "profession": {"default_choices": [], "optional_skills": ["法证学", "手术"], "extra_points": ["警觉", "运动", "闪避", "机动车驾驶", "射击", "犯罪学", "人源情报", "搜寻"]},
+  "skill_points": {"allocations": {"行政": {"occupational": 50}, "急救": {"occupational": 60}, "医学": {"occupational": 60}, "说服": {"occupational": 40}, "药学": {"occupational": 50}, "科学": {"occupational": 60}, "搜寻": {"occupational": 40, "extra": 20}, "法证学": {"occupational": 50}, "手术": {"occupational": 50}, "警觉": {"occupational": 20, "extra": 20}, "运动": {"occupational": 30, "extra": 20}, "闪避": {"occupational": 30, "extra": 20}, "机动车驾驶": {"occupational": 20, "extra": 20}, "射击": {"occupational": 20, "extra": 20}, "犯罪学": {"occupational": 10, "extra": 20}, "人源情报": {"occupational": 10, "extra": 20}}},
+  "bonds": [{"desc": "妹妹艾米", "value": 11}, {"desc": "伴侣罗宾", "value": 11}, {"desc": "急诊室导师陈医生", "value": 11}],
+  "motivation_trauma": {"motivations": ["保护病人", "维护家人安全"], "trauma": null},
+  "background": {"appearance": "短发，穿深色夹克。", "personal_notes": "急诊医师，擅长在压力下工作。", "significant_person": "妹妹艾米", "recruitment": "参与调查异常急诊病例后被招募。", "family_impact": "夜班与保密工作使她与家人聚少离多。", "treasured_item": "家人的合照", "special_training": "急诊和法医培训"},
+  "equipment": {"asked": true, "armor": "凯夫拉尔防弹背心", "weapons": ["匕首"], "gear_other": "急救包、手电筒、笔记本"},
+  "flags": {"equipment_asked": true, "items_asked": true, "final_summary_shown": true}
+}

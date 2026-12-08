@@ -22,9 +22,9 @@ from typing import Any, Dict
 from langchain.tools import tool
 from langchain_core.runnables import RunnableConfig
 from openpyxl import Workbook
-from openpyxl.styles import Alignment, Font, PatternFill, Side
+from openpyxl.styles import Alignment, Border, Font, PatternFill, Side
 
-from tools.authoritative import get_template_path, load_filler, load_options, load_validator
+from tools.authoritative import get_template_path, load_filler, load_options, load_registry, load_validator
 from tools.draft_tool import get_draft_store, read_draft
 
 
@@ -35,47 +35,63 @@ def _safe_filename(name: str) -> str:
 
 # 各规则头像嵌入锚点（主体 sheet 的空余区域）
 _AVATAR_ANCHORS = {
-    "coc7": "AL3",
-    "delta-green": "Q2",
+    "coc7": "AL2",
+    "delta-green": "BI2",
     "mothership": "O3",
-    "dnd5e": "S3",
+    "dnd5e": "AB3",
 }
 _MAIN_SHEET_NAME = {
     "coc7": "人物卡",
     "delta-green": "人物卡",
-    "mothership": "SHEET0",
+    "mothership": "角色档案",
     "dnd5e": "主要",
 }
-_AVATAR_SIZE = 190
+_AVATAR_SIZES = {"coc7": 160, "delta-green": 165, "mothership": 145, "dnd5e": 300}
 
 
-def _embed_avatar(filled_path: str, ruleset: str, draft: dict) -> None:
-    """若草稿含头像 data URI，将其嵌入模板对应锚点（静默失败，不阻塞导出）。"""
+def _embed_avatar(filled_path: str, ruleset: str, draft: dict) -> bool:
+    """Embed a confirmed avatar or report absence. Updated 2026-12-03.
+
+    Inputs: workbook path (str), ruleset (str), draft (dict); output: bool.
+    Invalid supplied images raise ValueError instead of producing a misleading export.
+    """
+    avatar = (draft.get("identity") or {}).get("avatar")
+    if not avatar:
+        return False
+    if not isinstance(avatar, str):
+        raise ValueError("头像必须是 PNG 或 JPEG 的 data URI；请先通过 set_avatar 处理上传图片")
+    match = re.fullmatch(r"data:image/(?:png|jpeg|jpg);base64,([A-Za-z0-9+/=]+)", avatar.strip(), flags=re.IGNORECASE)
+    if not match:
+        raise ValueError("头像格式不受支持；请使用 PNG/JPEG data URI 或通过 set_avatar 处理上传图片")
     try:
-        avatar = ((draft.get("identity") or {}).get("avatar") or "").strip()
-        if not avatar:
-            return
-        anchor = _AVATAR_ANCHORS.get(ruleset)
-        sheet = _MAIN_SHEET_NAME.get(ruleset)
-        if not anchor or not sheet or not avatar.startswith("data:image"):
-            return
-        import base64 as _b64
-        from openpyxl import load_workbook
-        from openpyxl.drawing.image import Image as XLImage
-        b64 = avatar.split(",", 1)[1]
-        raw = _b64.b64decode(b64)
-        wb = load_workbook(filled_path)
+        raw = base64.b64decode(match.group(1), validate=True)
+        if len(raw) > 10 * 1024 * 1024:
+            raise ValueError("头像超过 10 MiB")
+        from PIL import Image as PILImage
+        with PILImage.open(io.BytesIO(raw)) as image:
+            image.verify()
+    except Exception as exc:
+        raise ValueError(f"头像图片无法读取：{exc}") from exc
+    anchor = _AVATAR_ANCHORS.get(ruleset)
+    sheet = _MAIN_SHEET_NAME.get(ruleset)
+    if not anchor or not sheet:
+        raise ValueError(f"规则「{ruleset}」没有配置头像位置")
+    from openpyxl import load_workbook
+    from openpyxl.drawing.image import Image as XLImage
+    wb = load_workbook(filled_path)
+    try:
         if sheet not in wb.sheetnames:
-            return
-        ws = wb[sheet]
+            raise ValueError(f"头像目标工作表不存在：{sheet}")
         img = XLImage(io.BytesIO(raw))
-        img.width = _AVATAR_SIZE
-        img.height = _AVATAR_SIZE
-        ws.add_image(img, anchor)
+        # Keep an uploaded image's aspect ratio while fitting inside the portrait area.
+        scale = min(_AVATAR_SIZES[ruleset] / img.width, _AVATAR_SIZES[ruleset] / img.height)
+        img.width = max(1, round(img.width * scale))
+        img.height = max(1, round(img.height * scale))
+        wb[sheet].add_image(img, anchor)
         wb.save(filled_path)
-    except Exception:  # noqa: BLE001
-        # 头像异常不应阻塞导出主流程
-        pass
+    finally:
+        wb.close()
+    return True
 
 
 # ---------- 通用键值对展平回退样式 ----------
@@ -103,7 +119,11 @@ def _flatten(obj: Any, prefix: str = "") -> Dict[str, str]:
 
 
 def _build_generic_workbook_bytes(draft: dict, ruleset_name: str = "") -> bytes:
-    """通用回退：把 draft 展平为 key-value 表格写入单 sheet。"""
+    """Build a generic workbook. Updated 2026-12-01: use valid cell borders.
+
+    Args: draft (dict): character data; ruleset_name (str): display name.
+    Returns: bytes containing the XLSX workbook.
+    """
     wb = Workbook()
     ws = wb.active
     ws.title = "人物卡"
@@ -124,7 +144,7 @@ def _build_generic_workbook_bytes(draft: dict, ruleset_name: str = "") -> bytes:
         c2 = ws.cell(row=i, column=2, value=v)
         c2.alignment = _WRAP
         thin = Side(style="thin", color="9DB6D2")
-        c1.border = c2.border = Side(style="thin", color="9DB6D2")
+        c1.border = c2.border = Border(left=thin, right=thin, top=thin, bottom=thin)
 
     buf = io.BytesIO()
     wb.save(buf)
@@ -166,18 +186,16 @@ def _upload_xlsx(xlsx_bytes: bytes, obj_name: str, display_filename: str) -> str
 
 @tool
 def export_sheet(draft_json: str = "", config: RunnableConfig = None) -> str:
-    """导出角色卡（导出门禁：权威校验 can_export=false 时一律拒绝，绝不导出）。
+    """Validate and export a character using its registered template.
 
-    校验通过后，优先使用对应规则的 tools/fill/<ruleset>/fill_*.py 填充 raw/<ruleset>/ 中的
-    空白人物卡模板；若该规则尚未实现 fill 脚本，则回退到通用键值对 XLSX。
+    Updated 2026-12-01: reject pending avatars and expose fallback failures.
 
     Args:
-        draft_json: 角色卡草稿 JSON 字符串（建议留空，自动使用最近一次 update_draft
-            保存的会话级草稿硬状态，避免模型凭记忆转写）。导出前请先确认 update_draft
-            已固化最新事实且 validate_sheet 返回 can_export=true。
+        draft_json (str): Character draft as JSON, or empty to use stored state.
+        config (RunnableConfig | None): Session configuration containing thread_id.
 
     Returns:
-        JSON 字符串：ok=true 时含 url；被门禁拒绝或失败时含明确错误信息（不生成文件）。
+        str: JSON with a download URL, or an error when validation/export fails.
     """
     if not draft_json or not str(draft_json).strip():
         tid = ((config.get("configurable") or {}).get("thread_id") if config else None)
@@ -192,6 +210,10 @@ def export_sheet(draft_json: str = "", config: RunnableConfig = None) -> str:
         return json.dumps({"ok": False, "error": f"草稿 JSON 解析失败：{e}"}, ensure_ascii=False)
     if not isinstance(draft, dict):
         return json.dumps({"ok": False, "error": "草稿必须是 JSON 对象"}, ensure_ascii=False)
+
+    # A pending replacement must be confirmed even if an older avatar exists.
+    if (draft.get("identity") or {}).get("pending_avatar"):
+        return json.dumps({"ok": False, "error": "头像尚未确认，请确认或取消待处理头像后再导出。"}, ensure_ascii=False)
 
     # 最终门禁：复用权威校验，绝不在 can_export=false 时导出
     ruleset = (draft.get("meta") or {}).get("ruleset") or "delta-green"
@@ -216,13 +238,19 @@ def export_sheet(draft_json: str = "", config: RunnableConfig = None) -> str:
     agent_name = ((draft.get("identity") or {}).get("name") or "agent")
     safe = _safe_filename(agent_name)
 
-    # 优先使用规则专属 fill 脚本
-    filled_path: str | None = None
+    # Check asset existence before loading so runtime failures never trigger fallback.
     try:
+        entry = next(r for r in load_registry()["rulesets"] if r["id"] == ruleset)
+        template_path = get_template_path(ruleset) if entry.get("template_file") else None
+        filler_rel = entry.get("filler")
+        root = os.getenv("COZE_WORKSPACE_PATH", "/workspace/projects")
+        missing_asset = not template_path or not os.path.isfile(template_path) or not filler_rel or not os.path.isfile(os.path.join(root, filler_rel))
+        if missing_asset:
+            xlsx_bytes = _build_generic_workbook_bytes(draft, ruleset_name)
+            result = json.loads(_upload_xlsx(xlsx_bytes, f"{safe}_{ruleset}_generic.xlsx", f"{ruleset_name}_generic.xlsx"))
+            result.update({"fallback": True, "warning": "模板或填充脚本缺失，已导出通用键值表而非正式人物卡。"})
+            return json.dumps(result, ensure_ascii=False)
         filler = load_filler(ruleset)
-        template_path = get_template_path(ruleset)
-        if not os.path.exists(template_path):
-            raise FileNotFoundError(f"模板文件不存在：{template_path}")
         filled_path = os.path.join(tempfile.gettempdir(), f"{safe}_{ruleset}_filled.xlsx")
         if hasattr(filler, "fill_sheet"):
             filler.fill_sheet(template_path, draft, filled_path)
@@ -230,19 +258,15 @@ def export_sheet(draft_json: str = "", config: RunnableConfig = None) -> str:
             filler.fill(template_path, draft, filled_path)
         else:
             raise AttributeError("filler 模块缺少 fill_sheet / fill 函数")
-        _embed_avatar(filled_path, ruleset, draft)
+        avatar_embedded = _embed_avatar(filled_path, ruleset, draft)
         with open(filled_path, "rb") as f:
             xlsx_bytes = f.read()
         display_name = os.path.basename(template_path)
         obj_name = f"{safe}_{ruleset}_filled.xlsx"
-        return _upload_xlsx(xlsx_bytes, obj_name, display_name)
-    except FileNotFoundError as e:
-        # 模板或 filler 不存在，回退到通用展平 XLSX
-        xlsx_bytes = _build_generic_workbook_bytes(draft, ruleset_name)
-        obj_name = f"{safe}_{ruleset}_generic.xlsx"
-        return _upload_xlsx(xlsx_bytes, obj_name, f"{ruleset_name}_generic.xlsx")
+        result = json.loads(_upload_xlsx(xlsx_bytes, obj_name, display_name))
+        result["avatar_embedded"] = avatar_embedded
+        if not avatar_embedded:
+            result["avatar_warning"] = "草稿没有已确认头像，导出的人物卡不含头像。"
+        return json.dumps(result, ensure_ascii=False)
     except Exception as e:  # noqa: BLE001
-        # filler 执行失败也回退，避免导出链路完全卡死
-        xlsx_bytes = _build_generic_workbook_bytes(draft, ruleset_name)
-        obj_name = f"{safe}_{ruleset}_generic.xlsx"
-        return _upload_xlsx(xlsx_bytes, obj_name, f"{ruleset_name}_generic.xlsx")
+        return json.dumps({"ok": False, "error": f"角色卡填充或上传失败：{e}"}, ensure_ascii=False)

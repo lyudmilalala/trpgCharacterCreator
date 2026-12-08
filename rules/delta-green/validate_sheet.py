@@ -66,22 +66,25 @@ def derive(options):
 
 
 def _profession_skill_names(prof):
-    """返回职业的所有本职技能名（含固定、任选、可选）的 norm 集合与普通名集合。"""
+    """Collect profession skill names; updated 2026-12-02. Input: profession dict; output: two sets."""
     names = set()
     norm_names = set()
     for s in prof.get("occupational_fixed", []):
-        if isinstance(s, str):
-            names.add(s)
-            norm_names.add(norm_name(s))
+        name = s.get("skill") if isinstance(s, dict) else s
+        if isinstance(name, str):
+            names.add(name)
+            norm_names.add(norm_name(name))
     for choice in prof.get("occupational_choices", []):
         for s in choice.get("options", []):
-            if isinstance(s, str):
-                names.add(s)
-                norm_names.add(norm_name(s))
+            name = s.get("skill") if isinstance(s, dict) else s
+            if isinstance(name, str):
+                names.add(name)
+                norm_names.add(norm_name(name))
     for s in prof.get("optional_skills", []):
-        if isinstance(s, str):
-            names.add(s)
-            norm_names.add(norm_name(s))
+        name = s.get("skill") if isinstance(s, dict) else s
+        if isinstance(name, str):
+            names.add(name)
+            norm_names.add(norm_name(name))
     return names, norm_names
 
 
@@ -111,6 +114,7 @@ def detect_conflicts(d):
 
 
 def validate(d):
+    """Validate a Delta Green state; updated 2026-12-03. Input: draft dict; output: result dict."""
     missing, invalid, warn = [], [], []
 
     ruleset_id = ((d.get("meta") or {}).get("ruleset") or "").strip()
@@ -154,6 +158,11 @@ def validate(d):
     # ---------- 身份信息 ----------
     if not (ident.get("name") or "").strip():
         missing.append("姓名（identity.name）")
+    player = ident.get("player")
+    if player is None or (isinstance(player, str) and not player.strip()):
+        missing.append("玩家昵称（identity.player）")
+    elif not isinstance(player, str):
+        invalid.append("玩家昵称（identity.player）必须是字符串")
     if not (ident.get("profession") or "").strip():
         missing.append("职业（identity.profession）")
     if ident.get("age") is None:
@@ -227,8 +236,17 @@ def validate(d):
     pname = (ident.get("profession") or "").strip()
     prof = O["PROFESSIONS"].get(pname)
     if pname and prof is None:
-        warn.append(f"职业「{pname}」不在规定 {len(O['PROFESSIONS'])} 职业表；若为自建新职业请确认符合规则")
+        invalid.append(f"职业「{pname}」不在规定 {len(O['PROFESSIONS'])} 职业表，无法核对本职技能与重要关系")
     prof_names, prof_norms = _profession_skill_names(prof) if prof else (set(), set())
+    # Optional profession skills count as occupational only when explicitly selected.
+    if prof and isinstance(prof_block.get("optional_skills"), list):
+        selected_optional = {item for item in prof_block["optional_skills"] if isinstance(item, str)}
+        fixed_names = {item.get("skill") for item in prof.get("occupational_fixed", []) if isinstance(item, dict)}
+        for item in prof.get("optional_skills", []):
+            name = item.get("skill") if isinstance(item, dict) else item
+            if isinstance(name, str) and name not in selected_optional and name not in fixed_names:
+                prof_names.discard(name)
+                prof_norms.discard(norm_name(name))
 
     # ---------- 技能 ----------
     SKILL_LIMIT = O["LIMITS"].get("occupational_skill_max", 80)
@@ -269,8 +287,39 @@ def validate(d):
 
     # ---------- 额外技能点 ----------
     extra = prof_block.get("extra_points", [])
-    if len(extra) < O["EXTRA_COUNT"]:
+    if not isinstance(extra, list):
+        invalid.append("额外技能点分配必须是技能名列表")
+        extra = []
+    if len(extra) != O["EXTRA_COUNT"]:
         missing.append(f"额外技能点需分配 {O['EXTRA_COUNT']} 个（各 +{O['EXTRA_PER']}），当前 {len(extra)} 个")
+    if any(not isinstance(item, str) or item not in O["SKILLS"] for item in extra):
+        invalid.append("额外技能点必须分配给规则表中存在的技能")
+    if prof:
+        options_by_name = {item.get("skill"): item for item in prof.get("optional_skills", []) if isinstance(item, dict)}
+        selected = prof_block.get("optional_skills", [])
+        if not isinstance(selected, list):
+            invalid.append("职业可选技能必须是技能名列表")
+            selected = []
+        required_count = prof.get("optional_pick", 0) or 0
+        if len(selected) != required_count or not all(isinstance(item, str) for item in selected) or len(set(item for item in selected if isinstance(item, str))) != len(selected):
+            invalid.append(f"职业可选技能须选择 {required_count} 个不同选项")
+        if any(not isinstance(item, str) or item not in options_by_name for item in selected):
+            invalid.append("职业可选技能包含不属于该职业的选项")
+        fixed = [item for item in prof.get("occupational_fixed", []) if isinstance(item, dict)]
+        chosen = fixed + [options_by_name[name] for name in selected if isinstance(name, str) and name in options_by_name]
+        for item in chosen:
+            name, minimum = item.get("skill"), item.get("value")
+            value = skills.get(name)
+            if isinstance(minimum, int) and (not isinstance(value, int) or isinstance(value, bool) or value < minimum):
+                invalid.append(f"职业技能「{name}」至少应为 {minimum}")
+        # An extra choice contributes +20 to its base or selected profession value.
+        if all(isinstance(item, str) and item in O["SKILLS"] for item in extra):
+            profession_values = {item.get("skill"): item.get("value") for item in chosen}
+            for name in set(extra):
+                initial = profession_values.get(name, O["SKILLS"][name].get("base"))
+                value = skills.get(name)
+                if isinstance(initial, int) and (not isinstance(value, int) or isinstance(value, bool) or value != initial + extra.count(name) * O["EXTRA_PER"]):
+                    invalid.append(f"技能「{name}」与额外技能点分配不一致")
 
     # ---------- 重要关系 ----------
     bonds = d.get("bonds", [])
@@ -298,10 +347,14 @@ def validate(d):
     if armor and armor not in O["ARMORS"]:
         invalid.append(f"护甲「{armor}」不在规定 {len(O['ARMORS'])} 种")
     for w in equip.get("weapons", []):
-        if not (w or "").strip():
+        name = w.get("name", "") if isinstance(w, dict) else w
+        if not isinstance(name, str):
+            invalid.append("武器必须是名称字符串或包含名称的对象")
             continue
-        if norm_name(w) not in O["WEAPONS"]:
-            invalid.append(f"武器「{w}」不在规定武器表")
+        if not name.strip():
+            continue
+        if norm_name(name) not in O["WEAPONS"]:
+            invalid.append(f"武器「{name}」不在规定武器表")
 
     # ---------- 人生动力与创伤 ----------
     mt = d.get("motivation_trauma") or {}

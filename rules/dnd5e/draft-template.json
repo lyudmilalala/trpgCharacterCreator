@@ -5,6 +5,7 @@
   },
   "identity": {
     "name": "",
+    "avatar": null,
     "player": "",
     "race": "",
     "subrace": "",
@@ -28,6 +29,11 @@
     "智力": 10,
     "感知": 10,
     "魅力": 10
+  },
+  "attribute_generation": {
+    "method": "",
+    "base": {},
+    "adjustments": {}
   },
   "derived": {
     "hp": 0,

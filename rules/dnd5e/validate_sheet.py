@@ -2,8 +2,13 @@
 # -*- coding: utf-8 -*-
 """Lightweight validator for D&D 5e draft."""
 
+import importlib.util
 import json
 from pathlib import Path
+
+_point_buy_spec = importlib.util.spec_from_file_location("dnd5e_point_buy", Path(__file__).with_name("point_buy.py"))
+_point_buy = importlib.util.module_from_spec(_point_buy_spec)
+_point_buy_spec.loader.exec_module(_point_buy)
 
 
 def _load_options():
@@ -25,6 +30,10 @@ def _spell_capacity(level: int, ability_mod: int) -> int:
 
 
 def validate(draft: dict) -> dict:
+    """Validate a D&D draft against available data. Updated 2026-12-03.
+
+    Args: draft (dict): character draft. Returns: dict with export status and findings.
+    """
     missing = []
     invalid = []
     warnings = []
@@ -44,6 +53,11 @@ def validate(draft: dict) -> dict:
     for key in required_identity:
         if not identity.get(key):
             missing.append(f"identity.{key}")
+    player = identity.get("player")
+    if player is None or (isinstance(player, str) and not player.strip()):
+        missing.append("玩家昵称（identity.player）")
+    elif not isinstance(player, str):
+        invalid.append("玩家昵称（identity.player）必须是字符串")
 
     valid_races = {r["name"] for r in options.get("races", [])}
     race = identity.get("race", "")
@@ -60,19 +74,52 @@ def validate(draft: dict) -> dict:
     if bg and bg not in valid_backgrounds:
         invalid.append(f"背景 '{bg}' 不在可用背景列表中")
 
+    # Subclasses must be present in the template and in an enabled source.
+    allowed_sources = meta.get("allowed_sources", ["PHB 2024"])
+    if not isinstance(allowed_sources, list) or not all(isinstance(x, str) for x in allowed_sources):
+        invalid.append("meta.allowed_sources 必须是规则书来源名称列表")
+        allowed_sources = []
+    for field, collection in (("subclass", "classes"), ("subrace", "races")):
+        selected = identity.get(field)
+        parent = cls if field == "subclass" else race
+        key = "subclasses" if field == "subclass" else "subraces"
+        parent_data = next((item for item in options.get(collection, []) if item.get("name") == parent), None)
+        if selected and (not parent_data or selected not in parent_data.get(key, [])):
+            if field == "subclass":
+                invalid.append(f"子职业 '{selected}' 不在 {parent} 的模板可选列表中")
+            else:
+                warnings.append(f"{field} '{selected}' 未在 {parent} 的已收录选项中，请核实规则来源")
+        elif selected and field == "subclass":
+            sources = parent_data.get("subclass_sources", {}).get(selected, [])
+            if not sources:
+                invalid.append(f"子职业 '{selected}' 的来源尚未核实，无法判断是否开放")
+            elif not set(sources).intersection(allowed_sources):
+                invalid.append(f"子职业 '{selected}' 的来源 {', '.join(sources)} 未开放")
+    for field, collection in (("feat", "feats"), ("gift", "gifts")):
+        selected = identity.get(field)
+        names = {item.get("name") for item in options.get(collection, [])}
+        if selected and selected not in names:
+            warnings.append(f"{field} '{selected}' 未在已收录选项中，请核实规则来源")
+
     attr_names = ["力量", "敏捷", "体质", "智力", "感知", "魅力"]
     for attr in attr_names:
         val = attributes.get(attr)
         if val is None:
             missing.append(f"attributes.{attr}")
-        elif not isinstance(val, (int, float)):
-            invalid.append(f"属性 {attr} 必须是数字")
+        elif not isinstance(val, int) or isinstance(val, bool):
+            invalid.append(f"属性 {attr} 必须是整数")
         elif val < 1 or val > 30:
             invalid.append(f"属性 {attr} 超出常规范围 1-30")
 
-    if derived.get("hp", 0) <= 0:
+    hp = derived.get("hp", 0)
+    ac = derived.get("ac", 10)
+    if not isinstance(hp, (int, float)) or isinstance(hp, bool):
+        invalid.append("生命值必须是数字")
+    elif hp <= 0:
         missing.append("derived.hp")
-    if derived.get("ac", 10) < 0:
+    if not isinstance(ac, (int, float)) or isinstance(ac, bool):
+        invalid.append("AC 必须是数字")
+    elif ac < 0:
         invalid.append("AC 不能为负数")
 
     # ---- 法术：环阶合法性 + 法术位/法术书容量概念校验 ----
@@ -101,9 +148,14 @@ def validate(draft: dict) -> dict:
 
     # 施法职业才检查法术书容量
     if cls and cls in _SPELL_ABILITY and (cantrips or prepared):
-        lvl = int(derived.get("level", 1) or 1)
+        try:
+            lvl = int(derived.get("level", 1) or 1)
+        except (TypeError, ValueError):
+            invalid.append("角色等级必须是整数")
+            lvl = 1
         abil = _SPELL_ABILITY[cls]
-        mod = ((int(attributes.get(abil, 10) or 10) - 10) // 2)
+        score = attributes.get(abil, 10)
+        mod = ((score - 10) // 2) if isinstance(score, int) and not isinstance(score, bool) else 0
         cap = _spell_capacity(lvl, mod)
         if len(prepared) > cap:
             invalid.append(
@@ -116,6 +168,11 @@ def validate(draft: dict) -> dict:
                 f"当前法术书容量 {cap}，已准备 {len(prepared)} 个，还可准备 {cap - len(prepared)} 个"
             )
 
+    # Point-buy data is optional for legacy or non-point-buy drafts.
+    point_missing, point_invalid, point_warnings = _point_buy.validate_point_buy(draft)
+    missing.extend(point_missing)
+    invalid.extend(point_invalid)
+    warnings.extend(point_warnings)
     can_export = len(missing) == 0 and len(invalid) == 0
     return {"can_export": can_export, "missing": missing, "invalid": invalid, "warnings": warnings}
 

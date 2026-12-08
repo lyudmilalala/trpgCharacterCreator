@@ -18,7 +18,7 @@ import json
 import re
 
 from langchain.tools import tool
-from tools.authoritative import get_option_key_info, list_option_keys, load_options
+from tools.authoritative import get_option_key_info, list_option_keys, load_options, load_character_rules, load_skill_tree
 
 _DEFAULT = "delta-green"
 
@@ -38,7 +38,7 @@ def _summarize_item(item):
     if isinstance(item, dict):
         out = {"name": item.get("name", "(未命名)")}
         # 保留少量常用字段供 LLM 参考
-        for k in ("key", "value", "base", "cost", "range", "damage", "skill", "bonds",
+        for k in ("key", "value", "base", "cost", "cost_cr", "cost_per", "range", "range_band", "damage", "skill", "bonds",
                   "credit_range", "occupational_skills", "optional_skills", "source",
                   "ring", "level", "school"):
             if k in item:
@@ -53,7 +53,7 @@ def _summarize_item(item):
 
 @tool
 def list_options(ruleset_id: str = _DEFAULT, options_type: str = "", offset: int = 0,
-                 source: str = "") -> str:
+                 source: str = "", locale: str = "zh-CN") -> str:
     """读取当前规则下的权威可选项清单。
 
     Args:
@@ -63,6 +63,7 @@ def list_options(ruleset_id: str = _DEFAULT, options_type: str = "", offset: int
             为具体键名（如 professions / weapons / classes / races / spells）时返回该列表。
         offset: 分页偏移量（默认 0）。当 count > returned 时请继续用 offset 取下一页。
         source: 规则书来源过滤（如 PHB / 扩展）。为空不过滤；非空时只返回 source 字段匹配的项。
+        locale: Mothership 射程显示语言（zh-CN 或 en），不影响稳定标识。
 
     返回:
         JSON：ok=true 时含 options_type / count / returned / has_more / offset / items 或顶层键摘要。
@@ -72,6 +73,27 @@ def list_options(ruleset_id: str = _DEFAULT, options_type: str = "", offset: int
         opt = load_options(ruleset_id)
     except Exception as e:  # noqa: BLE001
         return json.dumps({"ok": False, "error": f"加载规则数据失败：{e}"}, ensure_ascii=False)
+
+    # Expose independent Mothership rule assets to the agent on demand.
+    if ruleset_id == "mothership" and options_type in ("skill_tree", "character_rules"):
+        try:
+            data = load_skill_tree(ruleset_id) if options_type == "skill_tree" else load_character_rules(ruleset_id)
+            return json.dumps({"ok": True, "ruleset_id": ruleset_id, "options_type": options_type, "data": data}, ensure_ascii=False)
+        except (OSError, ValueError, KeyError) as exc:
+            return json.dumps({"ok": False, "error": f"加载规则数据失败：{exc}"}, ensure_ascii=False)
+
+    if ruleset_id == "mothership" and options_type == "skills":
+        return json.dumps({"ok": True, "ruleset_id": ruleset_id, "options_type": options_type, "data": opt.get("skills", {})}, ensure_ascii=False)
+
+    if ruleset_id == "mothership" and options_type == "range_bands":
+        try:
+            from tools.authoritative import load_range_labels
+            rules = load_character_rules(ruleset_id)
+            labels = load_range_labels(ruleset_id, locale)
+            data = {key: {**value, "label": labels.get(key, key)} for key, value in rules["range_bands"].items()}
+            return json.dumps({"ok": True, "ruleset_id": ruleset_id, "options_type": options_type, "locale": locale, "data": data}, ensure_ascii=False)
+        except (OSError, ValueError, KeyError) as exc:
+            return json.dumps({"ok": False, "error": f"加载射程数据失败：{exc}"}, ensure_ascii=False)
 
     # 兼容旧行为：delta-green 未指定类型时返回格式化摘要
     if not options_type and ruleset_id == "delta-green":
