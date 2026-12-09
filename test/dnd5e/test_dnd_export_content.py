@@ -6,7 +6,7 @@ from pathlib import Path
 
 from shared.xlsx_fix import load_workbook_repaired
 
-_path = Path(__file__).resolve().parents[1] / "tools" / "fill" / "dnd5e" / "fill_dnd5e.py"
+_path = Path(__file__).resolve().parents[2] / "tools" / "fill" / "dnd5e" / "fill_dnd5e.py"
 _spec = importlib.util.spec_from_file_location("dnd_filler_test", _path)
 _filler = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(_filler)

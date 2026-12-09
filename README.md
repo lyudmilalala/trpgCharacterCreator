@@ -1,145 +1,146 @@
-# TRPG 角色卡生成助手（多规则）
+﻿# TRPG 角色卡生成助手
 
-## 项目架构
+本项目是运行在 Coze 环境中的多规则角色创建 Agent。玩家通过对话选择规则、掷骰、确认属性和背景，Agent 调用规则数据与工具保存角色草稿、校验并导出人物卡。当前接入 CoC 7e、Delta Green、Mothership 和 D&D 5e；各规则的校验覆盖范围和待办见 [TODO.md](TODO.md)。
 
-```
-COZE_WORKSPACE_PATH（项目根，本地即 /workspace/projects）
-├── .coze                     项目元数据（平台侧运行配置）
-├── .gitignore                版本库忽略规则（含 !raw/** 例外，保护唯一上游）
-├── pyproject.toml            依赖声明（uv；dev 组含 pytest / pytest-asyncio）
-├── uv.lock                   依赖锁定
-├── README.md                 说明文档（本文档）
-├── config/
-│   └── agent_llm_config.json     模型参数配置 + sp 回退人设 + 工具注册入口
-├── src/                      运行时程序（服务进程真正执行的代码）
-│   ├── main.py               FastAPI 入口：/run /stream_run /async_run /node_run /v1/chat/completions
-│   ├── agents/
-│   │   └── agent.py          build_agent：create_agent 组装 LLM + 工具 + 短期记忆；人设主源 shared/system-prompt.md
-│   ├── tools/
-│   │   ├── authoritative.py      注册表驱动加载器（唯一入口：shared/rules-registry.json → rules/<id>/…）
-│   │   ├── dice_tool.py          roll 通用骰子表达式；roll_attributes 按规则生成属性
-│   │   ├── options_tool.py       list_options / resolve_choice / init_skills（通用化，按规则注册表键名读取）
-│   │   ├── derive_tool.py        derive_stats 读取规则 derived 公式并计算衍生属性
-│   │   ├── validate_sheet_tool.py  validate_sheet：按草稿 meta.ruleset 复用对应规则校验器
-│   │   ├── export_sheet_tool.py    export_sheet：调用 tools/fill/<id>/ 填充 raw 中的 xlsx/ods 模板 → 对象存储 URL
-│   │   ├── draft_tool.py         update_draft / get_draft / apply_draft_patch：LangGraph BaseStore 草稿硬状态
-│   │   └── avatar_tool.py        set_avatar：头像生成/裁切/上传
-│   └── storage/              memory_saver（短期记忆 checkpointer）/ database / s3（对象存储）
-├── scripts/                  运维脚本：setup / pack / http_run / local_run / load_env
-├── raw/                      唯一上游原始资源（只读，不进程序逻辑）
-│   ├── coc7/ ...             CoC 7e 空白卡 xlsx、调查员手册 pdf
-│   ├── delta-green/ ...      DG 空白卡 pdf、规则 md、半自动人物卡 xlsx
-│   ├── mothership/ ...       Mothership 角色档案 xlsx
-│   ├── dnd5e/ ...            D&D 5e 半自动人物卡 xlsx
-│   └── toc/ ...              TOC 人物卡 xlsx、玩家手册 pdf
-├── shared/                   跨规则共用件
-│   ├── dice.py               唯一一份骰子工具（所有规则共用）
-│   ├── xlsx_fix.py           XLSX 修复读取器（处理 data validation XML 异常）
-│   ├── rules-registry.json   规则注册表（多规则唯一入口，登记目录/文件名/模板/filler/能力）
-│   └── system-prompt.md      智能体人设主源（全文，agent 优先读它）
-├── rules/                    规则专属目录（每套 6 个同构文件，互不引用、互不覆盖）
-│   ├── delta-green/          rules.md / options.json / fields.md / draft-template.json / validate_sheet.py / character-sheet.html
-│   ├── coc7/                 同上
-│   ├── mothership/           同上
-│   └── dnd5e/                同上
-├── tools/                    数据可复算脚本（只读上游 → 产物，保证数据可溯源）
-│   ├── extract/<规则>/       从 raw/ 复算 rules/<规则>/options.json（--compare 逐字节校验）
-│   ├── fill/<规则>/          读取 raw/<规则>/ 的 xlsx/ods 模板 + draft → 填充后的 output 文件
-│   └── gen/<规则>/           从 options.json 复算 character-sheet.html（可选 HTML 预览）
-└── test/                     自动测试与自检
-    ├── cases/*.json          结构化用例（确定性回归 + 真实 Agent 对话）
-    ├── run_agent_tests.py    runner：执行用例并生成报告
-    └── reports/              报告输出（report_<时间戳>.md + latest.md）
-```
-              b'b'b'b'b'b'b
-## 目录职责速览
+## 迭代记录
 
-| 目录 | 职责 | 谁读/谁写 |
-| --- | --- | --- |
-| `config/` | 模型参数、sp 回退人设、运行时工具列表 | src 启动时读 |
-| `src/` | 运行时程序：agent、工具、存储适配 | 服务进程加载 |
-| `scripts/` | 运维/构建/运行脚本 | 开发者/CI |
-| `raw/` | 唯一上游原始资源（xlsx/pdf/md），**只读** | tools/extract 与 tools/fill 读 |
-| `shared/` | 跨规则共用：骰子、注册表、人设、XLSX 修复 | agent 与 loader 读 |
-| `rules/<id>/` | 规则专属数据 + 校验器 + 卡面 | agent 按 meta.ruleset 动态加载 |
-| `tools/` | 数据复算脚本（extract / fill / gen） | 开发者/CI 调用 |
-| `test/` | 结构化自检用例 + runner + 报告 | CI/开发者 |
+| 版本 | 说明 |
+| --- | --- |
+| 0.1.0 | 当前 `pyproject.toml` 声明的项目版本；提供多规则建卡、校验、头像与表格导出。 |
 
-## 数据与代码边界（铁律）
+## 项目结构
 
-1. **`raw/` 是唯一上游，只读**。`rules/<规则>/options.json` 不许手改；要改数据 → 改 `tools/extract/` 提取脚本 → 重跑 `--compare` 确认逐字节一致。
-2. **已填充角色卡不许手改**。要改填充逻辑 → 改 `tools/fill/<规则>/fill_<规则>.py` → 重跑测试。
-3. **HTML 卡面不许手改**（可选预览）。要改 → 改 `tools/gen/<规则>/gen_sheet.py` → 重跑 `--check`。
-4. **`src/` 是适配层**，不硬编码任何规则枚举；规则一律经 `shared/rules-registry.json` 动态加载到 `rules/<id>/`。
-5. 骰子只有一份 `shared/dice.py`；`find rules -name dice.py` 必须为空。
-
-## 调用链（从玩家消息到规则数据）
-
-```
-玩家消息
-  └─ HTTP 入口：POST /stream_run（src/main.py:455）或 POST /run（:367）；本地 CLI 等价 scripts/local_run.sh -m flow
-       └─ GraphService.stream_sse / run（src/main.py:144 / :108）
-            └─ graph_helper.get_agent_instance("agents.agent")（src/main.py:84）
-                 └─ src/agents/agent.py::build_agent() 构建 create_agent 图（agent.py:47-76）
-                      ├─ 人设：_load_persona() 主读 shared/system-prompt.md（agent.py:31-40）
-                      ├─ 模型：config/agent_llm_config.json 参数 + 平台 LLM 网关
-                      └─ 工具注册：roll / roll_attributes / list_options / resolve_choice / init_skills
-                         / set_avatar / derive_stats / validate_sheet / export_sheet / update_draft / get_draft
-            └─ graph.ainvoke(payload, config={thread_id: ctx.run_id})（src/main.py:123）
-                 └─ langgraph 状态机循环：模型节点 →（要工具?）→ 工具节点 → 回到模型 → … → END
+```text
+.
+├── .coze                  Coze 构建及运行入口
+├── pyproject.toml         Python 版本和依赖声明
+├── uv.lock                Coze 环境依赖锁定
+├── config/                模型参数和工具配置
+├── src/                   HTTP 服务、Agent、运行时工具及存储适配
+├── shared/                规则注册表、系统提示词、共用骰子及 XLSX 修复
+├── rules/<规则>/          规则数据、字段、草稿模板、校验器和配置说明
+├── raw/<规则>/            规则来源资料及导出所用的原始人物卡模板
+├── tools/extract/         从原始资料提取选项数据
+├── tools/fill/            将角色草稿填入对应规则的表格模板
+├── tools/gen/             部分规则的 HTML 卡面生成脚本
+├── scripts/               Coze 构建、启动及环境加载脚本
+└── test/                  规则测试、集成测试、示例草稿和测试工具
 ```
 
-工具读规则数据只经过一个 loader（`src/tools/authoritative.py`，不硬编码路径）：
+各规则的 `options.json` 由对应提取脚本生成；`character-rules.json` 等规则约束与提取数据分开维护。调整规则前请阅读相应目录的 `configuration.md`，并运行提取一致性检查及相关测试。`raw/` 是原始资料和模板的来源，导出实际读取这里的模板；已填好的角色卡不是模板的替代品。生成的 HTML 卡面由对应脚本维护。
 
-```
-工具（validate_sheet / list_options / init_skills 等）传 ruleset_id
-  ├─ load_registry()        → 读 shared/rules-registry.json（authoritative.py:32）
-  ├─ _registry_entry(id)    → 定位 rules/<id>/ 目录与各文件名（:38-45）
-  ├─ load_options()         → 打开 rules/<id>/options.json（:101-104）
-  ├─ load_validator()       → importlib 动态加载 rules/<id>/validate_sheet.py（:81-88）
-  ├─ load_filler()          → 动态加载 tools/fill/<id>/fill_<id>.py（新增）
-  ├─ get_template_path()    → 返回 raw/<id>/ 的 xlsx/ods 模板路径（新增）
-  ├─ list_option_keys()     → 返回该规则 options.json 的可用顶层键名（新增）
-  ├─ load_dice()            → 加载唯一共用 shared/dice.py（:73-78）
-  └─ read_system_prompt()   → 人设全文 shared/system-prompt.md（:134-138）
-```
+### 调用链：从玩家消息到人物卡
 
-「草稿里的值」vs「规则数据里的值」的**比较发生在校验器** `rules/<id>/validate_sheet.py::validate()`：
-`derive(options)` 先把 options.json 转成枚举（职业/技能/护甲/武器/创伤），再逐项核对草稿——
-职业 `prof not in PROFESSIONS`、技能越界 `> SKILL_CAP`、反向校验 `sk not in SKILLS` 拦截自创技能、
-护甲/武器 `not in ARMORS / WEAPON_NAMES`、衍生值 `int(dv) != expected` 等；`missing` 与 `invalid`
-都为空 `can_export = true` 才放行导出。草稿的 `meta.ruleset` 是选择哪套规则的「钥匙」，
-校验器据此拒绝跨规则混用。
-
-**导出时** `export_sheet` 会优先调用 `tools/fill/<id>/fill_<id>.py`，把 `draft` 填入 `raw/<id>/` 中的空白 xlsx/ods 模板，生成 output 文件并上传对象存储，返回下载 URL。若某规则尚未实现 filler，则降级为通用键值对 XLSX。
-
-## 自动测试
-
-```bash
-python test/run_agent_tests.py                 # 确定性回归（快，不调 LLM）
-python test/run_agent_tests.py --with-llm      # 加跑真实 Agent 对话用例
+```text
+玩家消息 / HTTP 请求
+  └─ src/main.py: POST /run 或 POST /stream_run
+      └─ GraphService.run / stream_sse
+          └─ graph_helper 加载 src/agents/agent.py 的 build_agent()
+              ├─ 读取 shared/system-prompt.md 与 config/agent_llm_config.json
+              ├─ 创建 ChatOpenAI 模型并注册 Agent 工具
+              └─ LangChain create_agent 创建 LangGraph Agent 图
+                  └─ 模型节点 ⇄ 工具节点，直到生成回复
+                      ├─ 规则选项 / 骰子 / 衍生属性
+                      ├─ 角色草稿 / 校验 / 头像
+                      └─ 表格填充 / 对象存储上传
 ```
 
-详见 `test/README.md`。当前确定性回归覆盖 4 套规则（Delta Green / CoC 7e / Mothership / D&D 5e）的 extract/fill/validate/cross-ruleset 等用例。
+例如，Agent 可根据对话调用 `list_options` 查询规则、`roll_attributes` 掷骰，在玩家确认后用 `update_draft` 保存信息，再调用 `validate_sheet` 和 `export_sheet`。模型负责理解意图和选择工具，规则计算与实际操作由工具执行。工具调用由模型决定，实际顺序取决于对话和系统提示。
 
-## 本地运行
+规则数据通过 `src/tools/authoritative.py` 和 `shared/rules-registry.json` 定位：
 
-- 流式运行：`bash scripts/local_run.sh -m flow`
-- 运行节点：`bash scripts/local_run.sh -m node -n node_name`
-- 启动 HTTP 服务：`bash scripts/http_run.sh -m http -p 5000`
+```text
+ruleset_id
+  └─ load_registry() / _registry_entry() → 对应规则目录和资源
+      ├─ load_options() / load_character_rules() → 选项和规则约束
+      ├─ load_dice() → shared/dice.py 共用骰子
+      ├─ load_validator() → rules/<规则>/validate_sheet.py
+      ├─ load_filler() / get_template_path() → 填卡脚本及 raw 模板
+      ├─ list_option_keys() / read_fields() → 选项与字段说明
+      └─ read_system_prompt() → shared/system-prompt.md
+```
 
-### Windows 本地确定性测试
+草稿的 `meta.ruleset` 决定使用哪套规则。导出前调用对应校验器；模板或填充脚本缺失时，结果会明确标记通用表格回退及警告，填充异常则返回错误。部分 D&D 字段写入“角色补充信息”表，具体剩余问题见 [TODO.md](TODO.md)。
 
-本地测试不需要调用 Coze 模型，但完整 Agent 仍使用 Coze 的模型网关、对象存储和头像服务；以下步骤不是脱离 Coze 的部署方案。项目要求 Python 3.12 或更高版本。可用现有 Conda 环境创建隔离环境，例如：
+### LangGraph、对话状态与角色草稿
+
+`build_agent()` 用 LangChain 的 `create_agent()` 创建基于 LangGraph 的 Agent 图，组织模型与工具的循环；项目没有手写 `StateGraph` 节点。规则注册表、校验器和导出脚本是被图调用的领域能力，而不是 LangGraph 本身。
+
+项目区分两类状态：
+
+- **对话状态**：`AgentState` 继承 `MessagesState`，`_windowed_messages` 按配置保留最近的消息；当前 `config/agent_llm_config.json` 的 `memory_window` 为 100。它帮助模型理解最近对话。
+- **角色草稿**：`update_draft` 和 `get_draft` 通过 LangGraph `BaseStore` 按 `thread_id` 读写结构化状态。`validate_sheet`、`export_sheet` 在未显式传入草稿时读取保存的草稿；草稿用于保存已确认的角色事实，不依赖早期消息仍留在窗口中。
+
+`src/main.py` 的普通运行路径将 `ctx.run_id` 写入 `thread_id`；`/run` 和 `/stream_run` 接受上游 `x-run-id`。需要跨请求延续会话时，调用方或平台需保持正确的会话标识；不要假定每个独立请求自动共享状态。不同入口的上下文传递应结合对应代码和平台配置核对。
+
+图的 checkpoint 由 `src/storage/memory/memory_saver.py` 管理：优先尝试 PostgreSQL 的 `AsyncPostgresSaver`，初始化失败或数据库不可用时回退 `MemorySaver`。角色草稿使用另一条存储路径：当前 `get_draft_store()` 返回进程内的 `InMemoryStore`，进程重启或切换实例后草稿不能保证保留，即使 checkpoint 使用 PostgreSQL 也是如此。若需要草稿跨重启或跨实例持久化，需要另行实现并验证外部 `BaseStore`。
+
+## 构建
+
+项目要求 Python 3.12 或更高版本，当前本地验证使用 Python 3.12。依赖由 [pyproject.toml](pyproject.toml) 声明，Coze 环境使用 `uv.lock`。Coze 的 `.coze` 配置调用 `scripts/setup.sh` 构建；该平台脚本会按其运行模式使用 `.venv` 或目标安装目录。
+
+Windows 本地测试使用 Conda，而不需要执行 Coze 的构建脚本。已有项目环境时：
 
 ```powershell
 cd D:\projects\trpgCharacterCreator
-& 'D:\tools\miniconda3\envs\ai\python.exe' -m venv .venv
-.\.venv\Scripts\python.exe -m pip install 'openpyxl>=3.1,<4' 'Pillow>=10.3,<11' pytest 'reportlab<5' 'langchain==1.0.3' 'langchain-openai==1.0.1' 'langgraph==1.0.2' 'langgraph-checkpoint==3.0.0' 'langgraph-prebuilt==1.0.2' 'langgraph-sdk==0.2.9' 'langsmith==0.4.39' 'coze-coding-utils>=0.2.8' 'coze-workload-identity>=0.1.4,<1' 'coze-coding-dev-sdk>=0.5.27' 'cozeloop>=0.1.25,<1' 'boto3>=1.40,<2' 'fastapi>=0.121,<1' 'python-dotenv>=1.2,<2' 'psycopg[binary]>=3.3,<4' 'psycopg-pool>=3.3,<4' 'langgraph-checkpoint-postgres>=3.0,<4'
+conda activate D:\projects\trpgCharacterCreator\.conda
+python --version
 $env:COZE_WORKSPACE_PATH = 'D:\projects\trpgCharacterCreator'
 $env:PYTHONUTF8 = '1'
-.\.venv\Scripts\python.exe test/run_agent_tests.py
-.\.venv\Scripts\python.exe -m pytest -q test/test_attribute_generation.py test/test_dnd_export_content.py test/test_dnd_validation_additional.py test/test_export_safety.py test/test_legacy_export_content.py
 ```
 
-请按实际项目路径调整命令。确定性测试会生成 `test/reports/` 报告并覆盖 `latest.md`；`--with-llm` 会调用真实模型，需要有效的 Coze 配置和凭据。这里仅安装测试所需依赖，完整服务仍以 Coze 项目环境和 `pyproject.toml` 为准。D&D 模板中的 WMF 图像目前会被 openpyxl 丢弃，导出后应检查卡面图像。
+如果需要新建本地环境，可使用 `conda create --prefix D:\projects\trpgCharacterCreator\.conda python=3.12`；已有环境时不要重复创建。Windows 确定性测试可按下列方式安装测试所需的依赖子集，完整服务仍以 Coze 环境及 `pyproject.toml` 为准。项目依赖包含平台相关包，直接在 Windows 安装整份依赖可能需要额外系统组件。
+
+```powershell
+python -m pip install 'openpyxl>=3.1,<4' 'Pillow>=10.3,<11' pytest 'reportlab<5' 'langchain==1.0.3' 'langchain-openai==1.0.1' 'langgraph==1.0.2' 'langgraph-checkpoint==3.0.0' 'langgraph-prebuilt==1.0.2' 'langgraph-sdk==0.2.9' 'langsmith==0.4.39' 'coze-coding-utils>=0.2.8' 'coze-workload-identity>=0.1.4,<1' 'coze-coding-dev-sdk>=0.5.27' 'cozeloop>=0.1.25,<1' 'boto3>=1.40,<2' 'fastapi>=0.121,<1' 'python-dotenv>=1.2,<2' 'psycopg[binary]>=3.3,<4' 'psycopg-pool>=3.3,<4' 'langgraph-checkpoint-postgres>=3.0,<4'
+```
+
+可按实际安装位置使用 `D:\tools\miniconda3\envs\ai` 中的 Conda/Python 工具，但应保持项目测试环境隔离。
+
+## 测试
+
+激活上述 Conda 环境并设置工作区路径后，运行本地完整确定性回归：
+
+```powershell
+python -m pytest -q test
+python test/tools/run_agent_tests.py
+```
+
+第一条运行 pytest 规则和集成测试；第二条运行结构化确定性用例并在 `test/reports/` 生成报告。测试中的云端上传使用替身，不能证明 Coze 服务可用。[test/README.md](test/README.md) 说明用例分类、报告和生成本地示例卡的方法。
+
+真实 Agent 对话测试需要可用的模型配置和凭据，并会产生模型调用：
+
+```powershell
+python test/tools/run_agent_tests.py --with-llm
+```
+
+按 `test/README.md` 的执行策略选择真实模型测试；未运行时应将其单独列为未验证。最新已确认结果及未覆盖的规则见 [TODO.md](TODO.md)。
+
+## 部署
+
+Coze 项目使用 `.coze` 配置的 `scripts/setup.sh` 构建及 `scripts/http_run.sh` 启动，运行资源包括 `src/`、`config/`、`shared/`、`rules/`、`tools/` 和 `raw/` 中所需模板。模型、对象存储和头像生成需要对应服务配置及凭据。HTTP 服务的启动过程会连接 PostgreSQL，并初始化异步任务运行时，因此需要可用数据库及 `PGDATABASE_URL` 或平台提供的等价配置；checkpoint 自身的内存回退不意味着整个 HTTP 服务能在无数据库时启动。仅完成本地确定性测试不等于云端链路可用。
+
+环境变量应由平台或用户安全配置。Agent 使用 `COZE_WORKSPACE_PATH`、`COZE_INTEGRATION_MODEL_BASE_URL` 和 `COZE_WORKLOAD_IDENTITY_API_KEY`；存储及数据库按部署环境读取相应配置。不要将密钥写入仓库或测试报告。`scripts/load_env.sh` 通过 Coze workload identity 获取平台项目变量，不会自动读取任意 `local-*.env` 文件。
+
+## 启动
+
+Coze/Linux 环境下按 `.coze` 的入口运行；脚本默认端口为 5000：
+
+```bash
+bash scripts/http_run.sh -p 5000
+```
+
+已准备好服务依赖、可用 PostgreSQL 和所需环境变量时，可尝试在激活的 Conda 环境中从项目根目录启动。上面的依赖子集仅供确定性测试；当前本地 `.conda` 环境未安装 `uvicorn`，应按 `pyproject.toml` 补齐服务依赖后再运行。此处的本地完整服务启动流程尚未实测：
+
+```powershell
+python src/main.py -m http -p 5000
+Invoke-RestMethod http://127.0.0.1:5000/health
+```
+
+`/health` 返回 `status: ok` 表示 HTTP 服务响应，不验证模型、数据库或对象存储是否可用。主要接口包括 `/run`、`/stream_run`、`/async_run`、`/node_run/{node_id}` 和 `/v1/chat/completions`。`scripts/local_run.sh -m flow` 可从命令行运行对话流程；该脚本会尝试加载 Coze 项目环境。
+
+## 依赖关系
+
+- **项目内部契约**：`shared/rules-registry.json` 将规则 ID 连接到 `rules/` 的数据和校验器、`raw/` 模板及 `tools/fill/`。草稿字段由各规则的 `fields.md` 和 `draft-template.json` 描述；调整字段时需同步 Agent 工具、校验器、填卡脚本和测试。
+- **运行环境**：FastAPI、LangChain/LangGraph 和 Python 依赖见 `pyproject.toml`；Coze 模型网关、头像服务和对象存储用于真实对话及导出。HTTP 服务启动依赖数据库；checkpoint 初始化失败时自身可回退进程内存。
+- **表格限制**：`openpyxl` 不支持部分数据验证扩展，并会丢弃 D&D 模板中的 WMF 图像。修改或导出受影响模板后，应在 Excel 中检查卡面和联动；已知问题见 [TODO.md](TODO.md)。

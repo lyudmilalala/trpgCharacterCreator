@@ -10,10 +10,10 @@
    - 失败用例会打印命令可复现路径
 
 用法：
-    python test/run_agent_tests.py                          # 只跑确定性回归（快，不调 LLM）
-    python test/run_agent_tests.py --with-llm               # 确定性 + 全部 LLM 对话用例
-    python test/run_agent_tests.py --with-llm --llm-limit 3 # 最多跑 3 个 LLM 用例
-    python test/run_agent_tests.py --ids enter_no_ruleset,validate_dg_empty  # 只跑指定 id（前缀匹配）
+    python test/tools/run_agent_tests.py                          # 只跑确定性回归（快，不调 LLM）
+    python test/tools/run_agent_tests.py --with-llm               # 确定性 + 全部 LLM 对话用例
+    python test/tools/run_agent_tests.py --with-llm --llm-limit 3 # 最多跑 3 个 LLM 用例
+    python test/tools/run_agent_tests.py --ids enter_no_ruleset,validate_dg_empty  # 只跑指定 id（前缀匹配）
 
 退出码：全部通过=0；任一失败=1。可接入 CI。
 """
@@ -764,7 +764,7 @@ def main(argv=None) -> int:
     _REPORT_DIR_.mkdir(parents=True, exist_ok=True)
 
     cfg = {
-        "cmdline": " ".join(["python", "test/run_agent_tests.py", *sys.argv[1:]]),
+        "cmdline": " ".join(["python", "test/tools/run_agent_tests.py", *sys.argv[1:]]),
         "with_llm": args.with_llm,
     }
 

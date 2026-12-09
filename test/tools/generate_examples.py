@@ -8,7 +8,7 @@ from pathlib import Path
 import sys
 import uuid
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]
 os.environ.setdefault("COZE_WORKSPACE_PATH", str(ROOT))
 sys.path.insert(0, str(ROOT / "src"))
 
