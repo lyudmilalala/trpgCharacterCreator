@@ -325,6 +325,7 @@ def compare(options, previous):
 
 
 def main():
+    """Run the D&D extraction CLI. Updated 2026-12-09. Input: CLI arguments; output: None."""
     global RAW_PATH
     parser = argparse.ArgumentParser(description="Extract D&D 5e options from raw data file.")
     parser.add_argument("--xlsx", default=str(RAW_PATH), help="Path to the raw D&D 5e xlsx")
@@ -357,6 +358,7 @@ def main():
     # Always write the output so callers can inspect it.
     with open(out_path, "w", encoding="utf-8") as f:
         json.dump(options, f, ensure_ascii=False, indent=2)
+        f.write("\n")
 
     if args.compare is not False:
         same = compare(options, previous)

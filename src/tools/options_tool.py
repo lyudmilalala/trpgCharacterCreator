@@ -38,7 +38,8 @@ def _summarize_item(item):
     if isinstance(item, dict):
         out = {"name": item.get("name", "(未命名)")}
         # 保留少量常用字段供 LLM 参考
-        for k in ("key", "value", "base", "cost", "cost_cr", "cost_per", "range", "range_band", "damage", "skill", "bonds",
+        for k in ("key", "value", "base", "cost", "cost_cr", "cost_per", "range", "range_band", "range_m", "range_unit", "range_values", "range_formula", "range_description", "radius_m", "radius_description", "price", "price_currency", "price_1920s", "price_modern", "price_unspecified_era", "price_description", "damage", "skill", "bonds",
+                  "price_1920s_minimum", "price_modern_minimum", "price_1920s_description", "price_modern_description",
                   "credit_range", "skill_points", "occupational_skills", "optional_skills", "source",
                   "ring", "level", "school"):
             if k in item:

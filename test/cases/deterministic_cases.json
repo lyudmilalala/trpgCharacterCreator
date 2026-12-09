@@ -199,6 +199,6 @@
  {
   "id": "dnd5e_spell_capacity",
   "check": "dnd5e_spell_capacity",
-  "require": "法术位（每日施法次数）与法术书容量（可准备法术数）区分：超容量 invalid，法术位仅提示"
+  "require": "职业法术容量规则缺失时明确提示人工核对，不以通用公式错误阻断"
  }
 ]

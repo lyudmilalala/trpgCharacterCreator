@@ -742,6 +742,7 @@ def compare(new, old_path):
 
 
 def main():
+    """Run the CoC extraction CLI. Updated 2026-12-09. Input: CLI arguments; output: exit code int."""
     ap = argparse.ArgumentParser(description="从 CoC7 空白卡提取规则数据")
     ap.add_argument("--xlsx", required=True, help="空白卡 xlsx 路径")
     ap.add_argument("--out", required=True, help="输出 options.json 路径")
@@ -753,6 +754,7 @@ def main():
     os.makedirs(out_dir, exist_ok=True)
     with open(args.out, "w", encoding="utf-8") as f:
         json.dump(options, f, ensure_ascii=False, indent=1)
+        f.write("\n")
     print(f"生成: {args.out}  {os.path.getsize(args.out)} bytes")
     print("统计:", json.dumps(stats, ensure_ascii=False))
 

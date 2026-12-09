@@ -68,3 +68,7 @@ def test_agent_can_retrieve_profession_rules():
     from tools.options_tool import list_options
     result = json.loads(list_options.invoke({"ruleset_id": "coc7", "options_type": "character_rules"}))
     assert result["ok"] and len(result["data"]["professions"]) == 224
+    weapons = json.loads(list_options.invoke({"ruleset_id": "coc7", "options_type": "weapons"}))
+    bow = next(item for item in weapons["items"] if item["name"] == "弓箭")
+    assert bow["range_values"] == [30] and bow["range_unit"] == "yard"
+    assert bow["price_1920s"] == 7 and bow["price_modern"] == 75

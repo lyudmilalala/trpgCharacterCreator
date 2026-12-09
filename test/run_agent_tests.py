@@ -183,20 +183,11 @@ def _check_dg_gen_chain(_case) -> tuple:
 
 
 def _check_coc7_gen_chain(_case) -> tuple:
-    """Check CoC generation; updated 2026-12-01. Input: case dict; output: (bool, detail)."""
-    target = _ROOT / "rules" / "coc7" / "character-sheet.html"
-    backup = _TEMP_PATH / "_backup_coc7_sheet.html"
-    import hashlib
-    before = hashlib.md5(target.read_bytes()).hexdigest()
-    backup.write_bytes(target.read_bytes())
-    r = _run(["tools/gen/coc7/gen_sheet.py"])
-    after = hashlib.md5(target.read_bytes()).hexdigest()
-    same = before == after
-    target.write_bytes(backup.read_bytes())  # 恢复，防止任何改动残留
-    backup.unlink(missing_ok=True)
-    ok = (r.returncode == 0) and same
-    tail = "\n".join((r.stdout + r.stderr).strip().splitlines()[-5:])
-    return ok, f"rc={r.returncode} md5 未变={same}（before={before[:12]} after={after[:12]}）\n{tail}"
+    """Check CoC generation without overwriting the sheet. Updated 2026-12-09.
+
+    Input: case dict; output: tuple of pass status and detail string.
+    """
+    return _check_gen_chain("tools/gen/coc7/gen_sheet.py")
 
 
 def _check_fill_chain(ruleset: str, script: str, sample_draft: dict, verify=None) -> tuple:
@@ -290,8 +281,10 @@ def _check_dnd5e_fill_chain(_case) -> tuple:
 
 
 def _check_dnd5e_spell_capacity(_case) -> tuple:
-    """法术位（每日施法次数）与法术书容量（可准备法术数）必须区分：
-    超出容量判 invalid；法术位字段仅作参考（warnings 不阻断）。"""
+    """Check missing caster-specific data is reported. Updated 2026-12-09.
+
+    Input: case dict; output: tuple of pass status and detail string.
+    """
     from rules.dnd5e.validate_sheet import validate
     base = {
         "meta": {"ruleset": "dnd5e"},
@@ -308,12 +301,12 @@ def _check_dnd5e_spell_capacity(_case) -> tuple:
     res_ok = validate(base)
     res_over = validate(d_over)
     fails = []
-    # 容量 = 1 级(1) + 智力调整(3) = 4；准备 5 个应判 invalid
-    if not any("法术书容量" in str(i) for i in res_ok.get("invalid", [])):
-        fails.append("准备 5 个法术超出容量 4，应有 invalid（法术书容量）")
-    if res_over.get("can_export") is not False:
-        fails.append("超容量应导致 can_export=false")
-    return (not fails, "dnd5e 法术容量校验：容量=法术等级上限 4 / 超容量阻断 / 法术位仅提示" + ("；存在问题：" + "；".join(fails) if fails else ""))
+    for result in (res_ok, res_over):
+        if not any("尚未配置" in str(item) for item in result.get("warnings", [])):
+            fails.append("缺少职业法术规则时应提示人工核对")
+        if any("超出容量" in str(item) for item in result.get("invalid", [])):
+            fails.append("不得用通用公式拦截不同施法职业")
+    return (not fails, "dnd5e 职业法术容量数据未完成时提示人工核对" + ("；存在问题：" + "；".join(fails) if fails else ""))
 
 
 def _check_options_counts(_case) -> tuple:

@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-import json, html, os, runpy
+import argparse, json, html, os, runpy, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, "..", "..", ".."))
@@ -45,8 +45,10 @@ prof_json = json.dumps(prof_data, ensure_ascii=False)
 weapon_opts = '\n'.join('<option value="%s">%s</option>' % (esc(w['name']), esc(w['name'])) for w in OPT['weapons'])
 armor_opts = '\n'.join('<option value="%s">%s</option>' % (esc(a['name']), esc(a['name'])) for a in OPT['armors'])
 veh_opts = '\n'.join('<option value="%s">%s</option>' % (esc(v['name']), esc(v['name'])) for v in OPT['vehicles'])
-weapon_json = json.dumps({w['name']: w for w in OPT['weapons']}, ensure_ascii=False)
-armor_json = json.dumps({a['name']: a for a in OPT['armors']}, ensure_ascii=False)
+weapon_fields = ('name', 'skill', 'damage', 'range', 'impale', 'attacks_per_round', 'capacity', 'malfunction', 'era', 'price', 'invented', 'category', 'note')
+armor_fields = ('name', 'armor_value', 'mov_penalty', 'covers', 'users', 'vs_piercing', 'era', 'price', 'note')
+weapon_json = json.dumps({w['name']: {key: w[key] for key in weapon_fields} for w in OPT['weapons']}, ensure_ascii=False)
+armor_json = json.dumps({a['name']: {key: a[key] for key in armor_fields} for a in OPT['armors']}, ensure_ascii=False)
 veh_json = json.dumps({v['name']: v for v in OPT['vehicles']}, ensure_ascii=False)
 
 # ---------- 年龄档 ----------
@@ -663,5 +665,15 @@ footer{margin-top:20px;border-top:1px solid var(--line);padding-top:10px;
 '''
 
 out = os.path.join(ROOT, "rules", "coc7", "character-sheet.html")
-open(out, 'w', encoding='utf-8').write(HTML)
-print('生成:', out, os.path.getsize(out), 'bytes')
+parser = argparse.ArgumentParser(description="Generate or check the CoC character sheet")
+parser.add_argument("--check", action="store_true")
+parser.add_argument("--out", default=out)
+args = parser.parse_args()
+if args.check:
+    with open(args.out, encoding="utf-8") as source:
+        same = source.read() == HTML
+    print("与仓库内 HTML 完全一致，差异 0 处" if same else "HTML 有差异")
+    sys.exit(0 if same else 1)
+with open(args.out, 'w', encoding='utf-8') as target:
+    target.write(HTML)
+print('生成:', args.out, os.path.getsize(args.out), 'bytes')
