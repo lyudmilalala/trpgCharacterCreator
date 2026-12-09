@@ -235,40 +235,6 @@
    "formula": "99 − 克苏鲁神话"
   }
  },
- "skill_points": {
-  "occupational": "本职技能点 = 职业「技能点」公式（如 教育×4、教育×2＋敏捷×2）",
-  "interest": "兴趣技能点 = INT×2",
-  "credit_rule": "信用评级必须用本职技能点加至该职业的信用范围之内（低于下限不可，高于上限需掌局者同意）",
-  "cap": "技能值上限 99；创建时超过 90 需掌局者允许（可选规则）",
-  "specialty_rule": "带专攻的技能每个专攻方向分别计算，需在草稿中写明专攻名称",
-  "recommended": [
-   "心理学",
-   "闪避",
-   "侦查",
-   "聆听",
-   "斗殴",
-   "图书馆使用",
-   "急救",
-   "信用评级"
-  ]
- },
- "limits": {
-  "occupation_skill_max": 80,
-  "interest_skill_max": 60,
-  "note": "创建调查员时，本职技能最高 80，兴趣技能最高 60；掌局者可放宽。"
- },
- "era": {
-  "default": "1920s",
-  "require_confirmation": true,
-  "real_world_eras": [
-   "1890s",
-   "1920s",
-   "现代",
-   "Pulp",
-   "1990s"
-  ],
-  "note": "默认 1920s。若模组背景为现实世界年代，必须确认年代；非现实/自定义世界可忽略时代限制。"
- },
  "skills": [
   {
    "name": "会计",
@@ -556,1570 +522,898 @@
  "professions": [
   {
    "name": "自定义职业",
-   "credit_range": "",
-   "skill_points": "教育×4",
-   "occupational_skills": "不多于8个本职技能。在右侧职业属性中输入第二职业属性的数值（留空则视为EDU）并自行设置起始信誉。使用自定义职业前，请先咨询你的守秘人。",
    "suggested_contacts": "列出一些角色在职业工作中可能接触的个人或组织,它们也可以为调查员的个人背景提供灵感。"
   },
   {
    "name": "会计师",
-   "credit_range": "30-70",
-   "skill_points": "教育×4",
-   "occupational_skills": "会计，法律，图书馆，聆听，说服，侦查，任意其他两项个人或时代特长。",
    "suggested_contacts": "生意伙伴，法律界，金融业界(银行，其他会计师)。"
   },
   {
    "name": "杂技演员",
-   "credit_range": "9-20",
-   "skill_points": "教育×2＋敏捷×2",
-   "occupational_skills": "攀爬，闪避，跳跃，投掷，侦查，游泳，任意两项其他个人或时代特长。",
    "suggested_contacts": "业余运动员圈，体育专栏作家，马戏团，嘉年华管理者。"
   },
   {
    "name": "演员-戏剧演员",
-   "credit_range": "9-40",
-   "skill_points": "教育×2＋外貌×2",
-   "occupational_skills": "技艺（表演），乔装，格斗，历史，两项社交技能（取悦、话术、恐吓、说服），心理学，任意一项其他个人或时代特长。",
    "suggested_contacts": "戏剧产业，报刊艺术批评家，演员公会。"
   },
   {
    "name": "演员-电影演员",
-   "credit_range": "20-90",
-   "skill_points": "教育×2＋外貌×2",
-   "occupational_skills": "技艺（表演），乔装，汽车驾驶，两项社交技能（取悦、话术、恐吓、说服），心理学，任意两项其他个人或时代特长（如骑乘或格斗）。",
    "suggested_contacts": "电影工作室，媒体评论员，作家。"
   },
   {
    "name": "事务所侦探、保安",
-   "credit_range": "20-45",
-   "skill_points": "教育×2＋力量或敏捷×2",
-   "occupational_skills": "一项社交技能（取悦、话术、恐吓、说服），格斗（斗殴），射击，法律，图书馆，心理学，潜行，追踪。",
    "suggested_contacts": "本地执法机构，客户。"
   },
   {
    "name": "精神病医生（古典）",
-   "credit_range": "10-60",
-   "skill_points": "教育×4",
-   "occupational_skills": "法律，聆听，医学，外语，精神分析，心理学，科学（生物学，化学）。",
    "suggested_contacts": "其他精神疾病研究者，医生，有时还有执法机构的侦探。"
   },
   {
    "name": "动物训练师",
-   "credit_range": "10-40",
-   "skill_points": "教育×2＋外貌或意志×2",
-   "occupational_skills": "跳跃，聆听，自然，心理学，科学（动物学），潜行，追踪，任意一项其他个人或时代特长。",
    "suggested_contacts": "动物园，马戏团，赞助人，演员。"
   },
   {
    "name": "文物学家（原作向）",
-   "credit_range": "30-70",
-   "skill_points": "教育×4",
-   "occupational_skills": "估价，技艺（任一），历史，图书馆，外语，一项社交技能（取悦、话术、恐吓、说服），侦查，任意一项其他个人或时代特长。",
    "suggested_contacts": "书商，古董收藏者，历史研究学会。"
   },
   {
    "name": "古董商",
-   "credit_range": "30-50",
-   "skill_points": "教育×4",
-   "occupational_skills": "会计，估价，汽车驾驶，两项社交技能（取悦、话术、恐吓、说服），历史，图书馆，导航。",
    "suggested_contacts": "本地的历史学家，其他古董商，可能还包括赝造师。"
   },
   {
    "name": "考古学家（原作向）",
-   "credit_range": "10-40",
-   "skill_points": "教育×4",
-   "occupational_skills": "估价，考古，历史，外语，图书馆，侦查，机械维修，导航或科学（任一：如化学、物理、地理等）。",
    "suggested_contacts": "赞助人，博物馆，大学。"
   },
   {
    "name": "建筑师",
-   "credit_range": "30-70",
-   "skill_points": "教育×4",
-   "occupational_skills": "会计，技艺（技术制图），法律，母语，计算机或图书馆，说服，心理学，科学（数学）。",
    "suggested_contacts": "本地建设和城市规划部门，建筑公司。"
   },
   {
    "name": "艺术家",
-   "credit_range": "9-50",
-   "skill_points": "教育×2＋敏捷或意志×2",
-   "occupational_skills": "技艺（任一），历史或自然，一项社交技能（取悦、话术、恐吓、说服），外语，心理学，侦查，任意两项其他个人或时代特长。",
    "suggested_contacts": "美术馆，美术批评家，富有的赞助人，广告业者。"
   },
   {
    "name": "精神病院看护",
-   "credit_range": "8-20",
-   "skill_points": "教育×2＋力量或敏捷×2",
-   "occupational_skills": "闪避，格斗（斗殴），急救，两项社交技能（取悦、话术、恐吓、说服），聆听，心理学，潜行。",
    "suggested_contacts": "医护人员，患者和患者家属。允许接触医疗记录、药品或其他医疗用品。"
   },
   {
    "name": "运动员",
-   "credit_range": "9-70",
-   "skill_points": "教育×2＋力量或敏捷×2",
-   "occupational_skills": "攀爬，跳跃，格斗（斗殴），骑乘，一项社交技能（取悦、话术、恐吓、说服），游泳，投掷，任意一项其他个人或时代特长。",
    "suggested_contacts": "体育界，体育专栏作家，其他明星。"
   },
   {
    "name": "作家（原作向）",
-   "credit_range": "9-30",
-   "skill_points": "教育×4",
-   "occupational_skills": "技艺（文学），历史，图书馆，自然或神秘学，外语，母语，心理学，任意一项其他个人或时代特长。",
    "suggested_contacts": "出版社，文学评论家，历史学家等。"
   },
   {
    "name": "酒保",
-   "credit_range": "8-25",
-   "skill_points": "教育×2＋外貌×2",
-   "occupational_skills": "会计，两项社交技能（取悦、话术、恐吓、说服），格斗（斗殴），聆听，心理学，侦查，任意一项其他个人或时代特长。",
    "suggested_contacts": "常客，可能有犯罪组织。"
   },
   {
    "name": "猎人",
-   "credit_range": "20-50",
-   "skill_points": "教育×2＋力量或敏捷×2",
-   "occupational_skills": "射击，聆听或侦查，自然，导航，外语或生存（任一），科学（生物学或植物学），潜行，追踪。",
    "suggested_contacts": "外国政府官员，狩猎监管人员，前客户(大多很有钱)，黑市商人与黑社会，动物园主。"
   },
   {
    "name": "书商",
-   "credit_range": "20-40",
-   "skill_points": "教育×4",
-   "occupational_skills": "会计，估价，汽车驾驶，历史，图书馆，母语，外语，一项社交技能（取悦、话术、恐吓、说服）。",
    "suggested_contacts": "目录学家、其他书商、图书馆和大学、客户。"
   },
   {
    "name": "赏金猎人",
-   "credit_range": "9-30",
-   "skill_points": "教育×2＋力量或敏捷×2",
-   "occupational_skills": "汽车驾驶，电子学或电气维修，格斗或射击，一项社交技能（取悦、话术、恐吓、说服），法律，心理学，追踪，潜行。",
    "suggested_contacts": "保释业者，本地警察，线人。"
   },
   {
    "name": "拳击手、摔跤手",
-   "credit_range": "9-60",
-   "skill_points": "教育×2＋力量×2",
-   "occupational_skills": "闪避，格斗（斗殴），恐吓，跳跃，心理学，侦查，任意两项其他个人或时代特长。",
    "suggested_contacts": "运动会主办者，记者，犯罪组织，专业训练人员。"
   },
   {
    "name": "管家、男仆、女仆",
-   "credit_range": "9-40",
-   "skill_points": "教育×4",
-   "occupational_skills": "会计或估价，技艺（任一：如烹饪、裁缝、理发），急救，聆听，外语，心理学，侦查，任意一项其他个人或时代特长。",
    "suggested_contacts": ""
   },
   {
    "name": "神职人员",
-   "credit_range": "9-60",
-   "skill_points": "教育×4",
-   "occupational_skills": "会计，历史，图书馆，聆听，外语，一项社交技能（取悦、话术、恐吓、说服），心理学，任意一项其他技能。",
    "suggested_contacts": "教会高层、地方教会、小区领导。"
   },
   {
    "name": "程序员、电子工程师（现代）",
-   "credit_range": "10-70",
-   "skill_points": "教育×4",
-   "occupational_skills": "计算机，电气维修，电子学、图书馆，科学（数学），侦查，任意两项其他个人或时代特长。",
    "suggested_contacts": "其他IT 工作者，同事和上司，专业网络小区。"
   },
   {
    "name": "黑客/骇客（现代）",
-   "credit_range": "10-70",
-   "skill_points": "教育×4",
-   "occupational_skills": "计算机，电气维修，电子学，图书馆，侦查，一项社交技能（取悦、话术、恐吓、说服），任意两项其他技能。",
    "suggested_contacts": "其他IT 工作者，专业网络小区，政治团体，犯罪组织。"
   },
   {
    "name": "牛仔",
-   "credit_range": "9-20",
-   "skill_points": "教育×2＋力量或敏捷×2",
-   "occupational_skills": "闪避，格斗或射击，急救或自然，跳跃，骑乘，生存（任一），投掷，追踪。",
    "suggested_contacts": "本地企业家，州农业部门，牛仔比赛主办者，艺人。"
   },
   {
    "name": "工匠",
-   "credit_range": "10-40",
-   "skill_points": "教育×2＋敏捷×2",
-   "occupational_skills": "会计，技艺（任二），机械维修，自然，侦查，任意两项其他个人或时代特长。",
    "suggested_contacts": "本地商人，其他工匠和艺术家。"
   },
   {
    "name": "罪犯-刺客",
-   "credit_range": "30-60",
-   "skill_points": "教育×2＋力量或敏捷×2",
-   "occupational_skills": "乔装，电气维修，格斗，射击，锁匠，机械维修，潜行，心理学。",
    "suggested_contacts": "很少，大都是黑社会的人，人们尽量避免和他们交情过深。"
   },
   {
    "name": "罪犯-银行劫匪",
-   "credit_range": "5-75",
-   "skill_points": "教育×2＋力量或敏捷×2",
-   "occupational_skills": "汽车驾驶，电气维修或机械维修，格斗，射击，恐吓，锁匠，操作重型机械，任意一项其他个人或时代特长。",
    "suggested_contacts": "同伙(不论是现在还是以前的)，独行罪犯，犯罪组织。"
   },
   {
    "name": "罪犯-打手、暴徒",
-   "credit_range": "5-30",
-   "skill_points": "教育×2＋力量×2",
-   "occupational_skills": "汽车驾驶，格斗，射击，两项社交技能（取悦、话术、恐吓、说服），心理学，潜行，侦查。",
    "suggested_contacts": "犯罪组织，本地执法机构，本地企业。"
   },
   {
    "name": "罪犯-窃贼",
-   "credit_range": "5-40",
-   "skill_points": "教育×2＋敏捷×2",
-   "occupational_skills": "估价，攀爬，电气维修或机械维修，聆听，锁匠，妙手，潜行，侦查。",
    "suggested_contacts": "赃物贩子，其他的盗贼。"
   },
   {
    "name": "罪犯-欺诈师",
-   "credit_range": "10-65",
-   "skill_points": "教育×2＋外貌×2",
-   "occupational_skills": "估价，技艺（表演），法律或外语，聆听，两项社交技能（取悦、话术、恐吓、说服），心理学，妙手。",
    "suggested_contacts": "其他的诈骗师，独行罪犯。"
   },
   {
    "name": "罪犯-独行罪犯",
-   "credit_range": "5-65",
-   "skill_points": "教育×2＋敏捷或外貌×2",
-   "occupational_skills": "技艺（表演）或乔装，估价，一项社交技能（取悦、话术、恐吓、说服），格斗或射击，锁匠或机械维修，潜行，心理学，侦查。",
    "suggested_contacts": "轻罪罪犯，本地执法机构。"
   },
   {
    "name": "罪犯-女飞贼（古典）",
-   "credit_range": "10-80",
-   "skill_points": "教育×2＋外貌×2",
-   "occupational_skills": "技艺（任意），两项社交技能（取悦、话术、恐吓、说服），格斗（斗殴）或射击（手枪），汽车驾驶，聆听，潜行，任意一项其他个人或时代特长。",
    "suggested_contacts": "黑帮，执法机构，本地企业"
   },
   {
    "name": "罪犯-赃物贩子",
-   "credit_range": "20-40",
-   "skill_points": "教育×2＋外貌×2",
-   "occupational_skills": "会计，估价，技艺（伪造），历史，一项社交技能（取悦、话术、恐吓、说服），图书馆，侦查，任意一项其他技能。",
    "suggested_contacts": "犯罪组织，贸易伙伴，黑市和和守法的买主。"
   },
   {
    "name": "罪犯-赝造者",
-   "credit_range": "20-60",
-   "skill_points": "教育×4",
-   "occupational_skills": "会计，估价，技艺（伪造），历史，图书馆，侦查，妙手，任意一项其他个人或时代特长（如计算机）。",
    "suggested_contacts": "犯罪组织，商人。"
   },
   {
    "name": "罪犯-走私者",
-   "credit_range": "20-60",
-   "skill_points": "教育×2＋外貌或敏捷×2",
-   "occupational_skills": "射击，聆听，导航，一项社交技能（取悦、话术、恐吓、说服），汽车驾驶或驾驶（飞行器或船），心理学，妙手，侦查。",
    "suggested_contacts": "犯罪组织，海岸卫队，海关官员。"
   },
   {
    "name": "罪犯-混混",
-   "credit_range": "3-10",
-   "skill_points": "教育×2＋力量或敏捷×2",
-   "occupational_skills": "攀爬，一项社交技能（取悦、话术、恐吓、说服），格斗，射击，跳跃，妙手，潜行，投掷。",
    "suggested_contacts": "其他轻罪罪犯，其他混混，本地的赃物贩子，黑帮，当然还有警察。"
   },
   {
    "name": "教团首领",
-   "credit_range": "30-60",
-   "skill_points": "教育×4",
-   "occupational_skills": "会计，两项社交技能（取悦、话术、恐吓、说服），神秘学，心理学，侦查，任意其他两项其他个人特长。",
    "suggested_contacts": "主要的信徒都是普通人。不过首领的魅力越高，信徒当中有电影明星或者富有的寡妇之类名人的可能性就越大。"
   },
   {
    "name": "除魅师（现代）",
-   "credit_range": "20-50",
-   "skill_points": "教育×4",
-   "occupational_skills": "两项社交技能（取悦、话术、恐吓、说服），汽车驾驶，格斗（斗殴）或射击，历史，神秘学，心理学，潜行。※经KP允许 可用催眠替换其中一项。",
    "suggested_contacts": "本地和国家的执法机构，罪犯，宗教团体。"
   },
   {
    "name": "设计师",
-   "credit_range": "20-60",
-   "skill_points": "教育×4",
-   "occupational_skills": "会计，技艺（摄影），技艺（任一），计算机或图书馆，机械维修，心理学，侦查，任意一项其他个人特长。",
    "suggested_contacts": "广告业，媒体，家具业，建筑业，其他。"
   },
   {
    "name": "业余艺术爱好者（原作向）",
-   "credit_range": "50-99",
-   "skill_points": "教育×2＋外貌×2",
-   "occupational_skills": "技艺（任一），射击，外语，骑乘，一项社交技能（取悦、话术、恐吓、说服），任意三项其他个人或时代特长。",
    "suggested_contacts": "多种多样，但通常是背景和趣味相近的人。同好会组织、波希米亚主义者、上流社会。"
   },
   {
    "name": "潜水员",
-   "credit_range": "9-30",
-   "skill_points": "教育×2＋敏捷×2",
-   "occupational_skills": "潜水，急救，机械维修，驾驶（船），科学（生物），侦查，游泳，任意一项其他个人或时代特长。",
    "suggested_contacts": "海岸警卫队，船长，军队，执法机构，走私者。"
   },
   {
    "name": "医生（原作向）",
-   "credit_range": "30-80",
-   "skill_points": "教育×4",
-   "occupational_skills": "急救、医学、外语（拉丁文）、心理学、科学（生物学，制药），任两种其他学术或个人特长。",
    "suggested_contacts": "其他医生，医护工作者，病人和前病人。"
   },
   {
    "name": "流浪者",
-   "credit_range": "0-5",
-   "skill_points": "教育×2＋外貌或敏捷或力量×2",
-   "occupational_skills": "攀爬，跳跃，聆听，导航，一项社交技能（取悦、话术、恐吓、说服），潜行，任意两项其他个人或时代特长。",
    "suggested_contacts": "其他流浪者，少数友善的铁路工人，城镇里众多的好心人。"
   },
   {
    "name": "司机-私人司机",
-   "credit_range": "10-40",
-   "skill_points": "教育×2＋敏捷×2",
-   "occupational_skills": "汽车驾驶，两项社交技能（取悦、话术、恐吓、说服），聆听，机械维修，导航，侦查，任意一项其他个人或时代特长。",
    "suggested_contacts": "成功商界人士(包括罪犯)，政要。"
   },
   {
    "name": "司机-司机",
-   "credit_range": "9-20",
-   "skill_points": "教育×2＋力量或敏捷×2",
-   "occupational_skills": "会计，汽车驾驶，聆听，一项社交技能（取悦、话术、恐吓、说服），机械维修，导航，心理学，任意一项其他个人或时代特长。",
    "suggested_contacts": "顾客，企业，执法机构和街头路人。"
   },
   {
    "name": "司机-出租车司机",
-   "credit_range": "9-30",
-   "skill_points": "教育×2＋敏捷×2",
-   "occupational_skills": "会计，汽车驾驶，电气维修，话术，机械维修，导航，侦查，任意一项其他个人或时代特长。",
    "suggested_contacts": "街头路人，偶尔有一些有名的顾客。"
   },
   {
    "name": "编辑",
-   "credit_range": "10-30",
-   "skill_points": "教育×4",
-   "occupational_skills": "会计，历史，母语，两项社交技能（取悦、话术、恐吓、说服），心理学，侦查，任意一项其他个人或时代特长。",
    "suggested_contacts": "新闻业界，地方政府，专业人士(如时装设计师、运动员、商人)，出版社。"
   },
   {
    "name": "政府官员",
-   "credit_range": "50-90",
-   "skill_points": "教育×2＋外貌×2",
-   "occupational_skills": "取悦，历史，恐吓，话术，聆听，母语，说服，心理学。",
    "suggested_contacts": "公务员，政府，新闻媒体，企业，外国政府，可能有犯罪组织。"
   },
   {
    "name": "工程师",
-   "credit_range": "30-60",
-   "skill_points": "教育×4",
-   "occupational_skills": "技艺（技术制图），电气维修，图书馆，机械维修，操作重型机械，科学（工程学，物理），任意一项其他个人或时代特长。",
    "suggested_contacts": "生意伙伴或部队同事，地方政府，建筑师。"
   },
   {
    "name": "艺人",
-   "credit_range": "9-70",
-   "skill_points": "教育×2＋外貌×2",
-   "occupational_skills": "技艺（表演类，如表演、演唱、喜剧等），乔装，两项社交技能（取悦、话术、恐吓、说服），聆听，心理学，任意两项其他个人或时代特长。",
    "suggested_contacts": "歌舞杂技团，剧院，电影工作室，娱乐评论家，犯罪组织，电视台(现代)。"
   },
   {
    "name": "探险家（古典）",
-   "credit_range": "55-80",
-   "skill_points": "教育×2＋外貌或敏捷或力量×2",
-   "occupational_skills": "攀爬或游泳，射击，历史，跳跃，自然，导航，外语，生存。",
    "suggested_contacts": "大图书馆，大学，博物馆，富有的赞助者，其他探险家，出版社，外国政府官员，本地土著。"
   },
   {
    "name": "农民",
-   "credit_range": "9-30",
-   "skill_points": "教育×2＋力量或敏捷×2",
-   "occupational_skills": "技艺（耕作），汽车驾驶（或运货马车），一项社交技能（取悦、话术、恐吓、说服），机械维修，自然，操作重型机械，追踪，任意一项其他个人或时代特长",
    "suggested_contacts": "地方银行，地方政治家，各州农业部门。"
   },
   {
    "name": "联邦探员",
-   "credit_range": "20-40",
-   "skill_points": "教育×4",
-   "occupational_skills": "汽车驾驶，格斗（斗殴），射击，法律，说服，潜行，侦查，任意一项其他个人或时代特长。",
    "suggested_contacts": "联邦司法机构，执法机构，犯罪组织。"
   },
   {
    "name": "消防员",
-   "credit_range": "9-30",
-   "skill_points": "教育×2＋力量或敏捷×2",
-   "occupational_skills": "攀爬，闪避，汽车驾驶，急救，跳跃，机械维修，操作重型机械，投掷。",
    "suggested_contacts": "市政工人，医务人员，执法机构。"
   },
   {
    "name": "驻外记者",
-   "credit_range": "10-40",
-   "skill_points": "教育×4",
-   "occupational_skills": "历史，外语，母语，聆听，两项社交技能（取悦、话术、恐吓、说服），心理学，任意一项其他个人或时代特长。",
    "suggested_contacts": "国内外新闻界，外国政府，军队。"
   },
   {
    "name": "法医",
-   "credit_range": "40-60",
-   "skill_points": "教育×4",
-   "occupational_skills": "外语（拉丁文），图书馆，医学，说服，科学（生物学，药学，司法科学），侦查。",
    "suggested_contacts": "实验室工作人员，执法机构，医护人员。"
   },
   {
    "name": "赌徒",
-   "credit_range": "8-50",
-   "skill_points": "教育×2＋外貌或敏捷×2",
-   "occupational_skills": "会计，技艺（表演），两项社交技能（取悦、话术、恐吓、说服），聆听，心理学，妙手，侦查。",
    "suggested_contacts": "其他赌徒，犯罪组织，街头路人。"
   },
   {
    "name": "黑帮-黑帮老大",
-   "credit_range": "60-95",
-   "skill_points": "教育×2＋外貌×2",
-   "occupational_skills": "格斗，射击，法律，聆听，两项社交技能（取悦、话术、恐吓、说服），心理学，侦查。",
    "suggested_contacts": "犯罪组织，街头罪犯，警察，地方政府，政治家，法官，工会，律师，同民族的代表。"
   },
   {
    "name": "黑帮-马仔",
-   "credit_range": "9-20",
-   "skill_points": "教育×2＋力量或敏捷×2",
-   "occupational_skills": "汽车驾驶，格斗，射击，两项社交技能（取悦、话术、恐吓、说服），心理学，任意两项其他个人或时代特长。",
    "suggested_contacts": "街头罪犯，警察，企业，同民族的代表。"
   },
   {
    "name": "绅士、淑女",
-   "credit_range": "40-90",
-   "skill_points": "教育×2＋外貌×2",
-   "occupational_skills": "技艺（任一），两项社交技能（取悦、话术、恐吓、说服），射击（步枪/霰弹枪），历史，外语（任一），导航，骑乘。",
    "suggested_contacts": "上流社会和乡绅，政治家，仆人和农民。"
   },
   {
    "name": "游民",
-   "credit_range": "0-5",
-   "skill_points": "教育×2＋外貌或敏捷×2",
-   "occupational_skills": "技艺（任一），攀爬，跳跃，聆听，锁匠或妙手，导航，潜行，任意一项其他个人或时代特长。",
    "suggested_contacts": "其他游民，少数友好的铁路员工，许多城镇里的好心人。"
   },
   {
    "name": "勤杂护工",
-   "credit_range": "6-15",
-   "skill_points": "教育×2＋力量×2",
-   "occupational_skills": "电气维修，一项社交技能（取悦、话术、恐吓、说服），格斗（斗殴），急救，聆听，机械维修，心理学，潜行。",
    "suggested_contacts": "其他医疗人员，病人。允许接触医疗记录、药品等等。"
   },
   {
    "name": "记者(原作向)-调查记者",
-   "credit_range": "9-30",
-   "skill_points": "教育×4",
-   "occupational_skills": "技艺（艺术或摄影），一项社交技能（取悦、话术、恐吓、说服），历史，图书馆，母语，心理学，任意两项其他个人或时代特长。",
    "suggested_contacts": "新闻界，政治家，街头罪犯和执法机构。"
   },
   {
    "name": "记者(原作向)-通讯记者",
-   "credit_range": "9-30",
-   "skill_points": "教育×4",
-   "occupational_skills": "技艺（表演），历史，聆听，母语，一项社交技能（取悦、话术、恐吓、说服），心理学，潜行，侦查。",
    "suggested_contacts": "新闻媒体，政治团体与政府，商界，执法机构，街头罪犯，上流社会。"
   },
   {
    "name": "法官",
-   "credit_range": "50-80",
-   "skill_points": "教育×4",
-   "occupational_skills": "历史，恐吓，法律，图书馆，聆听，母语，说服，心理学。",
    "suggested_contacts": "法律界，可能有犯罪组织。"
   },
   {
    "name": "实验室助理",
-   "credit_range": "10-30",
-   "skill_points": "教育×4",
-   "occupational_skills": "计算机或图书馆，电气维修，外语，科学（化学和任意两项），侦查，任意一项其他个人特长。",
    "suggested_contacts": "大学，科学家，图书馆。"
   },
   {
    "name": "工人-非熟练工人",
-   "credit_range": "9-30",
-   "skill_points": "教育×2＋力量或敏捷×2",
-   "occupational_skills": "汽车驾驶，电气维修，格斗，急救，机械维修，操作重型机械，投掷，任意一项其他个人或时代特长。",
    "suggested_contacts": "其他工人和行业主管"
   },
   {
    "name": "工人-伐木工",
-   "credit_range": "9-30",
-   "skill_points": "教育×2＋力量或敏捷×2",
-   "occupational_skills": "攀爬，闪避，格斗（链锯），急救，跳跃，机械维修，自然或科学（生物学或植物学），投掷。",
    "suggested_contacts": "林业工人，野外向导和环境保护者。"
   },
   {
    "name": "工人-矿工",
-   "credit_range": "9-30",
-   "skill_points": "教育×2＋力量或敏捷×2",
-   "occupational_skills": "攀爬，科学（地质），跳跃，机械维修，操作重型机械，潜行，侦查，任意一项其他个人或时代特长。",
    "suggested_contacts": "工会干部，政治团体。"
   },
   {
    "name": "律师",
-   "credit_range": "30-80",
-   "skill_points": "教育×4",
-   "occupational_skills": "会计，法律，图书馆，两项社交技能（取悦、话术、恐吓、说服），心理学，两项其他技能。",
    "suggested_contacts": "犯罪组织，资本家，检察官和法官。"
   },
   {
    "name": "图书馆管理员（原作向）",
-   "credit_range": "9-35",
-   "skill_points": "教育×4",
-   "occupational_skills": "会计，图书馆，外语，母语，任意四项其他个人特长或专业书籍主题。",
    "suggested_contacts": "书商，社会团体，专业研究人员。"
   },
   {
    "name": "技师",
-   "credit_range": "9-40",
-   "skill_points": "教育×4",
-   "occupational_skills": "技艺（木工、焊接、管道工等），攀爬，汽车驾驶，电气维修，机械维修，操作重型机械，任意两项其他个人或时代或技术特长。",
    "suggested_contacts": "工会成员，其他专业技术人员。"
   },
   {
    "name": "军官",
-   "credit_range": "20-70",
-   "skill_points": "教育×2＋力量或敏捷×2",
-   "occupational_skills": "会计，射击，导航，急救，两项社交技能（取悦、话术、恐吓、说服），心理学，任意一项其他个人或时代特长。",
    "suggested_contacts": "部队，联邦政府。"
   },
   {
    "name": "传教士",
-   "credit_range": "0-30",
-   "skill_points": "教育×2＋外貌×2",
-   "occupational_skills": "技艺（任一），急救，机械维修，医学，自然，一项社交技能（取悦、话术、恐吓、说服），任意两项其他个人或时代特长。",
    "suggested_contacts": "教会阶层，外国官员。"
   },
   {
    "name": "登山家",
-   "credit_range": "30-60",
-   "skill_points": "教育×2＋力量或敏捷×2",
-   "occupational_skills": "攀爬，急救，跳跃，聆听，导航，外语，生存（阿尔卑斯或类似），追踪。",
    "suggested_contacts": "其他登山者，环境保护者，赞助人，担保人，本地救援队或执法机构，护林员，运动俱乐部。"
   },
   {
    "name": "博物馆管理员",
-   "credit_range": "10-30",
-   "skill_points": "教育×4",
-   "occupational_skills": "会计，估价，考古，历史，图书馆，神秘学，外语，侦查。",
    "suggested_contacts": "本地的大学和学者，出版社，博物馆赞助者。"
   },
   {
    "name": "音乐家",
-   "credit_range": "9-30",
-   "skill_points": "教育×2＋意志或敏捷×2",
-   "occupational_skills": "技艺（乐器），一项社交技能（取悦、话术、恐吓、说服），聆听，心理学，四项其他技能。",
    "suggested_contacts": "俱乐部老板，音乐家协会，犯罪组织，街头罪犯。"
   },
   {
    "name": "护士",
-   "credit_range": "9-30",
-   "skill_points": "教育×4",
-   "occupational_skills": "急救，聆听，医学，一项社交技能（取悦、话术、恐吓、说服），心理学，科学（生物学，化学），侦查。",
    "suggested_contacts": "护工，医生，小区工作人员。"
   },
   {
    "name": "神秘学家",
-   "credit_range": "9-65",
-   "skill_points": "教育×4",
-   "occupational_skills": "人类学，历史，图书馆，一项社交技能（取悦、话术、恐吓、说服），神秘学，外语，科学（天文），任意一项其他个人或时代特长 ※经KP允许 可以包含克苏鲁神话",
    "suggested_contacts": "图书馆员，神秘学学会或者同好会，其他神秘学家。"
   },
   {
    "name": "旅行家",
-   "credit_range": "5-20",
-   "skill_points": "教育×2＋力量或敏捷×2",
-   "occupational_skills": "射击，急救，聆听，自然，导航，侦查，生存（任一），追踪。",
    "suggested_contacts": "本地居民，土著，贸易商。"
   },
   {
    "name": "超心理学家",
-   "credit_range": "9-30",
-   "skill_points": "教育×4",
-   "occupational_skills": "人类学，技艺（摄影），历史，图书馆，神秘学，外语，心理学，任意一项其他个人或时代特长。",
    "suggested_contacts": "大学，超心理学刊物。"
   },
   {
    "name": "药剂师",
-   "credit_range": "35-75",
-   "skill_points": "教育×4",
-   "occupational_skills": "会计，急救，外语（拉丁文），图书馆，一项社交技能（取悦、话术、恐吓、说服），心理学，科学（制药，化学）。",
    "suggested_contacts": "本地小区，本地医生，医院和病人。能获得各种药品和化学品。"
   },
   {
    "name": "摄影师-摄影师",
-   "credit_range": "9-30",
-   "skill_points": "教育×4",
-   "occupational_skills": "技艺（摄影），一项社交技能（取悦、话术、恐吓、说服），心理学，科学（化学），潜行，侦查，任意两项其他个人或时代特长。",
    "suggested_contacts": "广告业，本地客户(包括政治团体和报纸)。"
   },
   {
    "name": "摄影师-摄影记者",
-   "credit_range": "10-30",
-   "skill_points": "教育×4",
-   "occupational_skills": "技艺（摄影），攀爬，一项社交技能（取悦、话术、恐吓、说服），外语，心理学，科学（化学），任意两项其他个人或时代特长。",
    "suggested_contacts": "新闻业，电影工作室(1920 年代)，外国政府和官方。"
   },
   {
    "name": "飞行员-飞行员",
-   "credit_range": "20-70",
-   "skill_points": "教育×2＋敏捷×2",
-   "occupational_skills": "电气维修，机械维修，导航，操作重型机械，驾驶（飞行器），科学（天文），任意两项其他个人或时代特长。",
    "suggested_contacts": "前部队关系人，乘务员，机械师，机场地勤人员，嘉年华主办者。"
   },
   {
    "name": "飞行员-特技飞行员（古典）",
-   "credit_range": "30-60",
-   "skill_points": "教育×4",
-   "occupational_skills": "会计，电气维修，聆听，机械维修，导航，驾驶（飞行器），侦查，任意一项其他个人或时代特长。",
    "suggested_contacts": "前部队关系人，其他飞行员，机场地勤技术人员，商人。"
   },
   {
    "name": "警方(原作向)-警探",
-   "credit_range": "20-50",
-   "skill_points": "教育×2＋力量或敏捷×2",
-   "occupational_skills": "技艺（表演）或乔装，射击，法律，聆听，一项社交技能（取悦、话术、恐吓、说服），心理学，侦查，一项其他技能。",
    "suggested_contacts": "执法机构，街头罪犯，尸检部门，司法部门，犯罪组织。"
   },
   {
    "name": "警方(原作向)-巡警",
-   "credit_range": "9-30",
-   "skill_points": "教育×2＋力量或敏捷×2",
-   "occupational_skills": "格斗（斗殴），射击，急救，一项社交技能（取悦、话术、恐吓、说服），法律，心理学，侦查和下面的一种个人特长：汽车驾驶或骑乘。",
    "suggested_contacts": "执法机构，本地企业与居民，街头罪犯，犯罪组织。"
   },
   {
    "name": "私家侦探",
-   "credit_range": "9-30",
-   "skill_points": "教育×2＋力量或敏捷×2",
-   "occupational_skills": "技艺（摄影），乔装，法律，图书馆，一项社交技能（取悦、话术、恐吓、说服），心理学，侦查，一项其他个人或时代特长（如计算机、锁匠、格斗、射击）。",
    "suggested_contacts": "执法机构，客户。"
   },
   {
    "name": "教授（原作向）",
-   "credit_range": "20-70",
-   "skill_points": "教育×4",
-   "occupational_skills": "图书馆，外语，母语，心理学，任意四项其他学术、时代或个人特长。",
    "suggested_contacts": "学者，大学，图书馆。"
   },
   {
    "name": "淘金客",
-   "credit_range": "0-10",
-   "skill_points": "教育×2＋力量或敏捷×2",
-   "occupational_skills": "攀爬、急救、历史、机械维修、导航、科学（地质），侦查，任意一项其他个人或时代特长。",
    "suggested_contacts": "本地企业和居民。"
   },
   {
    "name": "性工作者",
-   "credit_range": "5-50",
-   "skill_points": "教育×2＋外貌×2",
-   "occupational_skills": "技艺（任一），两项社交技能（取悦、话术、恐吓、说服），闪避，心理学，妙手，潜行，任意一项其他个人或时代特长。",
    "suggested_contacts": "街头路人，警察，可能有犯罪组织，私人客户。"
   },
   {
    "name": "精神病学家",
-   "credit_range": "30-80",
-   "skill_points": "教育×4",
-   "occupational_skills": "外语，聆听，医学，说服，精神分析，心理学，科学（生物学，化学）。",
    "suggested_contacts": "其他精神疾病领域的专家，医生，可能有法律人士。"
   },
   {
    "name": "心理学家、精神分析学家",
-   "credit_range": "10-40",
-   "skill_points": "教育×4",
-   "occupational_skills": "会计，图书馆，聆听，说服，精神分析，心理学，任意两项其他学术、个人或时代特长。",
    "suggested_contacts": "心理学家团体，病人。"
   },
   {
    "name": "研究员",
-   "credit_range": "9-30",
-   "skill_points": "教育×4",
-   "occupational_skills": "历史，图书馆，一项社交技能（取悦、话术、恐吓、说服），外语，侦查，任意三项其他学术领域。",
    "suggested_contacts": "学者和其他学术界人士，大型企业，外国政府和个人。"
   },
   {
    "name": "海员-军舰海员",
-   "credit_range": "9-30",
-   "skill_points": "教育×2＋敏捷或力量×2",
-   "occupational_skills": "电工或机械维修，格斗，射击，急救，导航，驾驶（船），生存（海上），游泳。",
    "suggested_contacts": "军队，退伍军人协会。"
   },
   {
    "name": "海员-民船海员",
-   "credit_range": "20-40",
-   "skill_points": "教育×2＋敏捷或力量×2",
-   "occupational_skills": "急救，机械维修，自然，导航，一项社交技能（取悦、话术、恐吓、说服），驾驶（船），侦查，游泳。",
    "suggested_contacts": "海岸警卫队，走私者，犯罪组织。"
   },
   {
    "name": "推销员",
-   "credit_range": "9-40",
-   "skill_points": "教育×2＋外貌×2",
-   "occupational_skills": "会计，两项社交技能（取悦、话术、恐吓、说服），汽车驾驶，聆听，心理学，潜行或妙手，一项其他技能。",
    "suggested_contacts": "同行企业，感兴趣的顾客。"
   },
   {
    "name": "科学家",
-   "credit_range": "9-50",
-   "skill_points": "教育×4",
-   "occupational_skills": "任意三项科学专业领域，计算机或图书馆，外语，母语，一项社交技能（取悦、话术、恐吓、说服），侦查。",
    "suggested_contacts": "其他科学家和学术界人士，大学，所在企业和前员工。"
   },
   {
    "name": "秘书",
-   "credit_range": "9-30",
-   "skill_points": "教育×2＋敏捷或外貌×2",
-   "occupational_skills": "会计，技艺（打字或速记），两项社交技能（取悦、话术、恐吓、说服），母语，图书馆或计算机，心理学，任意一项其他个人或时代特长。",
    "suggested_contacts": "其他办公室人员，客户公司的高管。"
   },
   {
    "name": "店老板",
-   "credit_range": "20-40",
-   "skill_points": "教育×2＋外貌或敏捷×2",
-   "occupational_skills": "会计，两项社交技能（取悦、话术、恐吓、说服），电气维修，聆听，机械维修，心理学，侦查。",
    "suggested_contacts": "本地的居民企业，本地警察，地方政府，顾客。"
   },
   {
    "name": "士兵、海军陆战队士兵",
-   "credit_range": "9-30",
-   "skill_points": "教育×2＋力量或敏捷×2",
-   "occupational_skills": "攀爬或游泳，闪避，格斗，射击，潜行，生存，下面任选两项：急救、机械维修、外语。",
    "suggested_contacts": "军队，退伍军人协会。"
   },
   {
    "name": "间谍",
-   "credit_range": "20-60",
-   "skill_points": "教育×2＋外貌或敏捷×2",
-   "occupational_skills": "技艺（表演）或乔装，射击，聆听，外语，一项社交技能（取悦、话术、恐吓、说服），心理学，妙手，潜行。",
    "suggested_contacts": "一般只有自己的上线，可能还有其他的秘密关系人。"
   },
   {
    "name": "学生、实习生",
-   "credit_range": "5-10",
-   "skill_points": "教育×4",
-   "occupational_skills": "语言（母语或外语），图书馆，聆听，三个学习的专业，任意两项其他个人或时代特长。",
    "suggested_contacts": "学院、其他学生，实习生也可能有商人等。"
   },
   {
    "name": "替身演员",
-   "credit_range": "10-50",
-   "skill_points": "教育×2＋力量或敏捷×2",
-   "occupational_skills": "攀爬，闪避，电气维修或机械维修，格斗，急救，跳跃，游泳，下面任选一项：潜水、汽车驾驶、驾驶（任一），骑乘。",
    "suggested_contacts": "电影和电视剧工作室，爆炸品和烟花生产企业，演员和导演。"
   },
   {
    "name": "部落成员",
-   "credit_range": "0-15",
-   "skill_points": "教育×2＋力量或敏捷×2",
-   "occupational_skills": "攀爬，格斗或投掷，聆听，自然，神秘学，侦查，游泳，生存（任一）。",
    "suggested_contacts": "其他部落成员。"
   },
   {
    "name": "殡葬师",
-   "credit_range": "20-40",
-   "skill_points": "教育×4",
-   "occupational_skills": "会计，汽车驾驶，一项社交技能（取悦、话术、恐吓、说服），历史，神秘学，心理学，科学（生物学，化学）。",
    "suggested_contacts": "没有什么关系。"
   },
   {
    "name": "工会活动家",
-   "credit_range": "5-50",
-   "skill_points": "教育×4",
-   "occupational_skills": "会计，两项社交技能（取悦、话术、恐吓、说服），格斗（斗殴），法律，聆听，操作重型机械，心理学。",
    "suggested_contacts": "其他劳动领袖,政治伙伴，可能有犯罪组织。在 1920 年代，还有社会主义者、 共产主义者、无政府主义者。"
   },
   {
    "name": "服务生",
-   "credit_range": "9-20",
-   "skill_points": "教育×2＋外貌或敏捷×2",
-   "occupational_skills": "会计，技艺（任一），闪避，聆听，两项社交技能（取悦、话术、恐吓、说服），心理学，任意一项其他个人或时代特长。",
    "suggested_contacts": "顾客，犯罪组织。"
   },
   {
    "name": "白领工人-职员、主管",
-   "credit_range": "9-20",
-   "skill_points": "教育×4",
-   "occupational_skills": "会计，语言，法律，图书馆或计算机，聆听，一项社交技能（取悦、话术、恐吓、说服），任意两项其他个人或时代特长。",
    "suggested_contacts": "其他办公室职员。"
   },
   {
    "name": "白领工人-中高层管理人员",
-   "credit_range": "20-80",
-   "skill_points": "教育×4",
-   "occupational_skills": "会计，外语，法律，两项社交技能（取悦、话术、恐吓、说服），心理学，任意两项其他个人或时代特长。",
    "suggested_contacts": "旧时大学同学，共济会和其他兄弟会组织，地方和联邦政府，媒体和销售人员。"
   },
   {
    "name": "狂热者",
-   "credit_range": "0-30",
-   "skill_points": "教育×2＋外貌或意志×2",
-   "occupational_skills": "历史，两项社交技能（取悦、话术、恐吓、说服），心理学，潜行，任意三项其他个人或时代特长。",
    "suggested_contacts": "宗教或兄弟会团体，新闻媒体。"
   },
   {
    "name": "饲养员",
-   "credit_range": "9-40",
-   "skill_points": "教育×4",
-   "occupational_skills": "驯兽，会计，闪避，急救，自然，医学，科学（制药，动物学）。",
    "suggested_contacts": "科学家，环保主义者。"
   },
   {
    "name": "大使",
-   "credit_range": "50-90",
-   "skill_points": "教育×2＋外貌×2",
-   "occupational_skills": "取悦，历史，恐吓，话术，聆听，母语，说服，心理学。(用一到两种外语取代前面两种技能)",
    "suggested_contacts": "联邦政府，新闻媒体，外国政府"
   },
   {
    "name": "运动员（游泳/潜水）",
-   "credit_range": "9-20",
-   "skill_points": "教育×2＋力量或敏捷×2",
-   "occupational_skills": "攀爬，跳跃，格斗（斗殴），外语，一项社交技能（取悦、话术、恐吓、说服），游泳，投掷，任意一项其他个人或时代特长。",
    "suggested_contacts": "体育界，体育专栏作家，其他明星。"
   },
   {
    "name": "运动员（高尔夫）",
-   "credit_range": "50-70",
-   "skill_points": "教育×2＋力量或敏捷×2",
-   "occupational_skills": "攀爬，跳跃，格斗（斗殴），骑术，一项社交技能（取悦、话术、恐吓、说服），游泳，投掷，任意一项其他个人或时代特长。",
    "suggested_contacts": "其他高尔夫球手，体育专栏作家，俱乐部同好。"
   },
   {
    "name": "运动员（网球）",
-   "credit_range": "30-70",
-   "skill_points": "教育×2＋力量或敏捷×2",
-   "occupational_skills": "跳跃，格斗（斗殴），闪避，一项社交技能（取悦、话术、恐吓、说服），心理学，侦察，投掷，任意一项其他个人或时代特长。",
    "suggested_contacts": "其他网球选手，体育专栏作家，俱乐部同好。"
   },
   {
    "name": "运动员（田径）",
-   "credit_range": "9-20",
-   "skill_points": "教育×2＋力量或敏捷×2",
-   "occupational_skills": "攀爬，跳跃，格斗（斗殴），外语，一项社交技能（取悦、话术、恐吓、说服），闪避，投掷，任意一项其他个人或时代特长。",
    "suggested_contacts": "其他田径选手，体育专栏作家。"
   },
   {
    "name": "发言人",
-   "credit_range": "50-80",
-   "skill_points": "教育×4",
-   "occupational_skills": "乔装，闪避，三项社交技能（取悦、话术、恐吓、说服），心理学，外语，任意一项其他个人或时代特长。",
    "suggested_contacts": "政府官员，企业家，可能的犯罪组织"
   },
   {
    "name": "保释担保人",
-   "credit_range": "50-80",
-   "skill_points": "教育×4",
-   "occupational_skills": "会计，两项社交技能（取悦、话术、恐吓、说服），法律，图书馆，心理学，任意两项其他个人或时代特长。",
    "suggested_contacts": "警察，法庭，街头路人，犯罪组织，赏金猎人。"
   },
   {
    "name": "神职人员(天主教牧师)",
-   "credit_range": "20-70",
-   "skill_points": "教育×4",
-   "occupational_skills": "会计，母语，外语(拉丁文)，图书馆，神秘学，一项社交技能（取悦、话术、恐吓、说服），心理学，任意一项其他技能。",
    "suggested_contacts": "教会高层、地方教会、小区领导。"
   },
   {
    "name": "神职人员(新教牧师)",
-   "credit_range": "9-60",
-   "skill_points": "教育×4",
-   "occupational_skills": "会计，历史，图书馆，聆听，外语，一项社交技能（取悦、话术、恐吓、说服），心理学，任意一项其他技能。",
    "suggested_contacts": "教会高层、地方教会、小区领导。"
   },
   {
    "name": "神职人员(犹太教拉比)",
-   "credit_range": "9-60",
-   "skill_points": "教育×4",
-   "occupational_skills": "母语，外语（希伯来语），历史，图书馆，神秘学，一项社交技能（取悦、话术、恐吓、说服），心理学，任意一项其他技能。",
    "suggested_contacts": "犹太学者，地方犹太人团体"
   },
   {
    "name": "专栏作家",
-   "credit_range": "30-70",
-   "skill_points": "教育×4",
-   "occupational_skills": "乔装，一项社交技能（取悦、话术、恐吓、说服），历史或图书馆，母语，外语，心理学，潜行。",
    "suggested_contacts": "世界传媒业，外国政府，军队或者其他。"
   },
   {
    "name": "社会主义者/激进主义者",
-   "credit_range": "0-30",
-   "skill_points": "教育×2＋外貌或意志×2",
-   "occupational_skills": "格斗（斗殴），两项社交技能（取悦、话术、恐吓、说服），射击（手枪），外语，心理学，任意两项其他个人或时代特长。",
    "suggested_contacts": "其他激进分子，艺术家和作家，工会。"
   },
   {
    "name": "撰稿人",
-   "credit_range": "20-60",
-   "skill_points": "教育×4",
-   "occupational_skills": "母语，艺术（文学），两项社交技能（取悦、话术、恐吓、说服），历史，图书馆，聆听，心理学。",
    "suggested_contacts": "地方新闻业，记者和特别的编辑。"
   },
   {
    "name": "罪犯（赌博庄家）",
-   "credit_range": "50-80",
-   "skill_points": "教育×2＋敏捷或外貌×2",
-   "occupational_skills": "会计,两项社交技能（取悦、话术、恐吓、说服）,心理学，侦察，妙手，任意一项其他个人或时代特长。",
    "suggested_contacts": "犯罪组织，赌徒，警察，体育界"
   },
   {
    "name": "罪犯（放高利贷者）",
-   "credit_range": "50-80",
-   "skill_points": "教育×2＋敏捷或外貌×2",
-   "occupational_skills": "会计，估价，两项社交技能（取悦、话术、恐吓、说服）,心理学，侦察，任意两项其他个人或时代特长。",
    "suggested_contacts": "犯罪组织，赌徒，警察，欠自己债的人。"
   },
   {
    "name": "罪犯（扒手）",
-   "credit_range": "9-30",
-   "skill_points": "教育×2＋敏捷×2",
-   "occupational_skills": "乔装，一项社交技能（取悦、话术、恐吓、说服）,潜行，聆听，心理学，侦察，妙手，任意一项其他个人或时代特长。",
    "suggested_contacts": "路人，也有一些从前打过交道的警察。"
   },
   {
    "name": "罪犯（地下钱庄）",
-   "credit_range": "30-70",
-   "skill_points": "教育×4",
-   "occupational_skills": "会计，法律，图书馆，聆听，说服，侦察，任意其他两项个人或时代特长。",
    "suggested_contacts": "犯罪组织，金融业界，地方检察官和法官。"
   },
   {
    "name": "罪犯（黑律师）",
-   "credit_range": "30-80",
-   "skill_points": "教育×4",
-   "occupational_skills": "会计，法律，图书馆，两项社交技能（取悦、话术、恐吓、说服），心理学，两项其他技能。",
    "suggested_contacts": "犯罪组织，金融业界，地方检察官和法官。"
   },
   {
    "name": "牙医",
-   "credit_range": "30-70",
-   "skill_points": "教育×4",
-   "occupational_skills": "急救、医学、外语（拉丁文）、心理学、科学（生物学，制药），任两种其他学术或个人特长。",
    "suggested_contacts": "其他医生，医护工作者，病人和前病人。"
   },
   {
    "name": "外科医生/内科医生",
-   "credit_range": "50-80",
-   "skill_points": "教育×4",
-   "occupational_skills": "急救、医学、外语（拉丁文）、心理学、科学（生物学，制药），任两种其他学术或个人特长。",
    "suggested_contacts": "其他医生，医护工作者，病人和前病人。"
   },
   {
    "name": "整形医生",
-   "credit_range": "30-80",
-   "skill_points": "教育×4",
-   "occupational_skills": "急救、医学、外语（拉丁文）、心理学、科学（生物学，制药），任两种其他学术或个人特长。",
    "suggested_contacts": "医疗专家，好莱坞，可能有罪犯。"
   },
   {
    "name": "司机-公交司机",
-   "credit_range": "30-50",
-   "skill_points": "教育×2＋敏捷×2",
-   "occupational_skills": "会计，汽车驾驶，电气维修，机械维修，导航，一项社交技能（取悦、话术、恐吓、说服），心理学，任意一项其他个人或时代特长。",
    "suggested_contacts": "很少。"
   },
   {
    "name": "实地调研员",
-   "credit_range": "9-30",
-   "skill_points": "教育×4",
-   "occupational_skills": "会计，攀爬或跳跃，急救，图书馆，外语，一项社交技能（取悦、话术、恐吓、说服），两项研究领域相关技能。",
    "suggested_contacts": "学界的其他学者，研究基金会，新闻媒体，外国政府官员。"
   },
   {
    "name": "电影摄制人员",
-   "credit_range": "9-30",
-   "skill_points": "教育×2＋意志或敏捷×2",
-   "occupational_skills": "艺术/工艺(任一,如摄影)，攀爬，汽车驾驶，电气维修，机械维修，一项社交技能（取悦、话术、恐吓、说服），任意两项其他个人或时代特长。",
    "suggested_contacts": "电影业，相关公会。"
   },
   {
    "name": "司法科学家",
-   "credit_range": "30-50",
-   "skill_points": "教育×4",
-   "occupational_skills": "艺术（摄影），医学，法律，科学（化学，司法科学，药学），侦察，任意一项其他个人或时代特长。",
    "suggested_contacts": "执法部门，地方实验室和化学品供应商"
   },
   {
    "name": "运动经理",
-   "credit_range": "20-70",
-   "skill_points": "教育×2＋力量或敏捷×2",
-   "occupational_skills": "会计，格斗（斗殴），闪避，两项社交技能（取悦、话术、恐吓、说服），急救，心理学，任意一项其他个人或时代特长。",
    "suggested_contacts": "体育界，体育专栏作家，运动员时期的朋友。"
   },
   {
    "name": "商船队船员",
-   "credit_range": "20-30",
-   "skill_points": "教育×2＋力量或敏捷×2",
-   "occupational_skills": "人类学，攀爬，电气维修或机械维修，跳跃，操作重型机械，外语，生存（海上），任意一项其他个人或时代特长。",
    "suggested_contacts": "海员公会，走私者。"
   },
   {
    "name": "古典音乐家",
-   "credit_range": "9-30",
-   "skill_points": "教育×2＋意志或敏捷×2",
-   "occupational_skills": "会计，技艺（乐器），一项社交技能（取悦、话术、恐吓、说服），聆听，心理学，三项其他技能。",
    "suggested_contacts": "其他音乐家，音乐家公会，赞助人。"
   },
   {
    "name": "赛车手/ 赛艇手",
-   "credit_range": "30-70",
-   "skill_points": "教育×2＋敏捷×2",
-   "occupational_skills": "汽车驾驶，电气维修，机械维修，驾驶（船），心理学，侦察，任意两项其他个人或时代特长。",
    "suggested_contacts": "汽车业/ 船舶业，电影行业。"
   },
   {
    "name": "电台播音员",
-   "credit_range": "50-80",
-   "skill_points": "教育×4",
-   "occupational_skills": "艺术（表演），母语，取悦，话术，说服，心理学，任意两项其他个人或时代特长。",
    "suggested_contacts": "广播新闻界，可能有好莱坞，根据广播节目的内容决定。"
   },
   {
    "name": "推销员（圣经推销员）",
-   "credit_range": "9-40",
-   "skill_points": "教育×2＋外貌×2",
-   "occupational_skills": "会计，两项社交技能（取悦、话术、恐吓、说服），汽车驾驶，聆听，心理学，潜行或妙手，一项其他技能。",
    "suggested_contacts": "信教顾客。"
   },
   {
    "name": "推销员（旅行推销员）",
-   "credit_range": "9-30",
-   "skill_points": "教育×2＋外貌×2",
-   "occupational_skills": "会计，两项社交技能（取悦、话术、恐吓、说服），汽车驾驶，导航，聆听，心理学，一项其他技能。",
    "suggested_contacts": "很少。"
   },
   {
    "name": "小企业家",
-   "credit_range": "50-70",
-   "skill_points": "教育×4",
-   "occupational_skills": "会计，两项社交技能（取悦、话术、恐吓、说服），心理学，四项经营业务相关技能。",
    "suggested_contacts": "业务相关人士：银行家，供货商，顾客，等等。"
   },
   {
    "name": "舞台工作人员",
-   "credit_range": "9-20",
-   "skill_points": "教育×2＋力量或敏捷×2",
-   "occupational_skills": "艺术/ 工艺（任一），母语，两项社交技能（取悦、话术、恐吓、说服），乔装，心理学，任意两项其他个人或时代特长。",
    "suggested_contacts": "演剧业，演员公会。"
   },
   {
    "name": "证券经纪人",
-   "credit_range": "60-90",
-   "skill_points": "教育×4",
-   "occupational_skills": "会计，估价，母语，两项社交技能（取悦、话术、恐吓、说服），心理学，任意两项其他个人或时代特长。",
    "suggested_contacts": "商界，饥渴的投资人。"
   },
   {
    "name": "勘测员",
-   "credit_range": "20-60",
-   "skill_points": "教育×4",
-   "occupational_skills": "会计，艺术（摄影），图书馆，博物学，导航，生存（任一），侦察，任意一项其他个人或时代特长。",
    "suggested_contacts": "州和地方档案局。"
   },
   {
    "name": "电话接线员",
-   "credit_range": "20-50",
-   "skill_points": "教育×4",
-   "occupational_skills": "母语，外语，两项社交技能（取悦、话术、恐吓、说服），聆听，心理学，任意两项其他个人或时代特长。",
    "suggested_contacts": "同事，不过他们可以听到对话的内容，从而掌握公司的情报。"
   },
   {
    "name": "星探",
-   "credit_range": "9-30",
-   "skill_points": "教育×4",
-   "occupational_skills": "会计，两项社交技能（取悦、话术、恐吓、说服），法律，心理学，侦察，任意两项其他个人或时代特长。",
    "suggested_contacts": "出版业，电影业等等。"
   },
   {
    "name": "医疗技术员",
-   "credit_range": "30-60",
-   "skill_points": "教育×4",
-   "occupational_skills": "艺术（摄影），电气维修，图书馆，机械维修，医学，科学（生物，化学，药学）。",
    "suggested_contacts": "医院和医疗机构实验室器械、药品、化学品。"
   },
   {
    "name": "队医",
-   "credit_range": "9-30",
-   "skill_points": "教育×4",
-   "occupational_skills": "两项社交技能（取悦、话术、恐吓、说服），急救，医学，科学（药学），心理学，侦察，任意一项其他个人或时代特长。",
    "suggested_contacts": "体育界。"
   },
   {
    "name": "寻宝猎人",
-   "credit_range": "9-30",
-   "skill_points": "教育×2＋力量或敏捷×2",
-   "occupational_skills": "估价，攀爬，汽车驾驶或驾驶（飞行器或船），电气维修或机械维修，历史，跳跃，一项社交技能（取悦、话术、恐吓、说服），侦察。",
    "suggested_contacts": "投资者，寻宝猎人伙伴，地方政府，外国政府，海岸卫队，地方执法部门。"
   },
   {
    "name": "西部治安官",
-   "credit_range": "20-50",
-   "skill_points": "教育×2＋力量或敏捷×2",
-   "occupational_skills": "汽车驾驶，射击（任一），格斗（斗殴，鞭），法律，说服或心理学，骑术，追踪。",
    "suggested_contacts": "地方官员，本地居民，本地罪犯。"
   },
   {
    "name": "暴走族",
-   "credit_range": "5-10",
-   "skill_points": "教育×2＋力量或敏捷×2",
-   "occupational_skills": "格斗（斗殴），汽车驾驶，机械维修，话术，恐吓，任意三项其他个人或时代特长。",
    "suggested_contacts": "黑帮，其他暴走族和警察。"
   },
   {
    "name": "神职人员(和尚,尼姑)",
-   "credit_range": "5-60",
-   "skill_points": "教育×4",
-   "occupational_skills": "艺术（书法），历史或图书馆，外语（汉语或梵语），学识（佛教），一项社交技能（取悦、话术、恐吓、说服），心理学，聆听，任意一项其他个人或时代特长。",
    "suggested_contacts": "社区领袖，殡葬业者等。"
   },
   {
    "name": "神职人员(神官,巫女)",
-   "credit_range": "20-60",
-   "skill_points": "教育×4",
-   "occupational_skills": "艺术（书法，另任一），图书馆，神秘学，学识（神道教），一项社交技能（取悦、话术、恐吓、说服），心理学，任意一项其他个人或时代特长。",
    "suggested_contacts": "教会高层、地方教会、小区领导。"
   },
   {
    "name": "风水师",
-   "credit_range": "20-50",
-   "skill_points": "教育×4",
-   "occupational_skills": "艺术（任一），图书馆，神秘学，学识（道教），一项社交技能（取悦、话术、恐吓、说服），科学（天文，地质），任意一项其他个人或时代特长。",
    "suggested_contacts": ""
   },
   {
    "name": "家传降妖人",
-   "credit_range": "9-20",
-   "skill_points": "教育×2＋力量或敏捷×2",
-   "occupational_skills": "格斗（斗殴），博物学，神秘学，学识（佛教或神道教），心理学，潜行，任意两项其他个人或时代特长。",
    "suggested_contacts": ""
   },
   {
    "name": "高中生(教育60以下)",
-   "credit_range": "5-10",
-   "skill_points": "教育×4",
-   "occupational_skills": "攀爬、潜行、跳跃、图书馆、格斗（任一）、母语、科学（任一）或历史、外语（英语或其他）。",
    "suggested_contacts": "其他学生，教师。"
   },
   {
    "name": "市子（盲人）",
-   "credit_range": "5-30",
-   "skill_points": "教育×4",
-   "occupational_skills": "艺术（表演），聆听，学识（神道教），神秘学，历史，话术或说服，心理学，任意一项特长。※经KP同意，可以用「灵媒」技能代替一项自选技能。",
    "suggested_contacts": ""
   },
   {
    "name": "言灵师/阴阳师",
-   "credit_range": "9-20",
-   "skill_points": "教育×4",
-   "occupational_skills": "艺术（书法，另任一），历史或图书馆，母语，学识（阴阳道），科学（天文），神秘学，任意一项其他个人或时代特长。",
    "suggested_contacts": ""
   },
   {
    "name": "炼丹师",
-   "credit_range": "30-50",
-   "skill_points": "教育×4",
-   "occupational_skills": "图书馆，医学，神秘学，科学（化学），博物学，学识（道教），外语（汉语），急救或精神分析。",
    "suggested_contacts": ""
   },
   {
    "name": "外语教师",
-   "credit_range": "30-60",
-   "skill_points": "教育×4",
-   "occupational_skills": "历史，聆听，母语，心理学，两项社交技能（取悦、话术、恐吓、说服），任意两项其他个人或时代特长。",
    "suggested_contacts": "语言学校，学生和其他教育者。"
   },
   {
    "name": "非法移民",
-   "credit_range": "0-5",
-   "skill_points": "教育×2＋力量或敏捷×2",
-   "occupational_skills": "乔装，话术，聆听，侦察，潜行，妙手，心理学，任意一项其他个人或时代特长。",
    "suggested_contacts": "其他非法移民，蛇头。"
   },
   {
    "name": "相扑力士(SIZ>80,STR>70)",
-   "credit_range": "9-60",
-   "skill_points": "教育×2＋力量×2",
-   "occupational_skills": "闪避，格斗（斗殴），恐吓，跳跃，心理学，侦察，任意两项其他个人或时代特长。(你的体型可以超过99)",
    "suggested_contacts": ""
   },
   {
    "name": "渔民",
-   "credit_range": "9-30",
-   "skill_points": "教育×2＋力量或敏捷×2",
-   "occupational_skills": "机械维修，操作重型机械，游泳，驾驶（船），科学（天文），导航，博物学，侦察。",
    "suggested_contacts": "地方渔业部门，海警，养殖业者，潜水员。"
   },
   {
    "name": "心理治疗师",
-   "credit_range": "30-50",
-   "skill_points": "教育×4",
-   "occupational_skills": "艺术（任一），两项社交技能（取悦、话术、恐吓、说服），法律，外语，心理学，精神分析，任意一项其他个人或时代特长。",
    "suggested_contacts": "精神病学家，心理学家，患者和咨询顾客，企业与学校等。"
   },
   {
    "name": "女学生",
-   "credit_range": "5-10",
-   "skill_points": "教育×4",
-   "occupational_skills": "一项社交技能（取悦、话术、恐吓、说服），自行车驾驶，急救，聆听，艺术/ 工艺（任一），图书馆，格斗（矛）或射击（弓术），外语（任一）。",
    "suggested_contacts": ""
   },
   {
    "name": "寄居学生",
-   "credit_range": "5-10",
-   "skill_points": "教育×4",
-   "occupational_skills": "急救，会计，手艺（木匠），说服，图书馆，外语（任一），任意两项其他个人或时代特长。",
    "suggested_contacts": "寄宿家庭，赞助人，同乡会等。"
   },
   {
    "name": "动物辅助治疗师",
-   "credit_range": "30-50",
-   "skill_points": "教育×2＋外貌或意志×2",
-   "occupational_skills": "聆听，心理学，精神分析，科学（动物学），跳跃，追踪，博物学，任意一项其他个人或时代特长。\n跳跃，追踪，博物学，任意一项其他个人或时代特长。",
    "suggested_contacts": ""
   },
   {
    "name": "急诊医生/救援队员",
-   "credit_range": "10-50",
-   "skill_points": "教育×4",
-   "occupational_skills": "医学，急救，科学（化学），锁匠，机械维修，电气维修，攀爬，跳跃。",
    "suggested_contacts": ""
   },
   {
    "name": "密医",
-   "credit_range": "10-70",
-   "skill_points": "教育×4",
-   "occupational_skills": "医学，急救，会计，一项社交技能（取悦、话术、恐吓、说服），法律，科学（药学），外语，任意一项其他个人或时代特长。",
    "suggested_contacts": ""
   },
   {
    "name": "科学搜查研究员",
-   "credit_range": "30-50",
-   "skill_points": "教育×4",
-   "occupational_skills": "艺术（摄影），医学，法律，科学（化学，司法科学，药学），侦察，任意一项其他个人或时代特长。",
    "suggested_contacts": "执法部门，地方实验室和化学品供应商"
   },
   {
    "name": "山岳救援队员",
-   "credit_range": "10-50",
-   "skill_points": "教育×2＋力量或敏捷×2",
-   "occupational_skills": "急救，聆听，跳跃，追踪，攀爬，导航，生存（山地），外语。",
    "suggested_contacts": ""
   },
   {
    "name": "舞者",
-   "credit_range": "9-70",
-   "skill_points": "教育×2＋外貌×2",
-   "occupational_skills": "技艺（表演类，如表演、演唱、喜剧等），乔装，两项社交技能（取悦、话术、恐吓、说服），聆听，心理学，任意两项其他个人或时代特长。",
    "suggested_contacts": ""
   },
   {
    "name": "服装设计师",
-   "credit_range": "20-60",
-   "skill_points": "教育×4",
-   "occupational_skills": "会计，技艺（摄影），技艺（任一），计算机或图书馆，乔装，心理学，侦察，任意一项其他个人特长。※可以通过成功的「侦察」检定，从对方的服饰判定其地位和收入等。",
    "suggested_contacts": ""
   },
   {
    "name": "海上自卫队员",
-   "credit_range": "9-30",
-   "skill_points": "教育×4",
-   "occupational_skills": "电气维修或机械维修，格斗，射击，急救，导航，驾驶（船），生存（海上），游泳。",
    "suggested_contacts": ""
   },
   {
    "name": "海警",
-   "credit_range": "20-40",
-   "skill_points": "教育×4",
-   "occupational_skills": "急救，机械维修，博物学，导航，一项社交技能（取悦、话术、恐吓、说服），驾驶（船），侦察，游泳。",
    "suggested_contacts": ""
   },
   {
    "name": "陆上自卫队员",
-   "credit_range": "9-30",
-   "skill_points": "教育×2＋力量或敏捷×2",
-   "occupational_skills": "攀爬或游泳，闪避，格斗，射击，潜行，生存，下面任选两项：急救、机械维修、外语。",
    "suggested_contacts": ""
   },
   {
    "name": "私人军事公司成员",
-   "credit_range": "9-30",
-   "skill_points": "教育×2＋力量或敏捷×2",
-   "occupational_skills": "攀爬或游泳，闪避，格斗，射击，潜行，生存，下面任选两项：急救、机械维修、外语。",
    "suggested_contacts": ""
   },
   {
    "name": "冒险家教授",
-   "credit_range": "55-80",
-   "skill_points": "教育×2＋外貌或敏捷或力量×2",
-   "occupational_skills": "攀爬或游泳，射击，历史，跳跃，博物学，导航，外语，生存。",
    "suggested_contacts": ""
   },
   {
    "name": "评论家",
-   "credit_range": "30-70",
-   "skill_points": "教育×4",
-   "occupational_skills": "乔装，一项社交技能（取悦、话术、恐吓、说服），历史或图书馆，母语，外语，心理学，潜行。",
    "suggested_contacts": ""
   },
   {
    "name": "偶像",
-   "credit_range": "9-70",
-   "skill_points": "教育×2＋外貌×2",
-   "occupational_skills": "技艺（表演,歌唱,舞蹈），乔装，两项社交技能（取悦、话术、恐吓、说服），聆听，心理学，任意两项其他个人或时代特长。",
    "suggested_contacts": ""
   },
   {
    "name": "歌手",
-   "credit_range": "9-70",
-   "skill_points": "教育×2＋外貌×2",
-   "occupational_skills": "技艺（歌唱,舞蹈,乐器），乔装，两项社交技能（取悦、话术、恐吓、说服），聆听，心理学，任意两项其他个人或时代特长。",
    "suggested_contacts": ""
   },
   {
    "name": "搞笑艺人",
-   "credit_range": "9-70",
-   "skill_points": "教育×2＋外貌×2",
-   "occupational_skills": "技艺（表演,杂技,喜剧），乔装，两项社交技能（取悦、话术、恐吓、说服），聆听，心理学，任意两项其他个人或时代特长。",
    "suggested_contacts": ""
   },
   {
    "name": "运动员艺人",
-   "credit_range": "9-20",
-   "skill_points": "教育×2＋敏捷×2",
-   "occupational_skills": "攀爬，闪避，跳跃，投掷，侦察，游泳，任意两项其他个人或时代特长。",
    "suggested_contacts": ""
   },
   {
    "name": "播音员",
-   "credit_range": "50-80",
-   "skill_points": "教育×4",
-   "occupational_skills": "艺术（表演），母语，取悦，话术，说服，心理学，任意两项其他个人或时代特长。",
    "suggested_contacts": ""
   },
   {
    "name": "主持人",
-   "credit_range": "50-80",
-   "skill_points": "教育×4",
-   "occupational_skills": "艺术（表演），母语，取悦，话术，说服，心理学，任意两项其他个人或时代特长。",
    "suggested_contacts": ""
   },
   {
    "name": "电视解说员",
-   "credit_range": "50-80",
-   "skill_points": "教育×4",
-   "occupational_skills": "艺术（表演），母语，取悦，话术，说服，心理学，任意两项其他个人或时代特长。",
    "suggested_contacts": ""
   },
   {
    "name": "网络明星",
-   "credit_range": "9-70",
-   "skill_points": "教育×2＋外貌×2",
-   "occupational_skills": "技艺（表演，歌唱，喜剧），乔装，两项社交技能（取悦、话术、恐吓、说服），聆听，心理学，计算机，电气维修。",
    "suggested_contacts": ""
   },
   {
    "name": "经纪人",
-   "credit_range": "30-70",
-   "skill_points": "教育×4",
-   "occupational_skills": "汽车驾驶、两项社交技能（取悦、话术、恐吓、说服），潜行，聆听，法律，任意两项其他个人或时代特长。",
    "suggested_contacts": ""
   },
   {
    "name": "捉鬼人",
-   "credit_range": "9-30",
-   "skill_points": "教育×2＋敏捷×2",
-   "occupational_skills": "神秘学，科学（物理，化学，生物），机械维修，艺术（摄影），电气维修，一项社交技能（取悦、话术、恐吓、说服）。",
    "suggested_contacts": ""
   },
   {
    "name": "占卜师、灵媒师",
-   "credit_range": "9-30",
-   "skill_points": "教育×2＋教育或外貌×2",
-   "occupational_skills": "艺术（表演），历史，图书馆，两项社交技能（取悦、话术、恐吓、说服），神秘学，心理学，任意一项其他个人或时代特长。",
    "suggested_contacts": ""
   },
   {
    "name": "机械师",
-   "credit_range": "9-40",
-   "skill_points": "教育×4",
-   "occupational_skills": "技艺（木工、焊接、管道工等），攀爬，汽车驾驶，电气维修，机械维修，操作重型机械，任意两项其他个人或时代或技术特长。",
    "suggested_contacts": ""
   },
   {
    "name": "厨师",
-   "credit_range": "9-30",
-   "skill_points": "教育×2＋敏捷×2",
-   "occupational_skills": "手艺（烹饪），科学（生物，化学），格斗（斗殴），博物学，侦察，外语，任意一项其他个人或时代特长。",
    "suggested_contacts": ""
   },
   {
    "name": "网络犯罪者",
-   "credit_range": "10-70",
-   "skill_points": "教育×4",
-   "occupational_skills": "计算机，电气维修，电子学，图书馆，侦察，一项社交技能（取悦、话术、恐吓、说服），任意两项其他技能。",
    "suggested_contacts": ""
   },
   {
    "name": "佣兵",
-   "credit_range": "9-30",
-   "skill_points": "教育×2＋力量或敏捷×2",
-   "occupational_skills": "攀爬或游泳，闪避，格斗，射击，潜行，生存，下面任选两项：急救、机械维修、外语。",
    "suggested_contacts": ""
   },
   {
    "name": "自宅警备员",
-   "credit_range": "1-10",
-   "skill_points": "教育×4",
-   "occupational_skills": "计算机，聆听，潜行，图书馆，母语，任意三项符合尼特族形象的特长。",
    "suggested_contacts": ""
   },
   {
    "name": "壮汉保镖",
-   "credit_range": "9-30",
-   "skill_points": "教育×2＋力量或敏捷×2",
-   "occupational_skills": "格斗（斗殴），射击，急救，一项社交技能（取悦、话术、恐吓、说服），法律，心理学，侦察和下面的一种个人特长：汽车驾驶或骑术。",
    "suggested_contacts": ""
   },
   {
    "name": "游戏测试员",
-   "credit_range": "9-20",
-   "skill_points": "教育×4",
-   "occupational_skills": "手艺（游戏），计算机，电气维修，电子学，聆听，一项社交技能（取悦、话术、恐吓、说服），任意两项其他个人或时代特长。",
    "suggested_contacts": ""
   },
   {
    "name": "交际花",
-   "credit_range": "9-30",
-   "skill_points": "教育×2＋外貌×2",
-   "occupational_skills": "艺术（任意），估价，潜行，一项社交技能（取悦、话术、恐吓、说服），急救，其他语言（欧洲），心理学，骑术，（乔装、钳工）中的一种，任意一项其他个人或时代特长",
    "suggested_contacts": ""
   },
   {
    "name": "考古学家",
-   "credit_range": "30-60",
-   "skill_points": "教育×4",
-   "occupational_skills": "会计，艺术（任意），估价，历史，图书馆，其他语言（欧洲），一项社交技能（取悦、话术、恐吓、说服），心理学，侦查，任意两项其他个人或时代特长",
    "suggested_contacts": ""
   },
   {
    "name": "贵族",
-   "credit_range": "70-99",
-   "skill_points": "教育×2＋教育或外貌×2",
-   "occupational_skills": "拉丁语，法律，其他语言（欧洲），一项社交技能（取悦、话术、恐吓、说服），骑术，射击（霰弹枪），任意三项其他个人或时代特长",
    "suggested_contacts": ""
   },
   {
    "name": "作家",
-   "credit_range": "10-40",
-   "skill_points": "教育×4",
-   "occupational_skills": "艺术（写作），历史，图书馆，其他语言（欧洲），母语，一项社交技能（取悦、话术、恐吓、说服），心理学，任意两项其他个人或时代特长",
    "suggested_contacts": ""
   },
   {
    "name": "马车夫",
-   "credit_range": "3-10",
-   "skill_points": "教育×2＋敏捷×2",
-   "occupational_skills": "闪避，马车驾驶，跳跃，聆听，机械维修，博物学，导航，一项社交技能（取悦、话术、恐吓、说服），侦查，格斗（鞭），任意一项其他个人或时代特长",
    "suggested_contacts": ""
   },
   {
    "name": "牧师",
-   "credit_range": "20-65",
-   "skill_points": "教育×2＋外貌或意志×2",
-   "occupational_skills": "历史，拉丁语，图书馆，一项社交技能（取悦、话术、恐吓、说服），心理学，任意两项其他个人或时代特长",
    "suggested_contacts": ""
   },
   {
    "name": "咨询侦探",
-   "credit_range": "10-60",
-   "skill_points": "教育×4",
-   "occupational_skills": "人类学，估价，科学（化学），急救，历史，法律，图书馆，聆听，心理学，其他语言（任意），侦查，追踪，任意两项其他个人或时代特长",
    "suggested_contacts": ""
   },
   {
    "name": "罪犯",
-   "credit_range": "9-30",
-   "skill_points": "教育×2＋外貌或敏捷或力量×2",
-   "occupational_skills": "估价，乔装，一项社交技能（取悦、话术、恐吓、说服），潜行，锁匠，格斗（任意两项），任意一项其他个人或时代特长",
    "suggested_contacts": ""
   },
   {
    "name": "业余艺术爱好者",
-   "credit_range": "10-70",
-   "skill_points": "教育×2＋外貌×2",
-   "occupational_skills": "任意六项个人或时代特长",
    "suggested_contacts": ""
   },
   {
    "name": "退役军官",
-   "credit_range": "40-75",
-   "skill_points": "教育×4",
-   "occupational_skills": "潜行，急救，射击（手枪、来复枪）,导航，其他语言（任意）,一项社交技能（取悦、话术、恐吓、说服）,心理学，骑术,格斗（剑），侦查，（攀爬、游泳）中的一种",
    "suggested_contacts": ""
   },
   {
    "name": "探险家",
-   "credit_range": "45-70",
-   "skill_points": "教育×2＋外貌或敏捷或力量×2",
-   "occupational_skills": "人类学，考古学，估价，科学（生物学），攀爬，急救，射击（手枪、来复枪），格斗（斗殴），博物学，导航，其他语言（任意），驾驶（小艇，船，热气球），骑术，潜行，侦查，游泳，追踪",
    "suggested_contacts": ""
   },
   {
    "name": "记者",
-   "credit_range": "9-30",
-   "skill_points": "教育×2＋外貌或敏捷×2",
-   "occupational_skills": "估价，闪避，两项社交技能（取悦、话术、恐吓、说服），图书馆，聆听，其他语言（欧洲），母语，艺术及手艺（摄影），心理学，侦查。",
    "suggested_contacts": ""
   },
   {
    "name": "劳工",
-   "credit_range": "0-10",
-   "skill_points": "教育×2＋力量×2",
-   "occupational_skills": "估价，一项社交技能（取悦、话术、恐吓、说服），闪避，急救，机械维修，重型机械操作，任意一项其他个人或时代特长，以及从以下任选两种：（攀爬，斗殴，手艺（任意），马车驾驶，驾驶：船）",
    "suggested_contacts": ""
   },
   {
    "name": "医生",
-   "credit_range": "30-70",
-   "skill_points": "教育×4",
-   "occupational_skills": "科学（生物学、药剂学），急救，拉丁语，图书馆，医学，心理学，任意两项其他个人或时代特长",
    "suggested_contacts": ""
   },
   {
    "name": "警察",
-   "credit_range": "9-30",
-   "skill_points": "教育×2＋力量或敏捷×2",
-   "occupational_skills": "格斗（斗殴），闪避，一项社交技能（取悦、话术、恐吓、说服），急救，射击（手枪），法律，聆听，心理学，潜行，侦查",
    "suggested_contacts": ""
   },
   {
    "name": "教授/学者",
-   "credit_range": "20-50",
-   "skill_points": "教育×4",
-   "occupational_skills": "图书馆，其他语言（欧洲），一项社交技能（取悦、话术、恐吓、说服），心理学，至多六种额外的学识技巧作为个人专长",
    "suggested_contacts": ""
   },
   {
    "name": "佣人",
-   "credit_range": "0-10",
-   "skill_points": "教育×2＋外貌或敏捷×2",
-   "occupational_skills": "手艺（任意），闪避，聆听，潜行，任意一项其他个人或时代特长，以及从以下中最多选取三个：（会计，估价，马车驾驶，礼仪，急救，其他语言（欧洲），说服）",
    "suggested_contacts": ""
   },
   {
    "name": "店主",
-   "credit_range": "9-30",
-   "skill_points": "教育×2＋外貌或敏捷×2",
-   "occupational_skills": "会计，估价，手艺（任意），聆听，一项社交技能（取悦、话术、恐吓、说服），心理学，侦查，任意一项其他个人或时代特长",
    "suggested_contacts": ""
   },
   {
    "name": "士兵",
-   "credit_range": "9-30",
-   "skill_points": "教育×2＋力量或敏捷×2",
-   "occupational_skills": "闪避，急救，潜行，聆听，机械维修，射击（来复枪），潜行，侦查，任意两项其他个人或时代特长",
    "suggested_contacts": ""
   },
   {
    "name": "密探",
-   "credit_range": "30-70",
-   "skill_points": "教育×2＋外貌或敏捷×2",
-   "occupational_skills": "乔装，一项社交技能（取悦、话术、恐吓、说服），潜行，历史，图书馆，聆听，锁匠，导航，其他语言（欧洲），心理学，侦查，格斗（任意）",
    "suggested_contacts": ""
   }
  ],
@@ -2128,1561 +1422,2004 @@
    "name": "弓箭",
    "skill": "弓术",
    "damage": "1D6+半DB",
-   "range": "30码",
    "impale": "×",
    "attacks_per_round": "1",
    "capacity": "1",
    "malfunction": "97",
    "era": "1920s,现代",
-   "price": "7/75",
    "invented": "——",
    "category": "常规武器",
-   "note": "一般来说冷兵器都是一回合攻击一次。并且可以格挡甚至缴械。"
+   "note": "一般来说冷兵器都是一回合攻击一次。并且可以格挡甚至缴械。",
+   "price_currency": "dollar",
+   "price_1920s": 7,
+   "price_modern": 75,
+   "range_unit": "yard",
+   "range_values": [
+    30
+   ]
   },
   {
    "name": "黄铜指虎",
    "skill": "斗殴",
    "damage": "1D3+1+DB",
-   "range": "接触",
    "impale": "×",
    "attacks_per_round": "1",
    "capacity": "——",
    "malfunction": "——",
    "era": "1920s,现代",
-   "price": "1/10",
    "invented": "——",
    "category": "常规武器",
-   "note": "一般来说冷兵器都是一回合攻击一次。并且可以格挡甚至缴械。"
+   "note": "一般来说冷兵器都是一回合攻击一次。并且可以格挡甚至缴械。",
+   "price_currency": "dollar",
+   "price_1920s": 1,
+   "price_modern": 10,
+   "range_unit": null,
+   "range_description": "接触"
   },
   {
    "name": "长鞭",
    "skill": "鞭子",
    "damage": "1D3+半DB",
-   "range": "10英尺",
    "impale": "×",
    "attacks_per_round": "1",
    "capacity": "——",
    "malfunction": "——",
    "era": "1920s",
-   "price": "5/50",
    "invented": "——",
    "category": "常规武器",
-   "note": "一般来说冷兵器都是一回合攻击一次。并且可以格挡甚至缴械。"
+   "note": "一般来说冷兵器都是一回合攻击一次。并且可以格挡甚至缴械。",
+   "price_currency": "dollar",
+   "price_1920s": 5,
+   "price_modern": 50,
+   "range_unit": "foot",
+   "range_values": [
+    10
+   ]
   },
   {
    "name": "燃烧的火把",
    "skill": "斗殴",
    "damage": "1D6+燃烧",
-   "range": "接触",
    "impale": "×",
    "attacks_per_round": "1",
    "capacity": "——",
    "malfunction": "——",
    "era": "1920s,现代",
-   "price": "0.05/0.5",
    "invented": "——",
    "category": "常规武器",
-   "note": "一般来说冷兵器都是一回合攻击一次。并且可以格挡甚至缴械。"
+   "note": "一般来说冷兵器都是一回合攻击一次。并且可以格挡甚至缴械。",
+   "price_currency": "dollar",
+   "price_1920s": 0.05,
+   "price_modern": 0.5,
+   "range_unit": null,
+   "range_description": "接触"
   },
   {
    "name": "电锯",
    "skill": "电锯",
    "damage": "2D8",
-   "range": "接触",
    "impale": "√",
    "attacks_per_round": "1",
    "capacity": "——",
    "malfunction": "95",
    "era": "现代",
-   "price": "——/300",
    "invented": "1926年",
    "category": "常规武器",
-   "note": "一般来说冷兵器都是一回合攻击一次。并且可以格挡甚至缴械。"
+   "note": "一般来说冷兵器都是一回合攻击一次。并且可以格挡甚至缴械。",
+   "price_currency": "dollar",
+   "price_1920s": null,
+   "price_1920s_description": "——",
+   "price_modern": 300,
+   "range_unit": null,
+   "range_description": "接触"
   },
   {
    "name": "包皮金属棍(甩棍、大头棍、护身棒)",
    "skill": "斗殴",
    "damage": "1D8+DB",
-   "range": "接触",
    "impale": "×",
    "attacks_per_round": "1",
    "capacity": "——",
    "malfunction": "——",
    "era": "1920s,现代",
-   "price": "2/15",
    "invented": "1940年",
    "category": "常规武器",
-   "note": "一般来说冷兵器都是一回合攻击一次。并且可以格挡甚至缴械。"
+   "note": "一般来说冷兵器都是一回合攻击一次。并且可以格挡甚至缴械。",
+   "price_currency": "dollar",
+   "price_1920s": 2,
+   "price_modern": 15,
+   "range_unit": null,
+   "range_description": "接触"
   },
   {
    "name": "大型棍状物(棒球棍、板球棒、拨火棍等)",
    "skill": "斗殴",
    "damage": "1D8+DB",
-   "range": "接触",
    "impale": "×",
    "attacks_per_round": "1",
    "capacity": "——",
    "malfunction": "——",
    "era": "1920s,现代",
-   "price": "3/35",
    "invented": "——",
    "category": "常规武器",
-   "note": "一般来说冷兵器都是一回合攻击一次。并且可以格挡甚至缴械。"
+   "note": "一般来说冷兵器都是一回合攻击一次。并且可以格挡甚至缴械。",
+   "price_currency": "dollar",
+   "price_1920s": 3,
+   "price_modern": 35,
+   "range_unit": null,
+   "range_description": "接触"
   },
   {
    "name": "小型棍状物(警棍等)",
    "skill": "斗殴",
    "damage": "1D6+DB",
-   "range": "接触",
    "impale": "×",
    "attacks_per_round": "1",
    "capacity": "——",
    "malfunction": "——",
    "era": "1920s,现代",
-   "price": "3/35",
    "invented": "——",
    "category": "常规武器",
-   "note": "一般来说冷兵器都是一回合攻击一次。并且可以格挡甚至缴械。"
+   "note": "一般来说冷兵器都是一回合攻击一次。并且可以格挡甚至缴械。",
+   "price_currency": "dollar",
+   "price_1920s": 3,
+   "price_modern": 35,
+   "range_unit": null,
+   "range_description": "接触"
   },
   {
    "name": "弩",
    "skill": "弓术",
    "damage": "1D8+2",
-   "range": "50码",
    "impale": "√",
    "attacks_per_round": "1/2",
    "capacity": "1",
    "malfunction": "96",
    "era": "1920s,现代",
-   "price": "10/100",
    "invented": "前210年",
    "category": "常规武器",
-   "note": "一般来说冷兵器都是一回合攻击一次。并且可以格挡甚至缴械。"
+   "note": "一般来说冷兵器都是一回合攻击一次。并且可以格挡甚至缴械。",
+   "price_currency": "dollar",
+   "price_1920s": 10,
+   "price_modern": 100,
+   "range_unit": "yard",
+   "range_values": [
+    50
+   ]
   },
   {
    "name": "绞具",
    "skill": "绞具",
    "damage": "1D6+DB",
-   "range": "接触",
    "impale": "√",
    "attacks_per_round": "1",
    "capacity": "——",
    "malfunction": "——",
    "era": "1920s,现代",
-   "price": "0.5/3",
    "invented": "——",
    "category": "常规武器",
-   "note": "一般来说冷兵器都是一回合攻击一次。并且可以格挡甚至缴械。"
+   "note": "一般来说冷兵器都是一回合攻击一次。并且可以格挡甚至缴械。",
+   "price_currency": "dollar",
+   "price_1920s": 0.5,
+   "price_modern": 3,
+   "range_unit": null,
+   "range_description": "接触"
   },
   {
    "name": "手斧/镰刀",
    "skill": "斧",
    "damage": "1D6+1+DB",
-   "range": "接触",
    "impale": "√",
    "attacks_per_round": "1",
    "capacity": "——",
    "malfunction": "——",
    "era": "1920s,现代",
-   "price": "3/9",
    "invented": "——",
    "category": "常规武器",
-   "note": "一般来说冷兵器都是一回合攻击一次。并且可以格挡甚至缴械。"
+   "note": "一般来说冷兵器都是一回合攻击一次。并且可以格挡甚至缴械。",
+   "price_currency": "dollar",
+   "price_1920s": 3,
+   "price_modern": 9,
+   "range_unit": null,
+   "range_description": "接触"
   },
   {
    "name": "大型刀具(甘蔗刀等)",
    "skill": "斗殴",
    "damage": "1D8+DB",
-   "range": "接触",
    "impale": "√",
    "attacks_per_round": "1",
    "capacity": "——",
    "malfunction": "——",
    "era": "1920s,现代",
-   "price": "4/50",
    "invented": "——",
    "category": "常规武器",
-   "note": "一般来说冷兵器都是一回合攻击一次。并且可以格挡甚至缴械。"
+   "note": "一般来说冷兵器都是一回合攻击一次。并且可以格挡甚至缴械。",
+   "price_currency": "dollar",
+   "price_1920s": 4,
+   "price_modern": 50,
+   "range_unit": null,
+   "range_description": "接触"
   },
   {
    "name": "中型刀具(切肉菜刀等)",
    "skill": "斗殴",
    "damage": "1D4+2+DB",
-   "range": "接触",
    "impale": "√",
    "attacks_per_round": "1",
    "capacity": "——",
    "malfunction": "——",
    "era": "1920s,现代",
-   "price": "2/15",
    "invented": "——",
    "category": "常规武器",
-   "note": "一般来说冷兵器都是一回合攻击一次。并且可以格挡甚至缴械。"
+   "note": "一般来说冷兵器都是一回合攻击一次。并且可以格挡甚至缴械。",
+   "price_currency": "dollar",
+   "price_1920s": 2,
+   "price_modern": 15,
+   "range_unit": null,
+   "range_description": "接触"
   },
   {
    "name": "小型刀具(弹簧折叠刀等)",
    "skill": "斗殴",
    "damage": "1D4+DB",
-   "range": "接触",
    "impale": "√",
    "attacks_per_round": "1",
    "capacity": "——",
    "malfunction": "——",
    "era": "1920s,现代",
-   "price": "2/6",
    "invented": "——",
    "category": "常规武器",
-   "note": "一般来说冷兵器都是一回合攻击一次。并且可以格挡甚至缴械。"
+   "note": "一般来说冷兵器都是一回合攻击一次。并且可以格挡甚至缴械。",
+   "price_currency": "dollar",
+   "price_1920s": 2,
+   "price_modern": 6,
+   "range_unit": null,
+   "range_description": "接触"
   },
   {
    "name": "220v通电导线",
    "skill": "斗殴",
    "damage": "2D8+眩晕",
-   "range": "接触",
    "impale": "×",
    "attacks_per_round": "1",
    "capacity": "——",
    "malfunction": "95",
    "era": "现代",
-   "price": "——",
    "invented": "1894年",
    "category": "常规武器",
-   "note": "但是匕首，小型棍等很难被缴械，\n\n精通这种格斗技巧的甚至无法被格挡"
+   "note": "但是匕首，小型棍等很难被缴械，\n\n精通这种格斗技巧的甚至无法被格挡",
+   "price_description": "——",
+   "range_unit": null,
+   "range_description": "接触"
   },
   {
    "name": "催泪瓦斯",
    "skill": "斗殴",
    "damage": "眩晕",
-   "range": "6英尺",
    "impale": "×",
    "attacks_per_round": "1",
    "capacity": "25次",
    "malfunction": "——",
    "era": "1920s,现代",
-   "price": "——/10",
    "invented": "1912年",
    "category": "常规武器",
-   "note": "但是匕首，小型棍等很难被缴械，\n\n精通这种格斗技巧的甚至无法被格挡"
+   "note": "但是匕首，小型棍等很难被缴械，\n\n精通这种格斗技巧的甚至无法被格挡",
+   "price_currency": "dollar",
+   "price_1920s": null,
+   "price_1920s_description": "——",
+   "price_modern": 10,
+   "range_unit": "foot",
+   "range_values": [
+    6
+   ]
   },
   {
    "name": "双节棍",
    "skill": "链枷",
    "damage": "1D8+DB",
-   "range": "接触",
    "impale": "×",
    "attacks_per_round": "1",
    "capacity": "——",
    "malfunction": "——",
    "era": "1920s,现代",
-   "price": "1/10",
    "invented": "960年",
    "category": "常规武器",
-   "note": "但是匕首，小型棍等很难被缴械，\n\n精通这种格斗技巧的甚至无法被格挡"
+   "note": "但是匕首，小型棍等很难被缴械，\n\n精通这种格斗技巧的甚至无法被格挡",
+   "price_currency": "dollar",
+   "price_1920s": 1,
+   "price_modern": 10,
+   "range_unit": null,
+   "range_description": "接触"
   },
   {
    "name": "投石",
    "skill": "投掷",
    "damage": "1D4+半DB",
-   "range": "STR/5码",
    "impale": "×",
    "attacks_per_round": "1",
    "capacity": "——",
    "malfunction": "——",
    "era": "1920s,现代",
-   "price": "——",
    "invented": "——",
    "category": "常规武器",
-   "note": "但是匕首，小型棍等很难被缴械，\n\n精通这种格斗技巧的甚至无法被格挡"
+   "note": "但是匕首，小型棍等很难被缴械，\n\n精通这种格斗技巧的甚至无法被格挡",
+   "price_description": "——",
+   "range_unit": "yard",
+   "range_formula": "STR/5"
   },
   {
    "name": "手里剑",
    "skill": "投掷",
    "damage": "1D3+半DB",
-   "range": "STR/5码",
    "impale": "√",
    "attacks_per_round": "2",
    "capacity": "一次性",
    "malfunction": "100",
    "era": "1920s,现代",
-   "price": "0.5/3",
    "invented": "——",
    "category": "常规武器",
-   "note": "但是匕首，小型棍等很难被缴械，\n\n精通这种格斗技巧的甚至无法被格挡"
+   "note": "但是匕首，小型棍等很难被缴械，\n\n精通这种格斗技巧的甚至无法被格挡",
+   "price_currency": "dollar",
+   "price_1920s": 0.5,
+   "price_modern": 3,
+   "range_unit": "yard",
+   "range_formula": "STR/5"
   },
   {
    "name": "矛、骑士长枪",
    "skill": "矛",
    "damage": "1D8+1",
-   "range": "接触",
    "impale": "√",
    "attacks_per_round": "1",
    "capacity": "——",
    "malfunction": "——",
    "era": "1920s,现代",
-   "price": "25/150",
    "invented": "——",
    "category": "常规武器",
-   "note": "但是匕首，小型棍等很难被缴械，\n\n精通这种格斗技巧的甚至无法被格挡"
+   "note": "但是匕首，小型棍等很难被缴械，\n\n精通这种格斗技巧的甚至无法被格挡",
+   "price_currency": "dollar",
+   "price_1920s": 25,
+   "price_modern": 150,
+   "range_unit": null,
+   "range_description": "接触"
   },
   {
    "name": "投矛",
    "skill": "投掷",
    "damage": "1D8+半DB",
-   "range": "STR/5码",
    "impale": "√",
    "attacks_per_round": "1",
    "capacity": "——",
    "malfunction": "——",
    "era": "罕见",
-   "price": "1/25",
    "invented": "——",
    "category": "常规武器",
-   "note": "但是匕首，小型棍等很难被缴械，\n\n精通这种格斗技巧的甚至无法被格挡"
+   "note": "但是匕首，小型棍等很难被缴械，\n\n精通这种格斗技巧的甚至无法被格挡",
+   "price_currency": "dollar",
+   "price_1920s": 1,
+   "price_modern": 25,
+   "range_unit": "yard",
+   "range_formula": "STR/5"
   },
   {
    "name": "大型剑（马刀）",
    "skill": "剑",
    "damage": "1D8+1+DB",
-   "range": "接触",
    "impale": "√",
    "attacks_per_round": "1",
    "capacity": "——",
    "malfunction": "——",
    "era": "1920s,现代",
-   "price": "30/75",
    "invented": "——",
    "category": "常规武器",
-   "note": "但是匕首，小型棍等很难被缴械，\n\n精通这种格斗技巧的甚至无法被格挡"
+   "note": "但是匕首，小型棍等很难被缴械，\n\n精通这种格斗技巧的甚至无法被格挡",
+   "price_currency": "dollar",
+   "price_1920s": 30,
+   "price_modern": 75,
+   "range_unit": null,
+   "range_description": "接触"
   },
   {
    "name": "中型剑（佩剑、重剑）",
    "skill": "剑",
    "damage": "1D6+1+DB",
-   "range": "接触",
    "impale": "√",
    "attacks_per_round": "1",
    "capacity": "——",
    "malfunction": "——",
    "era": "1920s,现代",
-   "price": "15/100",
    "invented": "——",
    "category": "常规武器",
-   "note": "但是匕首，小型棍等很难被缴械，\n\n精通这种格斗技巧的甚至无法被格挡"
+   "note": "但是匕首，小型棍等很难被缴械，\n\n精通这种格斗技巧的甚至无法被格挡",
+   "price_currency": "dollar",
+   "price_1920s": 15,
+   "price_modern": 100,
+   "range_unit": null,
+   "range_description": "接触"
   },
   {
    "name": "轻型剑（花剑、剑杖）",
    "skill": "剑",
    "damage": "1D6+DB",
-   "range": "接触",
    "impale": "√",
    "attacks_per_round": "1",
    "capacity": "——",
    "malfunction": "——",
    "era": "1920s,现代",
-   "price": "25/100",
    "invented": "——",
    "category": "常规武器",
-   "note": "但是匕首，小型棍等很难被缴械，\n\n精通这种格斗技巧的甚至无法被格挡"
+   "note": "但是匕首，小型棍等很难被缴械，\n\n精通这种格斗技巧的甚至无法被格挡",
+   "price_currency": "dollar",
+   "price_1920s": 25,
+   "price_modern": 100,
+   "range_unit": null,
+   "range_description": "接触"
   },
   {
    "name": "电棍、电击枪(接触)",
    "skill": "斗殴",
    "damage": "1D3+眩晕",
-   "range": "接触",
    "impale": "×",
    "attacks_per_round": "1",
    "capacity": "——",
    "malfunction": "97",
    "era": "现代",
-   "price": "——/200",
    "invented": "2006年",
    "category": "常规武器",
-   "note": "但是匕首，小型棍等很难被缴械，\n\n精通这种格斗技巧的甚至无法被格挡"
+   "note": "但是匕首，小型棍等很难被缴械，\n\n精通这种格斗技巧的甚至无法被格挡",
+   "price_currency": "dollar",
+   "price_1920s": null,
+   "price_1920s_description": "——",
+   "price_modern": 200,
+   "range_unit": null,
+   "range_description": "接触"
   },
   {
    "name": "电击枪(远程)",
    "skill": "手枪",
    "damage": "1D3+眩晕",
-   "range": "15英尺",
    "impale": "×",
    "attacks_per_round": "1",
    "capacity": "3",
    "malfunction": "95",
    "era": "现代",
-   "price": "——/400",
    "invented": "1974年",
    "category": "常规武器",
-   "note": "但是匕首，小型棍等很难被缴械，\n\n精通这种格斗技巧的甚至无法被格挡"
+   "note": "但是匕首，小型棍等很难被缴械，\n\n精通这种格斗技巧的甚至无法被格挡",
+   "price_currency": "dollar",
+   "price_1920s": null,
+   "price_1920s_description": "——",
+   "price_modern": 400,
+   "range_unit": "foot",
+   "range_values": [
+    15
+   ]
   },
   {
    "name": "战斗回力镖",
    "skill": "投掷",
    "damage": "1D8+半DB",
-   "range": "STR/5码",
    "impale": "×",
    "attacks_per_round": "1",
    "capacity": "——",
    "malfunction": "——",
    "era": "罕见",
-   "price": "2/4",
    "invented": "——",
    "category": "常规武器",
-   "note": "但是匕首，小型棍等很难被缴械，\n\n精通这种格斗技巧的甚至无法被格挡"
+   "note": "但是匕首，小型棍等很难被缴械，\n\n精通这种格斗技巧的甚至无法被格挡",
+   "price_currency": "dollar",
+   "price_1920s": 2,
+   "price_modern": 4,
+   "range_unit": "yard",
+   "range_formula": "STR/5"
   },
   {
    "name": "伐木斧",
    "skill": "斧",
    "damage": "1D8+2+DB",
-   "range": "接触",
    "impale": "√",
    "attacks_per_round": "1",
    "capacity": "——",
    "malfunction": "——",
    "era": "1920s,现代",
-   "price": "5/10",
    "invented": "——",
    "category": "常规武器",
-   "note": "但是匕首，小型棍等很难被缴械，\n\n精通这种格斗技巧的甚至无法被格挡"
+   "note": "但是匕首，小型棍等很难被缴械，\n\n精通这种格斗技巧的甚至无法被格挡",
+   "price_currency": "dollar",
+   "price_1920s": 5,
+   "price_modern": 10,
+   "range_unit": null,
+   "range_description": "接触"
   },
   {
    "name": "燧发枪",
    "skill": "手枪",
    "damage": "1D6+1",
-   "range": "10",
    "impale": "√",
    "attacks_per_round": "1/4",
    "capacity": "1",
    "malfunction": "95",
    "era": "罕见",
-   "price": "30/300",
    "invented": "1547年",
    "category": "手枪",
-   "note": "正常来说每回合只能击发一次，\n括号内是连发最大数。"
+   "note": "正常来说每回合只能击发一次，\n括号内是连发最大数。",
+   "price_currency": "dollar",
+   "price_1920s": 30,
+   "price_modern": 300,
+   "range_unit": null,
+   "range_values": [
+    10
+   ]
   },
   {
    "name": ".22(5.6mm)小型自动手枪",
    "skill": "手枪",
    "damage": "1D6",
-   "range": "10",
    "impale": "√",
    "attacks_per_round": "1(3)",
    "capacity": "6",
    "malfunction": "100",
    "era": "1920s,现代",
-   "price": "25/190",
    "invented": "1857年",
    "category": "手枪",
-   "note": "正常来说每回合只能击发一次，\n括号内是连发最大数。"
+   "note": "正常来说每回合只能击发一次，\n括号内是连发最大数。",
+   "price_currency": "dollar",
+   "price_1920s": 25,
+   "price_modern": 190,
+   "range_unit": null,
+   "range_values": [
+    10
+   ]
   },
   {
    "name": ".25(6.35mm)短口手枪(单管)",
    "skill": "手枪",
    "damage": "1D6",
-   "range": "3",
    "impale": "√",
    "attacks_per_round": "1",
    "capacity": "1",
    "malfunction": "100",
    "era": "1920s",
-   "price": "12/55",
    "invented": "1920年",
    "category": "手枪",
-   "note": "正常来说每回合只能击发一次，\n括号内是连发最大数。"
+   "note": "正常来说每回合只能击发一次，\n括号内是连发最大数。",
+   "price_currency": "dollar",
+   "price_1920s": 12,
+   "price_modern": 55,
+   "range_unit": null,
+   "range_values": [
+    3
+   ]
   },
   {
    "name": ".32(7.65mm)左轮手枪",
    "skill": "手枪",
    "damage": "1D8",
-   "range": "15",
    "impale": "√",
    "attacks_per_round": "1(3)",
    "capacity": "6",
    "malfunction": "100",
    "era": "1920s,现代",
-   "price": "15/200",
    "invented": "1930年",
    "category": "手枪",
-   "note": "正常来说每回合只能击发一次，\n括号内是连发最大数。"
+   "note": "正常来说每回合只能击发一次，\n括号内是连发最大数。",
+   "price_currency": "dollar",
+   "price_1920s": 15,
+   "price_modern": 200,
+   "range_unit": null,
+   "range_values": [
+    15
+   ]
   },
   {
    "name": ".32(7.65mm)自动手枪",
    "skill": "手枪",
    "damage": "1D8",
-   "range": "15",
    "impale": "√",
    "attacks_per_round": "1(3)",
    "capacity": "8",
    "malfunction": "99",
    "era": "1920s,现代",
-   "price": "20/350",
    "invented": "1930年",
    "category": "手枪",
-   "note": "正常来说每回合只能击发一次，\n括号内是连发最大数。"
+   "note": "正常来说每回合只能击发一次，\n括号内是连发最大数。",
+   "price_currency": "dollar",
+   "price_1920s": 20,
+   "price_modern": 350,
+   "range_unit": null,
+   "range_values": [
+    15
+   ]
   },
   {
    "name": ".357 马格南左轮",
    "skill": "手枪",
    "damage": "1D8+1D4",
-   "range": "15",
    "impale": "√",
    "attacks_per_round": "1(3)",
    "capacity": "6",
    "malfunction": "100",
    "era": "现代",
-   "price": "——/425",
    "invented": "1934年",
    "category": "手枪",
-   "note": "正常来说每回合只能击发一次，\n括号内是连发最大数。"
+   "note": "正常来说每回合只能击发一次，\n括号内是连发最大数。",
+   "price_currency": "dollar",
+   "price_1920s": null,
+   "price_1920s_description": "——",
+   "price_modern": 425,
+   "range_unit": null,
+   "range_values": [
+    15
+   ]
   },
   {
    "name": ".38(9mm)左轮手枪",
    "skill": "手枪",
    "damage": "1D10",
-   "range": "15",
    "impale": "√",
    "attacks_per_round": "1(3)",
    "capacity": "6",
    "malfunction": "100",
    "era": "1920s,现代",
-   "price": "25/200",
    "invented": "1898年",
    "category": "手枪",
-   "note": "正常来说每回合只能击发一次，\n括号内是连发最大数。"
+   "note": "正常来说每回合只能击发一次，\n括号内是连发最大数。",
+   "price_currency": "dollar",
+   "price_1920s": 25,
+   "price_modern": 200,
+   "range_unit": null,
+   "range_values": [
+    15
+   ]
   },
   {
    "name": ".38(9mm)自动手枪",
    "skill": "手枪",
    "damage": "1D10",
-   "range": "15",
    "impale": "√",
    "attacks_per_round": "1(3)",
    "capacity": "8",
    "malfunction": "99",
    "era": "1920s,现代",
-   "price": "30/375",
    "invented": "1898年",
    "category": "手枪",
-   "note": "正常来说每回合只能击发一次，\n括号内是连发最大数。"
+   "note": "正常来说每回合只能击发一次，\n括号内是连发最大数。",
+   "price_currency": "dollar",
+   "price_1920s": 30,
+   "price_modern": 375,
+   "range_unit": null,
+   "range_values": [
+    15
+   ]
   },
   {
    "name": "贝瑞塔 M9",
    "skill": "手枪",
    "damage": "1D10",
-   "range": "15",
    "impale": "√",
    "attacks_per_round": "1(3)",
    "capacity": "15",
    "malfunction": "98",
    "era": "现代",
-   "price": "——/500",
    "invented": "1990年",
    "category": "手枪",
-   "note": "如果连发则每次投掷都会承受一个惩罚骰"
+   "note": "如果连发则每次投掷都会承受一个惩罚骰",
+   "price_currency": "dollar",
+   "price_1920s": null,
+   "price_1920s_description": "——",
+   "price_modern": 500,
+   "range_unit": null,
+   "range_values": [
+    15
+   ]
   },
   {
    "name": "9mm 格洛克 17",
    "skill": "手枪",
    "damage": "1D10",
-   "range": "15",
    "impale": "√",
    "attacks_per_round": "1(3)",
    "capacity": "17",
    "malfunction": "98",
    "era": "现代",
-   "price": "——/500",
    "invented": "1983年",
    "category": "手枪",
-   "note": "如果连发则每次投掷都会承受一个惩罚骰"
+   "note": "如果连发则每次投掷都会承受一个惩罚骰",
+   "price_currency": "dollar",
+   "price_1920s": null,
+   "price_1920s_description": "——",
+   "price_modern": 500,
+   "range_unit": null,
+   "range_values": [
+    15
+   ]
   },
   {
    "name": "9mm 鲁格 P08",
    "skill": "手枪",
    "damage": "1D10",
-   "range": "15",
    "impale": "√",
    "attacks_per_round": "1(3)",
    "capacity": "8",
    "malfunction": "99",
    "era": "1920s,现代",
-   "price": "75/600",
    "invented": "1902年",
    "category": "手枪",
-   "note": "如果连发则每次投掷都会承受一个惩罚骰"
+   "note": "如果连发则每次投掷都会承受一个惩罚骰",
+   "price_currency": "dollar",
+   "price_1920s": 75,
+   "price_modern": 600,
+   "range_unit": null,
+   "range_values": [
+    15
+   ]
   },
   {
    "name": ".41(10.4mm) 左轮手枪",
    "skill": "手枪",
    "damage": "1D10",
-   "range": "15",
    "impale": "√",
    "attacks_per_round": "1(3)",
    "capacity": "8",
    "malfunction": "100",
    "era": "1920s,罕见",
-   "price": "30/——",
    "invented": "1860年",
    "category": "手枪",
-   "note": "如果连发则每次投掷都会承受一个惩罚骰"
+   "note": "如果连发则每次投掷都会承受一个惩罚骰",
+   "price_currency": "dollar",
+   "price_1920s": 30,
+   "price_modern": null,
+   "price_modern_description": "——",
+   "range_unit": null,
+   "range_values": [
+    15
+   ]
   },
   {
    "name": ".44(11.2mm) 马格南左轮手枪",
    "skill": "手枪",
    "damage": "1D10+1D4+2",
-   "range": "15",
    "impale": "√",
    "attacks_per_round": "1(3)",
    "capacity": "6",
    "malfunction": "100",
    "era": "现代",
-   "price": "475",
    "invented": "1950年",
    "category": "手枪",
-   "note": "如果连发则每次投掷都会承受一个惩罚骰"
+   "note": "如果连发则每次投掷都会承受一个惩罚骰",
+   "price_currency": "dollar",
+   "price_unspecified_era": 475,
+   "range_unit": null,
+   "range_values": [
+    15
+   ]
   },
   {
    "name": ".45(11.43mm) 左轮手枪",
    "skill": "手枪",
    "damage": "1D10+2",
-   "range": "15",
    "impale": "√",
    "attacks_per_round": "1(3)",
    "capacity": "6",
    "malfunction": "100",
    "era": "1920s,现代",
-   "price": "30/300",
    "invented": "1904年",
    "category": "手枪",
-   "note": "如果连发则每次投掷都会承受一个惩罚骰"
+   "note": "如果连发则每次投掷都会承受一个惩罚骰",
+   "price_currency": "dollar",
+   "price_1920s": 30,
+   "price_modern": 300,
+   "range_unit": null,
+   "range_values": [
+    15
+   ]
   },
   {
    "name": ".45(11.43mm) 自动手枪",
    "skill": "手枪",
    "damage": "1D10+2",
-   "range": "15",
    "impale": "√",
    "attacks_per_round": "1(3)",
    "capacity": "7",
    "malfunction": "100",
    "era": "1920s,现代",
-   "price": "40/375",
    "invented": "1904年",
    "category": "手枪",
-   "note": "如果连发则每次投掷都会承受一个惩罚骰"
+   "note": "如果连发则每次投掷都会承受一个惩罚骰",
+   "price_currency": "dollar",
+   "price_1920s": 40,
+   "price_modern": 375,
+   "range_unit": null,
+   "range_values": [
+    15
+   ]
   },
   {
    "name": "IMI 沙漠之鹰",
    "skill": "手枪",
    "damage": "1D10+1D6+3",
-   "range": "15",
    "impale": "√",
    "attacks_per_round": "1(3)",
    "capacity": "7",
    "malfunction": "94",
    "era": "现代",
-   "price": "650",
    "invented": "1982年",
    "category": "手枪",
-   "note": "如果连发则每次投掷都会承受一个惩罚骰"
+   "note": "如果连发则每次投掷都会承受一个惩罚骰",
+   "price_currency": "dollar",
+   "price_unspecified_era": 650,
+   "range_unit": null,
+   "range_values": [
+    15
+   ]
   },
   {
    "name": ".58 (14.7mm)1855 年式春田步枪",
    "skill": "步枪/霰弹枪",
    "damage": "1D10+4",
-   "range": "60",
    "impale": "√",
    "attacks_per_round": "1/4",
    "capacity": "1",
    "malfunction": "95",
    "era": "罕见",
-   "price": "25/350",
    "invented": "1885年",
    "category": "步枪",
-   "note": "这种步枪是不可连发的\n通常一次只能发射一发\n\n威力极大"
+   "note": "这种步枪是不可连发的\n通常一次只能发射一发\n\n威力极大",
+   "price_currency": "dollar",
+   "price_1920s": 25,
+   "price_modern": 350,
+   "range_unit": null,
+   "range_values": [
+    60
+   ]
   },
   {
    "name": ".22 (5.6mm)栓式枪机步枪",
    "skill": "步枪/霰弹枪",
    "damage": "1D6+1",
-   "range": "30",
    "impale": "√",
    "attacks_per_round": "1",
    "capacity": "6",
    "malfunction": "99",
    "era": "1920s,现代",
-   "price": "13/70",
    "invented": "1857年",
    "category": "步枪",
-   "note": "这种步枪是不可连发的\n通常一次只能发射一发\n\n威力极大"
+   "note": "这种步枪是不可连发的\n通常一次只能发射一发\n\n威力极大",
+   "price_currency": "dollar",
+   "price_1920s": 13,
+   "price_modern": 70,
+   "range_unit": null,
+   "range_values": [
+    30
+   ]
   },
   {
    "name": ".30 (7.62mm)杠杆式枪机步枪",
    "skill": "步枪/霰弹枪",
    "damage": "2D6",
-   "range": "50",
    "impale": "√",
    "attacks_per_round": "1",
    "capacity": "6",
    "malfunction": "98",
    "era": "1920s,现代",
-   "price": "19/150",
    "invented": "1866年",
    "category": "步枪",
-   "note": "这种步枪是不可连发的\n通常一次只能发射一发\n\n威力极大"
+   "note": "这种步枪是不可连发的\n通常一次只能发射一发\n\n威力极大",
+   "price_currency": "dollar",
+   "price_1920s": 19,
+   "price_modern": 150,
+   "range_unit": null,
+   "range_values": [
+    50
+   ]
   },
   {
    "name": ".45 马提尼·亨利步枪",
    "skill": "步枪/霰弹枪",
    "damage": "1D8+1D6+3",
-   "range": "80",
    "impale": "√",
    "attacks_per_round": "1/3",
    "capacity": "1",
    "malfunction": "100",
    "era": "1920s",
-   "price": "20/200",
    "invented": "1871年",
    "category": "步枪",
-   "note": "这种步枪是不可连发的\n通常一次只能发射一发\n\n威力极大"
+   "note": "这种步枪是不可连发的\n通常一次只能发射一发\n\n威力极大",
+   "price_currency": "dollar",
+   "price_1920s": 20,
+   "price_modern": 200,
+   "range_unit": null,
+   "range_values": [
+    80
+   ]
   },
   {
    "name": "莫兰上校的气动步枪",
    "skill": "步枪/霰弹枪",
    "damage": "2D6+1",
-   "range": "20",
    "impale": "√",
    "attacks_per_round": "1/3",
    "capacity": "1",
    "malfunction": "88",
    "era": "1920s",
-   "price": "200",
    "invented": "——",
    "category": "步枪",
-   "note": "这种步枪是不可连发的\n通常一次只能发射一发\n\n威力极大"
+   "note": "这种步枪是不可连发的\n通常一次只能发射一发\n\n威力极大",
+   "price_currency": "dollar",
+   "price_unspecified_era": 200,
+   "range_unit": null,
+   "range_values": [
+    20
+   ]
   },
   {
    "name": "加兰德M1、M2步枪",
    "skill": "步枪/霰弹枪",
    "damage": "2D6+4",
-   "range": "110",
    "impale": "√",
    "attacks_per_round": "1",
    "capacity": "8",
    "malfunction": "100",
    "era": "二战及以后",
-   "price": "400",
    "invented": "1936年",
    "category": "步枪",
-   "note": "这种步枪是不可连发的\n通常一次只能发射一发\n\n威力极大"
+   "note": "这种步枪是不可连发的\n通常一次只能发射一发\n\n威力极大",
+   "price_currency": "dollar",
+   "price_unspecified_era": 400,
+   "range_unit": null,
+   "range_values": [
+    110
+   ]
   },
   {
    "name": "SKS 半自动步枪(56 半)",
    "skill": "步枪/霰弹枪",
    "damage": "2D6+1",
-   "range": "90",
    "impale": "√",
    "attacks_per_round": "1(2)",
    "capacity": "10",
    "malfunction": "97",
    "era": "现代",
-   "price": "500",
    "invented": "1945年",
    "category": "步枪",
-   "note": "这种步枪是不可连发的\n通常一次只能发射一发\n\n威力极大"
+   "note": "这种步枪是不可连发的\n通常一次只能发射一发\n\n威力极大",
+   "price_currency": "dollar",
+   "price_unspecified_era": 500,
+   "range_unit": null,
+   "range_values": [
+    90
+   ]
   },
   {
    "name": ".303 (7.7mm) 李·恩菲尔德",
    "skill": "步枪/霰弹枪",
    "damage": "2D6+4",
-   "range": "110",
    "impale": "√",
    "attacks_per_round": "1",
    "capacity": "5",
    "malfunction": "100",
    "era": "1920s,现代",
-   "price": "50/300",
    "invented": "1895年",
    "category": "步枪",
-   "note": "这种步枪是不可连发的\n通常一次只能发射一发\n\n威力极大"
+   "note": "这种步枪是不可连发的\n通常一次只能发射一发\n\n威力极大",
+   "price_currency": "dollar",
+   "price_1920s": 50,
+   "price_modern": 300,
+   "range_unit": null,
+   "range_values": [
+    110
+   ]
   },
   {
    "name": ".30——06 (7.62mm) 栓式枪机步枪",
    "skill": "步枪/霰弹枪",
    "damage": "2D6+4",
-   "range": "110",
    "impale": "√",
    "attacks_per_round": "1",
    "capacity": "5",
    "malfunction": "100",
    "era": "1920s,现代",
-   "price": "75/175",
    "invented": "1952年",
    "category": "步枪",
-   "note": "这种步枪是不可连发的\n通常一次只能发射一发\n\n威力极大"
+   "note": "这种步枪是不可连发的\n通常一次只能发射一发\n\n威力极大",
+   "price_currency": "dollar",
+   "price_1920s": 75,
+   "price_modern": 175,
+   "range_unit": null,
+   "range_values": [
+    110
+   ]
   },
   {
    "name": ".30——06 (7.62mm) 半自动步枪",
    "skill": "步枪/霰弹枪",
    "damage": "2D6+4",
-   "range": "110",
    "impale": "√",
    "attacks_per_round": "1",
    "capacity": "5",
    "malfunction": "100",
    "era": "现代",
-   "price": "275",
    "invented": "1955年",
    "category": "步枪",
-   "note": "这种步枪是不可连发的\n通常一次只能发射一发\n\n威力极大"
+   "note": "这种步枪是不可连发的\n通常一次只能发射一发\n\n威力极大",
+   "price_currency": "dollar",
+   "price_unspecified_era": 275,
+   "range_unit": null,
+   "range_values": [
+    110
+   ]
   },
   {
    "name": ".444 (11.28mm) 马林步枪",
    "skill": "步枪/霰弹枪",
    "damage": "2D8+4",
-   "range": "110",
    "impale": "√",
    "attacks_per_round": "1",
    "capacity": "5",
    "malfunction": "98",
    "era": "现代",
-   "price": "400",
    "invented": "1894年",
    "category": "步枪",
-   "note": "这种步枪是不可连发的\n通常一次只能发射一发\n\n威力极大"
+   "note": "这种步枪是不可连发的\n通常一次只能发射一发\n\n威力极大",
+   "price_currency": "dollar",
+   "price_unspecified_era": 400,
+   "range_unit": null,
+   "range_values": [
+    110
+   ]
   },
   {
    "name": "猎象枪(双管)",
    "skill": "步枪/霰弹枪",
    "damage": "3D6+4",
-   "range": "100",
    "impale": "√",
    "attacks_per_round": "1 or 2",
    "capacity": "2",
    "malfunction": "100",
    "era": "1920s,现代",
-   "price": "400/1000",
    "invented": "——",
    "category": "步枪",
-   "note": "这种步枪是不可连发的\n通常一次只能发射一发\n\n威力极大"
+   "note": "这种步枪是不可连发的\n通常一次只能发射一发\n\n威力极大",
+   "price_currency": "dollar",
+   "price_1920s": 400,
+   "price_modern": 1000,
+   "range_unit": null,
+   "range_values": [
+    100
+   ]
   },
   {
    "name": "20 号霰弹枪(双管)",
    "skill": "步枪/霰弹枪",
    "damage": "2D6/1D6/1D3",
-   "range": "10/20/50",
    "impale": "×",
    "attacks_per_round": "1 or 2",
    "capacity": "2",
    "malfunction": "100",
    "era": "1920s",
-   "price": "35/稀有",
    "invented": "霰弹枪信息请自行查阅",
    "category": "霰弹枪",
-   "note": "霰弹枪的伤害分三个范围\n\nXD6的X代表弹丸数\n\n霰弹枪属于非贯穿武器"
+   "note": "霰弹枪的伤害分三个范围\n\nXD6的X代表弹丸数\n\n霰弹枪属于非贯穿武器",
+   "price_currency": "dollar",
+   "price_1920s": 35,
+   "price_modern": null,
+   "price_modern_description": "稀有",
+   "range_unit": null,
+   "range_values": [
+    10,
+    20,
+    50
+   ]
   },
   {
    "name": "16 号霰弹枪(双管)",
    "skill": "步枪/霰弹枪",
    "damage": "2D6+2/1D6+1/1D4",
-   "range": "10/20/50",
    "impale": "×",
    "attacks_per_round": "1 or 2",
    "capacity": "2",
    "malfunction": "100",
    "era": "1920s",
-   "price": "40/稀有",
    "invented": "霰弹枪信息请自行查阅",
    "category": "霰弹枪",
-   "note": "霰弹枪的伤害分三个范围\n\nXD6的X代表弹丸数\n\n霰弹枪属于非贯穿武器"
+   "note": "霰弹枪的伤害分三个范围\n\nXD6的X代表弹丸数\n\n霰弹枪属于非贯穿武器",
+   "price_currency": "dollar",
+   "price_1920s": 40,
+   "price_modern": null,
+   "price_modern_description": "稀有",
+   "range_unit": null,
+   "range_values": [
+    10,
+    20,
+    50
+   ]
   },
   {
    "name": "12 号霰弹枪(双管)",
    "skill": "步枪/霰弹枪",
    "damage": "4D6/2D6/1D6",
-   "range": "10/20/50",
    "impale": "×",
    "attacks_per_round": "1 or 2",
    "capacity": "2",
    "malfunction": "100",
    "era": "1920s,现代",
-   "price": "40/200",
    "invented": "霰弹枪信息请自行查阅",
    "category": "霰弹枪",
-   "note": "霰弹枪的伤害分三个范围\n\nXD6的X代表弹丸数\n\n霰弹枪属于非贯穿武器"
+   "note": "霰弹枪的伤害分三个范围\n\nXD6的X代表弹丸数\n\n霰弹枪属于非贯穿武器",
+   "price_currency": "dollar",
+   "price_1920s": 40,
+   "price_modern": 200,
+   "range_unit": null,
+   "range_values": [
+    10,
+    20,
+    50
+   ]
   },
   {
    "name": "12 号霰弹枪(泵动)",
    "skill": "步枪/霰弹枪",
    "damage": "4D6/2D6/1D6",
-   "range": "10/20/50",
    "impale": "×",
    "attacks_per_round": "1",
    "capacity": "5",
    "malfunction": "100",
    "era": "现代",
-   "price": "45/100",
    "invented": "霰弹枪信息请自行查阅",
    "category": "霰弹枪",
-   "note": "霰弹枪的伤害分三个范围\n\nXD6的X代表弹丸数\n\n霰弹枪属于非贯穿武器"
+   "note": "霰弹枪的伤害分三个范围\n\nXD6的X代表弹丸数\n\n霰弹枪属于非贯穿武器",
+   "price_currency": "dollar",
+   "price_1920s": 45,
+   "price_modern": 100,
+   "range_unit": null,
+   "range_values": [
+    10,
+    20,
+    50
+   ]
   },
   {
    "name": "12 号霰弹枪(半自动)",
    "skill": "步枪/霰弹枪",
    "damage": "4D6/2D6/1D6",
-   "range": "10/20/50",
    "impale": "×",
    "attacks_per_round": "1(2)",
    "capacity": "5",
    "malfunction": "100",
    "era": "1920s,现代",
-   "price": "45/100",
    "invented": "霰弹枪信息请自行查阅",
    "category": "霰弹枪",
-   "note": "霰弹枪的伤害分三个范围\n\nXD6的X代表弹丸数\n\n霰弹枪属于非贯穿武器"
+   "note": "霰弹枪的伤害分三个范围\n\nXD6的X代表弹丸数\n\n霰弹枪属于非贯穿武器",
+   "price_currency": "dollar",
+   "price_1920s": 45,
+   "price_modern": 100,
+   "range_unit": null,
+   "range_values": [
+    10,
+    20,
+    50
+   ]
   },
   {
    "name": "12 号霰弹枪(双管,锯短)",
    "skill": "步枪/霰弹枪",
    "damage": "4D6/1D6",
-   "range": "5/10",
    "impale": "×",
    "attacks_per_round": "1 or 2",
    "capacity": "2",
    "malfunction": "100",
    "era": "1920s",
-   "price": "N/A",
    "invented": "霰弹枪信息请自行查阅",
    "category": "霰弹枪",
-   "note": "霰弹枪的伤害分三个范围\n\nXD6的X代表弹丸数\n\n霰弹枪属于非贯穿武器"
+   "note": "霰弹枪的伤害分三个范围\n\nXD6的X代表弹丸数\n\n霰弹枪属于非贯穿武器",
+   "price_description": "N/A",
+   "range_unit": null,
+   "range_values": [
+    5,
+    10
+   ]
   },
   {
    "name": "10 号霰弹枪(双管)",
    "skill": "步枪/霰弹枪",
    "damage": "4D6+2/2D6+1/1D4",
-   "range": "10/20/50",
    "impale": "×",
    "attacks_per_round": "1 or 2",
    "capacity": "2",
    "malfunction": "100",
    "era": "1920s，罕见",
-   "price": "稀有",
    "invented": "霰弹枪信息请自行查阅",
    "category": "霰弹枪",
-   "note": "霰弹枪的伤害分三个范围\n\nXD6的X代表弹丸数\n\n霰弹枪属于非贯穿武器"
+   "note": "霰弹枪的伤害分三个范围\n\nXD6的X代表弹丸数\n\n霰弹枪属于非贯穿武器",
+   "price_description": "稀有",
+   "range_unit": null,
+   "range_values": [
+    10,
+    20,
+    50
+   ]
   },
   {
    "name": "12 号贝里尼 M3(折叠式枪托)",
    "skill": "步枪/霰弹枪",
    "damage": "4D6/2D6/1D6",
-   "range": "10/20/50",
    "impale": "×",
    "attacks_per_round": "1(2)",
    "capacity": "7",
    "malfunction": "100",
    "era": "现代",
-   "price": "——/895",
    "invented": "霰弹枪信息请自行查阅",
    "category": "霰弹枪",
-   "note": "霰弹枪的伤害分三个范围\n\nXD6的X代表弹丸数\n\n霰弹枪属于非贯穿武器"
+   "note": "霰弹枪的伤害分三个范围\n\nXD6的X代表弹丸数\n\n霰弹枪属于非贯穿武器",
+   "price_currency": "dollar",
+   "price_1920s": null,
+   "price_1920s_description": "——",
+   "price_modern": 895,
+   "range_unit": null,
+   "range_values": [
+    10,
+    20,
+    50
+   ]
   },
   {
    "name": "12 号 SPAS (折叠式枪托)",
    "skill": "步枪/霰弹枪",
    "damage": "4D6/2D6/1D6",
-   "range": "10/20/50",
    "impale": "×",
    "attacks_per_round": "1",
    "capacity": "8",
    "malfunction": "98",
    "era": "现代",
-   "price": "——/600",
    "invented": "1979年",
    "category": "霰弹枪",
-   "note": "霰弹枪的伤害分三个范围\n\nXD6的X代表弹丸数\n\n霰弹枪属于非贯穿武器"
+   "note": "霰弹枪的伤害分三个范围\n\nXD6的X代表弹丸数\n\n霰弹枪属于非贯穿武器",
+   "price_currency": "dollar",
+   "price_1920s": null,
+   "price_1920s_description": "——",
+   "price_modern": 600,
+   "range_unit": null,
+   "range_values": [
+    10,
+    20,
+    50
+   ]
   },
   {
    "name": "AK-47 或 AKM",
    "skill": "步枪/霰弹枪",
    "damage": "2D6+1",
-   "range": "100",
    "impale": "√",
    "attacks_per_round": "1(2)or全自动",
    "capacity": "30",
    "malfunction": "100",
    "era": "现代",
-   "price": "——/200",
    "invented": "1951年",
    "category": "突击步枪",
-   "note": "单发射击以[步枪]技能判定，\n\n多发点射全自动射击以[冲锋枪]技能判定"
+   "note": "单发射击以[步枪]技能判定，\n\n多发点射全自动射击以[冲锋枪]技能判定",
+   "price_currency": "dollar",
+   "price_1920s": null,
+   "price_1920s_description": "——",
+   "price_modern": 200,
+   "range_unit": null,
+   "range_values": [
+    100
+   ]
   },
   {
    "name": "AK-74",
    "skill": "步枪/霰弹枪",
    "damage": "2D6+1",
-   "range": "110",
    "impale": "√",
    "attacks_per_round": "1(2)or全自动",
    "capacity": "30",
    "malfunction": "97",
    "era": "现代",
-   "price": "——/1000",
    "invented": "1974年",
    "category": "突击步枪",
-   "note": "单发射击以[步枪]技能判定，\n\n多发点射全自动射击以[冲锋枪]技能判定"
+   "note": "单发射击以[步枪]技能判定，\n\n多发点射全自动射击以[冲锋枪]技能判定",
+   "price_currency": "dollar",
+   "price_1920s": null,
+   "price_1920s_description": "——",
+   "price_modern": 1000,
+   "range_unit": null,
+   "range_values": [
+    110
+   ]
   },
   {
    "name": "巴雷特M82",
    "skill": "步枪/霰弹枪",
    "damage": "2D10+1D8+6",
-   "range": "250",
    "impale": "√",
    "attacks_per_round": "1",
    "capacity": "11",
    "malfunction": "96",
    "era": "现代",
-   "price": "——/3000",
    "invented": "1989年",
    "category": "突击步枪",
-   "note": "单发射击以[步枪]技能判定，\n\n多发点射全自动射击以[冲锋枪]技能判定"
+   "note": "单发射击以[步枪]技能判定，\n\n多发点射全自动射击以[冲锋枪]技能判定",
+   "price_currency": "dollar",
+   "price_1920s": null,
+   "price_1920s_description": "——",
+   "price_modern": 3000,
+   "range_unit": null,
+   "range_values": [
+    250
+   ]
   },
   {
    "name": "FN FAL",
    "skill": "步枪/霰弹枪",
    "damage": "2D6+4",
-   "range": "110",
    "impale": "√",
    "attacks_per_round": "1(2)or3连射",
    "capacity": "20",
    "malfunction": "97",
    "era": "现代",
-   "price": "——/1500",
    "invented": "1954年",
    "category": "突击步枪",
-   "note": "单发射击以[步枪]技能判定，\n\n多发点射全自动射击以[冲锋枪]技能判定"
+   "note": "单发射击以[步枪]技能判定，\n\n多发点射全自动射击以[冲锋枪]技能判定",
+   "price_currency": "dollar",
+   "price_1920s": null,
+   "price_1920s_description": "——",
+   "price_modern": 1500,
+   "range_unit": null,
+   "range_values": [
+    110
+   ]
   },
   {
    "name": "加利尔突击步枪",
    "skill": "步枪/霰弹枪",
    "damage": "2D6",
-   "range": "110",
    "impale": "√",
    "attacks_per_round": "1(2)or连射",
    "capacity": "20",
    "malfunction": "98",
    "era": "现代",
-   "price": "——/2000",
    "invented": "1972年",
    "category": "突击步枪",
-   "note": "单发射击以[步枪]技能判定，\n\n多发点射全自动射击以[冲锋枪]技能判定"
+   "note": "单发射击以[步枪]技能判定，\n\n多发点射全自动射击以[冲锋枪]技能判定",
+   "price_currency": "dollar",
+   "price_1920s": null,
+   "price_1920s_description": "——",
+   "price_modern": 2000,
+   "range_unit": null,
+   "range_values": [
+    110
+   ]
   },
   {
    "name": "M16A2",
    "skill": "步枪/霰弹枪",
    "damage": "2D6",
-   "range": "110",
    "impale": "√",
    "attacks_per_round": "1(2)or3连射",
    "capacity": "30",
    "malfunction": "97",
    "era": "现代",
-   "price": "N/A",
    "invented": "1964年",
    "category": "突击步枪",
-   "note": "单发射击以[步枪]技能判定，\n\n多发点射全自动射击以[冲锋枪]技能判定"
+   "note": "单发射击以[步枪]技能判定，\n\n多发点射全自动射击以[冲锋枪]技能判定",
+   "price_description": "N/A",
+   "range_unit": null,
+   "range_values": [
+    110
+   ]
   },
   {
    "name": "M4",
    "skill": "步枪/霰弹枪",
    "damage": "2D6",
-   "range": "90",
    "impale": "√",
    "attacks_per_round": "1or3连射",
    "capacity": "30",
    "malfunction": "97",
    "era": "现代",
-   "price": "N/A",
    "invented": "1994年",
    "category": "突击步枪",
-   "note": "单发射击以[步枪]技能判定，\n\n多发点射全自动射击以[冲锋枪]技能判定"
+   "note": "单发射击以[步枪]技能判定，\n\n多发点射全自动射击以[冲锋枪]技能判定",
+   "price_description": "N/A",
+   "range_unit": null,
+   "range_values": [
+    90
+   ]
   },
   {
    "name": "斯泰尔 AUG",
    "skill": "步枪/霰弹枪",
    "damage": "2D6",
-   "range": "110",
    "impale": "√",
    "attacks_per_round": "1(2)or全自动",
    "capacity": "30",
    "malfunction": "99",
    "era": "现代",
-   "price": "——/1100",
    "invented": "1978年",
    "category": "突击步枪",
-   "note": "单发射击以[步枪]技能判定，\n\n多发点射全自动射击以[冲锋枪]技能判定"
+   "note": "单发射击以[步枪]技能判定，\n\n多发点射全自动射击以[冲锋枪]技能判定",
+   "price_currency": "dollar",
+   "price_1920s": null,
+   "price_1920s_description": "——",
+   "price_modern": 1100,
+   "range_unit": null,
+   "range_values": [
+    110
+   ]
   },
   {
    "name": "贝雷塔 M70/90",
    "skill": "步枪/霰弹枪",
    "damage": "2D6",
-   "range": "110",
    "impale": "√",
    "attacks_per_round": "1or全自动",
    "capacity": "30",
    "malfunction": "99",
    "era": "现代",
-   "price": "——/2800",
    "invented": "——",
    "category": "突击步枪",
-   "note": "单发射击以[步枪]技能判定，\n\n多发点射全自动射击以[冲锋枪]技能判定"
+   "note": "单发射击以[步枪]技能判定，\n\n多发点射全自动射击以[冲锋枪]技能判定",
+   "price_currency": "dollar",
+   "price_1920s": null,
+   "price_1920s_description": "——",
+   "price_modern": 2800,
+   "range_unit": null,
+   "range_values": [
+    110
+   ]
   },
   {
    "name": "MP18I/MP28II",
    "skill": "冲锋枪",
    "damage": "1D10",
-   "range": "20",
    "impale": "√",
    "attacks_per_round": "1(2)or全自动",
    "capacity": "20/30/32",
    "malfunction": "96",
    "era": "1920s",
-   "price": "1000/20000",
    "invented": "1917年",
    "category": "冲锋枪",
-   "note": "哒哒哒哒哒哒哒哒哒哒哒哒"
+   "note": "哒哒哒哒哒哒哒哒哒哒哒哒",
+   "price_currency": "dollar",
+   "price_1920s": 1000,
+   "price_modern": 20000,
+   "range_unit": null,
+   "range_values": [
+    20
+   ]
   },
   {
    "name": "MP5",
    "skill": "冲锋枪",
    "damage": "1D10",
-   "range": "20",
    "impale": "√",
    "attacks_per_round": "1(2)or全自动",
    "capacity": "15/30",
    "malfunction": "97",
    "era": "现代",
-   "price": "N/A",
    "invented": "1966年",
    "category": "冲锋枪",
-   "note": "哒哒哒哒哒哒哒哒哒哒哒哒"
+   "note": "哒哒哒哒哒哒哒哒哒哒哒哒",
+   "price_description": "N/A",
+   "range_unit": null,
+   "range_values": [
+    20
+   ]
   },
   {
    "name": "MAC-11",
    "skill": "冲锋枪",
    "damage": "1D10",
-   "range": "15",
    "impale": "√",
    "attacks_per_round": "1(3)or全自动",
    "capacity": "32",
    "malfunction": "96",
    "era": "现代",
-   "price": "——/750",
    "invented": "1970年",
    "category": "冲锋枪",
-   "note": "哒哒哒哒哒哒哒哒哒哒哒哒"
+   "note": "哒哒哒哒哒哒哒哒哒哒哒哒",
+   "price_currency": "dollar",
+   "price_1920s": null,
+   "price_1920s_description": "——",
+   "price_modern": 750,
+   "range_unit": null,
+   "range_values": [
+    15
+   ]
   },
   {
    "name": "蝎式冲锋枪",
    "skill": "冲锋枪",
    "damage": "1D8",
-   "range": "15",
    "impale": "√",
    "attacks_per_round": "1(3)or全自动",
    "capacity": "20",
    "malfunction": "96",
    "era": "现代",
-   "price": "N/A",
    "invented": "1961年",
    "category": "冲锋枪",
-   "note": "哒哒哒哒哒哒哒哒哒哒哒哒"
+   "note": "哒哒哒哒哒哒哒哒哒哒哒哒",
+   "price_description": "N/A",
+   "range_unit": null,
+   "range_values": [
+    15
+   ]
   },
   {
    "name": "汤普森冲锋枪",
    "skill": "冲锋枪",
    "damage": "1D10+2",
-   "range": "20",
    "impale": "√",
    "attacks_per_round": "1or全自动",
    "capacity": "20/30/50",
    "malfunction": "96",
    "era": "1920s",
-   "price": "200+/1600",
    "invented": "1938年",
    "category": "冲锋枪",
-   "note": "哒哒哒哒哒哒哒哒哒哒哒哒"
+   "note": "哒哒哒哒哒哒哒哒哒哒哒哒",
+   "price_currency": "dollar",
+   "price_1920s": 200,
+   "price_1920s_minimum": true,
+   "price_modern": 1600,
+   "range_unit": null,
+   "range_values": [
+    20
+   ]
   },
   {
    "name": "乌兹微型冲锋枪",
    "skill": "冲锋枪",
    "damage": "1D10",
-   "range": "20",
    "impale": "√",
    "attacks_per_round": "1(2)or全自动",
    "capacity": "32",
    "malfunction": "98",
    "era": "现代",
-   "price": "——/1000",
    "invented": "1954年",
    "category": "冲锋枪",
-   "note": "哒哒哒哒哒哒哒哒哒哒哒哒"
+   "note": "哒哒哒哒哒哒哒哒哒哒哒哒",
+   "price_currency": "dollar",
+   "price_1920s": null,
+   "price_1920s_description": "——",
+   "price_modern": 1000,
+   "range_unit": null,
+   "range_values": [
+    20
+   ]
   },
   {
    "name": "1882 年式加特林",
    "skill": "机枪",
    "damage": "2D6+4",
-   "range": "100",
    "impale": "√",
    "attacks_per_round": "全自动",
    "capacity": "200",
    "malfunction": "96",
    "era": "1920s，罕见",
-   "price": "2000/14000",
    "invented": "1882年",
    "category": "机枪",
-   "note": "这恐怕是换弹最慢的单兵武器了"
+   "note": "这恐怕是换弹最慢的单兵武器了",
+   "price_currency": "dollar",
+   "price_1920s": 2000,
+   "price_modern": 14000,
+   "range_unit": null,
+   "range_values": [
+    100
+   ]
   },
   {
    "name": "M1918 式勃朗宁自动步枪",
    "skill": "机枪",
    "damage": "2D6+4",
-   "range": "90",
    "impale": "√",
    "attacks_per_round": "1(2)or全自动",
    "capacity": "20",
    "malfunction": "100",
    "era": "1920s",
-   "price": "800/1500",
    "invented": "1917年",
    "category": "机枪",
-   "note": "这恐怕是换弹最慢的单兵武器了"
+   "note": "这恐怕是换弹最慢的单兵武器了",
+   "price_currency": "dollar",
+   "price_1920s": 800,
+   "price_modern": 1500,
+   "range_unit": null,
+   "range_values": [
+    90
+   ]
   },
   {
    "name": "勃朗宁 M1917A1(7.62mm)",
    "skill": "机枪",
    "damage": "2D6+4",
-   "range": "150",
    "impale": "√",
    "attacks_per_round": "全自动",
    "capacity": "250",
    "malfunction": "96",
    "era": "1920s",
-   "price": "3000/30000",
    "invented": "1916年",
    "category": "机枪",
-   "note": "这恐怕是换弹最慢的单兵武器了"
+   "note": "这恐怕是换弹最慢的单兵武器了",
+   "price_currency": "dollar",
+   "price_1920s": 3000,
+   "price_modern": 30000,
+   "range_unit": null,
+   "range_values": [
+    150
+   ]
   },
   {
    "name": "布伦轻机枪",
    "skill": "机枪",
    "damage": "2D6+4",
-   "range": "110",
    "impale": "√",
    "attacks_per_round": "1or全自动",
    "capacity": "30/100",
    "malfunction": "96",
    "era": "1920s",
-   "price": "3000/50000",
    "invented": "1938年",
    "category": "机枪",
-   "note": "这恐怕是换弹最慢的单兵武器了"
+   "note": "这恐怕是换弹最慢的单兵武器了",
+   "price_currency": "dollar",
+   "price_1920s": 3000,
+   "price_modern": 50000,
+   "range_unit": null,
+   "range_values": [
+    110
+   ]
   },
   {
    "name": "路易斯Ⅰ型机枪",
    "skill": "机枪",
    "damage": "2D6+4",
-   "range": "110",
    "impale": "√",
    "attacks_per_round": "全自动",
    "capacity": "27/97",
    "malfunction": "96",
    "era": "1920s",
-   "price": "3000/20000",
    "invented": "1914年",
    "category": "机枪",
-   "note": "单发射击使用步枪技能"
+   "note": "单发射击使用步枪技能",
+   "price_currency": "dollar",
+   "price_1920s": 3000,
+   "price_modern": 20000,
+   "range_unit": null,
+   "range_values": [
+    110
+   ]
   },
   {
    "name": "GE M134 式 7.62mm 速射机枪",
    "skill": "机枪",
    "damage": "2D6+4",
-   "range": "200",
    "impale": "√",
    "attacks_per_round": "全自动",
    "capacity": "4000",
    "malfunction": "98",
    "era": "现代",
-   "price": "N/A",
    "invented": "1963年",
    "category": "机枪",
-   "note": "单发射击使用步枪技能"
+   "note": "单发射击使用步枪技能",
+   "price_description": "N/A",
+   "range_unit": null,
+   "range_values": [
+    200
+   ]
   },
   {
    "name": "FN 米尼米(5.56mm)，弹夹/弹带",
    "skill": "机枪",
    "damage": "2D6",
-   "range": "110",
    "impale": "√",
    "attacks_per_round": "全自动",
    "capacity": "30/200",
    "malfunction": "99",
    "era": "现代",
-   "price": "N/A",
    "invented": "1982年",
    "category": "机枪",
-   "note": "单发射击使用步枪技能"
+   "note": "单发射击使用步枪技能",
+   "price_description": "N/A",
+   "range_unit": null,
+   "range_values": [
+    110
+   ]
   },
   {
    "name": "维克斯.303 机枪",
    "skill": "机枪",
    "damage": "2D6+4",
-   "range": "110",
    "impale": "√",
    "attacks_per_round": "全自动",
    "capacity": "250",
    "malfunction": "99",
    "era": "1920s",
-   "price": "N/A",
    "invented": "1912年",
    "category": "机枪",
-   "note": "单发射击使用步枪技能"
+   "note": "单发射击使用步枪技能",
+   "price_description": "N/A",
+   "range_unit": null,
+   "range_values": [
+    110
+   ]
   },
   {
    "name": "莫洛托夫燃烧瓶",
    "skill": "投掷",
    "damage": "2D6+燃烧",
-   "range": "STR码",
    "impale": "√",
    "attacks_per_round": "1/2",
    "capacity": "一次性",
    "malfunction": "95",
    "era": "1920s,现代",
-   "price": "N/A",
    "invented": "1936年",
    "category": "特殊武器",
-   "note": "阔剑地雷：这种武器的弹道是密集的射束流，其杀伤范围为 120 度。"
+   "note": "阔剑地雷：这种武器的弹道是密集的射束流，其杀伤范围为 120 度。",
+   "price_description": "N/A",
+   "range_unit": "yard",
+   "range_formula": "STR"
   },
   {
    "name": "信号枪(信号弹枪)",
    "skill": "手枪",
    "damage": "1D10+1D3+燃烧",
-   "range": "10",
    "impale": "√",
    "attacks_per_round": "1/2",
    "capacity": "1",
    "malfunction": "100",
    "era": "1920s,现代",
-   "price": "15/75",
    "invented": "——",
    "category": "特殊武器",
-   "note": ""
+   "note": "",
+   "price_currency": "dollar",
+   "price_1920s": 15,
+   "price_modern": 75,
+   "range_unit": null,
+   "range_values": [
+    10
+   ]
   },
   {
    "name": "M79 40mm 榴弹发射器",
    "skill": "重武器",
    "damage": "3D10/2码",
-   "range": "20",
    "impale": "√",
    "attacks_per_round": "1/3",
    "capacity": "1",
    "malfunction": "99",
    "era": "现代",
-   "price": "N/A",
    "invented": "1961年",
    "category": "特殊武器",
-   "note": ""
+   "note": "",
+   "price_description": "N/A",
+   "range_unit": null,
+   "range_values": [
+    20
+   ]
   },
   {
    "name": "炸药棒",
    "skill": "投掷",
    "damage": "4D10/3码",
-   "range": "STR英尺",
    "impale": "√",
    "attacks_per_round": "1/2",
    "capacity": "一次性",
    "malfunction": "99",
    "era": "1920s,现代",
-   "price": "2/5",
    "invented": "——",
    "category": "特殊武器",
-   "note": ""
+   "note": "",
+   "price_currency": "dollar",
+   "price_1920s": 2,
+   "price_modern": 5,
+   "range_unit": "foot",
+   "range_formula": "STR"
   },
   {
    "name": "雷管",
    "skill": "电气维修",
    "damage": "2D10/1码",
-   "range": "N/A",
    "impale": "√",
    "attacks_per_round": "N/A",
    "capacity": "一次性",
    "malfunction": "100",
    "era": "1920s,现代",
-   "price": "20/整盒",
    "invented": "1865年",
    "category": "特殊武器",
-   "note": ""
+   "note": "",
+   "price_description": "20/整盒",
+   "range_unit": null,
+   "range_description": "N/A"
   },
   {
    "name": "爆破筒",
    "skill": "爆破",
    "damage": "1D10/3码",
-   "range": "就地",
    "impale": "√",
    "attacks_per_round": "一次使用",
    "capacity": "一次性",
    "malfunction": "95",
    "era": "1920s,现代",
-   "price": "N/A",
    "invented": "1899年",
    "category": "特殊武器",
-   "note": ""
+   "note": "",
+   "price_description": "N/A",
+   "range_unit": null,
+   "range_description": "就地"
   },
   {
    "name": "塑胶炸弹(C4) 100克",
    "skill": "爆破",
    "damage": "6D10/3码",
-   "range": "就地",
    "impale": "√",
    "attacks_per_round": "一次使用",
    "capacity": "一次性",
    "malfunction": "99",
    "era": "现代",
-   "price": "N/A",
    "invented": "1956年",
    "category": "特殊武器",
-   "note": ""
+   "note": "",
+   "price_description": "N/A",
+   "range_unit": null,
+   "range_description": "就地"
   },
   {
    "name": "手榴弹",
    "skill": "投掷",
    "damage": "4D10/3码",
-   "range": "STR英尺",
    "impale": "√",
    "attacks_per_round": "1/2",
    "capacity": "一次性",
    "malfunction": "99",
    "era": "1920s,现代",
-   "price": "N/A",
    "invented": "1232年",
    "category": "特殊武器",
-   "note": ""
+   "note": "",
+   "price_description": "N/A",
+   "range_unit": "foot",
+   "range_formula": "STR"
   },
   {
    "name": "81mm迫击炮",
    "skill": "炮术",
    "damage": "6D10/6码",
-   "range": "500码",
    "impale": "√",
    "attacks_per_round": "2",
    "capacity": "独立装弹",
    "malfunction": "100",
    "era": "现代",
-   "price": "N/A",
    "invented": "1904年",
    "category": "特殊武器",
-   "note": "这些武器通常分三个距离，每超出一个距离便从右边降低一格伤害"
+   "note": "这些武器通常分三个距离，每超出一个距离便从右边降低一格伤害",
+   "price_description": "N/A",
+   "range_unit": "yard",
+   "range_values": [
+    500
+   ]
   },
   {
    "name": "75mm野战火炮",
    "skill": "炮术",
    "damage": "10D10/2码",
-   "range": "500码",
    "impale": "√",
    "attacks_per_round": "1/4",
    "capacity": "独立装弹",
    "malfunction": "99",
    "era": "1920s,现代",
-   "price": "1500/——",
    "invented": "1897年",
    "category": "特殊武器",
-   "note": ""
+   "note": "",
+   "price_currency": "dollar",
+   "price_1920s": 1500,
+   "price_modern": null,
+   "price_modern_description": "——",
+   "range_unit": "yard",
+   "range_values": [
+    500
+   ]
   },
   {
    "name": "120mm坦克炮(稳定)",
    "skill": "炮术",
    "damage": "10D10/2码",
-   "range": "2000码",
    "impale": "√",
    "attacks_per_round": "1",
    "capacity": "独立装弹",
    "malfunction": "100",
    "era": "现代",
-   "price": "N/A",
    "invented": "1916年",
    "category": "特殊武器",
-   "note": ""
+   "note": "",
+   "price_description": "N/A",
+   "range_unit": "yard",
+   "range_values": [
+    2000
+   ]
   },
   {
    "name": "5英寸舰载炮(稳定)",
    "skill": "炮术",
    "damage": "15D10/4码",
-   "range": "3000码",
    "impale": "√",
    "attacks_per_round": "1",
    "capacity": "自动上弹",
    "malfunction": "98",
    "era": "现代",
-   "price": "N/A",
    "invented": "1910年",
    "category": "特殊武器",
-   "note": ""
+   "note": "",
+   "price_description": "N/A",
+   "range_unit": "yard",
+   "range_values": [
+    3000
+   ]
   },
   {
    "name": "反步兵地雷",
    "skill": "爆破",
    "damage": "4D10/5码",
-   "range": "就地",
    "impale": "√",
    "attacks_per_round": "布置",
    "capacity": "一次性",
    "malfunction": "99",
    "era": "1920s,现代",
-   "price": "N/A",
    "invented": "1403年",
    "category": "特殊武器",
-   "note": ""
+   "note": "",
+   "price_description": "N/A",
+   "range_unit": null,
+   "range_description": "就地"
   },
   {
    "name": "阔剑地雷",
    "skill": "爆破",
    "damage": "6D6/20码",
-   "range": "就地",
    "impale": "√",
    "attacks_per_round": "布置",
    "capacity": "一次性",
    "malfunction": "99",
    "era": "现代",
-   "price": "N/A",
    "invented": "1952年",
    "category": "特殊武器",
-   "note": "伤害栏左侧是近距伤害，右侧是减伤距离"
+   "note": "伤害栏左侧是近距伤害，右侧是减伤距离",
+   "price_description": "N/A",
+   "range_unit": null,
+   "range_description": "就地"
   },
   {
    "name": "火焰喷射器",
    "skill": "喷射器",
    "damage": "2D6+燃烧",
-   "range": "25码",
    "impale": "√",
    "attacks_per_round": "1",
    "capacity": "至少10",
    "malfunction": "93",
    "era": "1920s,现代",
-   "price": "N/A",
    "invented": "1901年",
    "category": "特殊武器",
-   "note": ""
+   "note": "",
+   "price_description": "N/A",
+   "range_unit": "yard",
+   "range_values": [
+    25
+   ]
   },
   {
    "name": "M72 式单发轻型反坦克炮",
    "skill": "重武器",
    "damage": "8d10/1码",
-   "range": "150码",
    "impale": "√",
    "attacks_per_round": "1",
    "capacity": "1",
    "malfunction": "98",
    "era": "现代",
-   "price": "N/A",
    "invented": "1963年",
    "category": "特殊武器",
-   "note": ""
+   "note": "",
+   "price_description": "N/A",
+   "range_unit": "yard",
+   "range_values": [
+    150
+   ]
   }
  ],
  "armors": [
@@ -3694,8 +3431,10 @@
    "users": "人类、人型生物",
    "vs_piercing": "×",
    "era": "1920s,现代",
-   "price": "10/55",
-   "note": "在危险的情形下,米戈通常会披上这些由发着微光的绿色黏液所织成的网状物这种装甲在对抗钝击、火焰、电击等伤害时会提供 8 点装甲值。\n\n人类也能穿戴这种生化网状物，但会因毛发和肌肉被撕离而在每次脱下装甲时受到 1 点伤害。因为人类并不会分泌合适的、能够照料到这些装甲的营养液，一件生化网状装甲将会缓慢地分解。\n\n每被人类穿戴过一次，一件生化网状装甲将降低一点护甲值。当失去所有护甲值时，这件装甲将分崩离析，变成一池弥散着蒸汽的黏性物质。穿戴该装甲是否会带来明显的副作用，则仍未可知。"
+   "note": "在危险的情形下,米戈通常会披上这些由发着微光的绿色黏液所织成的网状物这种装甲在对抗钝击、火焰、电击等伤害时会提供 8 点装甲值。\n\n人类也能穿戴这种生化网状物，但会因毛发和肌肉被撕离而在每次脱下装甲时受到 1 点伤害。因为人类并不会分泌合适的、能够照料到这些装甲的营养液，一件生化网状装甲将会缓慢地分解。\n\n每被人类穿戴过一次，一件生化网状装甲将降低一点护甲值。当失去所有护甲值时，这件装甲将分崩离析，变成一池弥散着蒸汽的黏性物质。穿戴该装甲是否会带来明显的副作用，则仍未可知。",
+   "price_currency": "dollar",
+   "price_1920s": 10,
+   "price_modern": 55
   },
   {
    "name": "一战标准钢盔",
@@ -3705,8 +3444,8 @@
    "users": "人类、有明显头颅的生物",
    "vs_piercing": "√",
    "era": "1920s",
-   "price": "N/A",
-   "note": ""
+   "note": "",
+   "price_description": "N/A"
   },
   {
    "name": "1英寸（2.5厘米）硬木",
@@ -3716,8 +3455,8 @@
    "users": "——",
    "vs_piercing": "√",
    "era": "——",
-   "price": "0.5/10 m²",
-   "note": ""
+   "note": "",
+   "price_description": "0.5/10 m²"
   },
   {
    "name": "现代美军头盔",
@@ -3727,8 +3466,8 @@
    "users": "人类、有明显头颅的生物",
    "vs_piercing": "√",
    "era": "现代",
-   "price": "N/A",
-   "note": ""
+   "note": "",
+   "price_description": "N/A"
   },
   {
    "name": "重型凯芙拉防弹背心",
@@ -3738,8 +3477,8 @@
    "users": "人类、人型生物",
    "vs_piercing": "√",
    "era": "现代",
-   "price": "N/A",
-   "note": ""
+   "note": "",
+   "price_description": "N/A"
   },
   {
    "name": "1.5 （3.8厘米）英寸防弹玻璃",
@@ -3749,8 +3488,8 @@
    "users": "——",
    "vs_piercing": "√",
    "era": "现代",
-   "price": "100 m²",
-   "note": ""
+   "note": "",
+   "price_description": "100 m²"
   },
   {
    "name": "1 英寸钢板",
@@ -3760,8 +3499,8 @@
    "users": "——",
    "vs_piercing": "√",
    "era": "——",
-   "price": "1/10 m²",
-   "note": ""
+   "note": "",
+   "price_description": "1/10 m²"
   },
   {
    "name": "大号沙包",
@@ -3771,8 +3510,10 @@
    "users": "——",
    "vs_piercing": "√",
    "era": "1920s,现代",
-   "price": "0.01/3",
-   "note": ""
+   "note": "",
+   "price_currency": "dollar",
+   "price_1920s": 0.01,
+   "price_modern": 3
   },
   {
    "name": "皮肤",
@@ -3782,8 +3523,8 @@
    "users": "大象,深潜者,鳄鱼等",
    "vs_piercing": "?",
    "era": "——",
-   "price": "——",
-   "note": ""
+   "note": "",
+   "price_description": "——"
   },
   {
    "name": "生化网状装甲",
@@ -3793,8 +3534,8 @@
    "users": "米戈、人型生物",
    "vs_piercing": "?",
    "era": "——",
-   "price": "N/A",
-   "note": ""
+   "note": "",
+   "price_description": "N/A"
   },
   {
    "name": "砖墙",
@@ -3804,8 +3545,8 @@
    "users": "——",
    "vs_piercing": "√",
    "era": "1920s,现代",
-   "price": "5/60 m²",
-   "note": ""
+   "note": "",
+   "price_description": "5/60 m²"
   }
  ],
  "vehicles": [

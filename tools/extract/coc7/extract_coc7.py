@@ -633,7 +633,81 @@ def build(xlsx_path):
              "skills": len(skills), "weapons": len(weapons),
              "armors": len(armor), "vehicles": len(vehicles),
              "age_rows": len(ages), "db_rows": len(derived["DB_build"]["table"])}
-    return options, stats
+    return split_options(options)[0], stats
+
+
+def split_options(combined):
+    """Separate CoC options and character restrictions. Updated 2026-12-09.
+
+    Input: extracted combined dict; output: tuple of options and rules dicts.
+    """
+    rule_fields = ("credit_range", "skill_points", "occupational_skills")
+    options = {key: value for key, value in combined.items() if key not in ("skill_points", "limits", "era")}
+    rules = {key: combined[key] for key in ("skill_points", "limits", "era")}
+    rules["professions"] = {}
+    options["professions"] = []
+    options["weapons"] = [_normalize_item(item, weapon=True) for item in combined["weapons"]]
+    options["armors"] = [_normalize_item(item, weapon=False) for item in combined["armors"]]
+    for profession in combined["professions"]:
+        rule = {key: profession[key] for key in rule_fields}
+        credit = re.fullmatch(r"(\d+)\s*-\s*(\d+)", rule["credit_range"] or "")
+        rule["credit_min"] = int(credit.group(1)) if credit else None
+        rule["credit_max"] = int(credit.group(2)) if credit else None
+        names = {"力量": "STR", "敏捷": "DEX", "外貌": "APP", "意志": "POW", "教育": "EDU"}
+        terms = []
+        for term in re.split(r"[+＋]", rule["skill_points"] or ""):
+            match = re.fullmatch(r"\s*(.*?)\s*[×xX*]\s*(\d+)\s*", term)
+            if not match:
+                raise ValueError(f"Unrecognized skill formula for {profession['name']}: {rule['skill_points']}")
+            choices = match.group(1).split("或")
+            if any(choice not in names for choice in choices):
+                raise ValueError(f"Unrecognized skill formula attribute: {term}")
+            terms.append({"attributes": [names[choice] for choice in choices], "multiplier": int(match.group(2))})
+        rule["skill_points_terms"] = terms
+        rules["professions"][profession["name"]] = rule
+        options["professions"].append({key: value for key, value in profession.items() if key not in rule_fields})
+    return options, rules
+
+
+def _normalize_item(item, weapon):
+    """Separate numeric prices and ranges from their units. Updated 2026-12-09.
+
+    Inputs: item dict and weapon bool; output: normalized item dict.
+    """
+    out = dict(item)
+    price = out.pop("price", "")
+    parts = price.split("/")
+    if len(parts) == 2 and all(re.fullmatch(r"(?:\d+(?:\.\d+)?\+?|——|稀有)", part) for part in parts):
+        out["price_currency"] = "dollar"
+        for key, part in zip(("1920s", "modern"), parts):
+            match = re.fullmatch(r"(\d+(?:\.\d+)?)(\+?)", part)
+            out["price_" + key] = float(match.group(1)) if match else None
+            if match and out["price_" + key].is_integer():
+                out["price_" + key] = int(out["price_" + key])
+            if match and match.group(2):
+                out["price_" + key + "_minimum"] = True
+            if not match:
+                out["price_" + key + "_description"] = part
+    elif re.fullmatch(r"\d+(?:\.\d+)?", price):
+        out["price_currency"] = "dollar"
+        out["price_unspecified_era"] = float(price)
+        if out["price_unspecified_era"].is_integer():
+            out["price_unspecified_era"] = int(out["price_unspecified_era"])
+    else:
+        out["price_description"] = price
+    if weapon:
+        raw = out.pop("range", "")
+        match = re.fullmatch(r"(.*?)(码|英尺)?", raw)
+        value, unit = match.group(1), match.group(2)
+        out["range_unit"] = {"码": "yard", "英尺": "foot"}.get(unit)
+        if re.fullmatch(r"\d+(?:/\d+)*", value):
+            values = [int(number) for number in value.split("/")]
+            out["range_values"] = values
+        elif re.fullmatch(r"STR(?:/\d+)?", value):
+            out["range_formula"] = value
+        else:
+            out["range_description"] = raw
+    return out
 
 
 def compare(new, old_path):

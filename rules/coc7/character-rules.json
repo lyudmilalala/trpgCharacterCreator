@@ -1,0 +1,4207 @@
+{
+  "skill_points": {
+    "occupational": "本职技能点 = 职业「技能点」公式（如 教育×4、教育×2＋敏捷×2）",
+    "interest": "兴趣技能点 = INT×2",
+    "credit_rule": "信用评级必须用本职技能点加至该职业的信用范围之内（低于下限不可，高于上限需掌局者同意）",
+    "cap": "技能值上限 99；创建时超过 90 需掌局者允许（可选规则）",
+    "specialty_rule": "带专攻的技能每个专攻方向分别计算，需在草稿中写明专攻名称",
+    "recommended": [
+      "心理学",
+      "闪避",
+      "侦查",
+      "聆听",
+      "斗殴",
+      "图书馆使用",
+      "急救",
+      "信用评级"
+    ]
+  },
+  "limits": {
+    "occupation_skill_max": 80,
+    "interest_skill_max": 60,
+    "note": "创建调查员时，本职技能最高 80，兴趣技能最高 60；掌局者可放宽。"
+  },
+  "era": {
+    "default": "1920s",
+    "require_confirmation": true,
+    "real_world_eras": [
+      "1890s",
+      "1920s",
+      "现代",
+      "Pulp",
+      "1990s"
+    ],
+    "note": "默认 1920s。若模组背景为现实世界年代，必须确认年代；非现实/自定义世界可忽略时代限制。"
+  },
+  "professions": {
+    "自定义职业": {
+      "credit_range": "",
+      "skill_points": "教育×4",
+      "occupational_skills": "不多于8个本职技能。在右侧职业属性中输入第二职业属性的数值（留空则视为EDU）并自行设置起始信誉。使用自定义职业前，请先咨询你的守秘人。",
+      "credit_min": null,
+      "credit_max": null,
+      "skill_points_terms": [
+        {
+          "attributes": [
+            "EDU"
+          ],
+          "multiplier": 4
+        }
+      ]
+    },
+    "会计师": {
+      "credit_range": "30-70",
+      "skill_points": "教育×4",
+      "occupational_skills": "会计，法律，图书馆，聆听，说服，侦查，任意其他两项个人或时代特长。",
+      "credit_min": 30,
+      "credit_max": 70,
+      "skill_points_terms": [
+        {
+          "attributes": [
+            "EDU"
+          ],
+          "multiplier": 4
+        }
+      ]
+    },
+    "杂技演员": {
+      "credit_range": "9-20",
+      "skill_points": "教育×2＋敏捷×2",
+      "occupational_skills": "攀爬，闪避，跳跃，投掷，侦查，游泳，任意两项其他个人或时代特长。",
+      "credit_min": 9,
+      "credit_max": 20,
+      "skill_points_terms": [
+        {
+          "attributes": [
+            "EDU"
+          ],
+          "multiplier": 2
+        },
+        {
+          "attributes": [
+            "DEX"
+          ],
+          "multiplier": 2
+        }
+      ]
+    },
+    "演员-戏剧演员": {
+      "credit_range": "9-40",
+      "skill_points": "教育×2＋外貌×2",
+      "occupational_skills": "技艺（表演），乔装，格斗，历史，两项社交技能（取悦、话术、恐吓、说服），心理学，任意一项其他个人或时代特长。",
+      "credit_min": 9,
+      "credit_max": 40,
+      "skill_points_terms": [
+        {
+          "attributes": [
+            "EDU"
+          ],
+          "multiplier": 2
+        },
+        {
+          "attributes": [
+            "APP"
+          ],
+          "multiplier": 2
+        }
+      ]
+    },
+    "演员-电影演员": {
+      "credit_range": "20-90",
+      "skill_points": "教育×2＋外貌×2",
+      "occupational_skills": "技艺（表演），乔装，汽车驾驶，两项社交技能（取悦、话术、恐吓、说服），心理学，任意两项其他个人或时代特长（如骑乘或格斗）。",
+      "credit_min": 20,
+      "credit_max": 90,
+      "skill_points_terms": [
+        {
+          "attributes": [
+            "EDU"
+          ],
+          "multiplier": 2
+        },
+        {
+          "attributes": [
+            "APP"
+          ],
+          "multiplier": 2
+        }
+      ]
+    },
+    "事务所侦探、保安": {
+      "credit_range": "20-45",
+      "skill_points": "教育×2＋力量或敏捷×2",
+      "occupational_skills": "一项社交技能（取悦、话术、恐吓、说服），格斗（斗殴），射击，法律，图书馆，心理学，潜行，追踪。",
+      "credit_min": 20,
+      "credit_max": 45,
+      "skill_points_terms": [
+        {
+          "attributes": [
+            "EDU"
+          ],
+          "multiplier": 2
+        },
+        {
+          "attributes": [
+            "STR",
+            "DEX"
+          ],
+          "multiplier": 2
+        }
+      ]
+    },
+    "精神病医生（古典）": {
+      "credit_range": "10-60",
+      "skill_points": "教育×4",
+      "occupational_skills": "法律，聆听，医学，外语，精神分析，心理学，科学（生物学，化学）。",
+      "credit_min": 10,
+      "credit_max": 60,
+      "skill_points_terms": [
+        {
+          "attributes": [
+            "EDU"
+          ],
+          "multiplier": 4
+        }
+      ]
+    },
+    "动物训练师": {
+      "credit_range": "10-40",
+      "skill_points": "教育×2＋外貌或意志×2",
+      "occupational_skills": "跳跃，聆听，自然，心理学，科学（动物学），潜行，追踪，任意一项其他个人或时代特长。",
+      "credit_min": 10,
+      "credit_max": 40,
+      "skill_points_terms": [
+        {
+          "attributes": [
+            "EDU"
+          ],
+          "multiplier": 2
+        },
+        {
+          "attributes": [
+            "APP",
+            "POW"
+          ],
+          "multiplier": 2
+        }
+      ]
+    },
+    "文物学家（原作向）": {
+      "credit_range": "30-70",
+      "skill_points": "教育×4",
+      "occupational_skills": "估价，技艺（任一），历史，图书馆，外语，一项社交技能（取悦、话术、恐吓、说服），侦查，任意一项其他个人或时代特长。",
+      "credit_min": 30,
+      "credit_max": 70,
+      "skill_points_terms": [
+        {
+          "attributes": [
+            "EDU"
+          ],
+          "multiplier": 4
+        }
+      ]
+    },
+    "古董商": {
+      "credit_range": "30-50",
+      "skill_points": "教育×4",
+      "occupational_skills": "会计，估价，汽车驾驶，两项社交技能（取悦、话术、恐吓、说服），历史，图书馆，导航。",
+      "credit_min": 30,
+      "credit_max": 50,
+      "skill_points_terms": [
+        {
+          "attributes": [
+            "EDU"
+          ],
+          "multiplier": 4
+        }
+      ]
+    },
+    "考古学家（原作向）": {
+      "credit_range": "10-40",
+      "skill_points": "教育×4",
+      "occupational_skills": "估价，考古，历史，外语，图书馆，侦查，机械维修，导航或科学（任一：如化学、物理、地理等）。",
+      "credit_min": 10,
+      "credit_max": 40,
+      "skill_points_terms": [
+        {
+          "attributes": [
+            "EDU"
+          ],
+          "multiplier": 4
+        }
+      ]
+    },
+    "建筑师": {
+      "credit_range": "30-70",
+      "skill_points": "教育×4",
+      "occupational_skills": "会计，技艺（技术制图），法律，母语，计算机或图书馆，说服，心理学，科学（数学）。",
+      "credit_min": 30,
+      "credit_max": 70,
+      "skill_points_terms": [
+        {
+          "attributes": [
+            "EDU"
+          ],
+          "multiplier": 4
+        }
+      ]
+    },
+    "艺术家": {
+      "credit_range": "9-50",
+      "skill_points": "教育×2＋敏捷或意志×2",
+      "occupational_skills": "技艺（任一），历史或自然，一项社交技能（取悦、话术、恐吓、说服），外语，心理学，侦查，任意两项其他个人或时代特长。",
+      "credit_min": 9,
+      "credit_max": 50,
+      "skill_points_terms": [
+        {
+          "attributes": [
+            "EDU"
+          ],
+          "multiplier": 2
+        },
+        {
+          "attributes": [
+            "DEX",
+            "POW"
+          ],
+          "multiplier": 2
+        }
+      ]
+    },
+    "精神病院看护": {
+      "credit_range": "8-20",
+      "skill_points": "教育×2＋力量或敏捷×2",
+      "occupational_skills": "闪避，格斗（斗殴），急救，两项社交技能（取悦、话术、恐吓、说服），聆听，心理学，潜行。",
+      "credit_min": 8,
+      "credit_max": 20,
+      "skill_points_terms": [
+        {
+          "attributes": [
+            "EDU"
+          ],
+          "multiplier": 2
+        },
+        {
+          "attributes": [
+            "STR",
+            "DEX"
+          ],
+          "multiplier": 2
+        }
+      ]
+    },
+    "运动员": {
+      "credit_range": "9-70",
+      "skill_points": "教育×2＋力量或敏捷×2",
+      "occupational_skills": "攀爬，跳跃，格斗（斗殴），骑乘，一项社交技能（取悦、话术、恐吓、说服），游泳，投掷，任意一项其他个人或时代特长。",
+      "credit_min": 9,
+      "credit_max": 70,
+      "skill_points_terms": [
+        {
+          "attributes": [
+            "EDU"
+          ],
+          "multiplier": 2
+        },
+        {
+          "attributes": [
+            "STR",
+            "DEX"
+          ],
+          "multiplier": 2
+        }
+      ]
+    },
+    "作家（原作向）": {
+      "credit_range": "9-30",
+      "skill_points": "教育×4",
+      "occupational_skills": "技艺（文学），历史，图书馆，自然或神秘学，外语，母语，心理学，任意一项其他个人或时代特长。",
+      "credit_min": 9,
+      "credit_max": 30,
+      "skill_points_terms": [
+        {
+          "attributes": [
+            "EDU"
+          ],
+          "multiplier": 4
+        }
+      ]
+    },
+    "酒保": {
+      "credit_range": "8-25",
+      "skill_points": "教育×2＋外貌×2",
+      "occupational_skills": "会计，两项社交技能（取悦、话术、恐吓、说服），格斗（斗殴），聆听，心理学，侦查，任意一项其他个人或时代特长。",
+      "credit_min": 8,
+      "credit_max": 25,
+      "skill_points_terms": [
+        {
+          "attributes": [
+            "EDU"
+          ],
+          "multiplier": 2
+        },
+        {
+          "attributes": [
+            "APP"
+          ],
+          "multiplier": 2
+        }
+      ]
+    },
+    "猎人": {
+      "credit_range": "20-50",
+      "skill_points": "教育×2＋力量或敏捷×2",
+      "occupational_skills": "射击，聆听或侦查，自然，导航，外语或生存（任一），科学（生物学或植物学），潜行，追踪。",
+      "credit_min": 20,
+      "credit_max": 50,
+      "skill_points_terms": [
+        {
+          "attributes": [
+            "EDU"
+          ],
+          "multiplier": 2
+        },
+        {
+          "attributes": [
+            "STR",
+            "DEX"
+          ],
+          "multiplier": 2
+        }
+      ]
+    },
+    "书商": {
+      "credit_range": "20-40",
+      "skill_points": "教育×4",
+      "occupational_skills": "会计，估价，汽车驾驶，历史，图书馆，母语，外语，一项社交技能（取悦、话术、恐吓、说服）。",
+      "credit_min": 20,
+      "credit_max": 40,
+      "skill_points_terms": [
+        {
+          "attributes": [
+            "EDU"
+          ],
+          "multiplier": 4
+        }
+      ]
+    },
+    "赏金猎人": {
+      "credit_range": "9-30",
+      "skill_points": "教育×2＋力量或敏捷×2",
+      "occupational_skills": "汽车驾驶，电子学或电气维修，格斗或射击，一项社交技能（取悦、话术、恐吓、说服），法律，心理学，追踪，潜行。",
+      "credit_min": 9,
+      "credit_max": 30,
+      "skill_points_terms": [
+        {
+          "attributes": [
+            "EDU"
+          ],
+          "multiplier": 2
+        },
+        {
+          "attributes": [
+            "STR",
+            "DEX"
+          ],
+          "multiplier": 2
+        }
+      ]
+    },
+    "拳击手、摔跤手": {
+      "credit_range": "9-60",
+      "skill_points": "教育×2＋力量×2",
+      "occupational_skills": "闪避，格斗（斗殴），恐吓，跳跃，心理学，侦查，任意两项其他个人或时代特长。",
+      "credit_min": 9,
+      "credit_max": 60,
+      "skill_points_terms": [
+        {
+          "attributes": [
+            "EDU"
+          ],
+          "multiplier": 2
+        },
+        {
+          "attributes": [
+            "STR"
+          ],
+          "multiplier": 2
+        }
+      ]
+    },
+    "管家、男仆、女仆": {
+      "credit_range": "9-40",
+      "skill_points": "教育×4",
+      "occupational_skills": "会计或估价，技艺（任一：如烹饪、裁缝、理发），急救，聆听，外语，心理学，侦查，任意一项其他个人或时代特长。",
+      "credit_min": 9,
+      "credit_max": 40,
+      "skill_points_terms": [
+        {
+          "attributes": [
+            "EDU"
+          ],
+          "multiplier": 4
+        }
+      ]
+    },
+    "神职人员": {
+      "credit_range": "9-60",
+      "skill_points": "教育×4",
+      "occupational_skills": "会计，历史，图书馆，聆听，外语，一项社交技能（取悦、话术、恐吓、说服），心理学，任意一项其他技能。",
+      "credit_min": 9,
+      "credit_max": 60,
+      "skill_points_terms": [
+        {
+          "attributes": [
+            "EDU"
+          ],
+          "multiplier": 4
+        }
+      ]
+    },
+    "程序员、电子工程师（现代）": {
+      "credit_range": "10-70",
+      "skill_points": "教育×4",
+      "occupational_skills": "计算机，电气维修，电子学、图书馆，科学（数学），侦查，任意两项其他个人或时代特长。",
+      "credit_min": 10,
+      "credit_max": 70,
+      "skill_points_terms": [
+        {
+          "attributes": [
+            "EDU"
+          ],
+          "multiplier": 4
+        }
+      ]
+    },
+    "黑客/骇客（现代）": {
+      "credit_range": "10-70",
+      "skill_points": "教育×4",
+      "occupational_skills": "计算机，电气维修，电子学，图书馆，侦查，一项社交技能（取悦、话术、恐吓、说服），任意两项其他技能。",
+      "credit_min": 10,
+      "credit_max": 70,
+      "skill_points_terms": [
+        {
+          "attributes": [
+            "EDU"
+          ],
+          "multiplier": 4
+        }
+      ]
+    },
+    "牛仔": {
+      "credit_range": "9-20",
+      "skill_points": "教育×2＋力量或敏捷×2",
+      "occupational_skills": "闪避，格斗或射击，急救或自然，跳跃，骑乘，生存（任一），投掷，追踪。",
+      "credit_min": 9,
+      "credit_max": 20,
+      "skill_points_terms": [
+        {
+          "attributes": [
+            "EDU"
+          ],
+          "multiplier": 2
+        },
+        {
+          "attributes": [
+            "STR",
+            "DEX"
+          ],
+          "multiplier": 2
+        }
+      ]
+    },
+    "工匠": {
+      "credit_range": "10-40",
+      "skill_points": "教育×2＋敏捷×2",
+      "occupational_skills": "会计，技艺（任二），机械维修，自然，侦查，任意两项其他个人或时代特长。",
+      "credit_min": 10,
+      "credit_max": 40,
+      "skill_points_terms": [
+        {
+          "attributes": [
+            "EDU"
+          ],
+          "multiplier": 2
+        },
+        {
+          "attributes": [
+            "DEX"
+          ],
+          "multiplier": 2
+        }
+      ]
+    },
+    "罪犯-刺客": {
+      "credit_range": "30-60",
+      "skill_points": "教育×2＋力量或敏捷×2",
+      "occupational_skills": "乔装，电气维修，格斗，射击，锁匠，机械维修，潜行，心理学。",
+      "credit_min": 30,
+      "credit_max": 60,
+      "skill_points_terms": [
+        {
+          "attributes": [
+            "EDU"
+          ],
+          "multiplier": 2
+        },
+        {
+          "attributes": [
+            "STR",
+            "DEX"
+          ],
+          "multiplier": 2
+        }
+      ]
+    },
+    "罪犯-银行劫匪": {
+      "credit_range": "5-75",
+      "skill_points": "教育×2＋力量或敏捷×2",
+      "occupational_skills": "汽车驾驶，电气维修或机械维修，格斗，射击，恐吓，锁匠，操作重型机械，任意一项其他个人或时代特长。",
+      "credit_min": 5,
+      "credit_max": 75,
+      "skill_points_terms": [
+        {
+          "attributes": [
+            "EDU"
+          ],
+          "multiplier": 2
+        },
+        {
+          "attributes": [
+            "STR",
+            "DEX"
+          ],
+          "multiplier": 2
+        }
+      ]
+    },
+    "罪犯-打手、暴徒": {
+      "credit_range": "5-30",
+      "skill_points": "教育×2＋力量×2",
+      "occupational_skills": "汽车驾驶，格斗，射击，两项社交技能（取悦、话术、恐吓、说服），心理学，潜行，侦查。",
+      "credit_min": 5,
+      "credit_max": 30,
+      "skill_points_terms": [
+        {
+          "attributes": [
+            "EDU"
+          ],
+          "multiplier": 2
+        },
+        {
+          "attributes": [
+            "STR"
+          ],
+          "multiplier": 2
+        }
+      ]
+    },
+    "罪犯-窃贼": {
+      "credit_range": "5-40",
+      "skill_points": "教育×2＋敏捷×2",
+      "occupational_skills": "估价，攀爬，电气维修或机械维修，聆听，锁匠，妙手，潜行，侦查。",
+      "credit_min": 5,
+      "credit_max": 40,
+      "skill_points_terms": [
+        {
+          "attributes": [
+            "EDU"
+          ],
+          "multiplier": 2
+        },
+        {
+          "attributes": [
+            "DEX"
+          ],
+          "multiplier": 2
+        }
+      ]
+    },
+    "罪犯-欺诈师": {
+      "credit_range": "10-65",
+      "skill_points": "教育×2＋外貌×2",
+      "occupational_skills": "估价，技艺（表演），法律或外语，聆听，两项社交技能（取悦、话术、恐吓、说服），心理学，妙手。",
+      "credit_min": 10,
+      "credit_max": 65,
+      "skill_points_terms": [
+        {
+          "attributes": [
+            "EDU"
+          ],
+          "multiplier": 2
+        },
+        {
+          "attributes": [
+            "APP"
+          ],
+          "multiplier": 2
+        }
+      ]
+    },
+    "罪犯-独行罪犯": {
+      "credit_range": "5-65",
+      "skill_points": "教育×2＋敏捷或外貌×2",
+      "occupational_skills": "技艺（表演）或乔装，估价，一项社交技能（取悦、话术、恐吓、说服），格斗或射击，锁匠或机械维修，潜行，心理学，侦查。",
+      "credit_min": 5,
+      "credit_max": 65,
+      "skill_points_terms": [
+        {
+          "attributes": [
+            "EDU"
+          ],
+          "multiplier": 2
+        },
+        {
+          "attributes": [
+            "DEX",
+            "APP"
+          ],
+          "multiplier": 2
+        }
+      ]
+    },
+    "罪犯-女飞贼（古典）": {
+      "credit_range": "10-80",
+      "skill_points": "教育×2＋外貌×2",
+      "occupational_skills": "技艺（任意），两项社交技能（取悦、话术、恐吓、说服），格斗（斗殴）或射击（手枪），汽车驾驶，聆听，潜行，任意一项其他个人或时代特长。",
+      "credit_min": 10,
+      "credit_max": 80,
+      "skill_points_terms": [
+        {
+          "attributes": [
+            "EDU"
+          ],
+          "multiplier": 2
+        },
+        {
+          "attributes": [
+            "APP"
+          ],
+          "multiplier": 2
+        }
+      ]
+    },
+    "罪犯-赃物贩子": {
+      "credit_range": "20-40",
+      "skill_points": "教育×2＋外貌×2",
+      "occupational_skills": "会计，估价，技艺（伪造），历史，一项社交技能（取悦、话术、恐吓、说服），图书馆，侦查，任意一项其他技能。",
+      "credit_min": 20,
+      "credit_max": 40,
+      "skill_points_terms": [
+        {
+          "attributes": [
+            "EDU"
+          ],
+          "multiplier": 2
+        },
+        {
+          "attributes": [
+            "APP"
+          ],
+          "multiplier": 2
+        }
+      ]
+    },
+    "罪犯-赝造者": {
+      "credit_range": "20-60",
+      "skill_points": "教育×4",
+      "occupational_skills": "会计，估价，技艺（伪造），历史，图书馆，侦查，妙手，任意一项其他个人或时代特长（如计算机）。",
+      "credit_min": 20,
+      "credit_max": 60,
+      "skill_points_terms": [
+        {
+          "attributes": [
+            "EDU"
+          ],
+          "multiplier": 4
+        }
+      ]
+    },
+    "罪犯-走私者": {
+      "credit_range": "20-60",
+      "skill_points": "教育×2＋外貌或敏捷×2",
+      "occupational_skills": "射击，聆听，导航，一项社交技能（取悦、话术、恐吓、说服），汽车驾驶或驾驶（飞行器或船），心理学，妙手，侦查。",
+      "credit_min": 20,
+      "credit_max": 60,
+      "skill_points_terms": [
+        {
+          "attributes": [
+            "EDU"
+          ],
+          "multiplier": 2
+        },
+        {
+          "attributes": [
+            "APP",
+            "DEX"
+          ],
+          "multiplier": 2
+        }
+      ]
+    },
+    "罪犯-混混": {
+      "credit_range": "3-10",
+      "skill_points": "教育×2＋力量或敏捷×2",
+      "occupational_skills": "攀爬，一项社交技能（取悦、话术、恐吓、说服），格斗，射击，跳跃，妙手，潜行，投掷。",
+      "credit_min": 3,
+      "credit_max": 10,
+      "skill_points_terms": [
+        {
+          "attributes": [
+            "EDU"
+          ],
+          "multiplier": 2
+        },
+        {
+          "attributes": [
+            "STR",
+            "DEX"
+          ],
+          "multiplier": 2
+        }
+      ]
+    },
+    "教团首领": {
+      "credit_range": "30-60",
+      "skill_points": "教育×4",
+      "occupational_skills": "会计，两项社交技能（取悦、话术、恐吓、说服），神秘学，心理学，侦查，任意其他两项其他个人特长。",
+      "credit_min": 30,
+      "credit_max": 60,
+      "skill_points_terms": [
+        {
+          "attributes": [
+            "EDU"
+          ],
+          "multiplier": 4
+        }
+      ]
+    },
+    "除魅师（现代）": {
+      "credit_range": "20-50",
+      "skill_points": "教育×4",
+      "occupational_skills": "两项社交技能（取悦、话术、恐吓、说服），汽车驾驶，格斗（斗殴）或射击，历史，神秘学，心理学，潜行。※经KP允许 可用催眠替换其中一项。",
+      "credit_min": 20,
+      "credit_max": 50,
+      "skill_points_terms": [
+        {
+          "attributes": [
+            "EDU"
+          ],
+          "multiplier": 4
+        }
+      ]
+    },
+    "设计师": {
+      "credit_range": "20-60",
+      "skill_points": "教育×4",
+      "occupational_skills": "会计，技艺（摄影），技艺（任一），计算机或图书馆，机械维修，心理学，侦查，任意一项其他个人特长。",
+      "credit_min": 20,
+      "credit_max": 60,
+      "skill_points_terms": [
+        {
+          "attributes": [
+            "EDU"
+          ],
+          "multiplier": 4
+        }
+      ]
+    },
+    "业余艺术爱好者（原作向）": {
+      "credit_range": "50-99",
+      "skill_points": "教育×2＋外貌×2",
+      "occupational_skills": "技艺（任一），射击，外语，骑乘，一项社交技能（取悦、话术、恐吓、说服），任意三项其他个人或时代特长。",
+      "credit_min": 50,
+      "credit_max": 99,
+      "skill_points_terms": [
+        {
+          "attributes": [
+            "EDU"
+          ],
+          "multiplier": 2
+        },
+        {
+          "attributes": [
+            "APP"
+          ],
+          "multiplier": 2
+        }
+      ]
+    },
+    "潜水员": {
+      "credit_range": "9-30",
+      "skill_points": "教育×2＋敏捷×2",
+      "occupational_skills": "潜水，急救，机械维修，驾驶（船），科学（生物），侦查，游泳，任意一项其他个人或时代特长。",
+      "credit_min": 9,
+      "credit_max": 30,
+      "skill_points_terms": [
+        {
+          "attributes": [
+            "EDU"
+          ],
+          "multiplier": 2
+        },
+        {
+          "attributes": [
+            "DEX"
+          ],
+          "multiplier": 2
+        }
+      ]
+    },
+    "医生（原作向）": {
+      "credit_range": "30-80",
+      "skill_points": "教育×4",
+      "occupational_skills": "急救、医学、外语（拉丁文）、心理学、科学（生物学，制药），任两种其他学术或个人特长。",
+      "credit_min": 30,
+      "credit_max": 80,
+      "skill_points_terms": [
+        {
+          "attributes": [
+            "EDU"
+          ],
+          "multiplier": 4
+        }
+      ]
+    },
+    "流浪者": {
+      "credit_range": "0-5",
+      "skill_points": "教育×2＋外貌或敏捷或力量×2",
+      "occupational_skills": "攀爬，跳跃，聆听，导航，一项社交技能（取悦、话术、恐吓、说服），潜行，任意两项其他个人或时代特长。",
+      "credit_min": 0,
+      "credit_max": 5,
+      "skill_points_terms": [
+        {
+          "attributes": [
+            "EDU"
+          ],
+          "multiplier": 2
+        },
+        {
+          "attributes": [
+            "APP",
+            "DEX",
+            "STR"
+          ],
+          "multiplier": 2
+        }
+      ]
+    },
+    "司机-私人司机": {
+      "credit_range": "10-40",
+      "skill_points": "教育×2＋敏捷×2",
+      "occupational_skills": "汽车驾驶，两项社交技能（取悦、话术、恐吓、说服），聆听，机械维修，导航，侦查，任意一项其他个人或时代特长。",
+      "credit_min": 10,
+      "credit_max": 40,
+      "skill_points_terms": [
+        {
+          "attributes": [
+            "EDU"
+          ],
+          "multiplier": 2
+        },
+        {
+          "attributes": [
+            "DEX"
+          ],
+          "multiplier": 2
+        }
+      ]
+    },
+    "司机-司机": {
+      "credit_range": "9-20",
+      "skill_points": "教育×2＋力量或敏捷×2",
+      "occupational_skills": "会计，汽车驾驶，聆听，一项社交技能（取悦、话术、恐吓、说服），机械维修，导航，心理学，任意一项其他个人或时代特长。",
+      "credit_min": 9,
+      "credit_max": 20,
+      "skill_points_terms": [
+        {
+          "attributes": [
+            "EDU"
+          ],
+          "multiplier": 2
+        },
+        {
+          "attributes": [
+            "STR",
+            "DEX"
+          ],
+          "multiplier": 2
+        }
+      ]
+    },
+    "司机-出租车司机": {
+      "credit_range": "9-30",
+      "skill_points": "教育×2＋敏捷×2",
+      "occupational_skills": "会计，汽车驾驶，电气维修，话术，机械维修，导航，侦查，任意一项其他个人或时代特长。",
+      "credit_min": 9,
+      "credit_max": 30,
+      "skill_points_terms": [
+        {
+          "attributes": [
+            "EDU"
+          ],
+          "multiplier": 2
+        },
+        {
+          "attributes": [
+            "DEX"
+          ],
+          "multiplier": 2
+        }
+      ]
+    },
+    "编辑": {
+      "credit_range": "10-30",
+      "skill_points": "教育×4",
+      "occupational_skills": "会计，历史，母语，两项社交技能（取悦、话术、恐吓、说服），心理学，侦查，任意一项其他个人或时代特长。",
+      "credit_min": 10,
+      "credit_max": 30,
+      "skill_points_terms": [
+        {
+          "attributes": [
+            "EDU"
+          ],
+          "multiplier": 4
+        }
+      ]
+    },
+    "政府官员": {
+      "credit_range": "50-90",
+      "skill_points": "教育×2＋外貌×2",
+      "occupational_skills": "取悦，历史，恐吓，话术，聆听，母语，说服，心理学。",
+      "credit_min": 50,
+      "credit_max": 90,
+      "skill_points_terms": [
+        {
+          "attributes": [
+            "EDU"
+          ],
+          "multiplier": 2
+        },
+        {
+          "attributes": [
+            "APP"
+          ],
+          "multiplier": 2
+        }
+      ]
+    },
+    "工程师": {
+      "credit_range": "30-60",
+      "skill_points": "教育×4",
+      "occupational_skills": "技艺（技术制图），电气维修，图书馆，机械维修，操作重型机械，科学（工程学，物理），任意一项其他个人或时代特长。",
+      "credit_min": 30,
+      "credit_max": 60,
+      "skill_points_terms": [
+        {
+          "attributes": [
+            "EDU"
+          ],
+          "multiplier": 4
+        }
+      ]
+    },
+    "艺人": {
+      "credit_range": "9-70",
+      "skill_points": "教育×2＋外貌×2",
+      "occupational_skills": "技艺（表演类，如表演、演唱、喜剧等），乔装，两项社交技能（取悦、话术、恐吓、说服），聆听，心理学，任意两项其他个人或时代特长。",
+      "credit_min": 9,
+      "credit_max": 70,
+      "skill_points_terms": [
+        {
+          "attributes": [
+            "EDU"
+          ],
+          "multiplier": 2
+        },
+        {
+          "attributes": [
+            "APP"
+          ],
+          "multiplier": 2
+        }
+      ]
+    },
+    "探险家（古典）": {
+      "credit_range": "55-80",
+      "skill_points": "教育×2＋外貌或敏捷或力量×2",
+      "occupational_skills": "攀爬或游泳，射击，历史，跳跃，自然，导航，外语，生存。",
+      "credit_min": 55,
+      "credit_max": 80,
+      "skill_points_terms": [
+        {
+          "attributes": [
+            "EDU"
+          ],
+          "multiplier": 2
+        },
+        {
+          "attributes": [
+            "APP",
+            "DEX",
+            "STR"
+          ],
+          "multiplier": 2
+        }
+      ]
+    },
+    "农民": {
+      "credit_range": "9-30",
+      "skill_points": "教育×2＋力量或敏捷×2",
+      "occupational_skills": "技艺（耕作），汽车驾驶（或运货马车），一项社交技能（取悦、话术、恐吓、说服），机械维修，自然，操作重型机械，追踪，任意一项其他个人或时代特长",
+      "credit_min": 9,
+      "credit_max": 30,
+      "skill_points_terms": [
+        {
+          "attributes": [
+            "EDU"
+          ],
+          "multiplier": 2
+        },
+        {
+          "attributes": [
+            "STR",
+            "DEX"
+          ],
+          "multiplier": 2
+        }
+      ]
+    },
+    "联邦探员": {
+      "credit_range": "20-40",
+      "skill_points": "教育×4",
+      "occupational_skills": "汽车驾驶，格斗（斗殴），射击，法律，说服，潜行，侦查，任意一项其他个人或时代特长。",
+      "credit_min": 20,
+      "credit_max": 40,
+      "skill_points_terms": [
+        {
+          "attributes": [
+            "EDU"
+          ],
+          "multiplier": 4
+        }
+      ]
+    },
+    "消防员": {
+      "credit_range": "9-30",
+      "skill_points": "教育×2＋力量或敏捷×2",
+      "occupational_skills": "攀爬，闪避，汽车驾驶，急救，跳跃，机械维修，操作重型机械，投掷。",
+      "credit_min": 9,
+      "credit_max": 30,
+      "skill_points_terms": [
+        {
+          "attributes": [
+            "EDU"
+          ],
+          "multiplier": 2
+        },
+        {
+          "attributes": [
+            "STR",
+            "DEX"
+          ],
+          "multiplier": 2
+        }
+      ]
+    },
+    "驻外记者": {
+      "credit_range": "10-40",
+      "skill_points": "教育×4",
+      "occupational_skills": "历史，外语，母语，聆听，两项社交技能（取悦、话术、恐吓、说服），心理学，任意一项其他个人或时代特长。",
+      "credit_min": 10,
+      "credit_max": 40,
+      "skill_points_terms": [
+        {
+          "attributes": [
+            "EDU"
+          ],
+          "multiplier": 4
+        }
+      ]
+    },
+    "法医": {
+      "credit_range": "40-60",
+      "skill_points": "教育×4",
+      "occupational_skills": "外语（拉丁文），图书馆，医学，说服，科学（生物学，药学，司法科学），侦查。",
+      "credit_min": 40,
+      "credit_max": 60,
+      "skill_points_terms": [
+        {
+          "attributes": [
+            "EDU"
+          ],
+          "multiplier": 4
+        }
+      ]
+    },
+    "赌徒": {
+      "credit_range": "8-50",
+      "skill_points": "教育×2＋外貌或敏捷×2",
+      "occupational_skills": "会计，技艺（表演），两项社交技能（取悦、话术、恐吓、说服），聆听，心理学，妙手，侦查。",
+      "credit_min": 8,
+      "credit_max": 50,
+      "skill_points_terms": [
+        {
+          "attributes": [
+            "EDU"
+          ],
+          "multiplier": 2
+        },
+        {
+          "attributes": [
+            "APP",
+            "DEX"
+          ],
+          "multiplier": 2
+        }
+      ]
+    },
+    "黑帮-黑帮老大": {
+      "credit_range": "60-95",
+      "skill_points": "教育×2＋外貌×2",
+      "occupational_skills": "格斗，射击，法律，聆听，两项社交技能（取悦、话术、恐吓、说服），心理学，侦查。",
+      "credit_min": 60,
+      "credit_max": 95,
+      "skill_points_terms": [
+        {
+          "attributes": [
+            "EDU"
+          ],
+          "multiplier": 2
+        },
+        {
+          "attributes": [
+            "APP"
+          ],
+          "multiplier": 2
+        }
+      ]
+    },
+    "黑帮-马仔": {
+      "credit_range": "9-20",
+      "skill_points": "教育×2＋力量或敏捷×2",
+      "occupational_skills": "汽车驾驶，格斗，射击，两项社交技能（取悦、话术、恐吓、说服），心理学，任意两项其他个人或时代特长。",
+      "credit_min": 9,
+      "credit_max": 20,
+      "skill_points_terms": [
+        {
+          "attributes": [
+            "EDU"
+          ],
+          "multiplier": 2
+        },
+        {
+          "attributes": [
+            "STR",
+            "DEX"
+          ],
+          "multiplier": 2
+        }
+      ]
+    },
+    "绅士、淑女": {
+      "credit_range": "40-90",
+      "skill_points": "教育×2＋外貌×2",
+      "occupational_skills": "技艺（任一），两项社交技能（取悦、话术、恐吓、说服），射击（步枪/霰弹枪），历史，外语（任一），导航，骑乘。",
+      "credit_min": 40,
+      "credit_max": 90,
+      "skill_points_terms": [
+        {
+          "attributes": [
+            "EDU"
+          ],
+          "multiplier": 2
+        },
+        {
+          "attributes": [
+            "APP"
+          ],
+          "multiplier": 2
+        }
+      ]
+    },
+    "游民": {
+      "credit_range": "0-5",
+      "skill_points": "教育×2＋外貌或敏捷×2",
+      "occupational_skills": "技艺（任一），攀爬，跳跃，聆听，锁匠或妙手，导航，潜行，任意一项其他个人或时代特长。",
+      "credit_min": 0,
+      "credit_max": 5,
+      "skill_points_terms": [
+        {
+          "attributes": [
+            "EDU"
+          ],
+          "multiplier": 2
+        },
+        {
+          "attributes": [
+            "APP",
+            "DEX"
+          ],
+          "multiplier": 2
+        }
+      ]
+    },
+    "勤杂护工": {
+      "credit_range": "6-15",
+      "skill_points": "教育×2＋力量×2",
+      "occupational_skills": "电气维修，一项社交技能（取悦、话术、恐吓、说服），格斗（斗殴），急救，聆听，机械维修，心理学，潜行。",
+      "credit_min": 6,
+      "credit_max": 15,
+      "skill_points_terms": [
+        {
+          "attributes": [
+            "EDU"
+          ],
+          "multiplier": 2
+        },
+        {
+          "attributes": [
+            "STR"
+          ],
+          "multiplier": 2
+        }
+      ]
+    },
+    "记者(原作向)-调查记者": {
+      "credit_range": "9-30",
+      "skill_points": "教育×4",
+      "occupational_skills": "技艺（艺术或摄影），一项社交技能（取悦、话术、恐吓、说服），历史，图书馆，母语，心理学，任意两项其他个人或时代特长。",
+      "credit_min": 9,
+      "credit_max": 30,
+      "skill_points_terms": [
+        {
+          "attributes": [
+            "EDU"
+          ],
+          "multiplier": 4
+        }
+      ]
+    },
+    "记者(原作向)-通讯记者": {
+      "credit_range": "9-30",
+      "skill_points": "教育×4",
+      "occupational_skills": "技艺（表演），历史，聆听，母语，一项社交技能（取悦、话术、恐吓、说服），心理学，潜行，侦查。",
+      "credit_min": 9,
+      "credit_max": 30,
+      "skill_points_terms": [
+        {
+          "attributes": [
+            "EDU"
+          ],
+          "multiplier": 4
+        }
+      ]
+    },
+    "法官": {
+      "credit_range": "50-80",
+      "skill_points": "教育×4",
+      "occupational_skills": "历史，恐吓，法律，图书馆，聆听，母语，说服，心理学。",
+      "credit_min": 50,
+      "credit_max": 80,
+      "skill_points_terms": [
+        {
+          "attributes": [
+            "EDU"
+          ],
+          "multiplier": 4
+        }
+      ]
+    },
+    "实验室助理": {
+      "credit_range": "10-30",
+      "skill_points": "教育×4",
+      "occupational_skills": "计算机或图书馆，电气维修，外语，科学（化学和任意两项），侦查，任意一项其他个人特长。",
+      "credit_min": 10,
+      "credit_max": 30,
+      "skill_points_terms": [
+        {
+          "attributes": [
+            "EDU"
+          ],
+          "multiplier": 4
+        }
+      ]
+    },
+    "工人-非熟练工人": {
+      "credit_range": "9-30",
+      "skill_points": "教育×2＋力量或敏捷×2",
+      "occupational_skills": "汽车驾驶，电气维修，格斗，急救，机械维修，操作重型机械，投掷，任意一项其他个人或时代特长。",
+      "credit_min": 9,
+      "credit_max": 30,
+      "skill_points_terms": [
+        {
+          "attributes": [
+            "EDU"
+          ],
+          "multiplier": 2
+        },
+        {
+          "attributes": [
+            "STR",
+            "DEX"
+          ],
+          "multiplier": 2
+        }
+      ]
+    },
+    "工人-伐木工": {
+      "credit_range": "9-30",
+      "skill_points": "教育×2＋力量或敏捷×2",
+      "occupational_skills": "攀爬，闪避，格斗（链锯），急救，跳跃，机械维修，自然或科学（生物学或植物学），投掷。",
+      "credit_min": 9,
+      "credit_max": 30,
+      "skill_points_terms": [
+        {
+          "attributes": [
+            "EDU"
+          ],
+          "multiplier": 2
+        },
+        {
+          "attributes": [
+            "STR",
+            "DEX"
+          ],
+          "multiplier": 2
+        }
+      ]
+    },
+    "工人-矿工": {
+      "credit_range": "9-30",
+      "skill_points": "教育×2＋力量或敏捷×2",
+      "occupational_skills": "攀爬，科学（地质），跳跃，机械维修，操作重型机械，潜行，侦查，任意一项其他个人或时代特长。",
+      "credit_min": 9,
+      "credit_max": 30,
+      "skill_points_terms": [
+        {
+          "attributes": [
+            "EDU"
+          ],
+          "multiplier": 2
+        },
+        {
+          "attributes": [
+            "STR",
+            "DEX"
+          ],
+          "multiplier": 2
+        }
+      ]
+    },
+    "律师": {
+      "credit_range": "30-80",
+      "skill_points": "教育×4",
+      "occupational_skills": "会计，法律，图书馆，两项社交技能（取悦、话术、恐吓、说服），心理学，两项其他技能。",
+      "credit_min": 30,
+      "credit_max": 80,
+      "skill_points_terms": [
+        {
+          "attributes": [
+            "EDU"
+          ],
+          "multiplier": 4
+        }
+      ]
+    },
+    "图书馆管理员（原作向）": {
+      "credit_range": "9-35",
+      "skill_points": "教育×4",
+      "occupational_skills": "会计，图书馆，外语，母语，任意四项其他个人特长或专业书籍主题。",
+      "credit_min": 9,
+      "credit_max": 35,
+      "skill_points_terms": [
+        {
+          "attributes": [
+            "EDU"
+          ],
+          "multiplier": 4
+        }
+      ]
+    },
+    "技师": {
+      "credit_range": "9-40",
+      "skill_points": "教育×4",
+      "occupational_skills": "技艺（木工、焊接、管道工等），攀爬，汽车驾驶，电气维修，机械维修，操作重型机械，任意两项其他个人或时代或技术特长。",
+      "credit_min": 9,
+      "credit_max": 40,
+      "skill_points_terms": [
+        {
+          "attributes": [
+            "EDU"
+          ],
+          "multiplier": 4
+        }
+      ]
+    },
+    "军官": {
+      "credit_range": "20-70",
+      "skill_points": "教育×2＋力量或敏捷×2",
+      "occupational_skills": "会计，射击，导航，急救，两项社交技能（取悦、话术、恐吓、说服），心理学，任意一项其他个人或时代特长。",
+      "credit_min": 20,
+      "credit_max": 70,
+      "skill_points_terms": [
+        {
+          "attributes": [
+            "EDU"
+          ],
+          "multiplier": 2
+        },
+        {
+          "attributes": [
+            "STR",
+            "DEX"
+          ],
+          "multiplier": 2
+        }
+      ]
+    },
+    "传教士": {
+      "credit_range": "0-30",
+      "skill_points": "教育×2＋外貌×2",
+      "occupational_skills": "技艺（任一），急救，机械维修，医学，自然，一项社交技能（取悦、话术、恐吓、说服），任意两项其他个人或时代特长。",
+      "credit_min": 0,
+      "credit_max": 30,
+      "skill_points_terms": [
+        {
+          "attributes": [
+            "EDU"
+          ],
+          "multiplier": 2
+        },
+        {
+          "attributes": [
+            "APP"
+          ],
+          "multiplier": 2
+        }
+      ]
+    },
+    "登山家": {
+      "credit_range": "30-60",
+      "skill_points": "教育×2＋力量或敏捷×2",
+      "occupational_skills": "攀爬，急救，跳跃，聆听，导航，外语，生存（阿尔卑斯或类似），追踪。",
+      "credit_min": 30,
+      "credit_max": 60,
+      "skill_points_terms": [
+        {
+          "attributes": [
+            "EDU"
+          ],
+          "multiplier": 2
+        },
+        {
+          "attributes": [
+            "STR",
+            "DEX"
+          ],
+          "multiplier": 2
+        }
+      ]
+    },
+    "博物馆管理员": {
+      "credit_range": "10-30",
+      "skill_points": "教育×4",
+      "occupational_skills": "会计，估价，考古，历史，图书馆，神秘学，外语，侦查。",
+      "credit_min": 10,
+      "credit_max": 30,
+      "skill_points_terms": [
+        {
+          "attributes": [
+            "EDU"
+          ],
+          "multiplier": 4
+        }
+      ]
+    },
+    "音乐家": {
+      "credit_range": "9-30",
+      "skill_points": "教育×2＋意志或敏捷×2",
+      "occupational_skills": "技艺（乐器），一项社交技能（取悦、话术、恐吓、说服），聆听，心理学，四项其他技能。",
+      "credit_min": 9,
+      "credit_max": 30,
+      "skill_points_terms": [
+        {
+          "attributes": [
+            "EDU"
+          ],
+          "multiplier": 2
+        },
+        {
+          "attributes": [
+            "POW",
+            "DEX"
+          ],
+          "multiplier": 2
+        }
+      ]
+    },
+    "护士": {
+      "credit_range": "9-30",
+      "skill_points": "教育×4",
+      "occupational_skills": "急救，聆听，医学，一项社交技能（取悦、话术、恐吓、说服），心理学，科学（生物学，化学），侦查。",
+      "credit_min": 9,
+      "credit_max": 30,
+      "skill_points_terms": [
+        {
+          "attributes": [
+            "EDU"
+          ],
+          "multiplier": 4
+        }
+      ]
+    },
+    "神秘学家": {
+      "credit_range": "9-65",
+      "skill_points": "教育×4",
+      "occupational_skills": "人类学，历史，图书馆，一项社交技能（取悦、话术、恐吓、说服），神秘学，外语，科学（天文），任意一项其他个人或时代特长 ※经KP允许 可以包含克苏鲁神话",
+      "credit_min": 9,
+      "credit_max": 65,
+      "skill_points_terms": [
+        {
+          "attributes": [
+            "EDU"
+          ],
+          "multiplier": 4
+        }
+      ]
+    },
+    "旅行家": {
+      "credit_range": "5-20",
+      "skill_points": "教育×2＋力量或敏捷×2",
+      "occupational_skills": "射击，急救，聆听，自然，导航，侦查，生存（任一），追踪。",
+      "credit_min": 5,
+      "credit_max": 20,
+      "skill_points_terms": [
+        {
+          "attributes": [
+            "EDU"
+          ],
+          "multiplier": 2
+        },
+        {
+          "attributes": [
+            "STR",
+            "DEX"
+          ],
+          "multiplier": 2
+        }
+      ]
+    },
+    "超心理学家": {
+      "credit_range": "9-30",
+      "skill_points": "教育×4",
+      "occupational_skills": "人类学，技艺（摄影），历史，图书馆，神秘学，外语，心理学，任意一项其他个人或时代特长。",
+      "credit_min": 9,
+      "credit_max": 30,
+      "skill_points_terms": [
+        {
+          "attributes": [
+            "EDU"
+          ],
+          "multiplier": 4
+        }
+      ]
+    },
+    "药剂师": {
+      "credit_range": "35-75",
+      "skill_points": "教育×4",
+      "occupational_skills": "会计，急救，外语（拉丁文），图书馆，一项社交技能（取悦、话术、恐吓、说服），心理学，科学（制药，化学）。",
+      "credit_min": 35,
+      "credit_max": 75,
+      "skill_points_terms": [
+        {
+          "attributes": [
+            "EDU"
+          ],
+          "multiplier": 4
+        }
+      ]
+    },
+    "摄影师-摄影师": {
+      "credit_range": "9-30",
+      "skill_points": "教育×4",
+      "occupational_skills": "技艺（摄影），一项社交技能（取悦、话术、恐吓、说服），心理学，科学（化学），潜行，侦查，任意两项其他个人或时代特长。",
+      "credit_min": 9,
+      "credit_max": 30,
+      "skill_points_terms": [
+        {
+          "attributes": [
+            "EDU"
+          ],
+          "multiplier": 4
+        }
+      ]
+    },
+    "摄影师-摄影记者": {
+      "credit_range": "10-30",
+      "skill_points": "教育×4",
+      "occupational_skills": "技艺（摄影），攀爬，一项社交技能（取悦、话术、恐吓、说服），外语，心理学，科学（化学），任意两项其他个人或时代特长。",
+      "credit_min": 10,
+      "credit_max": 30,
+      "skill_points_terms": [
+        {
+          "attributes": [
+            "EDU"
+          ],
+          "multiplier": 4
+        }
+      ]
+    },
+    "飞行员-飞行员": {
+      "credit_range": "20-70",
+      "skill_points": "教育×2＋敏捷×2",
+      "occupational_skills": "电气维修，机械维修，导航，操作重型机械，驾驶（飞行器），科学（天文），任意两项其他个人或时代特长。",
+      "credit_min": 20,
+      "credit_max": 70,
+      "skill_points_terms": [
+        {
+          "attributes": [
+            "EDU"
+          ],
+          "multiplier": 2
+        },
+        {
+          "attributes": [
+            "DEX"
+          ],
+          "multiplier": 2
+        }
+      ]
+    },
+    "飞行员-特技飞行员（古典）": {
+      "credit_range": "30-60",
+      "skill_points": "教育×4",
+      "occupational_skills": "会计，电气维修，聆听，机械维修，导航，驾驶（飞行器），侦查，任意一项其他个人或时代特长。",
+      "credit_min": 30,
+      "credit_max": 60,
+      "skill_points_terms": [
+        {
+          "attributes": [
+            "EDU"
+          ],
+          "multiplier": 4
+        }
+      ]
+    },
+    "警方(原作向)-警探": {
+      "credit_range": "20-50",
+      "skill_points": "教育×2＋力量或敏捷×2",
+      "occupational_skills": "技艺（表演）或乔装，射击，法律，聆听，一项社交技能（取悦、话术、恐吓、说服），心理学，侦查，一项其他技能。",
+      "credit_min": 20,
+      "credit_max": 50,
+      "skill_points_terms": [
+        {
+          "attributes": [
+            "EDU"
+          ],
+          "multiplier": 2
+        },
+        {
+          "attributes": [
+            "STR",
+            "DEX"
+          ],
+          "multiplier": 2
+        }
+      ]
+    },
+    "警方(原作向)-巡警": {
+      "credit_range": "9-30",
+      "skill_points": "教育×2＋力量或敏捷×2",
+      "occupational_skills": "格斗（斗殴），射击，急救，一项社交技能（取悦、话术、恐吓、说服），法律，心理学，侦查和下面的一种个人特长：汽车驾驶或骑乘。",
+      "credit_min": 9,
+      "credit_max": 30,
+      "skill_points_terms": [
+        {
+          "attributes": [
+            "EDU"
+          ],
+          "multiplier": 2
+        },
+        {
+          "attributes": [
+            "STR",
+            "DEX"
+          ],
+          "multiplier": 2
+        }
+      ]
+    },
+    "私家侦探": {
+      "credit_range": "9-30",
+      "skill_points": "教育×2＋力量或敏捷×2",
+      "occupational_skills": "技艺（摄影），乔装，法律，图书馆，一项社交技能（取悦、话术、恐吓、说服），心理学，侦查，一项其他个人或时代特长（如计算机、锁匠、格斗、射击）。",
+      "credit_min": 9,
+      "credit_max": 30,
+      "skill_points_terms": [
+        {
+          "attributes": [
+            "EDU"
+          ],
+          "multiplier": 2
+        },
+        {
+          "attributes": [
+            "STR",
+            "DEX"
+          ],
+          "multiplier": 2
+        }
+      ]
+    },
+    "教授（原作向）": {
+      "credit_range": "20-70",
+      "skill_points": "教育×4",
+      "occupational_skills": "图书馆，外语，母语，心理学，任意四项其他学术、时代或个人特长。",
+      "credit_min": 20,
+      "credit_max": 70,
+      "skill_points_terms": [
+        {
+          "attributes": [
+            "EDU"
+          ],
+          "multiplier": 4
+        }
+      ]
+    },
+    "淘金客": {
+      "credit_range": "0-10",
+      "skill_points": "教育×2＋力量或敏捷×2",
+      "occupational_skills": "攀爬、急救、历史、机械维修、导航、科学（地质），侦查，任意一项其他个人或时代特长。",
+      "credit_min": 0,
+      "credit_max": 10,
+      "skill_points_terms": [
+        {
+          "attributes": [
+            "EDU"
+          ],
+          "multiplier": 2
+        },
+        {
+          "attributes": [
+            "STR",
+            "DEX"
+          ],
+          "multiplier": 2
+        }
+      ]
+    },
+    "性工作者": {
+      "credit_range": "5-50",
+      "skill_points": "教育×2＋外貌×2",
+      "occupational_skills": "技艺（任一），两项社交技能（取悦、话术、恐吓、说服），闪避，心理学，妙手，潜行，任意一项其他个人或时代特长。",
+      "credit_min": 5,
+      "credit_max": 50,
+      "skill_points_terms": [
+        {
+          "attributes": [
+            "EDU"
+          ],
+          "multiplier": 2
+        },
+        {
+          "attributes": [
+            "APP"
+          ],
+          "multiplier": 2
+        }
+      ]
+    },
+    "精神病学家": {
+      "credit_range": "30-80",
+      "skill_points": "教育×4",
+      "occupational_skills": "外语，聆听，医学，说服，精神分析，心理学，科学（生物学，化学）。",
+      "credit_min": 30,
+      "credit_max": 80,
+      "skill_points_terms": [
+        {
+          "attributes": [
+            "EDU"
+          ],
+          "multiplier": 4
+        }
+      ]
+    },
+    "心理学家、精神分析学家": {
+      "credit_range": "10-40",
+      "skill_points": "教育×4",
+      "occupational_skills": "会计，图书馆，聆听，说服，精神分析，心理学，任意两项其他学术、个人或时代特长。",
+      "credit_min": 10,
+      "credit_max": 40,
+      "skill_points_terms": [
+        {
+          "attributes": [
+            "EDU"
+          ],
+          "multiplier": 4
+        }
+      ]
+    },
+    "研究员": {
+      "credit_range": "9-30",
+      "skill_points": "教育×4",
+      "occupational_skills": "历史，图书馆，一项社交技能（取悦、话术、恐吓、说服），外语，侦查，任意三项其他学术领域。",
+      "credit_min": 9,
+      "credit_max": 30,
+      "skill_points_terms": [
+        {
+          "attributes": [
+            "EDU"
+          ],
+          "multiplier": 4
+        }
+      ]
+    },
+    "海员-军舰海员": {
+      "credit_range": "9-30",
+      "skill_points": "教育×2＋敏捷或力量×2",
+      "occupational_skills": "电工或机械维修，格斗，射击，急救，导航，驾驶（船），生存（海上），游泳。",
+      "credit_min": 9,
+      "credit_max": 30,
+      "skill_points_terms": [
+        {
+          "attributes": [
+            "EDU"
+          ],
+          "multiplier": 2
+        },
+        {
+          "attributes": [
+            "DEX",
+            "STR"
+          ],
+          "multiplier": 2
+        }
+      ]
+    },
+    "海员-民船海员": {
+      "credit_range": "20-40",
+      "skill_points": "教育×2＋敏捷或力量×2",
+      "occupational_skills": "急救，机械维修，自然，导航，一项社交技能（取悦、话术、恐吓、说服），驾驶（船），侦查，游泳。",
+      "credit_min": 20,
+      "credit_max": 40,
+      "skill_points_terms": [
+        {
+          "attributes": [
+            "EDU"
+          ],
+          "multiplier": 2
+        },
+        {
+          "attributes": [
+            "DEX",
+            "STR"
+          ],
+          "multiplier": 2
+        }
+      ]
+    },
+    "推销员": {
+      "credit_range": "9-40",
+      "skill_points": "教育×2＋外貌×2",
+      "occupational_skills": "会计，两项社交技能（取悦、话术、恐吓、说服），汽车驾驶，聆听，心理学，潜行或妙手，一项其他技能。",
+      "credit_min": 9,
+      "credit_max": 40,
+      "skill_points_terms": [
+        {
+          "attributes": [
+            "EDU"
+          ],
+          "multiplier": 2
+        },
+        {
+          "attributes": [
+            "APP"
+          ],
+          "multiplier": 2
+        }
+      ]
+    },
+    "科学家": {
+      "credit_range": "9-50",
+      "skill_points": "教育×4",
+      "occupational_skills": "任意三项科学专业领域，计算机或图书馆，外语，母语，一项社交技能（取悦、话术、恐吓、说服），侦查。",
+      "credit_min": 9,
+      "credit_max": 50,
+      "skill_points_terms": [
+        {
+          "attributes": [
+            "EDU"
+          ],
+          "multiplier": 4
+        }
+      ]
+    },
+    "秘书": {
+      "credit_range": "9-30",
+      "skill_points": "教育×2＋敏捷或外貌×2",
+      "occupational_skills": "会计，技艺（打字或速记），两项社交技能（取悦、话术、恐吓、说服），母语，图书馆或计算机，心理学，任意一项其他个人或时代特长。",
+      "credit_min": 9,
+      "credit_max": 30,
+      "skill_points_terms": [
+        {
+          "attributes": [
+            "EDU"
+          ],
+          "multiplier": 2
+        },
+        {
+          "attributes": [
+            "DEX",
+            "APP"
+          ],
+          "multiplier": 2
+        }
+      ]
+    },
+    "店老板": {
+      "credit_range": "20-40",
+      "skill_points": "教育×2＋外貌或敏捷×2",
+      "occupational_skills": "会计，两项社交技能（取悦、话术、恐吓、说服），电气维修，聆听，机械维修，心理学，侦查。",
+      "credit_min": 20,
+      "credit_max": 40,
+      "skill_points_terms": [
+        {
+          "attributes": [
+            "EDU"
+          ],
+          "multiplier": 2
+        },
+        {
+          "attributes": [
+            "APP",
+            "DEX"
+          ],
+          "multiplier": 2
+        }
+      ]
+    },
+    "士兵、海军陆战队士兵": {
+      "credit_range": "9-30",
+      "skill_points": "教育×2＋力量或敏捷×2",
+      "occupational_skills": "攀爬或游泳，闪避，格斗，射击，潜行，生存，下面任选两项：急救、机械维修、外语。",
+      "credit_min": 9,
+      "credit_max": 30,
+      "skill_points_terms": [
+        {
+          "attributes": [
+            "EDU"
+          ],
+          "multiplier": 2
+        },
+        {
+          "attributes": [
+            "STR",
+            "DEX"
+          ],
+          "multiplier": 2
+        }
+      ]
+    },
+    "间谍": {
+      "credit_range": "20-60",
+      "skill_points": "教育×2＋外貌或敏捷×2",
+      "occupational_skills": "技艺（表演）或乔装，射击，聆听，外语，一项社交技能（取悦、话术、恐吓、说服），心理学，妙手，潜行。",
+      "credit_min": 20,
+      "credit_max": 60,
+      "skill_points_terms": [
+        {
+          "attributes": [
+            "EDU"
+          ],
+          "multiplier": 2
+        },
+        {
+          "attributes": [
+            "APP",
+            "DEX"
+          ],
+          "multiplier": 2
+        }
+      ]
+    },
+    "学生、实习生": {
+      "credit_range": "5-10",
+      "skill_points": "教育×4",
+      "occupational_skills": "语言（母语或外语），图书馆，聆听，三个学习的专业，任意两项其他个人或时代特长。",
+      "credit_min": 5,
+      "credit_max": 10,
+      "skill_points_terms": [
+        {
+          "attributes": [
+            "EDU"
+          ],
+          "multiplier": 4
+        }
+      ]
+    },
+    "替身演员": {
+      "credit_range": "10-50",
+      "skill_points": "教育×2＋力量或敏捷×2",
+      "occupational_skills": "攀爬，闪避，电气维修或机械维修，格斗，急救，跳跃，游泳，下面任选一项：潜水、汽车驾驶、驾驶（任一），骑乘。",
+      "credit_min": 10,
+      "credit_max": 50,
+      "skill_points_terms": [
+        {
+          "attributes": [
+            "EDU"
+          ],
+          "multiplier": 2
+        },
+        {
+          "attributes": [
+            "STR",
+            "DEX"
+          ],
+          "multiplier": 2
+        }
+      ]
+    },
+    "部落成员": {
+      "credit_range": "0-15",
+      "skill_points": "教育×2＋力量或敏捷×2",
+      "occupational_skills": "攀爬，格斗或投掷，聆听，自然，神秘学，侦查，游泳，生存（任一）。",
+      "credit_min": 0,
+      "credit_max": 15,
+      "skill_points_terms": [
+        {
+          "attributes": [
+            "EDU"
+          ],
+          "multiplier": 2
+        },
+        {
+          "attributes": [
+            "STR",
+            "DEX"
+          ],
+          "multiplier": 2
+        }
+      ]
+    },
+    "殡葬师": {
+      "credit_range": "20-40",
+      "skill_points": "教育×4",
+      "occupational_skills": "会计，汽车驾驶，一项社交技能（取悦、话术、恐吓、说服），历史，神秘学，心理学，科学（生物学，化学）。",
+      "credit_min": 20,
+      "credit_max": 40,
+      "skill_points_terms": [
+        {
+          "attributes": [
+            "EDU"
+          ],
+          "multiplier": 4
+        }
+      ]
+    },
+    "工会活动家": {
+      "credit_range": "5-50",
+      "skill_points": "教育×4",
+      "occupational_skills": "会计，两项社交技能（取悦、话术、恐吓、说服），格斗（斗殴），法律，聆听，操作重型机械，心理学。",
+      "credit_min": 5,
+      "credit_max": 50,
+      "skill_points_terms": [
+        {
+          "attributes": [
+            "EDU"
+          ],
+          "multiplier": 4
+        }
+      ]
+    },
+    "服务生": {
+      "credit_range": "9-20",
+      "skill_points": "教育×2＋外貌或敏捷×2",
+      "occupational_skills": "会计，技艺（任一），闪避，聆听，两项社交技能（取悦、话术、恐吓、说服），心理学，任意一项其他个人或时代特长。",
+      "credit_min": 9,
+      "credit_max": 20,
+      "skill_points_terms": [
+        {
+          "attributes": [
+            "EDU"
+          ],
+          "multiplier": 2
+        },
+        {
+          "attributes": [
+            "APP",
+            "DEX"
+          ],
+          "multiplier": 2
+        }
+      ]
+    },
+    "白领工人-职员、主管": {
+      "credit_range": "9-20",
+      "skill_points": "教育×4",
+      "occupational_skills": "会计，语言，法律，图书馆或计算机，聆听，一项社交技能（取悦、话术、恐吓、说服），任意两项其他个人或时代特长。",
+      "credit_min": 9,
+      "credit_max": 20,
+      "skill_points_terms": [
+        {
+          "attributes": [
+            "EDU"
+          ],
+          "multiplier": 4
+        }
+      ]
+    },
+    "白领工人-中高层管理人员": {
+      "credit_range": "20-80",
+      "skill_points": "教育×4",
+      "occupational_skills": "会计，外语，法律，两项社交技能（取悦、话术、恐吓、说服），心理学，任意两项其他个人或时代特长。",
+      "credit_min": 20,
+      "credit_max": 80,
+      "skill_points_terms": [
+        {
+          "attributes": [
+            "EDU"
+          ],
+          "multiplier": 4
+        }
+      ]
+    },
+    "狂热者": {
+      "credit_range": "0-30",
+      "skill_points": "教育×2＋外貌或意志×2",
+      "occupational_skills": "历史，两项社交技能（取悦、话术、恐吓、说服），心理学，潜行，任意三项其他个人或时代特长。",
+      "credit_min": 0,
+      "credit_max": 30,
+      "skill_points_terms": [
+        {
+          "attributes": [
+            "EDU"
+          ],
+          "multiplier": 2
+        },
+        {
+          "attributes": [
+            "APP",
+            "POW"
+          ],
+          "multiplier": 2
+        }
+      ]
+    },
+    "饲养员": {
+      "credit_range": "9-40",
+      "skill_points": "教育×4",
+      "occupational_skills": "驯兽，会计，闪避，急救，自然，医学，科学（制药，动物学）。",
+      "credit_min": 9,
+      "credit_max": 40,
+      "skill_points_terms": [
+        {
+          "attributes": [
+            "EDU"
+          ],
+          "multiplier": 4
+        }
+      ]
+    },
+    "大使": {
+      "credit_range": "50-90",
+      "skill_points": "教育×2＋外貌×2",
+      "occupational_skills": "取悦，历史，恐吓，话术，聆听，母语，说服，心理学。(用一到两种外语取代前面两种技能)",
+      "credit_min": 50,
+      "credit_max": 90,
+      "skill_points_terms": [
+        {
+          "attributes": [
+            "EDU"
+          ],
+          "multiplier": 2
+        },
+        {
+          "attributes": [
+            "APP"
+          ],
+          "multiplier": 2
+        }
+      ]
+    },
+    "运动员（游泳/潜水）": {
+      "credit_range": "9-20",
+      "skill_points": "教育×2＋力量或敏捷×2",
+      "occupational_skills": "攀爬，跳跃，格斗（斗殴），外语，一项社交技能（取悦、话术、恐吓、说服），游泳，投掷，任意一项其他个人或时代特长。",
+      "credit_min": 9,
+      "credit_max": 20,
+      "skill_points_terms": [
+        {
+          "attributes": [
+            "EDU"
+          ],
+          "multiplier": 2
+        },
+        {
+          "attributes": [
+            "STR",
+            "DEX"
+          ],
+          "multiplier": 2
+        }
+      ]
+    },
+    "运动员（高尔夫）": {
+      "credit_range": "50-70",
+      "skill_points": "教育×2＋力量或敏捷×2",
+      "occupational_skills": "攀爬，跳跃，格斗（斗殴），骑术，一项社交技能（取悦、话术、恐吓、说服），游泳，投掷，任意一项其他个人或时代特长。",
+      "credit_min": 50,
+      "credit_max": 70,
+      "skill_points_terms": [
+        {
+          "attributes": [
+            "EDU"
+          ],
+          "multiplier": 2
+        },
+        {
+          "attributes": [
+            "STR",
+            "DEX"
+          ],
+          "multiplier": 2
+        }
+      ]
+    },
+    "运动员（网球）": {
+      "credit_range": "30-70",
+      "skill_points": "教育×2＋力量或敏捷×2",
+      "occupational_skills": "跳跃，格斗（斗殴），闪避，一项社交技能（取悦、话术、恐吓、说服），心理学，侦察，投掷，任意一项其他个人或时代特长。",
+      "credit_min": 30,
+      "credit_max": 70,
+      "skill_points_terms": [
+        {
+          "attributes": [
+            "EDU"
+          ],
+          "multiplier": 2
+        },
+        {
+          "attributes": [
+            "STR",
+            "DEX"
+          ],
+          "multiplier": 2
+        }
+      ]
+    },
+    "运动员（田径）": {
+      "credit_range": "9-20",
+      "skill_points": "教育×2＋力量或敏捷×2",
+      "occupational_skills": "攀爬，跳跃，格斗（斗殴），外语，一项社交技能（取悦、话术、恐吓、说服），闪避，投掷，任意一项其他个人或时代特长。",
+      "credit_min": 9,
+      "credit_max": 20,
+      "skill_points_terms": [
+        {
+          "attributes": [
+            "EDU"
+          ],
+          "multiplier": 2
+        },
+        {
+          "attributes": [
+            "STR",
+            "DEX"
+          ],
+          "multiplier": 2
+        }
+      ]
+    },
+    "发言人": {
+      "credit_range": "50-80",
+      "skill_points": "教育×4",
+      "occupational_skills": "乔装，闪避，三项社交技能（取悦、话术、恐吓、说服），心理学，外语，任意一项其他个人或时代特长。",
+      "credit_min": 50,
+      "credit_max": 80,
+      "skill_points_terms": [
+        {
+          "attributes": [
+            "EDU"
+          ],
+          "multiplier": 4
+        }
+      ]
+    },
+    "保释担保人": {
+      "credit_range": "50-80",
+      "skill_points": "教育×4",
+      "occupational_skills": "会计，两项社交技能（取悦、话术、恐吓、说服），法律，图书馆，心理学，任意两项其他个人或时代特长。",
+      "credit_min": 50,
+      "credit_max": 80,
+      "skill_points_terms": [
+        {
+          "attributes": [
+            "EDU"
+          ],
+          "multiplier": 4
+        }
+      ]
+    },
+    "神职人员(天主教牧师)": {
+      "credit_range": "20-70",
+      "skill_points": "教育×4",
+      "occupational_skills": "会计，母语，外语(拉丁文)，图书馆，神秘学，一项社交技能（取悦、话术、恐吓、说服），心理学，任意一项其他技能。",
+      "credit_min": 20,
+      "credit_max": 70,
+      "skill_points_terms": [
+        {
+          "attributes": [
+            "EDU"
+          ],
+          "multiplier": 4
+        }
+      ]
+    },
+    "神职人员(新教牧师)": {
+      "credit_range": "9-60",
+      "skill_points": "教育×4",
+      "occupational_skills": "会计，历史，图书馆，聆听，外语，一项社交技能（取悦、话术、恐吓、说服），心理学，任意一项其他技能。",
+      "credit_min": 9,
+      "credit_max": 60,
+      "skill_points_terms": [
+        {
+          "attributes": [
+            "EDU"
+          ],
+          "multiplier": 4
+        }
+      ]
+    },
+    "神职人员(犹太教拉比)": {
+      "credit_range": "9-60",
+      "skill_points": "教育×4",
+      "occupational_skills": "母语，外语（希伯来语），历史，图书馆，神秘学，一项社交技能（取悦、话术、恐吓、说服），心理学，任意一项其他技能。",
+      "credit_min": 9,
+      "credit_max": 60,
+      "skill_points_terms": [
+        {
+          "attributes": [
+            "EDU"
+          ],
+          "multiplier": 4
+        }
+      ]
+    },
+    "专栏作家": {
+      "credit_range": "30-70",
+      "skill_points": "教育×4",
+      "occupational_skills": "乔装，一项社交技能（取悦、话术、恐吓、说服），历史或图书馆，母语，外语，心理学，潜行。",
+      "credit_min": 30,
+      "credit_max": 70,
+      "skill_points_terms": [
+        {
+          "attributes": [
+            "EDU"
+          ],
+          "multiplier": 4
+        }
+      ]
+    },
+    "社会主义者/激进主义者": {
+      "credit_range": "0-30",
+      "skill_points": "教育×2＋外貌或意志×2",
+      "occupational_skills": "格斗（斗殴），两项社交技能（取悦、话术、恐吓、说服），射击（手枪），外语，心理学，任意两项其他个人或时代特长。",
+      "credit_min": 0,
+      "credit_max": 30,
+      "skill_points_terms": [
+        {
+          "attributes": [
+            "EDU"
+          ],
+          "multiplier": 2
+        },
+        {
+          "attributes": [
+            "APP",
+            "POW"
+          ],
+          "multiplier": 2
+        }
+      ]
+    },
+    "撰稿人": {
+      "credit_range": "20-60",
+      "skill_points": "教育×4",
+      "occupational_skills": "母语，艺术（文学），两项社交技能（取悦、话术、恐吓、说服），历史，图书馆，聆听，心理学。",
+      "credit_min": 20,
+      "credit_max": 60,
+      "skill_points_terms": [
+        {
+          "attributes": [
+            "EDU"
+          ],
+          "multiplier": 4
+        }
+      ]
+    },
+    "罪犯（赌博庄家）": {
+      "credit_range": "50-80",
+      "skill_points": "教育×2＋敏捷或外貌×2",
+      "occupational_skills": "会计,两项社交技能（取悦、话术、恐吓、说服）,心理学，侦察，妙手，任意一项其他个人或时代特长。",
+      "credit_min": 50,
+      "credit_max": 80,
+      "skill_points_terms": [
+        {
+          "attributes": [
+            "EDU"
+          ],
+          "multiplier": 2
+        },
+        {
+          "attributes": [
+            "DEX",
+            "APP"
+          ],
+          "multiplier": 2
+        }
+      ]
+    },
+    "罪犯（放高利贷者）": {
+      "credit_range": "50-80",
+      "skill_points": "教育×2＋敏捷或外貌×2",
+      "occupational_skills": "会计，估价，两项社交技能（取悦、话术、恐吓、说服）,心理学，侦察，任意两项其他个人或时代特长。",
+      "credit_min": 50,
+      "credit_max": 80,
+      "skill_points_terms": [
+        {
+          "attributes": [
+            "EDU"
+          ],
+          "multiplier": 2
+        },
+        {
+          "attributes": [
+            "DEX",
+            "APP"
+          ],
+          "multiplier": 2
+        }
+      ]
+    },
+    "罪犯（扒手）": {
+      "credit_range": "9-30",
+      "skill_points": "教育×2＋敏捷×2",
+      "occupational_skills": "乔装，一项社交技能（取悦、话术、恐吓、说服）,潜行，聆听，心理学，侦察，妙手，任意一项其他个人或时代特长。",
+      "credit_min": 9,
+      "credit_max": 30,
+      "skill_points_terms": [
+        {
+          "attributes": [
+            "EDU"
+          ],
+          "multiplier": 2
+        },
+        {
+          "attributes": [
+            "DEX"
+          ],
+          "multiplier": 2
+        }
+      ]
+    },
+    "罪犯（地下钱庄）": {
+      "credit_range": "30-70",
+      "skill_points": "教育×4",
+      "occupational_skills": "会计，法律，图书馆，聆听，说服，侦察，任意其他两项个人或时代特长。",
+      "credit_min": 30,
+      "credit_max": 70,
+      "skill_points_terms": [
+        {
+          "attributes": [
+            "EDU"
+          ],
+          "multiplier": 4
+        }
+      ]
+    },
+    "罪犯（黑律师）": {
+      "credit_range": "30-80",
+      "skill_points": "教育×4",
+      "occupational_skills": "会计，法律，图书馆，两项社交技能（取悦、话术、恐吓、说服），心理学，两项其他技能。",
+      "credit_min": 30,
+      "credit_max": 80,
+      "skill_points_terms": [
+        {
+          "attributes": [
+            "EDU"
+          ],
+          "multiplier": 4
+        }
+      ]
+    },
+    "牙医": {
+      "credit_range": "30-70",
+      "skill_points": "教育×4",
+      "occupational_skills": "急救、医学、外语（拉丁文）、心理学、科学（生物学，制药），任两种其他学术或个人特长。",
+      "credit_min": 30,
+      "credit_max": 70,
+      "skill_points_terms": [
+        {
+          "attributes": [
+            "EDU"
+          ],
+          "multiplier": 4
+        }
+      ]
+    },
+    "外科医生/内科医生": {
+      "credit_range": "50-80",
+      "skill_points": "教育×4",
+      "occupational_skills": "急救、医学、外语（拉丁文）、心理学、科学（生物学，制药），任两种其他学术或个人特长。",
+      "credit_min": 50,
+      "credit_max": 80,
+      "skill_points_terms": [
+        {
+          "attributes": [
+            "EDU"
+          ],
+          "multiplier": 4
+        }
+      ]
+    },
+    "整形医生": {
+      "credit_range": "30-80",
+      "skill_points": "教育×4",
+      "occupational_skills": "急救、医学、外语（拉丁文）、心理学、科学（生物学，制药），任两种其他学术或个人特长。",
+      "credit_min": 30,
+      "credit_max": 80,
+      "skill_points_terms": [
+        {
+          "attributes": [
+            "EDU"
+          ],
+          "multiplier": 4
+        }
+      ]
+    },
+    "司机-公交司机": {
+      "credit_range": "30-50",
+      "skill_points": "教育×2＋敏捷×2",
+      "occupational_skills": "会计，汽车驾驶，电气维修，机械维修，导航，一项社交技能（取悦、话术、恐吓、说服），心理学，任意一项其他个人或时代特长。",
+      "credit_min": 30,
+      "credit_max": 50,
+      "skill_points_terms": [
+        {
+          "attributes": [
+            "EDU"
+          ],
+          "multiplier": 2
+        },
+        {
+          "attributes": [
+            "DEX"
+          ],
+          "multiplier": 2
+        }
+      ]
+    },
+    "实地调研员": {
+      "credit_range": "9-30",
+      "skill_points": "教育×4",
+      "occupational_skills": "会计，攀爬或跳跃，急救，图书馆，外语，一项社交技能（取悦、话术、恐吓、说服），两项研究领域相关技能。",
+      "credit_min": 9,
+      "credit_max": 30,
+      "skill_points_terms": [
+        {
+          "attributes": [
+            "EDU"
+          ],
+          "multiplier": 4
+        }
+      ]
+    },
+    "电影摄制人员": {
+      "credit_range": "9-30",
+      "skill_points": "教育×2＋意志或敏捷×2",
+      "occupational_skills": "艺术/工艺(任一,如摄影)，攀爬，汽车驾驶，电气维修，机械维修，一项社交技能（取悦、话术、恐吓、说服），任意两项其他个人或时代特长。",
+      "credit_min": 9,
+      "credit_max": 30,
+      "skill_points_terms": [
+        {
+          "attributes": [
+            "EDU"
+          ],
+          "multiplier": 2
+        },
+        {
+          "attributes": [
+            "POW",
+            "DEX"
+          ],
+          "multiplier": 2
+        }
+      ]
+    },
+    "司法科学家": {
+      "credit_range": "30-50",
+      "skill_points": "教育×4",
+      "occupational_skills": "艺术（摄影），医学，法律，科学（化学，司法科学，药学），侦察，任意一项其他个人或时代特长。",
+      "credit_min": 30,
+      "credit_max": 50,
+      "skill_points_terms": [
+        {
+          "attributes": [
+            "EDU"
+          ],
+          "multiplier": 4
+        }
+      ]
+    },
+    "运动经理": {
+      "credit_range": "20-70",
+      "skill_points": "教育×2＋力量或敏捷×2",
+      "occupational_skills": "会计，格斗（斗殴），闪避，两项社交技能（取悦、话术、恐吓、说服），急救，心理学，任意一项其他个人或时代特长。",
+      "credit_min": 20,
+      "credit_max": 70,
+      "skill_points_terms": [
+        {
+          "attributes": [
+            "EDU"
+          ],
+          "multiplier": 2
+        },
+        {
+          "attributes": [
+            "STR",
+            "DEX"
+          ],
+          "multiplier": 2
+        }
+      ]
+    },
+    "商船队船员": {
+      "credit_range": "20-30",
+      "skill_points": "教育×2＋力量或敏捷×2",
+      "occupational_skills": "人类学，攀爬，电气维修或机械维修，跳跃，操作重型机械，外语，生存（海上），任意一项其他个人或时代特长。",
+      "credit_min": 20,
+      "credit_max": 30,
+      "skill_points_terms": [
+        {
+          "attributes": [
+            "EDU"
+          ],
+          "multiplier": 2
+        },
+        {
+          "attributes": [
+            "STR",
+            "DEX"
+          ],
+          "multiplier": 2
+        }
+      ]
+    },
+    "古典音乐家": {
+      "credit_range": "9-30",
+      "skill_points": "教育×2＋意志或敏捷×2",
+      "occupational_skills": "会计，技艺（乐器），一项社交技能（取悦、话术、恐吓、说服），聆听，心理学，三项其他技能。",
+      "credit_min": 9,
+      "credit_max": 30,
+      "skill_points_terms": [
+        {
+          "attributes": [
+            "EDU"
+          ],
+          "multiplier": 2
+        },
+        {
+          "attributes": [
+            "POW",
+            "DEX"
+          ],
+          "multiplier": 2
+        }
+      ]
+    },
+    "赛车手/ 赛艇手": {
+      "credit_range": "30-70",
+      "skill_points": "教育×2＋敏捷×2",
+      "occupational_skills": "汽车驾驶，电气维修，机械维修，驾驶（船），心理学，侦察，任意两项其他个人或时代特长。",
+      "credit_min": 30,
+      "credit_max": 70,
+      "skill_points_terms": [
+        {
+          "attributes": [
+            "EDU"
+          ],
+          "multiplier": 2
+        },
+        {
+          "attributes": [
+            "DEX"
+          ],
+          "multiplier": 2
+        }
+      ]
+    },
+    "电台播音员": {
+      "credit_range": "50-80",
+      "skill_points": "教育×4",
+      "occupational_skills": "艺术（表演），母语，取悦，话术，说服，心理学，任意两项其他个人或时代特长。",
+      "credit_min": 50,
+      "credit_max": 80,
+      "skill_points_terms": [
+        {
+          "attributes": [
+            "EDU"
+          ],
+          "multiplier": 4
+        }
+      ]
+    },
+    "推销员（圣经推销员）": {
+      "credit_range": "9-40",
+      "skill_points": "教育×2＋外貌×2",
+      "occupational_skills": "会计，两项社交技能（取悦、话术、恐吓、说服），汽车驾驶，聆听，心理学，潜行或妙手，一项其他技能。",
+      "credit_min": 9,
+      "credit_max": 40,
+      "skill_points_terms": [
+        {
+          "attributes": [
+            "EDU"
+          ],
+          "multiplier": 2
+        },
+        {
+          "attributes": [
+            "APP"
+          ],
+          "multiplier": 2
+        }
+      ]
+    },
+    "推销员（旅行推销员）": {
+      "credit_range": "9-30",
+      "skill_points": "教育×2＋外貌×2",
+      "occupational_skills": "会计，两项社交技能（取悦、话术、恐吓、说服），汽车驾驶，导航，聆听，心理学，一项其他技能。",
+      "credit_min": 9,
+      "credit_max": 30,
+      "skill_points_terms": [
+        {
+          "attributes": [
+            "EDU"
+          ],
+          "multiplier": 2
+        },
+        {
+          "attributes": [
+            "APP"
+          ],
+          "multiplier": 2
+        }
+      ]
+    },
+    "小企业家": {
+      "credit_range": "50-70",
+      "skill_points": "教育×4",
+      "occupational_skills": "会计，两项社交技能（取悦、话术、恐吓、说服），心理学，四项经营业务相关技能。",
+      "credit_min": 50,
+      "credit_max": 70,
+      "skill_points_terms": [
+        {
+          "attributes": [
+            "EDU"
+          ],
+          "multiplier": 4
+        }
+      ]
+    },
+    "舞台工作人员": {
+      "credit_range": "9-20",
+      "skill_points": "教育×2＋力量或敏捷×2",
+      "occupational_skills": "艺术/ 工艺（任一），母语，两项社交技能（取悦、话术、恐吓、说服），乔装，心理学，任意两项其他个人或时代特长。",
+      "credit_min": 9,
+      "credit_max": 20,
+      "skill_points_terms": [
+        {
+          "attributes": [
+            "EDU"
+          ],
+          "multiplier": 2
+        },
+        {
+          "attributes": [
+            "STR",
+            "DEX"
+          ],
+          "multiplier": 2
+        }
+      ]
+    },
+    "证券经纪人": {
+      "credit_range": "60-90",
+      "skill_points": "教育×4",
+      "occupational_skills": "会计，估价，母语，两项社交技能（取悦、话术、恐吓、说服），心理学，任意两项其他个人或时代特长。",
+      "credit_min": 60,
+      "credit_max": 90,
+      "skill_points_terms": [
+        {
+          "attributes": [
+            "EDU"
+          ],
+          "multiplier": 4
+        }
+      ]
+    },
+    "勘测员": {
+      "credit_range": "20-60",
+      "skill_points": "教育×4",
+      "occupational_skills": "会计，艺术（摄影），图书馆，博物学，导航，生存（任一），侦察，任意一项其他个人或时代特长。",
+      "credit_min": 20,
+      "credit_max": 60,
+      "skill_points_terms": [
+        {
+          "attributes": [
+            "EDU"
+          ],
+          "multiplier": 4
+        }
+      ]
+    },
+    "电话接线员": {
+      "credit_range": "20-50",
+      "skill_points": "教育×4",
+      "occupational_skills": "母语，外语，两项社交技能（取悦、话术、恐吓、说服），聆听，心理学，任意两项其他个人或时代特长。",
+      "credit_min": 20,
+      "credit_max": 50,
+      "skill_points_terms": [
+        {
+          "attributes": [
+            "EDU"
+          ],
+          "multiplier": 4
+        }
+      ]
+    },
+    "星探": {
+      "credit_range": "9-30",
+      "skill_points": "教育×4",
+      "occupational_skills": "会计，两项社交技能（取悦、话术、恐吓、说服），法律，心理学，侦察，任意两项其他个人或时代特长。",
+      "credit_min": 9,
+      "credit_max": 30,
+      "skill_points_terms": [
+        {
+          "attributes": [
+            "EDU"
+          ],
+          "multiplier": 4
+        }
+      ]
+    },
+    "医疗技术员": {
+      "credit_range": "30-60",
+      "skill_points": "教育×4",
+      "occupational_skills": "艺术（摄影），电气维修，图书馆，机械维修，医学，科学（生物，化学，药学）。",
+      "credit_min": 30,
+      "credit_max": 60,
+      "skill_points_terms": [
+        {
+          "attributes": [
+            "EDU"
+          ],
+          "multiplier": 4
+        }
+      ]
+    },
+    "队医": {
+      "credit_range": "9-30",
+      "skill_points": "教育×4",
+      "occupational_skills": "两项社交技能（取悦、话术、恐吓、说服），急救，医学，科学（药学），心理学，侦察，任意一项其他个人或时代特长。",
+      "credit_min": 9,
+      "credit_max": 30,
+      "skill_points_terms": [
+        {
+          "attributes": [
+            "EDU"
+          ],
+          "multiplier": 4
+        }
+      ]
+    },
+    "寻宝猎人": {
+      "credit_range": "9-30",
+      "skill_points": "教育×2＋力量或敏捷×2",
+      "occupational_skills": "估价，攀爬，汽车驾驶或驾驶（飞行器或船），电气维修或机械维修，历史，跳跃，一项社交技能（取悦、话术、恐吓、说服），侦察。",
+      "credit_min": 9,
+      "credit_max": 30,
+      "skill_points_terms": [
+        {
+          "attributes": [
+            "EDU"
+          ],
+          "multiplier": 2
+        },
+        {
+          "attributes": [
+            "STR",
+            "DEX"
+          ],
+          "multiplier": 2
+        }
+      ]
+    },
+    "西部治安官": {
+      "credit_range": "20-50",
+      "skill_points": "教育×2＋力量或敏捷×2",
+      "occupational_skills": "汽车驾驶，射击（任一），格斗（斗殴，鞭），法律，说服或心理学，骑术，追踪。",
+      "credit_min": 20,
+      "credit_max": 50,
+      "skill_points_terms": [
+        {
+          "attributes": [
+            "EDU"
+          ],
+          "multiplier": 2
+        },
+        {
+          "attributes": [
+            "STR",
+            "DEX"
+          ],
+          "multiplier": 2
+        }
+      ]
+    },
+    "暴走族": {
+      "credit_range": "5-10",
+      "skill_points": "教育×2＋力量或敏捷×2",
+      "occupational_skills": "格斗（斗殴），汽车驾驶，机械维修，话术，恐吓，任意三项其他个人或时代特长。",
+      "credit_min": 5,
+      "credit_max": 10,
+      "skill_points_terms": [
+        {
+          "attributes": [
+            "EDU"
+          ],
+          "multiplier": 2
+        },
+        {
+          "attributes": [
+            "STR",
+            "DEX"
+          ],
+          "multiplier": 2
+        }
+      ]
+    },
+    "神职人员(和尚,尼姑)": {
+      "credit_range": "5-60",
+      "skill_points": "教育×4",
+      "occupational_skills": "艺术（书法），历史或图书馆，外语（汉语或梵语），学识（佛教），一项社交技能（取悦、话术、恐吓、说服），心理学，聆听，任意一项其他个人或时代特长。",
+      "credit_min": 5,
+      "credit_max": 60,
+      "skill_points_terms": [
+        {
+          "attributes": [
+            "EDU"
+          ],
+          "multiplier": 4
+        }
+      ]
+    },
+    "神职人员(神官,巫女)": {
+      "credit_range": "20-60",
+      "skill_points": "教育×4",
+      "occupational_skills": "艺术（书法，另任一），图书馆，神秘学，学识（神道教），一项社交技能（取悦、话术、恐吓、说服），心理学，任意一项其他个人或时代特长。",
+      "credit_min": 20,
+      "credit_max": 60,
+      "skill_points_terms": [
+        {
+          "attributes": [
+            "EDU"
+          ],
+          "multiplier": 4
+        }
+      ]
+    },
+    "风水师": {
+      "credit_range": "20-50",
+      "skill_points": "教育×4",
+      "occupational_skills": "艺术（任一），图书馆，神秘学，学识（道教），一项社交技能（取悦、话术、恐吓、说服），科学（天文，地质），任意一项其他个人或时代特长。",
+      "credit_min": 20,
+      "credit_max": 50,
+      "skill_points_terms": [
+        {
+          "attributes": [
+            "EDU"
+          ],
+          "multiplier": 4
+        }
+      ]
+    },
+    "家传降妖人": {
+      "credit_range": "9-20",
+      "skill_points": "教育×2＋力量或敏捷×2",
+      "occupational_skills": "格斗（斗殴），博物学，神秘学，学识（佛教或神道教），心理学，潜行，任意两项其他个人或时代特长。",
+      "credit_min": 9,
+      "credit_max": 20,
+      "skill_points_terms": [
+        {
+          "attributes": [
+            "EDU"
+          ],
+          "multiplier": 2
+        },
+        {
+          "attributes": [
+            "STR",
+            "DEX"
+          ],
+          "multiplier": 2
+        }
+      ]
+    },
+    "高中生(教育60以下)": {
+      "credit_range": "5-10",
+      "skill_points": "教育×4",
+      "occupational_skills": "攀爬、潜行、跳跃、图书馆、格斗（任一）、母语、科学（任一）或历史、外语（英语或其他）。",
+      "credit_min": 5,
+      "credit_max": 10,
+      "skill_points_terms": [
+        {
+          "attributes": [
+            "EDU"
+          ],
+          "multiplier": 4
+        }
+      ]
+    },
+    "市子（盲人）": {
+      "credit_range": "5-30",
+      "skill_points": "教育×4",
+      "occupational_skills": "艺术（表演），聆听，学识（神道教），神秘学，历史，话术或说服，心理学，任意一项特长。※经KP同意，可以用「灵媒」技能代替一项自选技能。",
+      "credit_min": 5,
+      "credit_max": 30,
+      "skill_points_terms": [
+        {
+          "attributes": [
+            "EDU"
+          ],
+          "multiplier": 4
+        }
+      ]
+    },
+    "言灵师/阴阳师": {
+      "credit_range": "9-20",
+      "skill_points": "教育×4",
+      "occupational_skills": "艺术（书法，另任一），历史或图书馆，母语，学识（阴阳道），科学（天文），神秘学，任意一项其他个人或时代特长。",
+      "credit_min": 9,
+      "credit_max": 20,
+      "skill_points_terms": [
+        {
+          "attributes": [
+            "EDU"
+          ],
+          "multiplier": 4
+        }
+      ]
+    },
+    "炼丹师": {
+      "credit_range": "30-50",
+      "skill_points": "教育×4",
+      "occupational_skills": "图书馆，医学，神秘学，科学（化学），博物学，学识（道教），外语（汉语），急救或精神分析。",
+      "credit_min": 30,
+      "credit_max": 50,
+      "skill_points_terms": [
+        {
+          "attributes": [
+            "EDU"
+          ],
+          "multiplier": 4
+        }
+      ]
+    },
+    "外语教师": {
+      "credit_range": "30-60",
+      "skill_points": "教育×4",
+      "occupational_skills": "历史，聆听，母语，心理学，两项社交技能（取悦、话术、恐吓、说服），任意两项其他个人或时代特长。",
+      "credit_min": 30,
+      "credit_max": 60,
+      "skill_points_terms": [
+        {
+          "attributes": [
+            "EDU"
+          ],
+          "multiplier": 4
+        }
+      ]
+    },
+    "非法移民": {
+      "credit_range": "0-5",
+      "skill_points": "教育×2＋力量或敏捷×2",
+      "occupational_skills": "乔装，话术，聆听，侦察，潜行，妙手，心理学，任意一项其他个人或时代特长。",
+      "credit_min": 0,
+      "credit_max": 5,
+      "skill_points_terms": [
+        {
+          "attributes": [
+            "EDU"
+          ],
+          "multiplier": 2
+        },
+        {
+          "attributes": [
+            "STR",
+            "DEX"
+          ],
+          "multiplier": 2
+        }
+      ]
+    },
+    "相扑力士(SIZ>80,STR>70)": {
+      "credit_range": "9-60",
+      "skill_points": "教育×2＋力量×2",
+      "occupational_skills": "闪避，格斗（斗殴），恐吓，跳跃，心理学，侦察，任意两项其他个人或时代特长。(你的体型可以超过99)",
+      "credit_min": 9,
+      "credit_max": 60,
+      "skill_points_terms": [
+        {
+          "attributes": [
+            "EDU"
+          ],
+          "multiplier": 2
+        },
+        {
+          "attributes": [
+            "STR"
+          ],
+          "multiplier": 2
+        }
+      ]
+    },
+    "渔民": {
+      "credit_range": "9-30",
+      "skill_points": "教育×2＋力量或敏捷×2",
+      "occupational_skills": "机械维修，操作重型机械，游泳，驾驶（船），科学（天文），导航，博物学，侦察。",
+      "credit_min": 9,
+      "credit_max": 30,
+      "skill_points_terms": [
+        {
+          "attributes": [
+            "EDU"
+          ],
+          "multiplier": 2
+        },
+        {
+          "attributes": [
+            "STR",
+            "DEX"
+          ],
+          "multiplier": 2
+        }
+      ]
+    },
+    "心理治疗师": {
+      "credit_range": "30-50",
+      "skill_points": "教育×4",
+      "occupational_skills": "艺术（任一），两项社交技能（取悦、话术、恐吓、说服），法律，外语，心理学，精神分析，任意一项其他个人或时代特长。",
+      "credit_min": 30,
+      "credit_max": 50,
+      "skill_points_terms": [
+        {
+          "attributes": [
+            "EDU"
+          ],
+          "multiplier": 4
+        }
+      ]
+    },
+    "女学生": {
+      "credit_range": "5-10",
+      "skill_points": "教育×4",
+      "occupational_skills": "一项社交技能（取悦、话术、恐吓、说服），自行车驾驶，急救，聆听，艺术/ 工艺（任一），图书馆，格斗（矛）或射击（弓术），外语（任一）。",
+      "credit_min": 5,
+      "credit_max": 10,
+      "skill_points_terms": [
+        {
+          "attributes": [
+            "EDU"
+          ],
+          "multiplier": 4
+        }
+      ]
+    },
+    "寄居学生": {
+      "credit_range": "5-10",
+      "skill_points": "教育×4",
+      "occupational_skills": "急救，会计，手艺（木匠），说服，图书馆，外语（任一），任意两项其他个人或时代特长。",
+      "credit_min": 5,
+      "credit_max": 10,
+      "skill_points_terms": [
+        {
+          "attributes": [
+            "EDU"
+          ],
+          "multiplier": 4
+        }
+      ]
+    },
+    "动物辅助治疗师": {
+      "credit_range": "30-50",
+      "skill_points": "教育×2＋外貌或意志×2",
+      "occupational_skills": "聆听，心理学，精神分析，科学（动物学），跳跃，追踪，博物学，任意一项其他个人或时代特长。\n跳跃，追踪，博物学，任意一项其他个人或时代特长。",
+      "credit_min": 30,
+      "credit_max": 50,
+      "skill_points_terms": [
+        {
+          "attributes": [
+            "EDU"
+          ],
+          "multiplier": 2
+        },
+        {
+          "attributes": [
+            "APP",
+            "POW"
+          ],
+          "multiplier": 2
+        }
+      ]
+    },
+    "急诊医生/救援队员": {
+      "credit_range": "10-50",
+      "skill_points": "教育×4",
+      "occupational_skills": "医学，急救，科学（化学），锁匠，机械维修，电气维修，攀爬，跳跃。",
+      "credit_min": 10,
+      "credit_max": 50,
+      "skill_points_terms": [
+        {
+          "attributes": [
+            "EDU"
+          ],
+          "multiplier": 4
+        }
+      ]
+    },
+    "密医": {
+      "credit_range": "10-70",
+      "skill_points": "教育×4",
+      "occupational_skills": "医学，急救，会计，一项社交技能（取悦、话术、恐吓、说服），法律，科学（药学），外语，任意一项其他个人或时代特长。",
+      "credit_min": 10,
+      "credit_max": 70,
+      "skill_points_terms": [
+        {
+          "attributes": [
+            "EDU"
+          ],
+          "multiplier": 4
+        }
+      ]
+    },
+    "科学搜查研究员": {
+      "credit_range": "30-50",
+      "skill_points": "教育×4",
+      "occupational_skills": "艺术（摄影），医学，法律，科学（化学，司法科学，药学），侦察，任意一项其他个人或时代特长。",
+      "credit_min": 30,
+      "credit_max": 50,
+      "skill_points_terms": [
+        {
+          "attributes": [
+            "EDU"
+          ],
+          "multiplier": 4
+        }
+      ]
+    },
+    "山岳救援队员": {
+      "credit_range": "10-50",
+      "skill_points": "教育×2＋力量或敏捷×2",
+      "occupational_skills": "急救，聆听，跳跃，追踪，攀爬，导航，生存（山地），外语。",
+      "credit_min": 10,
+      "credit_max": 50,
+      "skill_points_terms": [
+        {
+          "attributes": [
+            "EDU"
+          ],
+          "multiplier": 2
+        },
+        {
+          "attributes": [
+            "STR",
+            "DEX"
+          ],
+          "multiplier": 2
+        }
+      ]
+    },
+    "舞者": {
+      "credit_range": "9-70",
+      "skill_points": "教育×2＋外貌×2",
+      "occupational_skills": "技艺（表演类，如表演、演唱、喜剧等），乔装，两项社交技能（取悦、话术、恐吓、说服），聆听，心理学，任意两项其他个人或时代特长。",
+      "credit_min": 9,
+      "credit_max": 70,
+      "skill_points_terms": [
+        {
+          "attributes": [
+            "EDU"
+          ],
+          "multiplier": 2
+        },
+        {
+          "attributes": [
+            "APP"
+          ],
+          "multiplier": 2
+        }
+      ]
+    },
+    "服装设计师": {
+      "credit_range": "20-60",
+      "skill_points": "教育×4",
+      "occupational_skills": "会计，技艺（摄影），技艺（任一），计算机或图书馆，乔装，心理学，侦察，任意一项其他个人特长。※可以通过成功的「侦察」检定，从对方的服饰判定其地位和收入等。",
+      "credit_min": 20,
+      "credit_max": 60,
+      "skill_points_terms": [
+        {
+          "attributes": [
+            "EDU"
+          ],
+          "multiplier": 4
+        }
+      ]
+    },
+    "海上自卫队员": {
+      "credit_range": "9-30",
+      "skill_points": "教育×4",
+      "occupational_skills": "电气维修或机械维修，格斗，射击，急救，导航，驾驶（船），生存（海上），游泳。",
+      "credit_min": 9,
+      "credit_max": 30,
+      "skill_points_terms": [
+        {
+          "attributes": [
+            "EDU"
+          ],
+          "multiplier": 4
+        }
+      ]
+    },
+    "海警": {
+      "credit_range": "20-40",
+      "skill_points": "教育×4",
+      "occupational_skills": "急救，机械维修，博物学，导航，一项社交技能（取悦、话术、恐吓、说服），驾驶（船），侦察，游泳。",
+      "credit_min": 20,
+      "credit_max": 40,
+      "skill_points_terms": [
+        {
+          "attributes": [
+            "EDU"
+          ],
+          "multiplier": 4
+        }
+      ]
+    },
+    "陆上自卫队员": {
+      "credit_range": "9-30",
+      "skill_points": "教育×2＋力量或敏捷×2",
+      "occupational_skills": "攀爬或游泳，闪避，格斗，射击，潜行，生存，下面任选两项：急救、机械维修、外语。",
+      "credit_min": 9,
+      "credit_max": 30,
+      "skill_points_terms": [
+        {
+          "attributes": [
+            "EDU"
+          ],
+          "multiplier": 2
+        },
+        {
+          "attributes": [
+            "STR",
+            "DEX"
+          ],
+          "multiplier": 2
+        }
+      ]
+    },
+    "私人军事公司成员": {
+      "credit_range": "9-30",
+      "skill_points": "教育×2＋力量或敏捷×2",
+      "occupational_skills": "攀爬或游泳，闪避，格斗，射击，潜行，生存，下面任选两项：急救、机械维修、外语。",
+      "credit_min": 9,
+      "credit_max": 30,
+      "skill_points_terms": [
+        {
+          "attributes": [
+            "EDU"
+          ],
+          "multiplier": 2
+        },
+        {
+          "attributes": [
+            "STR",
+            "DEX"
+          ],
+          "multiplier": 2
+        }
+      ]
+    },
+    "冒险家教授": {
+      "credit_range": "55-80",
+      "skill_points": "教育×2＋外貌或敏捷或力量×2",
+      "occupational_skills": "攀爬或游泳，射击，历史，跳跃，博物学，导航，外语，生存。",
+      "credit_min": 55,
+      "credit_max": 80,
+      "skill_points_terms": [
+        {
+          "attributes": [
+            "EDU"
+          ],
+          "multiplier": 2
+        },
+        {
+          "attributes": [
+            "APP",
+            "DEX",
+            "STR"
+          ],
+          "multiplier": 2
+        }
+      ]
+    },
+    "评论家": {
+      "credit_range": "30-70",
+      "skill_points": "教育×4",
+      "occupational_skills": "乔装，一项社交技能（取悦、话术、恐吓、说服），历史或图书馆，母语，外语，心理学，潜行。",
+      "credit_min": 30,
+      "credit_max": 70,
+      "skill_points_terms": [
+        {
+          "attributes": [
+            "EDU"
+          ],
+          "multiplier": 4
+        }
+      ]
+    },
+    "偶像": {
+      "credit_range": "9-70",
+      "skill_points": "教育×2＋外貌×2",
+      "occupational_skills": "技艺（表演,歌唱,舞蹈），乔装，两项社交技能（取悦、话术、恐吓、说服），聆听，心理学，任意两项其他个人或时代特长。",
+      "credit_min": 9,
+      "credit_max": 70,
+      "skill_points_terms": [
+        {
+          "attributes": [
+            "EDU"
+          ],
+          "multiplier": 2
+        },
+        {
+          "attributes": [
+            "APP"
+          ],
+          "multiplier": 2
+        }
+      ]
+    },
+    "歌手": {
+      "credit_range": "9-70",
+      "skill_points": "教育×2＋外貌×2",
+      "occupational_skills": "技艺（歌唱,舞蹈,乐器），乔装，两项社交技能（取悦、话术、恐吓、说服），聆听，心理学，任意两项其他个人或时代特长。",
+      "credit_min": 9,
+      "credit_max": 70,
+      "skill_points_terms": [
+        {
+          "attributes": [
+            "EDU"
+          ],
+          "multiplier": 2
+        },
+        {
+          "attributes": [
+            "APP"
+          ],
+          "multiplier": 2
+        }
+      ]
+    },
+    "搞笑艺人": {
+      "credit_range": "9-70",
+      "skill_points": "教育×2＋外貌×2",
+      "occupational_skills": "技艺（表演,杂技,喜剧），乔装，两项社交技能（取悦、话术、恐吓、说服），聆听，心理学，任意两项其他个人或时代特长。",
+      "credit_min": 9,
+      "credit_max": 70,
+      "skill_points_terms": [
+        {
+          "attributes": [
+            "EDU"
+          ],
+          "multiplier": 2
+        },
+        {
+          "attributes": [
+            "APP"
+          ],
+          "multiplier": 2
+        }
+      ]
+    },
+    "运动员艺人": {
+      "credit_range": "9-20",
+      "skill_points": "教育×2＋敏捷×2",
+      "occupational_skills": "攀爬，闪避，跳跃，投掷，侦察，游泳，任意两项其他个人或时代特长。",
+      "credit_min": 9,
+      "credit_max": 20,
+      "skill_points_terms": [
+        {
+          "attributes": [
+            "EDU"
+          ],
+          "multiplier": 2
+        },
+        {
+          "attributes": [
+            "DEX"
+          ],
+          "multiplier": 2
+        }
+      ]
+    },
+    "播音员": {
+      "credit_range": "50-80",
+      "skill_points": "教育×4",
+      "occupational_skills": "艺术（表演），母语，取悦，话术，说服，心理学，任意两项其他个人或时代特长。",
+      "credit_min": 50,
+      "credit_max": 80,
+      "skill_points_terms": [
+        {
+          "attributes": [
+            "EDU"
+          ],
+          "multiplier": 4
+        }
+      ]
+    },
+    "主持人": {
+      "credit_range": "50-80",
+      "skill_points": "教育×4",
+      "occupational_skills": "艺术（表演），母语，取悦，话术，说服，心理学，任意两项其他个人或时代特长。",
+      "credit_min": 50,
+      "credit_max": 80,
+      "skill_points_terms": [
+        {
+          "attributes": [
+            "EDU"
+          ],
+          "multiplier": 4
+        }
+      ]
+    },
+    "电视解说员": {
+      "credit_range": "50-80",
+      "skill_points": "教育×4",
+      "occupational_skills": "艺术（表演），母语，取悦，话术，说服，心理学，任意两项其他个人或时代特长。",
+      "credit_min": 50,
+      "credit_max": 80,
+      "skill_points_terms": [
+        {
+          "attributes": [
+            "EDU"
+          ],
+          "multiplier": 4
+        }
+      ]
+    },
+    "网络明星": {
+      "credit_range": "9-70",
+      "skill_points": "教育×2＋外貌×2",
+      "occupational_skills": "技艺（表演，歌唱，喜剧），乔装，两项社交技能（取悦、话术、恐吓、说服），聆听，心理学，计算机，电气维修。",
+      "credit_min": 9,
+      "credit_max": 70,
+      "skill_points_terms": [
+        {
+          "attributes": [
+            "EDU"
+          ],
+          "multiplier": 2
+        },
+        {
+          "attributes": [
+            "APP"
+          ],
+          "multiplier": 2
+        }
+      ]
+    },
+    "经纪人": {
+      "credit_range": "30-70",
+      "skill_points": "教育×4",
+      "occupational_skills": "汽车驾驶、两项社交技能（取悦、话术、恐吓、说服），潜行，聆听，法律，任意两项其他个人或时代特长。",
+      "credit_min": 30,
+      "credit_max": 70,
+      "skill_points_terms": [
+        {
+          "attributes": [
+            "EDU"
+          ],
+          "multiplier": 4
+        }
+      ]
+    },
+    "捉鬼人": {
+      "credit_range": "9-30",
+      "skill_points": "教育×2＋敏捷×2",
+      "occupational_skills": "神秘学，科学（物理，化学，生物），机械维修，艺术（摄影），电气维修，一项社交技能（取悦、话术、恐吓、说服）。",
+      "credit_min": 9,
+      "credit_max": 30,
+      "skill_points_terms": [
+        {
+          "attributes": [
+            "EDU"
+          ],
+          "multiplier": 2
+        },
+        {
+          "attributes": [
+            "DEX"
+          ],
+          "multiplier": 2
+        }
+      ]
+    },
+    "占卜师、灵媒师": {
+      "credit_range": "9-30",
+      "skill_points": "教育×2＋教育或外貌×2",
+      "occupational_skills": "艺术（表演），历史，图书馆，两项社交技能（取悦、话术、恐吓、说服），神秘学，心理学，任意一项其他个人或时代特长。",
+      "credit_min": 9,
+      "credit_max": 30,
+      "skill_points_terms": [
+        {
+          "attributes": [
+            "EDU"
+          ],
+          "multiplier": 2
+        },
+        {
+          "attributes": [
+            "EDU",
+            "APP"
+          ],
+          "multiplier": 2
+        }
+      ]
+    },
+    "机械师": {
+      "credit_range": "9-40",
+      "skill_points": "教育×4",
+      "occupational_skills": "技艺（木工、焊接、管道工等），攀爬，汽车驾驶，电气维修，机械维修，操作重型机械，任意两项其他个人或时代或技术特长。",
+      "credit_min": 9,
+      "credit_max": 40,
+      "skill_points_terms": [
+        {
+          "attributes": [
+            "EDU"
+          ],
+          "multiplier": 4
+        }
+      ]
+    },
+    "厨师": {
+      "credit_range": "9-30",
+      "skill_points": "教育×2＋敏捷×2",
+      "occupational_skills": "手艺（烹饪），科学（生物，化学），格斗（斗殴），博物学，侦察，外语，任意一项其他个人或时代特长。",
+      "credit_min": 9,
+      "credit_max": 30,
+      "skill_points_terms": [
+        {
+          "attributes": [
+            "EDU"
+          ],
+          "multiplier": 2
+        },
+        {
+          "attributes": [
+            "DEX"
+          ],
+          "multiplier": 2
+        }
+      ]
+    },
+    "网络犯罪者": {
+      "credit_range": "10-70",
+      "skill_points": "教育×4",
+      "occupational_skills": "计算机，电气维修，电子学，图书馆，侦察，一项社交技能（取悦、话术、恐吓、说服），任意两项其他技能。",
+      "credit_min": 10,
+      "credit_max": 70,
+      "skill_points_terms": [
+        {
+          "attributes": [
+            "EDU"
+          ],
+          "multiplier": 4
+        }
+      ]
+    },
+    "佣兵": {
+      "credit_range": "9-30",
+      "skill_points": "教育×2＋力量或敏捷×2",
+      "occupational_skills": "攀爬或游泳，闪避，格斗，射击，潜行，生存，下面任选两项：急救、机械维修、外语。",
+      "credit_min": 9,
+      "credit_max": 30,
+      "skill_points_terms": [
+        {
+          "attributes": [
+            "EDU"
+          ],
+          "multiplier": 2
+        },
+        {
+          "attributes": [
+            "STR",
+            "DEX"
+          ],
+          "multiplier": 2
+        }
+      ]
+    },
+    "自宅警备员": {
+      "credit_range": "1-10",
+      "skill_points": "教育×4",
+      "occupational_skills": "计算机，聆听，潜行，图书馆，母语，任意三项符合尼特族形象的特长。",
+      "credit_min": 1,
+      "credit_max": 10,
+      "skill_points_terms": [
+        {
+          "attributes": [
+            "EDU"
+          ],
+          "multiplier": 4
+        }
+      ]
+    },
+    "壮汉保镖": {
+      "credit_range": "9-30",
+      "skill_points": "教育×2＋力量或敏捷×2",
+      "occupational_skills": "格斗（斗殴），射击，急救，一项社交技能（取悦、话术、恐吓、说服），法律，心理学，侦察和下面的一种个人特长：汽车驾驶或骑术。",
+      "credit_min": 9,
+      "credit_max": 30,
+      "skill_points_terms": [
+        {
+          "attributes": [
+            "EDU"
+          ],
+          "multiplier": 2
+        },
+        {
+          "attributes": [
+            "STR",
+            "DEX"
+          ],
+          "multiplier": 2
+        }
+      ]
+    },
+    "游戏测试员": {
+      "credit_range": "9-20",
+      "skill_points": "教育×4",
+      "occupational_skills": "手艺（游戏），计算机，电气维修，电子学，聆听，一项社交技能（取悦、话术、恐吓、说服），任意两项其他个人或时代特长。",
+      "credit_min": 9,
+      "credit_max": 20,
+      "skill_points_terms": [
+        {
+          "attributes": [
+            "EDU"
+          ],
+          "multiplier": 4
+        }
+      ]
+    },
+    "交际花": {
+      "credit_range": "9-30",
+      "skill_points": "教育×2＋外貌×2",
+      "occupational_skills": "艺术（任意），估价，潜行，一项社交技能（取悦、话术、恐吓、说服），急救，其他语言（欧洲），心理学，骑术，（乔装、钳工）中的一种，任意一项其他个人或时代特长",
+      "credit_min": 9,
+      "credit_max": 30,
+      "skill_points_terms": [
+        {
+          "attributes": [
+            "EDU"
+          ],
+          "multiplier": 2
+        },
+        {
+          "attributes": [
+            "APP"
+          ],
+          "multiplier": 2
+        }
+      ]
+    },
+    "考古学家": {
+      "credit_range": "30-60",
+      "skill_points": "教育×4",
+      "occupational_skills": "会计，艺术（任意），估价，历史，图书馆，其他语言（欧洲），一项社交技能（取悦、话术、恐吓、说服），心理学，侦查，任意两项其他个人或时代特长",
+      "credit_min": 30,
+      "credit_max": 60,
+      "skill_points_terms": [
+        {
+          "attributes": [
+            "EDU"
+          ],
+          "multiplier": 4
+        }
+      ]
+    },
+    "贵族": {
+      "credit_range": "70-99",
+      "skill_points": "教育×2＋教育或外貌×2",
+      "occupational_skills": "拉丁语，法律，其他语言（欧洲），一项社交技能（取悦、话术、恐吓、说服），骑术，射击（霰弹枪），任意三项其他个人或时代特长",
+      "credit_min": 70,
+      "credit_max": 99,
+      "skill_points_terms": [
+        {
+          "attributes": [
+            "EDU"
+          ],
+          "multiplier": 2
+        },
+        {
+          "attributes": [
+            "EDU",
+            "APP"
+          ],
+          "multiplier": 2
+        }
+      ]
+    },
+    "作家": {
+      "credit_range": "10-40",
+      "skill_points": "教育×4",
+      "occupational_skills": "艺术（写作），历史，图书馆，其他语言（欧洲），母语，一项社交技能（取悦、话术、恐吓、说服），心理学，任意两项其他个人或时代特长",
+      "credit_min": 10,
+      "credit_max": 40,
+      "skill_points_terms": [
+        {
+          "attributes": [
+            "EDU"
+          ],
+          "multiplier": 4
+        }
+      ]
+    },
+    "马车夫": {
+      "credit_range": "3-10",
+      "skill_points": "教育×2＋敏捷×2",
+      "occupational_skills": "闪避，马车驾驶，跳跃，聆听，机械维修，博物学，导航，一项社交技能（取悦、话术、恐吓、说服），侦查，格斗（鞭），任意一项其他个人或时代特长",
+      "credit_min": 3,
+      "credit_max": 10,
+      "skill_points_terms": [
+        {
+          "attributes": [
+            "EDU"
+          ],
+          "multiplier": 2
+        },
+        {
+          "attributes": [
+            "DEX"
+          ],
+          "multiplier": 2
+        }
+      ]
+    },
+    "牧师": {
+      "credit_range": "20-65",
+      "skill_points": "教育×2＋外貌或意志×2",
+      "occupational_skills": "历史，拉丁语，图书馆，一项社交技能（取悦、话术、恐吓、说服），心理学，任意两项其他个人或时代特长",
+      "credit_min": 20,
+      "credit_max": 65,
+      "skill_points_terms": [
+        {
+          "attributes": [
+            "EDU"
+          ],
+          "multiplier": 2
+        },
+        {
+          "attributes": [
+            "APP",
+            "POW"
+          ],
+          "multiplier": 2
+        }
+      ]
+    },
+    "咨询侦探": {
+      "credit_range": "10-60",
+      "skill_points": "教育×4",
+      "occupational_skills": "人类学，估价，科学（化学），急救，历史，法律，图书馆，聆听，心理学，其他语言（任意），侦查，追踪，任意两项其他个人或时代特长",
+      "credit_min": 10,
+      "credit_max": 60,
+      "skill_points_terms": [
+        {
+          "attributes": [
+            "EDU"
+          ],
+          "multiplier": 4
+        }
+      ]
+    },
+    "罪犯": {
+      "credit_range": "9-30",
+      "skill_points": "教育×2＋外貌或敏捷或力量×2",
+      "occupational_skills": "估价，乔装，一项社交技能（取悦、话术、恐吓、说服），潜行，锁匠，格斗（任意两项），任意一项其他个人或时代特长",
+      "credit_min": 9,
+      "credit_max": 30,
+      "skill_points_terms": [
+        {
+          "attributes": [
+            "EDU"
+          ],
+          "multiplier": 2
+        },
+        {
+          "attributes": [
+            "APP",
+            "DEX",
+            "STR"
+          ],
+          "multiplier": 2
+        }
+      ]
+    },
+    "业余艺术爱好者": {
+      "credit_range": "10-70",
+      "skill_points": "教育×2＋外貌×2",
+      "occupational_skills": "任意六项个人或时代特长",
+      "credit_min": 10,
+      "credit_max": 70,
+      "skill_points_terms": [
+        {
+          "attributes": [
+            "EDU"
+          ],
+          "multiplier": 2
+        },
+        {
+          "attributes": [
+            "APP"
+          ],
+          "multiplier": 2
+        }
+      ]
+    },
+    "退役军官": {
+      "credit_range": "40-75",
+      "skill_points": "教育×4",
+      "occupational_skills": "潜行，急救，射击（手枪、来复枪）,导航，其他语言（任意）,一项社交技能（取悦、话术、恐吓、说服）,心理学，骑术,格斗（剑），侦查，（攀爬、游泳）中的一种",
+      "credit_min": 40,
+      "credit_max": 75,
+      "skill_points_terms": [
+        {
+          "attributes": [
+            "EDU"
+          ],
+          "multiplier": 4
+        }
+      ]
+    },
+    "探险家": {
+      "credit_range": "45-70",
+      "skill_points": "教育×2＋外貌或敏捷或力量×2",
+      "occupational_skills": "人类学，考古学，估价，科学（生物学），攀爬，急救，射击（手枪、来复枪），格斗（斗殴），博物学，导航，其他语言（任意），驾驶（小艇，船，热气球），骑术，潜行，侦查，游泳，追踪",
+      "credit_min": 45,
+      "credit_max": 70,
+      "skill_points_terms": [
+        {
+          "attributes": [
+            "EDU"
+          ],
+          "multiplier": 2
+        },
+        {
+          "attributes": [
+            "APP",
+            "DEX",
+            "STR"
+          ],
+          "multiplier": 2
+        }
+      ]
+    },
+    "记者": {
+      "credit_range": "9-30",
+      "skill_points": "教育×2＋外貌或敏捷×2",
+      "occupational_skills": "估价，闪避，两项社交技能（取悦、话术、恐吓、说服），图书馆，聆听，其他语言（欧洲），母语，艺术及手艺（摄影），心理学，侦查。",
+      "credit_min": 9,
+      "credit_max": 30,
+      "skill_points_terms": [
+        {
+          "attributes": [
+            "EDU"
+          ],
+          "multiplier": 2
+        },
+        {
+          "attributes": [
+            "APP",
+            "DEX"
+          ],
+          "multiplier": 2
+        }
+      ]
+    },
+    "劳工": {
+      "credit_range": "0-10",
+      "skill_points": "教育×2＋力量×2",
+      "occupational_skills": "估价，一项社交技能（取悦、话术、恐吓、说服），闪避，急救，机械维修，重型机械操作，任意一项其他个人或时代特长，以及从以下任选两种：（攀爬，斗殴，手艺（任意），马车驾驶，驾驶：船）",
+      "credit_min": 0,
+      "credit_max": 10,
+      "skill_points_terms": [
+        {
+          "attributes": [
+            "EDU"
+          ],
+          "multiplier": 2
+        },
+        {
+          "attributes": [
+            "STR"
+          ],
+          "multiplier": 2
+        }
+      ]
+    },
+    "医生": {
+      "credit_range": "30-70",
+      "skill_points": "教育×4",
+      "occupational_skills": "科学（生物学、药剂学），急救，拉丁语，图书馆，医学，心理学，任意两项其他个人或时代特长",
+      "credit_min": 30,
+      "credit_max": 70,
+      "skill_points_terms": [
+        {
+          "attributes": [
+            "EDU"
+          ],
+          "multiplier": 4
+        }
+      ]
+    },
+    "警察": {
+      "credit_range": "9-30",
+      "skill_points": "教育×2＋力量或敏捷×2",
+      "occupational_skills": "格斗（斗殴），闪避，一项社交技能（取悦、话术、恐吓、说服），急救，射击（手枪），法律，聆听，心理学，潜行，侦查",
+      "credit_min": 9,
+      "credit_max": 30,
+      "skill_points_terms": [
+        {
+          "attributes": [
+            "EDU"
+          ],
+          "multiplier": 2
+        },
+        {
+          "attributes": [
+            "STR",
+            "DEX"
+          ],
+          "multiplier": 2
+        }
+      ]
+    },
+    "教授/学者": {
+      "credit_range": "20-50",
+      "skill_points": "教育×4",
+      "occupational_skills": "图书馆，其他语言（欧洲），一项社交技能（取悦、话术、恐吓、说服），心理学，至多六种额外的学识技巧作为个人专长",
+      "credit_min": 20,
+      "credit_max": 50,
+      "skill_points_terms": [
+        {
+          "attributes": [
+            "EDU"
+          ],
+          "multiplier": 4
+        }
+      ]
+    },
+    "佣人": {
+      "credit_range": "0-10",
+      "skill_points": "教育×2＋外貌或敏捷×2",
+      "occupational_skills": "手艺（任意），闪避，聆听，潜行，任意一项其他个人或时代特长，以及从以下中最多选取三个：（会计，估价，马车驾驶，礼仪，急救，其他语言（欧洲），说服）",
+      "credit_min": 0,
+      "credit_max": 10,
+      "skill_points_terms": [
+        {
+          "attributes": [
+            "EDU"
+          ],
+          "multiplier": 2
+        },
+        {
+          "attributes": [
+            "APP",
+            "DEX"
+          ],
+          "multiplier": 2
+        }
+      ]
+    },
+    "店主": {
+      "credit_range": "9-30",
+      "skill_points": "教育×2＋外貌或敏捷×2",
+      "occupational_skills": "会计，估价，手艺（任意），聆听，一项社交技能（取悦、话术、恐吓、说服），心理学，侦查，任意一项其他个人或时代特长",
+      "credit_min": 9,
+      "credit_max": 30,
+      "skill_points_terms": [
+        {
+          "attributes": [
+            "EDU"
+          ],
+          "multiplier": 2
+        },
+        {
+          "attributes": [
+            "APP",
+            "DEX"
+          ],
+          "multiplier": 2
+        }
+      ]
+    },
+    "士兵": {
+      "credit_range": "9-30",
+      "skill_points": "教育×2＋力量或敏捷×2",
+      "occupational_skills": "闪避，急救，潜行，聆听，机械维修，射击（来复枪），潜行，侦查，任意两项其他个人或时代特长",
+      "credit_min": 9,
+      "credit_max": 30,
+      "skill_points_terms": [
+        {
+          "attributes": [
+            "EDU"
+          ],
+          "multiplier": 2
+        },
+        {
+          "attributes": [
+            "STR",
+            "DEX"
+          ],
+          "multiplier": 2
+        }
+      ]
+    },
+    "密探": {
+      "credit_range": "30-70",
+      "skill_points": "教育×2＋外貌或敏捷×2",
+      "occupational_skills": "乔装，一项社交技能（取悦、话术、恐吓、说服），潜行，历史，图书馆，聆听，锁匠，导航，其他语言（欧洲），心理学，侦查，格斗（任意）",
+      "credit_min": 30,
+      "credit_max": 70,
+      "skill_points_terms": [
+        {
+          "attributes": [
+            "EDU"
+          ],
+          "multiplier": 2
+        },
+        {
+          "attributes": [
+            "APP",
+            "DEX"
+          ],
+          "multiplier": 2
+        }
+      ]
+    }
+  }
+}

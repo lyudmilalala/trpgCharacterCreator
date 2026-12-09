@@ -53,7 +53,7 @@
       "sheet_html": "character-sheet.html",
       "template_file": "raw/coc7/COC7空白卡CY23.2Plus.xlsx",
       "filler": "tools/fill/coc7/fill_coc7.py",
-      "option_keys": ["attributes", "professions", "skills", "weapons", "armors", "vehicles", "living_standards"],
+      "option_keys": ["attributes", "professions", "skills", "character_rules", "weapons", "armors", "vehicles", "living_standards"],
       "capabilities": ["attributes", "professions", "skills", "armors", "weapons", "vehicles", "derived", "spells", "credit_rating", "avatar"],
       "attribute_count": 8,
       "generation_steps": [

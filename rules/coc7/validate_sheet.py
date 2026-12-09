@@ -16,10 +16,12 @@ import json
 import os
 import re
 import sys
+import itertools
 
 _DIR = os.path.dirname(os.path.abspath(__file__))
 _ROOT = os.path.dirname(os.path.dirname(_DIR))
 _OPTIONS_PATH = os.path.join(_DIR, "options.json")
+_RULES_PATH = os.path.join(_DIR, "character-rules.json")
 
 CN2KEY = {
     "力量": "STR", "体质": "CON", "体型": "SIZ", "敏捷": "DEX",
@@ -39,9 +41,62 @@ def load(path):
 
 
 def load_options():
-    if not os.path.exists(_OPTIONS_PATH):
-        return None, f"本规则数据文件缺失：{_OPTIONS_PATH}"
-    return load(_OPTIONS_PATH), None
+    """Load option and rule assets. Updated 2026-12-09.
+
+    Input: none; output: tuple of merged dict or None and error string or None.
+    """
+    try:
+        return merge_options(load(_OPTIONS_PATH), load(_RULES_PATH)), None
+    except (OSError, ValueError, KeyError, TypeError) as exc:
+        return None, f"本规则配置无法加载：{exc}"
+
+
+def merge_options(options, rules):
+    """Join CoC profession options and restrictions. Updated 2026-12-09.
+
+    Inputs: option and rule dicts; output: merged runtime dict.
+    """
+    professions = rules["professions"]
+    names = [p["name"] for p in options["professions"]]
+    if len(names) != len(set(names)) or set(names) != set(professions):
+        raise ValueError("职业列表与职业规则不一致")
+    result = dict(options)
+    result["professions"] = [{**p, **professions[p["name"]]} for p in options["professions"]]
+    for category in ("weapons", "armors"):
+        result[category] = [_display_item(item, category == "weapons") for item in options[category]]
+    for key in ("skill_points", "limits", "era"):
+        result[key] = rules[key]
+    return result
+
+
+def _display_item(item, weapon):
+    """Expose legacy display text from normalized data. Updated 2026-12-09.
+
+    Inputs: item dict and weapon bool; output: copy with display price and range.
+    """
+    result = dict(item)
+    if "price_1920s" in item:
+        prices = []
+        for era in ("1920s", "modern"):
+            value = item["price_" + era]
+            if value is None:
+                prices.append(item.get("price_" + era + "_description", "——"))
+            else:
+                prices.append(f"{value:g}" + ("+" if item.get("price_" + era + "_minimum") else ""))
+        result["price"] = "/".join(prices)
+    elif "price_unspecified_era" in item:
+        result["price"] = f"{item['price_unspecified_era']:g}"
+    else:
+        result["price"] = item.get("price_description", "")
+    if weapon:
+        unit = {"yard": "码", "foot": "英尺"}.get(item.get("range_unit"), "")
+        if "range_values" in item:
+            result["range"] = "/".join(str(value) for value in item["range_values"]) + unit
+        elif "range_formula" in item:
+            result["range"] = item["range_formula"] + unit
+        else:
+            result["range"] = item.get("range_description", "")
+    return result
 
 
 def derive(options):
@@ -65,18 +120,47 @@ def derive(options):
 
 
 def parse_skill_formula(formula, attrs):
-    """解析「教育×4」「教育×2＋敏捷×2」→ 数值；多方案取第一个"""
+    """Calculate a fully specified formula. Updated 2026-12-09.
+
+    Inputs: formula string and attribute dict; output: integer or None.
+    """
     if not formula:
         return None
-    f = re.split(r"[或/]", formula)[0]
     total = 0
-    found = False
-    for cn, n in re.findall(r"([\u4e00-\u9fa5]+)\s*[×xX*]\s*(\d+)", f):
-        key = CN2KEY.get(cn)
-        if key and isinstance(attrs.get(key), int):
-            total += attrs[key] * int(n)
-            found = True
-    return total if found else None
+    for term in re.split(r"[+＋]", formula):
+        match = re.fullmatch(r"\s*([\u4e00-\u9fa5]+)\s*[×xX*]\s*(\d+)\s*", term)
+        if not match or match.group(1) not in CN2KEY or not isinstance(attrs.get(CN2KEY[match.group(1)]), int):
+            return None
+        total += attrs[CN2KEY[match.group(1)]] * int(match.group(2))
+    return total
+
+
+def _formula_totals(terms, attrs):
+    """Calculate each legal formula total. Updated 2026-12-09.
+
+    Inputs: structured term list and attribute dict; output: set[int].
+    """
+    values = []
+    for term in terms:
+        candidates = [attrs.get(key) for key in term["attributes"]]
+        if not candidates or any(not isinstance(value, int) for value in candidates):
+            return set()
+        values.append([value * term["multiplier"] for value in candidates])
+    return {sum(choice) for choice in itertools.product(*values)} if values else set()
+
+
+def _formula_is_allowed(formula, terms):
+    """Check selected formula terms against the profession. Updated 2026-12-09.
+
+    Inputs: formula string and term list; output: bool.
+    """
+    selected = []
+    for raw in re.split(r"[+＋]", formula):
+        match = re.fullmatch(r"\s*([\u4e00-\u9fa5]+)\s*[×xX*]\s*(\d+)\s*", raw)
+        if not match or match.group(1) not in CN2KEY:
+            return False
+        selected.append((CN2KEY[match.group(1)], int(match.group(2))))
+    return len(selected) == len(terms) and all(key in term["attributes"] and multiplier == term["multiplier"] for (key, multiplier), term in zip(selected, terms))
 
 
 def db_lookup(str_siz, table):
@@ -366,9 +450,8 @@ def validate(d):
         if cr is None:
             missing.append("信用评级（profession.credit_rating）")
         elif rng:
-            m = re.match(r"(\d+)\s*-\s*(\d+)", rng)
-            if m:
-                lo, hi = int(m.group(1)), int(m.group(2))
+            lo, hi = p.get("credit_min"), p.get("credit_max")
+            if lo is not None and hi is not None:
                 if not (lo <= cr <= hi):
                     invalid.append(f"信用评级 {cr} 不在职业「{pname}」的范围 {rng} 内")
             elif rng.strip().isdigit() and cr != int(rng):
@@ -385,12 +468,20 @@ def validate(d):
             invalid.append(f"兴趣技能点应为 INT×2 = {interest_total}，当前 {sp['interest_total']}")
 
     formula = (p or {}).get("skill_points") or prof.get("skill_points_formula")
+    allowed_totals = _formula_totals((p or {}).get("skill_points_terms", []), attr)
     occ_total = parse_skill_formula(formula, attr)
     declared_formula = prof.get("skill_points_formula")
     declared_total = parse_skill_formula(declared_formula, attr)
-    if p and declared_formula and declared_total is not None and occ_total is not None and declared_total != occ_total:
+    if p and declared_formula and declared_total is not None and allowed_totals and not _formula_is_allowed(declared_formula, p["skill_points_terms"]):
         invalid.append(f"草稿职业技能点公式「{declared_formula}」与职业规则「{formula}」不一致")
-    if formula and occ_total is None:
+    if allowed_totals:
+        if sp.get("occupational_total") is None:
+            missing.append(f"本职技能点总额（可选值：{sorted(allowed_totals)}）")
+        elif sp["occupational_total"] not in allowed_totals:
+            invalid.append(f"本职技能点须符合职业公式，可选值：{sorted(allowed_totals)}；当前 {sp['occupational_total']}")
+        elif declared_total is not None and declared_total != sp["occupational_total"]:
+            invalid.append("本职技能点与玩家所选公式不一致")
+    elif formula and occ_total is None:
         warn.append(f"无法解析技能点公式「{formula}」，请人工核对本职技能点总额")
     elif occ_total is not None:
         if sp.get("occupational_total") is None:

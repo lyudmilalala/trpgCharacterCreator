@@ -1,10 +1,12 @@
 # -*- coding: utf-8 -*-
-import json, html, os
+import json, html, os, runpy
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, "..", "..", ".."))
 
 OPT = json.load(open(os.path.join(ROOT, "rules", "coc7", "options.json"), encoding="utf-8"))
+RULES = json.load(open(os.path.join(ROOT, "rules", "coc7", "character-rules.json"), encoding="utf-8"))
+OPT = runpy.run_path(os.path.join(ROOT, "rules", "coc7", "validate_sheet.py"))["merge_options"](OPT, RULES)
 
 def esc(s):
     return html.escape(str(s or ''), quote=True)

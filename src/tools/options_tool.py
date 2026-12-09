@@ -39,7 +39,7 @@ def _summarize_item(item):
         out = {"name": item.get("name", "(未命名)")}
         # 保留少量常用字段供 LLM 参考
         for k in ("key", "value", "base", "cost", "cost_cr", "cost_per", "range", "range_band", "damage", "skill", "bonds",
-                  "credit_range", "occupational_skills", "optional_skills", "source",
+                  "credit_range", "skill_points", "occupational_skills", "optional_skills", "source",
                   "ring", "level", "school"):
             if k in item:
                 v = item[k]
@@ -76,7 +76,7 @@ def list_options(ruleset_id: str = _DEFAULT, options_type: str = "", offset: int
 
     # Expose independent Mothership rule assets to the agent on demand.
     if ((ruleset_id == "mothership" and options_type in ("skill_tree", "character_rules"))
-            or (ruleset_id == "delta-green" and options_type == "character_rules")):
+            or (ruleset_id in ("delta-green", "coc7") and options_type == "character_rules")):
         try:
             data = load_skill_tree(ruleset_id) if options_type == "skill_tree" else load_character_rules(ruleset_id)
             return json.dumps({"ok": True, "ruleset_id": ruleset_id, "options_type": options_type, "data": data}, ensure_ascii=False)
