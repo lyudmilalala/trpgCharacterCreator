@@ -137,9 +137,11 @@ def _roll_attributes_for_ruleset(ruleset_id: str, method_key: str):
         return {"method": method_key, "engine": engine, "values": [15, 14, 13, 12, 10, 8],
                 "note": "将六个值各分配给一项属性。"}
     if engine == "point_buy_27":
-        return {"method": method_key, "engine": engine, "total": 27,
-                "costs": {"8": 0, "9": 1, "10": 2, "11": 3, "12": 4, "13": 5, "14": 7, "15": 9},
-                "note": "六项属性各选 8–15，成本合计不得超过 27；由玩家决定分配。"}
+        from tools.authoritative import load_character_rules
+        point_buy = load_character_rules(ruleset_id)["point_buy"]
+        return {"method": method_key, "engine": engine, "total": point_buy["budget"],
+                "costs": point_buy["costs"],
+                "note": f"六项属性各选 {min(map(int, point_buy['costs']))}–{max(map(int, point_buy['costs']))}，成本合计不得超过 {point_buy['budget']}；由玩家决定分配。"}
     if engine == "2d10+20x4":
         # Here x4 denotes four independent scores, not a multiplier on one roll.
         details = [_roll_attr_one(2, 10, 20, 1) for _ in range(4)]

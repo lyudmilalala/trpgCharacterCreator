@@ -110,7 +110,7 @@
       "sheet_html": "character-sheet.html",
       "template_file": "raw/dnd5e/Dnd5E半自动人物卡1.0.2 -by 雲木蘇.xlsx",
       "filler": "tools/fill/dnd5e/fill_dnd5e.py",
-      "option_keys": ["attributes", "races", "subraces", "classes", "subclasses", "backgrounds", "feats", "spells", "equipment", "skills"],
+      "option_keys": ["attributes", "races", "subraces", "classes", "subclasses", "character_rules", "backgrounds", "feats", "spells", "equipment", "skills"],
       "capabilities": ["attributes", "races", "subraces", "classes", "subclasses", "backgrounds", "feats", "spells", "skills", "equipment", "avatar"],
       "attribute_count": 6,
       "generation_steps": [

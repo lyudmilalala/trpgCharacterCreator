@@ -12,21 +12,30 @@ _point_buy_spec.loader.exec_module(_point_buy)
 
 
 def _load_options():
+    """Load and join options with character restrictions. Updated 2026-12-09.
+
+    Input: none; output: merged options dict.
+    """
     here = Path(__file__).resolve().parent
     with open(here / "options.json", "r", encoding="utf-8") as f:
-        return json.load(f)
+        options = json.load(f)
+    with open(here / "character-rules.json", "r", encoding="utf-8") as f:
+        return merge_options(options, json.load(f))
 
 
-# 施法职业 → 施法属性（用于计算法师等职业的法术书容量）
-_SPELL_ABILITY = {
-    "法师": "智力", "术士": "魅力", "邪术师": "魅力", "吟游诗人": "魅力",
-    "牧师": "感知", "德鲁伊": "感知", "圣武士": "魅力", "游侠": "感知",
-}
+def merge_options(options, rules):
+    """Merge D&D parent choices and restrictions. Updated 2026-12-09.
 
-
-def _spell_capacity(level: int, ability_mod: int) -> int:
-    """法术书容量：法师可准备法术数 = 职业等级 + 施法属性调整值（下限 1）。"""
-    return max(1, level + ability_mod)
+    Inputs: option and character rule dicts; output: merged runtime dict.
+    """
+    result = dict(options)
+    for collection in ("classes", "races"):
+        names = [entry["name"] for entry in options[collection]]
+        if len(names) != len(set(names)) or set(names) != set(rules[collection]):
+            raise ValueError(f"{collection} options and restrictions do not match")
+        result[collection] = [{**entry, **rules[collection][entry["name"]]} for entry in options[collection]]
+    result["character_rules"] = rules
+    return result
 
 
 def validate(draft: dict) -> dict:
@@ -37,7 +46,11 @@ def validate(draft: dict) -> dict:
     missing = []
     invalid = []
     warnings = []
-    options = _load_options()
+    try:
+        options = _load_options()
+    except (OSError, ValueError, KeyError, TypeError) as exc:
+        return {"can_export": False, "missing": missing, "invalid": [f"规则配置无法加载：{exc}"], "warnings": warnings}
+    character_rules = options["character_rules"]
 
     meta = draft.get("meta") or {}
     if meta.get("ruleset") != "dnd5e":
@@ -75,7 +88,7 @@ def validate(draft: dict) -> dict:
         invalid.append(f"背景 '{bg}' 不在可用背景列表中")
 
     # Subclasses must be present in the template and in an enabled source.
-    allowed_sources = meta.get("allowed_sources", ["PHB 2024"])
+    allowed_sources = meta.get("allowed_sources", character_rules["default_allowed_sources"])
     if not isinstance(allowed_sources, list) or not all(isinstance(x, str) for x in allowed_sources):
         invalid.append("meta.allowed_sources 必须是规则书来源名称列表")
         allowed_sources = []
@@ -108,8 +121,8 @@ def validate(draft: dict) -> dict:
             missing.append(f"attributes.{attr}")
         elif not isinstance(val, int) or isinstance(val, bool):
             invalid.append(f"属性 {attr} 必须是整数")
-        elif val < 1 or val > 30:
-            invalid.append(f"属性 {attr} 超出常规范围 1-30")
+        elif val < character_rules["attribute_limits"]["min"] or val > character_rules["attribute_limits"]["max"]:
+            invalid.append(f"属性 {attr} 超出常规范围 {character_rules['attribute_limits']['min']}-{character_rules['attribute_limits']['max']}")
 
     hp = derived.get("hp", 0)
     ac = derived.get("ac", 10)
@@ -146,27 +159,15 @@ def validate(draft: dict) -> dict:
         if slots and not ring_keys:
             warnings.append("spells.slots 建议使用如 {\"1环\": 2} 的环数键")
 
-    # 施法职业才检查法术书容量
-    if cls and cls in _SPELL_ABILITY and (cantrips or prepared):
+    # The imported catalog lacks per-class prepared-spell tables and spell lists.
+    # Do not apply the old wizard formula to all spellcasters as a hard limit.
+    spell_abilities = character_rules["spellcasting_abilities"]
+    if cls and cls in spell_abilities and (cantrips or prepared):
         try:
-            lvl = int(derived.get("level", 1) or 1)
+            int(derived.get("level", 1) or 1)
         except (TypeError, ValueError):
             invalid.append("角色等级必须是整数")
-            lvl = 1
-        abil = _SPELL_ABILITY[cls]
-        score = attributes.get(abil, 10)
-        mod = ((score - 10) // 2) if isinstance(score, int) and not isinstance(score, bool) else 0
-        cap = _spell_capacity(lvl, mod)
-        if len(prepared) > cap:
-            invalid.append(
-                f"职业 {cls} 在 {lvl} 级的法术书容量（可准备法术数）为 {cap} "
-                f"（等级 {lvl} + 施法属性 {abil} 调整值 {mod}），当前准备了 {len(prepared)} 个法术，超出容量"
-            )
-        elif cantrips or prepared:
-            warnings.append(
-                f"法术与法术位是不同概念：法术位（如 {cls} 每日 2 个 1 环）只作补充信息；"
-                f"当前法术书容量 {cap}，已准备 {len(prepared)} 个，还可准备 {cap - len(prepared)} 个"
-            )
+        warnings.append(f"职业 {cls} 的已知/准备法术数、职业法术列表及法术位上限尚未配置，请根据当前规则版本人工核对。")
 
     # Point-buy data is optional for legacy or non-point-buy drafts.
     point_missing, point_invalid, point_warnings = _point_buy.validate_point_buy(draft)

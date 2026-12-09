@@ -300,6 +300,17 @@ def extract():
             "spell_save_dc": {"formula": "8 + proficiency + spellcasting_modifier", "hint": "8 + 熟练加值 + 施法关键属性调整值"},
         },
     }
+    return split_options(options)
+
+
+def split_options(combined):
+    """Separate D&D selectable names and class/race rules. Updated 2026-12-09.
+
+    Input: extracted combined dict; output: option catalog dict.
+    """
+    options = dict(combined)
+    options["classes"] = [{key: value for key, value in item.items() if key not in ("subclasses", "subclass_sources", "hit_die")} for item in combined["classes"]]
+    options["races"] = [{key: value for key, value in item.items() if key != "subraces"} for item in combined["races"]]
     return options
 
 

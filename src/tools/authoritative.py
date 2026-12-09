@@ -105,7 +105,7 @@ def load_options(ruleset_id: str = _DEFAULT_RULESET) -> Dict[str, Any]:
     """
     entry = _registry_entry(ruleset_id)
     options = _load_json_from_rule(ruleset_id, _str(entry, "options"))
-    if ruleset_id in ("delta-green", "coc7"):
+    if ruleset_id in ("delta-green", "coc7", "dnd5e"):
         return load_validator(ruleset_id).merge_options(options, load_character_rules(ruleset_id))
     return options
 
