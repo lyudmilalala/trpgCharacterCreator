@@ -1000,7 +1000,42 @@ def build(md_path=MD_PATH, xlsx_path=XLSX_PATH):
         },
         "recommended_skills": ["警觉", "搜寻", "潜藏", "闪避", "射击", "近战武器", "说服"],
     }
-    return options, stats, conflicts
+    # Character restrictions are maintained separately from the option catalog.
+    return split_options(options)[0], stats, conflicts
+
+
+def split_options(combined):
+    """Separate extracted options and character restrictions. Updated 2026-12-09.
+
+    Input: combined source dict; output: tuple of options and character rules dicts.
+    """
+    rule_fields = ("bonds", "occupational_fixed", "occupational_choices", "optional_pick", "optional_skills")
+    options = {key: value for key, value in combined.items() if key not in ("extra_skill_points", "era", "limits")}
+    rules = {key: combined[key] for key in ("extra_skill_points", "era", "limits")}
+    rules["professions"] = {}
+    options["professions"] = []
+    for profession in combined["professions"]:
+        rules["professions"][profession["name"]] = {key: profession[key] for key in rule_fields}
+        options["professions"].append({key: value for key, value in profession.items() if key not in rule_fields})
+    rules["extra_skill_packages"] = {}
+    options["extra_skill_packages"] = []
+    for package in combined["extra_skill_packages"]:
+        rules["extra_skill_packages"][package["name"]] = {key: value for key, value in package.items() if key != "name"}
+        options["extra_skill_packages"].append({"name": package["name"]})
+    rules["attribute_limits"] = {key: combined["attributes"][key] for key in ("min", "max")}
+    options["attributes"] = {key: value for key, value in combined["attributes"].items() if key not in ("min", "max")}
+    options["weapons"] = []
+    for weapon in combined["weapons"]:
+        normalized = dict(weapon)
+        for field in ("range", "radius"):
+            raw = normalized.pop(field, None)
+            match = re.fullmatch(r"(\d+(?:\.\d+)?)(km|m)(.*)", raw or "")
+            normalized[field + "_m"] = (float(match.group(1)) * (1000 if match.group(2) == "km" else 1)) if match else None
+            if normalized[field + "_m"] is not None and normalized[field + "_m"].is_integer():
+                normalized[field + "_m"] = int(normalized[field + "_m"])
+            normalized[field + "_description"] = (match.group(3) or None) if match else raw
+        options["weapons"].append(normalized)
+    return options, rules
 
 
 # ---------------------------------------------------------------- 7. 对比

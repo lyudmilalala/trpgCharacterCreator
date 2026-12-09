@@ -1,0 +1,1825 @@
+{
+  "professions": {
+    "人类学家或历史学家": {
+      "bonds": 4,
+      "occupational_fixed": [
+        {
+          "skill": "行政",
+          "specialization": null,
+          "value": 40
+        },
+        {
+          "skill": "外语",
+          "specialization": null,
+          "value": 50,
+          "note": "任选语言"
+        },
+        {
+          "skill": "外语",
+          "specialization": null,
+          "value": 40,
+          "note": "再选语言"
+        },
+        {
+          "skill": "历史",
+          "specialization": null,
+          "value": 60
+        },
+        {
+          "skill": "神秘学",
+          "specialization": null,
+          "value": 40
+        },
+        {
+          "skill": "说服",
+          "specialization": null,
+          "value": 40
+        }
+      ],
+      "occupational_choices": [
+        {
+          "pick": 1,
+          "options": [
+            {
+              "skill": "人类学",
+              "specialization": null,
+              "value": 50
+            },
+            {
+              "skill": "考古学",
+              "specialization": null,
+              "value": 50
+            }
+          ]
+        }
+      ],
+      "optional_pick": 2,
+      "optional_skills": [
+        {
+          "skill": "人类学",
+          "specialization": null,
+          "value": 40
+        },
+        {
+          "skill": "考古学",
+          "specialization": null,
+          "value": 40
+        },
+        {
+          "skill": "人源情报",
+          "specialization": null,
+          "value": 50
+        },
+        {
+          "skill": "导航",
+          "specialization": null,
+          "value": 50
+        },
+        {
+          "skill": "骑术",
+          "specialization": null,
+          "value": 50
+        },
+        {
+          "skill": "搜寻",
+          "specialization": null,
+          "value": 60
+        },
+        {
+          "skill": "生存",
+          "specialization": null,
+          "value": 50
+        }
+      ]
+    },
+    "联邦探员": {
+      "bonds": 3,
+      "occupational_fixed": [
+        {
+          "skill": "警觉",
+          "specialization": null,
+          "value": 50
+        },
+        {
+          "skill": "行政",
+          "specialization": null,
+          "value": 40
+        },
+        {
+          "skill": "犯罪学",
+          "specialization": null,
+          "value": 50
+        },
+        {
+          "skill": "机动车驾驶",
+          "specialization": null,
+          "value": 50
+        },
+        {
+          "skill": "射击",
+          "specialization": null,
+          "value": 50
+        },
+        {
+          "skill": "法证学",
+          "specialization": null,
+          "value": 30
+        },
+        {
+          "skill": "人源情报",
+          "specialization": null,
+          "value": 60
+        },
+        {
+          "skill": "法律",
+          "specialization": null,
+          "value": 30
+        },
+        {
+          "skill": "说服",
+          "specialization": null,
+          "value": 50
+        },
+        {
+          "skill": "搜寻",
+          "specialization": null,
+          "value": 50
+        },
+        {
+          "skill": "徒手搏斗",
+          "specialization": null,
+          "value": 60
+        }
+      ],
+      "occupational_choices": [],
+      "optional_pick": 1,
+      "optional_skills": [
+        {
+          "skill": "会计学",
+          "specialization": null,
+          "value": 60
+        },
+        {
+          "skill": "计算机科学",
+          "specialization": null,
+          "value": 50
+        },
+        {
+          "skill": "外语",
+          "specialization": null,
+          "value": 50,
+          "note": "任选语言"
+        },
+        {
+          "skill": "重型武器",
+          "specialization": null,
+          "value": 50
+        },
+        {
+          "skill": "药学",
+          "specialization": null,
+          "value": 50
+        }
+      ]
+    },
+    "计算机科学家或工程师": {
+      "bonds": 3,
+      "occupational_fixed": [
+        {
+          "skill": "计算机科学",
+          "specialization": null,
+          "value": 60
+        },
+        {
+          "skill": "工艺",
+          "specialization": "电工",
+          "value": 30
+        },
+        {
+          "skill": "工艺",
+          "specialization": "机械",
+          "value": 30
+        },
+        {
+          "skill": "工艺",
+          "specialization": "微电子",
+          "value": 40
+        },
+        {
+          "skill": "科学",
+          "specialization": "数学",
+          "value": 40
+        },
+        {
+          "skill": "信号情报",
+          "specialization": null,
+          "value": 40
+        }
+      ],
+      "occupational_choices": [],
+      "optional_pick": 4,
+      "optional_skills": [
+        {
+          "skill": "会计学",
+          "specialization": null,
+          "value": 50
+        },
+        {
+          "skill": "行政",
+          "specialization": null,
+          "value": 50
+        },
+        {
+          "skill": "工艺",
+          "specialization": null,
+          "value": 40,
+          "note": "任选专攻"
+        },
+        {
+          "skill": "外语",
+          "specialization": null,
+          "value": 40,
+          "note": "任选语言"
+        },
+        {
+          "skill": "重型机械",
+          "specialization": null,
+          "value": 50
+        },
+        {
+          "skill": "法律",
+          "specialization": null,
+          "value": 40
+        },
+        {
+          "skill": "科学",
+          "specialization": null,
+          "value": 40,
+          "note": "任选专攻"
+        }
+      ]
+    },
+    "医生": {
+      "bonds": 3,
+      "occupational_fixed": [
+        {
+          "skill": "行政",
+          "specialization": null,
+          "value": 50
+        },
+        {
+          "skill": "急救",
+          "specialization": null,
+          "value": 60
+        },
+        {
+          "skill": "医学",
+          "specialization": null,
+          "value": 60
+        },
+        {
+          "skill": "说服",
+          "specialization": null,
+          "value": 40
+        },
+        {
+          "skill": "药学",
+          "specialization": null,
+          "value": 50
+        },
+        {
+          "skill": "科学",
+          "specialization": "生物学",
+          "value": 60
+        },
+        {
+          "skill": "搜寻",
+          "specialization": null,
+          "value": 40
+        }
+      ],
+      "occupational_choices": [],
+      "optional_pick": 2,
+      "optional_skills": [
+        {
+          "skill": "法证学",
+          "specialization": null,
+          "value": 50
+        },
+        {
+          "skill": "精神治疗",
+          "specialization": null,
+          "value": 60
+        },
+        {
+          "skill": "科学",
+          "specialization": null,
+          "value": 50,
+          "note": "任选专攻"
+        },
+        {
+          "skill": "手术",
+          "specialization": null,
+          "value": 50
+        }
+      ]
+    },
+    "科学家": {
+      "bonds": 4,
+      "occupational_fixed": [
+        {
+          "skill": "行政",
+          "specialization": null,
+          "value": 40
+        },
+        {
+          "skill": "计算机科学",
+          "specialization": null,
+          "value": 40
+        },
+        {
+          "skill": "科学",
+          "specialization": null,
+          "value": 60,
+          "note": "任选专攻"
+        },
+        {
+          "skill": "科学",
+          "specialization": null,
+          "value": 50,
+          "note": "再选专攻"
+        },
+        {
+          "skill": "科学",
+          "specialization": null,
+          "value": 50,
+          "note": "再选专攻"
+        }
+      ],
+      "occupational_choices": [],
+      "optional_pick": 3,
+      "optional_skills": [
+        {
+          "skill": "会计学",
+          "specialization": null,
+          "value": 50
+        },
+        {
+          "skill": "工艺",
+          "specialization": null,
+          "value": 40,
+          "note": "任选专攻"
+        },
+        {
+          "skill": "外语",
+          "specialization": null,
+          "value": 40,
+          "note": "任选语言"
+        },
+        {
+          "skill": "法证学",
+          "specialization": null,
+          "value": 40
+        },
+        {
+          "skill": "法律",
+          "specialization": null,
+          "value": 40
+        },
+        {
+          "skill": "药学",
+          "specialization": null,
+          "value": 40
+        }
+      ]
+    },
+    "特种作战员": {
+      "bonds": 2,
+      "occupational_fixed": [
+        {
+          "skill": "警觉",
+          "specialization": null,
+          "value": 60
+        },
+        {
+          "skill": "运动",
+          "specialization": null,
+          "value": 60
+        },
+        {
+          "skill": "爆破",
+          "specialization": null,
+          "value": 40
+        },
+        {
+          "skill": "射击",
+          "specialization": null,
+          "value": 60
+        },
+        {
+          "skill": "重型武器",
+          "specialization": null,
+          "value": 50
+        },
+        {
+          "skill": "近战武器",
+          "specialization": null,
+          "value": 50
+        },
+        {
+          "skill": "军事科学",
+          "specialization": "陆军",
+          "value": 60
+        },
+        {
+          "skill": "导航",
+          "specialization": null,
+          "value": 50
+        },
+        {
+          "skill": "潜藏",
+          "specialization": null,
+          "value": 50
+        },
+        {
+          "skill": "生存",
+          "specialization": null,
+          "value": 50
+        },
+        {
+          "skill": "游泳",
+          "specialization": null,
+          "value": 50
+        },
+        {
+          "skill": "徒手搏斗",
+          "specialization": null,
+          "value": 60
+        }
+      ],
+      "occupational_choices": [],
+      "optional_pick": 0,
+      "optional_skills": []
+    },
+    "罪犯": {
+      "bonds": 4,
+      "occupational_fixed": [
+        {
+          "skill": "警觉",
+          "specialization": null,
+          "value": 50
+        },
+        {
+          "skill": "运动",
+          "specialization": null,
+          "value": 50
+        },
+        {
+          "skill": "犯罪学",
+          "specialization": null,
+          "value": 60
+        },
+        {
+          "skill": "闪避",
+          "specialization": null,
+          "value": 40
+        },
+        {
+          "skill": "机动车驾驶",
+          "specialization": null,
+          "value": 50
+        },
+        {
+          "skill": "射击",
+          "specialization": null,
+          "value": 40
+        },
+        {
+          "skill": "法律",
+          "specialization": null,
+          "value": 20
+        },
+        {
+          "skill": "近战武器",
+          "specialization": null,
+          "value": 40
+        },
+        {
+          "skill": "说服",
+          "specialization": null,
+          "value": 50
+        },
+        {
+          "skill": "潜藏",
+          "specialization": null,
+          "value": 50
+        },
+        {
+          "skill": "徒手搏斗",
+          "specialization": null,
+          "value": 50
+        }
+      ],
+      "occupational_choices": [],
+      "optional_pick": 2,
+      "optional_skills": [
+        {
+          "skill": "工艺",
+          "specialization": "锁匠",
+          "value": 40
+        },
+        {
+          "skill": "爆破",
+          "specialization": null,
+          "value": 40
+        },
+        {
+          "skill": "乔装",
+          "specialization": null,
+          "value": 50
+        },
+        {
+          "skill": "外语",
+          "specialization": null,
+          "value": 40,
+          "note": "任选语言"
+        },
+        {
+          "skill": "法证学",
+          "specialization": null,
+          "value": 40
+        },
+        {
+          "skill": "人源情报",
+          "specialization": null,
+          "value": 50
+        },
+        {
+          "skill": "导航",
+          "specialization": null,
+          "value": 50
+        },
+        {
+          "skill": "神秘学",
+          "specialization": null,
+          "value": 50
+        },
+        {
+          "skill": "药学",
+          "specialization": null,
+          "value": 40
+        }
+      ]
+    },
+    "消防队员": {
+      "bonds": 3,
+      "occupational_fixed": [
+        {
+          "skill": "警觉",
+          "specialization": null,
+          "value": 50
+        },
+        {
+          "skill": "运动",
+          "specialization": null,
+          "value": 60
+        },
+        {
+          "skill": "工艺",
+          "specialization": "电工",
+          "value": 40
+        },
+        {
+          "skill": "工艺",
+          "specialization": "机械",
+          "value": 40
+        },
+        {
+          "skill": "爆破",
+          "specialization": null,
+          "value": 50
+        },
+        {
+          "skill": "机动车驾驶",
+          "specialization": null,
+          "value": 50
+        },
+        {
+          "skill": "急救",
+          "specialization": null,
+          "value": 50
+        },
+        {
+          "skill": "法证学",
+          "specialization": null,
+          "value": 40
+        },
+        {
+          "skill": "重型机械",
+          "specialization": null,
+          "value": 50
+        },
+        {
+          "skill": "导航",
+          "specialization": null,
+          "value": 50
+        },
+        {
+          "skill": "搜寻",
+          "specialization": null,
+          "value": 40
+        }
+      ],
+      "occupational_choices": [],
+      "optional_pick": 0,
+      "optional_skills": []
+    },
+    "外事官员": {
+      "bonds": 3,
+      "occupational_fixed": [
+        {
+          "skill": "会计学",
+          "specialization": null,
+          "value": 40
+        },
+        {
+          "skill": "人类学",
+          "specialization": null,
+          "value": 40
+        },
+        {
+          "skill": "行政",
+          "specialization": null,
+          "value": 60
+        },
+        {
+          "skill": "外语",
+          "specialization": null,
+          "value": 50,
+          "note": "任选语言"
+        },
+        {
+          "skill": "外语",
+          "specialization": null,
+          "value": 50,
+          "note": "任选语言"
+        },
+        {
+          "skill": "外语",
+          "specialization": null,
+          "value": 40,
+          "note": "任选语言"
+        },
+        {
+          "skill": "历史",
+          "specialization": null,
+          "value": 40
+        },
+        {
+          "skill": "人源情报",
+          "specialization": null,
+          "value": 50
+        },
+        {
+          "skill": "法律",
+          "specialization": null,
+          "value": 40
+        },
+        {
+          "skill": "说服",
+          "specialization": null,
+          "value": 50
+        }
+      ],
+      "occupational_choices": [],
+      "optional_pick": 0,
+      "optional_skills": []
+    },
+    "情报分析员": {
+      "bonds": 3,
+      "occupational_fixed": [
+        {
+          "skill": "人类学",
+          "specialization": null,
+          "value": 40
+        },
+        {
+          "skill": "行政",
+          "specialization": null,
+          "value": 50
+        },
+        {
+          "skill": "计算机科学",
+          "specialization": null,
+          "value": 40
+        },
+        {
+          "skill": "犯罪学",
+          "specialization": null,
+          "value": 40
+        },
+        {
+          "skill": "外语",
+          "specialization": null,
+          "value": 50,
+          "note": "任选语言"
+        },
+        {
+          "skill": "外语",
+          "specialization": null,
+          "value": 50,
+          "note": "任选语言"
+        },
+        {
+          "skill": "外语",
+          "specialization": null,
+          "value": 40,
+          "note": "任选语言"
+        },
+        {
+          "skill": "历史",
+          "specialization": null,
+          "value": 40
+        },
+        {
+          "skill": "人源情报",
+          "specialization": null,
+          "value": 50
+        },
+        {
+          "skill": "信号情报",
+          "specialization": null,
+          "value": 40
+        }
+      ],
+      "occupational_choices": [],
+      "optional_pick": 0,
+      "optional_skills": []
+    },
+    "情报官员": {
+      "bonds": 2,
+      "occupational_fixed": [
+        {
+          "skill": "警觉",
+          "specialization": null,
+          "value": 50
+        },
+        {
+          "skill": "行政",
+          "specialization": null,
+          "value": 40
+        },
+        {
+          "skill": "犯罪学",
+          "specialization": null,
+          "value": 50
+        },
+        {
+          "skill": "乔装",
+          "specialization": null,
+          "value": 50
+        },
+        {
+          "skill": "机动车驾驶",
+          "specialization": null,
+          "value": 40
+        },
+        {
+          "skill": "射击",
+          "specialization": null,
+          "value": 40
+        },
+        {
+          "skill": "外语",
+          "specialization": null,
+          "value": 50,
+          "note": "任选语言"
+        },
+        {
+          "skill": "外语",
+          "specialization": null,
+          "value": 40,
+          "note": "再选语言"
+        },
+        {
+          "skill": "人源情报",
+          "specialization": null,
+          "value": 60
+        },
+        {
+          "skill": "说服",
+          "specialization": null,
+          "value": 60
+        },
+        {
+          "skill": "信号情报",
+          "specialization": null,
+          "value": 40
+        },
+        {
+          "skill": "潜藏",
+          "specialization": null,
+          "value": 50
+        },
+        {
+          "skill": "徒手搏斗",
+          "specialization": null,
+          "value": 50
+        }
+      ],
+      "occupational_choices": [],
+      "optional_pick": 0,
+      "optional_skills": []
+    },
+    "律师或商务主管": {
+      "bonds": 4,
+      "occupational_fixed": [
+        {
+          "skill": "会计学",
+          "specialization": null,
+          "value": 50
+        },
+        {
+          "skill": "行政",
+          "specialization": null,
+          "value": 50
+        },
+        {
+          "skill": "人源情报",
+          "specialization": null,
+          "value": 40
+        },
+        {
+          "skill": "说服",
+          "specialization": null,
+          "value": 60
+        }
+      ],
+      "occupational_choices": [],
+      "optional_pick": 4,
+      "optional_skills": [
+        {
+          "skill": "计算机科学",
+          "specialization": null,
+          "value": 50
+        },
+        {
+          "skill": "犯罪学",
+          "specialization": null,
+          "value": 60
+        },
+        {
+          "skill": "外语",
+          "specialization": null,
+          "value": 50,
+          "note": "任选语言"
+        },
+        {
+          "skill": "法律",
+          "specialization": null,
+          "value": 50
+        },
+        {
+          "skill": "药学",
+          "specialization": null,
+          "value": 50
+        }
+      ]
+    },
+    "媒体专家": {
+      "bonds": 4,
+      "occupational_fixed": [
+        {
+          "skill": "艺术",
+          "specialization": null,
+          "value": 60,
+          "note": "选一项：创意写作/新闻报道/诗歌/剧本创作等"
+        },
+        {
+          "skill": "历史",
+          "specialization": null,
+          "value": 40
+        },
+        {
+          "skill": "人源情报",
+          "specialization": null,
+          "value": 40
+        },
+        {
+          "skill": "说服",
+          "specialization": null,
+          "value": 50
+        }
+      ],
+      "occupational_choices": [],
+      "optional_pick": 5,
+      "optional_skills": [
+        {
+          "skill": "人类学",
+          "specialization": null,
+          "value": 40
+        },
+        {
+          "skill": "考古学",
+          "specialization": null,
+          "value": 40
+        },
+        {
+          "skill": "艺术",
+          "specialization": null,
+          "value": 40,
+          "note": "任选专攻"
+        },
+        {
+          "skill": "行政",
+          "specialization": null,
+          "value": 50
+        },
+        {
+          "skill": "计算机科学",
+          "specialization": null,
+          "value": 40
+        },
+        {
+          "skill": "犯罪学",
+          "specialization": null,
+          "value": 50
+        },
+        {
+          "skill": "外语",
+          "specialization": null,
+          "value": 40,
+          "note": "任选语言"
+        },
+        {
+          "skill": "法律",
+          "specialization": null,
+          "value": 40
+        },
+        {
+          "skill": "军事科学",
+          "specialization": null,
+          "value": 40,
+          "note": "任选专攻"
+        },
+        {
+          "skill": "神秘学",
+          "specialization": null,
+          "value": 50
+        },
+        {
+          "skill": "科学",
+          "specialization": null,
+          "value": 40,
+          "note": "任选专攻"
+        }
+      ]
+    },
+    "护士或护理人员": {
+      "bonds": 4,
+      "occupational_fixed": [
+        {
+          "skill": "警觉",
+          "specialization": null,
+          "value": 40
+        },
+        {
+          "skill": "行政",
+          "specialization": null,
+          "value": 40
+        },
+        {
+          "skill": "急救",
+          "specialization": null,
+          "value": 60
+        },
+        {
+          "skill": "人源情报",
+          "specialization": null,
+          "value": 40
+        },
+        {
+          "skill": "医学",
+          "specialization": null,
+          "value": 40
+        },
+        {
+          "skill": "说服",
+          "specialization": null,
+          "value": 40
+        },
+        {
+          "skill": "药学",
+          "specialization": null,
+          "value": 40
+        },
+        {
+          "skill": "科学",
+          "specialization": "生物学",
+          "value": 40
+        }
+      ],
+      "occupational_choices": [],
+      "optional_pick": 2,
+      "optional_skills": [
+        {
+          "skill": "机动车驾驶",
+          "specialization": null,
+          "value": 60
+        },
+        {
+          "skill": "法证学",
+          "specialization": null,
+          "value": 40
+        },
+        {
+          "skill": "导航",
+          "specialization": null,
+          "value": 50
+        },
+        {
+          "skill": "精神治疗",
+          "specialization": null,
+          "value": 50
+        },
+        {
+          "skill": "搜寻",
+          "specialization": null,
+          "value": 60
+        }
+      ]
+    },
+    "飞行员或水手": {
+      "bonds": 3,
+      "occupational_fixed": [
+        {
+          "skill": "警觉",
+          "specialization": null,
+          "value": 60
+        },
+        {
+          "skill": "行政",
+          "specialization": null,
+          "value": 30
+        },
+        {
+          "skill": "工艺",
+          "specialization": "电工",
+          "value": 40
+        },
+        {
+          "skill": "工艺",
+          "specialization": "机械",
+          "value": 40
+        },
+        {
+          "skill": "导航",
+          "specialization": null,
+          "value": 50
+        },
+        {
+          "skill": "特种载具",
+          "specialization": null,
+          "value": 60,
+          "note": "任选专攻"
+        },
+        {
+          "skill": "科学",
+          "specialization": "气象学",
+          "value": 40
+        },
+        {
+          "skill": "游泳",
+          "specialization": null,
+          "value": 40
+        }
+      ],
+      "occupational_choices": [],
+      "optional_pick": 2,
+      "optional_skills": [
+        {
+          "skill": "外语",
+          "specialization": null,
+          "value": 50,
+          "note": "任选语言"
+        },
+        {
+          "skill": "特种载具",
+          "specialization": null,
+          "value": 50,
+          "note": "任选专攻"
+        },
+        {
+          "skill": "重型武器",
+          "specialization": null,
+          "value": 50
+        },
+        {
+          "skill": "军事科学",
+          "specialization": null,
+          "value": 50,
+          "note": "任选专攻"
+        }
+      ]
+    },
+    "警察": {
+      "bonds": 3,
+      "occupational_fixed": [
+        {
+          "skill": "警觉",
+          "specialization": null,
+          "value": 60
+        },
+        {
+          "skill": "行政",
+          "specialization": null,
+          "value": 40
+        },
+        {
+          "skill": "犯罪学",
+          "specialization": null,
+          "value": 40
+        },
+        {
+          "skill": "机动车驾驶",
+          "specialization": null,
+          "value": 50
+        },
+        {
+          "skill": "射击",
+          "specialization": null,
+          "value": 40
+        },
+        {
+          "skill": "急救",
+          "specialization": null,
+          "value": 30
+        },
+        {
+          "skill": "人源情报",
+          "specialization": null,
+          "value": 50
+        },
+        {
+          "skill": "法律",
+          "specialization": null,
+          "value": 30
+        },
+        {
+          "skill": "近战武器",
+          "specialization": null,
+          "value": 50
+        },
+        {
+          "skill": "导航",
+          "specialization": null,
+          "value": 40
+        },
+        {
+          "skill": "说服",
+          "specialization": null,
+          "value": 40
+        },
+        {
+          "skill": "搜寻",
+          "specialization": null,
+          "value": 40
+        },
+        {
+          "skill": "徒手搏斗",
+          "specialization": null,
+          "value": 60
+        }
+      ],
+      "occupational_choices": [],
+      "optional_pick": 1,
+      "optional_skills": [
+        {
+          "skill": "法证学",
+          "specialization": null,
+          "value": 50
+        },
+        {
+          "skill": "重型机械",
+          "specialization": null,
+          "value": 60
+        },
+        {
+          "skill": "重型武器",
+          "specialization": null,
+          "value": 50
+        },
+        {
+          "skill": "骑术",
+          "specialization": null,
+          "value": 60
+        }
+      ]
+    },
+    "项目群经理": {
+      "bonds": 4,
+      "occupational_fixed": [
+        {
+          "skill": "会计学",
+          "specialization": null,
+          "value": 60
+        },
+        {
+          "skill": "行政",
+          "specialization": null,
+          "value": 60
+        },
+        {
+          "skill": "计算机科学",
+          "specialization": null,
+          "value": 50
+        },
+        {
+          "skill": "犯罪学",
+          "specialization": null,
+          "value": 30
+        },
+        {
+          "skill": "外语",
+          "specialization": null,
+          "value": 50,
+          "note": "任选语言"
+        },
+        {
+          "skill": "历史",
+          "specialization": null,
+          "value": 40
+        },
+        {
+          "skill": "法律",
+          "specialization": null,
+          "value": 40
+        },
+        {
+          "skill": "说服",
+          "specialization": null,
+          "value": 50
+        }
+      ],
+      "occupational_choices": [],
+      "optional_pick": 1,
+      "optional_skills": [
+        {
+          "skill": "人类学",
+          "specialization": null,
+          "value": 30
+        },
+        {
+          "skill": "艺术",
+          "specialization": null,
+          "value": 30,
+          "note": "任选专攻"
+        },
+        {
+          "skill": "工艺",
+          "specialization": null,
+          "value": 30,
+          "note": "任选专攻"
+        },
+        {
+          "skill": "科学",
+          "specialization": null,
+          "value": 30,
+          "note": "任选专攻"
+        }
+      ]
+    },
+    "士兵或海军陆战队员": {
+      "bonds": 4,
+      "occupational_fixed": [
+        {
+          "skill": "警觉",
+          "specialization": null,
+          "value": 50
+        },
+        {
+          "skill": "运动",
+          "specialization": null,
+          "value": 50
+        },
+        {
+          "skill": "行政",
+          "specialization": null,
+          "value": 30
+        },
+        {
+          "skill": "机动车驾驶",
+          "specialization": null,
+          "value": 40
+        },
+        {
+          "skill": "射击",
+          "specialization": null,
+          "value": 40
+        },
+        {
+          "skill": "急救",
+          "specialization": null,
+          "value": 40
+        },
+        {
+          "skill": "军事科学",
+          "specialization": "陆军",
+          "value": 40
+        },
+        {
+          "skill": "导航",
+          "specialization": null,
+          "value": 40
+        },
+        {
+          "skill": "说服",
+          "specialization": null,
+          "value": 30
+        },
+        {
+          "skill": "徒手搏斗",
+          "specialization": null,
+          "value": 50
+        }
+      ],
+      "occupational_choices": [],
+      "optional_pick": 3,
+      "optional_skills": [
+        {
+          "skill": "炮术",
+          "specialization": null,
+          "value": 40
+        },
+        {
+          "skill": "计算机科学",
+          "specialization": null,
+          "value": 40
+        },
+        {
+          "skill": "工艺",
+          "specialization": null,
+          "value": 40,
+          "note": "任选专攻"
+        },
+        {
+          "skill": "爆破",
+          "specialization": null,
+          "value": 40
+        },
+        {
+          "skill": "外语",
+          "specialization": null,
+          "value": 40,
+          "note": "任选语言"
+        },
+        {
+          "skill": "重型机械",
+          "specialization": null,
+          "value": 50
+        },
+        {
+          "skill": "重型武器",
+          "specialization": null,
+          "value": 40
+        },
+        {
+          "skill": "搜寻",
+          "specialization": null,
+          "value": 60
+        },
+        {
+          "skill": "信号情报",
+          "specialization": null,
+          "value": 40
+        },
+        {
+          "skill": "游泳",
+          "specialization": null,
+          "value": 60
+        }
+      ]
+    }
+  },
+  "extra_skill_points": {
+    "count": 8,
+    "value_per": 20,
+    "single_skill_cap": 80,
+    "note": "任选 8 个技能各 +20，可重复同一技能；创建时单项不高于 80%（除非掌局者允许）"
+  },
+  "era": {
+    "default": "当代",
+    "require_confirmation": true,
+    "real_world_eras": [
+      "当代",
+      "1920s",
+      "冷战",
+      "1990s"
+    ],
+    "note": "默认当代。若模组背景为现实世界年代，必须确认年代；非现实/自定义世界可忽略时代限制。"
+  },
+  "limits": {
+    "occupational_skill_max": 80,
+    "personal_interest_skill_max": 60,
+    "note": "创建特工时，职业技能（含职业固定/任选）最高 80，个人兴趣/额外技能包等最高 60；掌局者可放宽。"
+  },
+  "extra_skill_packages": {
+    "艺术家/演员/音乐家": {
+      "skills": [
+        "警觉",
+        "工艺（任选）",
+        "乔装",
+        "说服",
+        "艺术（任选）",
+        "艺术（任选）",
+        "艺术（任选）",
+        "人源情报"
+      ],
+      "open_slots": 0,
+      "open_from": []
+    },
+    "运动员": {
+      "skills": [
+        "警觉",
+        "运动",
+        "闪避",
+        "急救",
+        "人源情报",
+        "说服",
+        "游泳",
+        "徒手搏斗"
+      ],
+      "open_slots": 0,
+      "open_from": []
+    },
+    "作家/编辑/新闻撰稿人": {
+      "skills": [
+        "人类学",
+        "艺术（创作类）",
+        "行政",
+        "历史",
+        "法律",
+        "神秘学",
+        "说服",
+        "人源情报"
+      ],
+      "open_slots": 0,
+      "open_from": []
+    },
+    "潜入训练": {
+      "skills": [
+        "警觉",
+        "运动",
+        "工艺（电工）",
+        "工艺（锁匠）",
+        "犯罪学",
+        "乔装",
+        "搜寻",
+        "潜藏"
+      ],
+      "open_slots": 0,
+      "open_from": []
+    },
+    "蓝领工人": {
+      "skills": [
+        "警觉",
+        "工艺（任选）",
+        "工艺（任选）",
+        "机动车驾驶",
+        "急救",
+        "重型机械",
+        "导航",
+        "搜寻"
+      ],
+      "open_slots": 0,
+      "open_from": []
+    },
+    "政府官员": {
+      "skills": [
+        "会计学",
+        "行政",
+        "计算机科学",
+        "犯罪学",
+        "人源情报",
+        "法律",
+        "说服"
+      ],
+      "open_slots": 1,
+      "open_from": []
+    },
+    "神秘事件调查员/阴谋论家": {
+      "skills": [
+        "人类学",
+        "考古学",
+        "计算机科学",
+        "犯罪学",
+        "历史",
+        "神秘学",
+        "说服",
+        "搜寻"
+      ],
+      "open_slots": 0,
+      "open_from": []
+    },
+    "野外探险家": {
+      "skills": [
+        "警觉",
+        "运动",
+        "射击",
+        "导航",
+        "骑术",
+        "搜寻",
+        "潜藏",
+        "生存"
+      ],
+      "open_slots": 0,
+      "open_from": []
+    },
+    "摄影师": {
+      "skills": [
+        "警觉",
+        "艺术（摄影）",
+        "计算机科学",
+        "说服",
+        "搜寻",
+        "潜藏"
+      ],
+      "open_slots": 2,
+      "open_from": []
+    },
+    "电脑狂热者/黑客": {
+      "skills": [
+        "计算机科学",
+        "工艺（微电子）",
+        "科学（数学）",
+        "信号情报"
+      ],
+      "open_slots": 4,
+      "open_from": []
+    },
+    "顾问": {
+      "skills": [
+        "行政",
+        "急救",
+        "外语（任选）",
+        "人源情报",
+        "法律",
+        "说服",
+        "精神治疗",
+        "搜寻"
+      ],
+      "open_slots": 0,
+      "open_from": []
+    },
+    "刑事专家": {
+      "skills": [
+        "会计学",
+        "行政",
+        "计算机科学",
+        "犯罪学",
+        "法证学",
+        "法律",
+        "药学",
+        "搜寻"
+      ],
+      "open_slots": 0,
+      "open_from": []
+    },
+    "警官": {
+      "skills": [
+        "警觉",
+        "犯罪学",
+        "机动车驾驶",
+        "射击",
+        "人源情报",
+        "法律",
+        "近战武器",
+        "徒手搏斗"
+      ],
+      "open_slots": 0,
+      "open_from": []
+    },
+    "消防员": {
+      "skills": [
+        "警觉",
+        "爆破",
+        "机动车驾驶",
+        "急救",
+        "法证学",
+        "重型机械",
+        "导航",
+        "搜寻"
+      ],
+      "open_slots": 0,
+      "open_from": []
+    },
+    "黑帮/卧底": {
+      "skills": [
+        "警觉",
+        "犯罪学",
+        "闪避",
+        "机动车驾驶",
+        "说服",
+        "潜藏"
+      ],
+      "open_slots": 2,
+      "open_from": [
+        "运动",
+        "外语",
+        "射击",
+        "人源情报",
+        "近战武器",
+        "药学",
+        "徒手搏斗"
+      ]
+    },
+    "审讯官": {
+      "skills": [
+        "犯罪学",
+        "外语（任选）",
+        "外语（任选）",
+        "人源情报",
+        "法律",
+        "说服",
+        "药学",
+        "搜寻"
+      ],
+      "open_slots": 0,
+      "open_from": []
+    },
+    "人文学科学位": {
+      "skills": [
+        "人类学或考古学",
+        "艺术（任选）",
+        "外语（任选）",
+        "历史",
+        "说服"
+      ],
+      "open_slots": 3,
+      "open_from": []
+    },
+    "军官": {
+      "skills": [
+        "行政",
+        "射击",
+        "历史",
+        "军事科学（任选）",
+        "导航",
+        "说服",
+        "徒手搏斗"
+      ],
+      "open_slots": 1,
+      "open_from": [
+        "炮术",
+        "重型机械",
+        "重型武器",
+        "人源情报",
+        "特种载具",
+        "信号情报"
+      ]
+    },
+    "工商管理硕士": {
+      "skills": [
+        "会计学",
+        "行政",
+        "人源情报",
+        "法律",
+        "说服"
+      ],
+      "open_slots": 3,
+      "open_from": []
+    },
+    "护士/辅助医护人员/医学本科": {
+      "skills": [
+        "警觉",
+        "急救",
+        "医学",
+        "说服",
+        "药学",
+        "精神治疗",
+        "科学（生物学）",
+        "搜寻"
+      ],
+      "open_slots": 0,
+      "open_from": []
+    },
+    "神职人员": {
+      "skills": [
+        "外语（任选）",
+        "外语（任选）",
+        "外语（任选）",
+        "历史",
+        "人源情报",
+        "神秘学",
+        "说服",
+        "精神治疗"
+      ],
+      "open_slots": 0,
+      "open_from": []
+    },
+    "老兵": {
+      "skills": [
+        "警觉",
+        "闪避",
+        "射击",
+        "急救",
+        "重型武器",
+        "近战武器",
+        "潜藏",
+        "徒手搏斗"
+      ],
+      "open_slots": 0,
+      "open_from": []
+    },
+    "飞行员或水手": {
+      "skills": [
+        "警觉",
+        "工艺（机械）",
+        "急救",
+        "外语（任选）",
+        "导航",
+        "特种载具（任选）",
+        "生存",
+        "游泳"
+      ],
+      "open_slots": 0,
+      "open_from": []
+    },
+    "理科研究生": {
+      "skills": [
+        "行政",
+        "计算机科学",
+        "工艺（任选）",
+        "外语（任选）",
+        "科学（任选）",
+        "科学（任选）"
+      ],
+      "open_slots": 1,
+      "open_from": [
+        "会计学",
+        "法证学",
+        "法律",
+        "药学"
+      ]
+    },
+    "社会工作者/刑事司法": {
+      "skills": [
+        "行政",
+        "犯罪学",
+        "法证学",
+        "外语（任选）",
+        "人源情报",
+        "法律",
+        "说服",
+        "搜寻"
+      ],
+      "open_slots": 0,
+      "open_from": []
+    },
+    "陆军/海军陆战队": {
+      "skills": [
+        "警觉",
+        "炮术",
+        "运动",
+        "机动车驾驶",
+        "射击",
+        "重型武器",
+        "军事科学（陆军）",
+        "徒手搏斗"
+      ],
+      "open_slots": 0,
+      "open_from": []
+    },
+    "翻译人员": {
+      "skills": [
+        "人类学",
+        "外语（任选）",
+        "外语（任选）",
+        "外语（任选）",
+        "历史",
+        "人源情报",
+        "说服"
+      ],
+      "open_slots": 1,
+      "open_from": []
+    },
+    "城市探险家": {
+      "skills": [
+        "警觉",
+        "运动",
+        "工艺（任选）",
+        "法律",
+        "导航",
+        "说服",
+        "搜寻",
+        "潜藏"
+      ],
+      "open_slots": 0,
+      "open_from": []
+    }
+  },
+  "attribute_limits": {
+    "min": 3,
+    "max": 18
+  }
+}

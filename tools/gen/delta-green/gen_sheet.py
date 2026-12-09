@@ -27,6 +27,7 @@ import json
 import os
 import re
 import sys
+import importlib.util
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, "..", "..", ".."))
@@ -265,8 +266,13 @@ def build(opt, template):
 
 
 def main():
+    """Render the character sheet from the two rule assets. Updated 2026-12-09.
+
+    Input: CLI arguments; output: None.
+    """
     ap = argparse.ArgumentParser(description="Delta Green 角色卡 HTML 生成器")
     ap.add_argument("--options", default=OPTIONS, help="options.json 路径")
+    ap.add_argument("--rules", default=os.path.join(ROOT, "rules", "delta-green", "character-rules.json"), help="角色规则配置路径")
     ap.add_argument("--out", default=SHEET, help="输出 HTML 路径")
     ap.add_argument("--check", action="store_true",
                     help="与仓库内 HTML 比对，有差异退出码 2，且不写入")
@@ -274,6 +280,12 @@ def main():
 
     with open(args.options, encoding="utf-8") as f:
         opt = json.load(f)
+    with open(args.rules, encoding="utf-8") as f:
+        rules = json.load(f)
+    spec = importlib.util.spec_from_file_location("delta_green_validator", os.path.join(ROOT, "rules", "delta-green", "validate_sheet.py"))
+    validator = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(validator)
+    opt = validator.merge_options(opt, rules)
     with open(SHEET, encoding="utf-8") as f:
         template = f.read()
 

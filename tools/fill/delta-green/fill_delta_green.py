@@ -259,6 +259,14 @@ def _write_character_extras(ws, draft: dict) -> None:
             ws[f"DM{row}"] = skill
             ws[f"DM{row}"].number_format = '0"%"'
         for column, field in (("DQ", "damage"), ("DW", "armor_piercing"), ("DZ", "range"), ("ED", "radius")):
+            if field in ("range", "radius"):
+                value = details.get(field + "_m")
+                description = details.get(field + "_description") or ""
+                if value is not None:
+                    ws[f"{column}{row}"] = f"{value}m{description}"
+                elif description:
+                    ws[f"{column}{row}"] = description
+                continue
             if details.get(field) is not None:
                 ws[f"{column}{row}"] = details[field]
     for row, bond in zip((23, 26, 29, 32, 35, 38, 41), draft.get("bonds") or []):

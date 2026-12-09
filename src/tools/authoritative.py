@@ -99,9 +99,15 @@ def _load_json_from_rule(ruleset_id: str, filename: str) -> Dict[str, Any]:
 
 
 def load_options(ruleset_id: str = _DEFAULT_RULESET) -> Dict[str, Any]:
-    """可选项清单（单一事实来源），取自 rules/<ruleset>/。"""
+    """Load options and required runtime restrictions. Updated 2026-12-09.
+
+    Input: registered ruleset ID (str); output: options dict.
+    """
     entry = _registry_entry(ruleset_id)
-    return _load_json_from_rule(ruleset_id, _str(entry, "options"))
+    options = _load_json_from_rule(ruleset_id, _str(entry, "options"))
+    if ruleset_id == "delta-green":
+        return load_validator(ruleset_id).merge_options(options, load_character_rules(ruleset_id))
+    return options
 
 
 def load_character_rules(ruleset_id: str) -> Dict[str, Any]:

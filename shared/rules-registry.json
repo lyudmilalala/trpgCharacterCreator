@@ -24,7 +24,7 @@
       "sheet_html": "character-sheet.html",
       "template_file": "raw/delta-green/绿色三角洲-半自动人物卡 v0.4.6.xlsx",
       "filler": "tools/fill/delta-green/fill_delta_green.py",
-      "option_keys": ["attributes", "professions", "skills", "armors", "weapons", "traumas", "extra_skill_packages", "cost_categories"],
+      "option_keys": ["attributes", "professions", "skills", "character_rules", "armors", "weapons", "traumas", "extra_skill_packages", "cost_categories"],
       "capabilities": ["attributes", "professions", "skills", "armors", "weapons", "bonds", "traumas", "derived", "equipment", "avatar"],
       "attribute_count": 6,
       "generation_steps": [

@@ -20,6 +20,7 @@ import sys
 _DIR = os.path.dirname(os.path.abspath(__file__))
 _ROOT = os.path.dirname(os.path.dirname(_DIR))
 _OPTIONS_PATH = os.path.join(_DIR, "options.json")
+_RULES_PATH = os.path.join(_DIR, "character-rules.json")
 
 
 def norm_name(s):
@@ -37,15 +38,56 @@ def load(path):
 
 
 def load_options():
-    if not os.path.exists(_OPTIONS_PATH):
-        return None, f"本规则数据文件缺失：{_OPTIONS_PATH}"
-    return load(_OPTIONS_PATH), None
+    """Load options and restrictions together. Updated 2026-12-09.
+
+    Input: none; output: tuple of merged dict or None and error string or None.
+    """
+    try:
+        return merge_options(load(_OPTIONS_PATH), load(_RULES_PATH)), None
+    except (OSError, ValueError, KeyError, TypeError) as exc:
+        return None, f"本规则配置无法加载：{exc}"
+
+
+def merge_options(options, rules):
+    """Join profession options with their restrictions. Updated 2026-12-09.
+
+    Inputs: options and character-rules dicts; output: merged runtime dict.
+    """
+    professions = rules["professions"]
+    names = [profession["name"] for profession in options["professions"]]
+    if len(names) != len(set(names)) or set(names) != set(professions):
+        raise ValueError("职业列表与职业规则不一致")
+    result = dict(options)
+    result["attributes"] = {**options["attributes"], **rules["attribute_limits"]}
+    result["professions"] = [{**profession, **professions[profession["name"]]} for profession in options["professions"]]
+    packages = rules["extra_skill_packages"]
+    package_names = [package["name"] for package in options["extra_skill_packages"]]
+    if len(package_names) != len(set(package_names)) or set(package_names) != set(packages):
+        raise ValueError("技能包列表与技能包规则不一致")
+    result["extra_skill_packages"] = [{**package, **packages[package["name"]]} for package in options["extra_skill_packages"]]
+    result["weapons"] = []
+    for weapon in options["weapons"]:
+        item = dict(weapon)
+        for field in ("range", "radius"):
+            value = weapon.get(field + "_m")
+            description = weapon.get(field + "_description") or ""
+            if value is not None:
+                label = f"{value // 1000}km" if value >= 1000 and value % 1000 == 0 else f"{value}m"
+                item[field] = label + description
+            else:
+                item[field] = description or None
+        result["weapons"].append(item)
+    for key in ("extra_skill_points", "era", "limits"):
+        result[key] = rules[key]
+    return result
 
 
 def derive(options):
     d = {
         "ATTRS": [a["key"] for a in options["attributes"]["list"]],
         "ATTR_CN": {a["key"]: a["name"] for a in options["attributes"]["list"]},
+        "ATTR_MIN": options["attributes"]["min"],
+        "ATTR_MAX": options["attributes"]["max"],
         "POINT_BUY_TOTAL": next(
             (m["total"] for m in options["attributes"]["generation_methods"] if m["key"] == "point_buy"),
             None,
@@ -198,8 +240,8 @@ def validate(d):
             invalid.append(f"属性 {ATTR_CN[k]}({k}) 非整数")
             continue
         vals[k] = n
-        if n < 3 or n > 18:
-            invalid.append(f"属性 {ATTR_CN[k]}({k})={n} 超出 3–18")
+        if n < O["ATTR_MIN"] or n > O["ATTR_MAX"]:
+            invalid.append(f"属性 {ATTR_CN[k]}({k})={n} 超出 {O['ATTR_MIN']}–{O['ATTR_MAX']}")
     if method in ("point_buy", "购点") and len(vals) == 6 and O["POINT_BUY_TOTAL"]:
         total = sum(vals.values())
         if total != O["POINT_BUY_TOTAL"]:
@@ -238,15 +280,17 @@ def validate(d):
     if pname and prof is None:
         invalid.append(f"职业「{pname}」不在规定 {len(O['PROFESSIONS'])} 职业表，无法核对本职技能与重要关系")
     prof_names, prof_norms = _profession_skill_names(prof) if prof else (set(), set())
-    # Optional profession skills count as occupational only when explicitly selected.
-    if prof and isinstance(prof_block.get("optional_skills"), list):
-        selected_optional = {item for item in prof_block["optional_skills"] if isinstance(item, str)}
+    # A choice is occupational only after it has actually been selected.
+    if prof:
         fixed_names = {item.get("skill") for item in prof.get("occupational_fixed", []) if isinstance(item, dict)}
-        for item in prof.get("optional_skills", []):
-            name = item.get("skill") if isinstance(item, dict) else item
-            if isinstance(name, str) and name not in selected_optional and name not in fixed_names:
-                prof_names.discard(name)
-                prof_norms.discard(norm_name(name))
+        selected_names = set()
+        for field in ("default_choices", "optional_skills"):
+            values = prof_block.get(field, [])
+            if isinstance(values, list):
+                selected_names.update(value for value in values if isinstance(value, str))
+        allowed_names = fixed_names | selected_names
+        prof_names = {name for name in prof_names if name in allowed_names}
+        prof_norms = {norm_name(name) for name in prof_names}
 
     # ---------- 技能 ----------
     SKILL_LIMIT = O["LIMITS"].get("occupational_skill_max", 80)
@@ -295,6 +339,21 @@ def validate(d):
     if any(not isinstance(item, str) or item not in O["SKILLS"] for item in extra):
         invalid.append("额外技能点必须分配给规则表中存在的技能")
     if prof:
+        default_choices = prof_block.get("default_choices", [])
+        if not isinstance(default_choices, list):
+            invalid.append("职业本职技能选择必须是技能名列表")
+            default_choices = []
+        choice_groups = prof.get("occupational_choices", [])
+        valid_defaults = {item.get("skill") for group in choice_groups for item in group.get("options", [])}
+        selected_defaults = [item for item in default_choices if isinstance(item, str)]
+        if len(selected_defaults) != len(default_choices) or len(selected_defaults) != len(set(selected_defaults)) or any(name not in valid_defaults for name in selected_defaults):
+            invalid.append("职业本职技能选择包含重复或不属于该职业的选项")
+        selected_fixed_choices = []
+        for group in choice_groups:
+            chosen_options = [item for item in group.get("options", []) if item.get("skill") in selected_defaults]
+            if len(chosen_options) != group.get("pick", 1):
+                invalid.append("职业本职技能选择数量不符合职业规则")
+            selected_fixed_choices.extend(chosen_options)
         options_by_name = {item.get("skill"): item for item in prof.get("optional_skills", []) if isinstance(item, dict)}
         selected = prof_block.get("optional_skills", [])
         if not isinstance(selected, list):
@@ -306,7 +365,7 @@ def validate(d):
         if any(not isinstance(item, str) or item not in options_by_name for item in selected):
             invalid.append("职业可选技能包含不属于该职业的选项")
         fixed = [item for item in prof.get("occupational_fixed", []) if isinstance(item, dict)]
-        chosen = fixed + [options_by_name[name] for name in selected if isinstance(name, str) and name in options_by_name]
+        chosen = fixed + selected_fixed_choices + [options_by_name[name] for name in selected if isinstance(name, str) and name in options_by_name]
         for item in chosen:
             name, minimum = item.get("skill"), item.get("value")
             value = skills.get(name)
